@@ -9,7 +9,8 @@ You describe a board to an AI coding assistant. It writes two Python files (the 
 The pipeline here turns those into a KiCad schematic, a board, routed copper and the files a fab needs, and checks the
 result at every step. You stay in charge: the work stops at each gate until you type that you approve it.
 
-Read the Safety section of `README.md` before you build anything from it.
+Read `DISCLAIMER.md` and the Safety section of `README.md` before you build anything from it: this does not replace
+an engineer, an electrician or the rules where you live.
 
 ## 1. Install the tools (20 minutes, once)
 

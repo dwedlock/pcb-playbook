@@ -34,6 +34,10 @@ Thank you for looking. This is a small project with one maintainer, so replies c
 AI-written contributions are welcome and normal here. You are responsible for what you submit: read it, run it, and say
 in the pull request what you checked yourself.
 
+## Safety claims
+
+Do not describe anything here as safe, certified or compliant. Say what was checked and how (`DISCLAIMER.md`).
+
 ## Licence of contributions
 
 By contributing you agree that your work is published under this repository's licences (`LICENSE.md`): MIT for

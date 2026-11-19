@@ -33,6 +33,8 @@ wiring error; its corrections were made before the order (`DESIGN_NOTES_revA.md`
 
 ## Read before you rely on it
 
+- **[`DISCLAIMER.md`](../../DISCLAIMER.md) applies:** this is not a certified product or professional advice. Follow your
+  local electrical and licensing rules and get qualified advice before building or selling anything from it.
 - **Unproven.** Nothing here has been measured. `REV_B_WISHLIST.md` lists known weak spots, for
   example a supply above 23 V that makes contact badly at USB-C IN.
 - **It measures up to 50 V and switches power to a device under test.** Treat it as a design to study.

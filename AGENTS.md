@@ -38,6 +38,11 @@ written for any coding assistant, whatever model runs it. `CLAUDE.md` only point
    it measures and reports. Where a project allows switching, every output has a defined off state at power-up and reset.
    A project's own hard rules (for example offline-first, or read-only AI access) go in its instructions file.
 
+10. **Say what this is not.** The playbook does not replace a qualified engineer, an electrician or local rules
+    (`DISCLAIMER.md`). When a board touches mains, lithium cells, more than about 50 V, a vehicle, a safety or medical use,
+    or is meant for sale, tell the owner in the scope stage that it needs professional review and the approvals their
+    country requires, and write that into the scope.
+
 A project that uses this playbook has its own instructions file; it wins where the two differ.
 
 ## Words used in the docs

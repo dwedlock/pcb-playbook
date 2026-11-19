@@ -25,7 +25,11 @@ New here? Read `START_HERE.md`: it takes you from an empty folder to the worked 
   checks (CI) run on Ubuntu 24.04 only.
 - Licences: MIT for the software, CERN-OHL-P v2 for the hardware designs, CC BY 4.0 for the writing (`LICENSE.md`).
 
-## Safety
+## Safety and disclaimer
+
+**This playbook does not replace an engineer, an electrician or your local rules.** Follow the licensing, electrical and
+compliance requirements where you live, and get professional advice for anything where a failure could hurt someone.
+The full text is in [`DISCLAIMER.md`](DISCLAIMER.md).
 
 These files describe hardware that can overheat, catch fire or deliver a shock if it is wrong: lithium cells, chargers,
 20 V supplies, motor drivers. A board that passes every gate here is still an unproven design until someone has built and

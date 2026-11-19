@@ -17,7 +17,8 @@ its status before you copy anything from it.
 
 "Verified" covers the functions its bring-up checklist tests, on the boards that were built, at room temperature. It is
 not a certification, and it says nothing about your build. The Safety section of the top-level `README.md` applies to
-every board here.
+every board here, and so does [`DISCLAIMER.md`](../DISCLAIMER.md): none of these boards is certified, and building one
+is your own engineering responsibility under your local rules.
 
 ## What a board folder holds
 
