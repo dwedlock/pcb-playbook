@@ -1,0 +1,210 @@
+(footprint "Buzzer_MLT-5020_5x5mm"
+	(version 20241229)
+	(generator "cs_probe_gen")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -3.6 0)
+		(layer "F.SilkS")
+		(uuid "51e42ad2-f2b3-5a17-8d80-c4658dc7618d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "Buzzer_MLT-5020_5x5mm"
+		(at 0 3.6 0)
+		(layer "F.Fab")
+		(uuid "0499a413-eb10-57b1-a4d2-099486c4f627")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" "https://datasheet.lcsc.com/lcsc/MLT-5020_C94598.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "fcbeca8d-443e-5089-8ded-cdf619df8673")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(hide yes)
+		)
+	)
+	(property "Description" "MLT-5020 SMD magnetic buzzer 5 x 5 mm: pad 1 +, 2 -, 3 mechanical (datasheet p.4; land as JLC's EasyEDA footprint of C94598) - verify polarity"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "85851168-da8e-529f-a8b2-976c90946d7f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(hide yes)
+		)
+	)
+	(descr "MLT-5020 SMD magnetic buzzer 5 x 5 mm: pad 1 +, 2 -, 3 mechanical (datasheet p.4; land as JLC's EasyEDA footprint of C94598) - verify polarity")
+	(tags "buzzer magnetic SMD")
+	(attr smd)
+	(pad "1" smd roundrect
+		(at -2.3 1.75)
+		(size 1.7 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "cef939b7-006a-549d-b431-9fbd4386716e")
+	)
+	(pad "2" smd roundrect
+		(at 2.3 1.75)
+		(size 1.7 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "d2c77200-b033-5dd0-baf1-8b2d65a6045e")
+	)
+	(pad "3" smd roundrect
+		(at -2.3 -1.75)
+		(size 1.7 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "056942aa-2540-5eaf-b4cf-69ebc0922c96")
+	)
+	(fp_line
+		(start -2.5 -2.5)
+		(end 1.1 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1db94275-6efd-505c-8cb7-a889773b17cc")
+	)
+	(fp_line
+		(start 1.1 -2.5)
+		(end 2.5 -1.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8c7eb430-0570-546c-bc7f-bd92654f881b")
+	)
+	(fp_line
+		(start 2.5 -1.1)
+		(end 2.5 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9ef7790e-6375-56eb-865c-823021377c03")
+	)
+	(fp_line
+		(start 2.5 2.5)
+		(end -2.5 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0b13eeb1-6121-5e10-a7f6-9e59795d1a89")
+	)
+	(fp_line
+		(start -2.5 2.5)
+		(end -2.5 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a8485889-7515-5698-b4df-d0417c49cadb")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.4 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "263a60c5-1f95-56db-9e82-cabad940bf03")
+	)
+	(fp_line
+		(start 2.65 -0.9)
+		(end 2.65 1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "85954e3d-20ce-5dee-a5dd-64372e420861")
+	)
+	(fp_line
+		(start -1.2 -2.65)
+		(end 1.1 -2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "489ef586-f421-51af-96d8-1b4c5a927fac")
+	)
+	(fp_line
+		(start 1.1 -2.65)
+		(end 2.65 -1.1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4ec027d5-e8ee-578b-b385-12f25675dad7")
+	)
+	(fp_line
+		(start -1.2 2.65)
+		(end 1.2 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c54b4241-2357-5c23-9273-07899d289fbc")
+	)
+	(fp_text user "+"
+		(at -2.3 3.4 0)
+		(layer "F.SilkS")
+		(uuid "90259142-164e-51e5-89bb-8d7aa644946d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.153)
+			)
+		)
+	)
+	(fp_rect
+		(start -3.4 -2.95)
+		(end 3.4 2.95)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "af3fe7e7-3e76-5145-b8d5-bdefdce96610")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/cs_probe.3dshapes/Buzzer_MLT-5020.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 90)
+		)
+	)
+)

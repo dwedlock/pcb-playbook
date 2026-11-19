@@ -12,6 +12,7 @@ its status before you copy anything from it.
 
 | Board | What it is | Layers, size | Status | Since |
 |---|---|---|---|---|
+| [`sense_probe`](sense_probe/) | a pocket bench probe an AI drives from a phone: meter, logic analyser, bus tool, SWD, USB-C tester | 8, 184 x 86 mm | ordered | 2026-11 |
 | [`demo5v`](../pipeline/examples/demo5v/) | the pipeline's worked example: USB-C in, 3.3 V out, 13 parts | 2, 30 x 22 mm | ordered | 2026-11 |
 
 "Verified" covers the functions its bring-up checklist tests, on the boards that were built, at room temperature. It is

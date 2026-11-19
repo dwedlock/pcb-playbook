@@ -1,0 +1,2 @@
+# check_layer_rules --allow for cs_probe (board.LAYER_RULES_ALLOW, read by the finish stage). No plane-layer approvals.
+supply QW_3V3  # the Qwiic / Lepton port supply: net class "Supply" lives only in placement.NETCLASSES (the router), because the .kicad_pro classes are frozen with gate A; this keeps it off L3 / L4 in the layer check too (docs/DECISIONS.md 2026-10-26)
