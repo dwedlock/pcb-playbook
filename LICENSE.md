@@ -7,7 +7,7 @@ This repository holds three kinds of work, each under the licence that suits it.
 | What | Where | Licence |
 |---|---|---|
 | Software: the pipeline, the placer, the toolkit, the MCP server, the checks | `pipeline/` (except `examples/`), `placer/`, `toolkit/`, `mcp/`, `tools/`, `.github/` | [MIT](LICENSES/MIT.txt) |
-| Hardware designs: the worked example board and its fab files, footprints, the board template | `pipeline/examples/`, `pipeline/board_template/`, `kb/footprints/`, `placer/examples/` | [CERN-OHL-P v2](LICENSES/CERN-OHL-P-2.0.txt) (permissive) |
+| Hardware designs: the worked example board and its fab files, footprints, the board template | `boards/`, `pipeline/examples/`, `pipeline/board_template/`, `kb/footprints/`, `placer/examples/` | [CERN-OHL-P v2](LICENSES/CERN-OHL-P-2.0.txt) (permissive) |
 | Writing, pictures and parts notes: the guides, lessons, the skill, the knowledge base | `docs/`, `skills/`, `kb/parts/`, `README.md` and the other `.md` files, images | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 
 A file that names its own licence in its header keeps that one. Scripts that sit inside a hardware folder (a board's

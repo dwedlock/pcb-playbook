@@ -75,6 +75,7 @@ only. `pipeline/README.md` has every stage; `docs/08-staged-layout.md` has the r
 | Path | What |
 |---|---|
 | `pipeline/` | the board-neutral engine (`engine/`), the entry point (`pcb.py`), `new_board.py`, `setup_check.py`, the board template and the worked example `examples/demo5v/` |
+| `boards/` | real boards made with the playbook, each marked designed, ordered, built or verified (`boards/README.md`) |
 | `docs/` | workflow (`01`), lessons learned (`02`, indexed by stage in `02-index.md`), footprints from datasheets (`03`), research and stock (`04`), scope intake (`06`), parts library (`07`), staged layout and gates (`08`), several boards at once (`09`), arrival inspection (`10`), the IPC rules the gates check (`11`) |
 | `skills/pcb-design/` | the Claude skill (version 1.1) that drives this playbook from scope to fab package, and how ready it is (`READINESS.md`) |
 | `kb/parts/*.json` | verified parts: pinout, footprint, circuit values, registers, gotchas, sources, date verified |

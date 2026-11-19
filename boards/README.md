@@ -1,0 +1,28 @@
+# Boards
+
+Real boards made with this playbook, each with an honest status. A board is listed here before it is proven, so read
+its status before you copy anything from it.
+
+| Status | It means |
+|---|---|
+| **designed** | every gate passed and the fab package is built; nothing has been made |
+| **ordered** | the files here are the ones sent to the fab; no board has been powered yet |
+| **built** | assembled boards exist and bring-up is under way; faults found so far are in its bring-up log |
+| **verified** | at least one board passed its whole bring-up checklist; the log is in its folder |
+
+| Board | What it is | Layers, size | Status | Since |
+|---|---|---|---|---|
+| [`demo5v`](../pipeline/examples/demo5v/) | the pipeline's worked example: USB-C in, 3.3 V out, 13 parts | 2, 30 x 22 mm | ordered | 2026-11 |
+
+"Verified" covers the functions its bring-up checklist tests, on the boards that were built, at room temperature. It is
+not a certification, and it says nothing about your build. The Safety section of the top-level `README.md` applies to
+every board here.
+
+## What a board folder holds
+
+- `README.md`: what the board does, its status, what is known to be wrong, and which files are sources;
+- the sources (`scripts/design.py`, `scripts/placement.py`, `board.py`) and the KiCad project generated from them;
+- `fab/`: the files as ordered (Gerbers, drill, BOM, pick-and-place) with their checksums;
+- the bring-up log, once boards exist.
+
+Board files are hardware designs under CERN-OHL-P v2; their scripts are MIT (`LICENSE.md`).
