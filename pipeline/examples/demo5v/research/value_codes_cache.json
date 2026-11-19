@@ -1,0 +1,14 @@
+{
+ "C11702": {
+  "date": "2026-11-16",
+  "description": "-55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+  "mfr": "0402WGF1001TCE",
+  "package": "0402"
+ },
+ "C25905": {
+  "date": "2026-11-16",
+  "description": "-55℃~+155℃ 5.1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+  "mfr": "0402WGF5101TCE",
+  "package": "0402"
+ }
+}

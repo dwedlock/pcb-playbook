@@ -1,0 +1,207 @@
+{
+ "board": "demo5v.kicad_pcb",
+ "approval_sha256": "94150e0e1df5366c73c79612aa3bb3bb1cb07b8d56d4fd8f274a52d7a152fa2a",
+ "decoupling": [
+  {
+   "cap": "C1",
+   "role": "c_ldo_in",
+   "pin": "U1.3",
+   "net": "VBUS",
+   "gap_mm": 0.72,
+   "path": "L1",
+   "gnd_vias_1mm": 1,
+   "nearest_gnd_via_mm": 0.33
+  },
+  {
+   "cap": "C2",
+   "role": "c_ldo_out",
+   "pin": "U1.2",
+   "net": "+3V3",
+   "gap_mm": 0.79,
+   "path": "L1",
+   "gnd_vias_1mm": 3,
+   "nearest_gnd_via_mm": 0.33
+  },
+  {
+   "cap": "C3",
+   "role": "c_ldo_hf",
+   "pin": "C2.1",
+   "net": "+3V3",
+   "gap_mm": 0.67,
+   "path": "L1",
+   "gnd_vias_1mm": 1,
+   "nearest_gnd_via_mm": 0.33
+  }
+ ],
+ "switchers": [],
+ "power_gnd_vias": [],
+ "tht_pads": [
+  {
+   "pad": "J1.SH",
+   "net": "GND",
+   "pin_amps": 0.1,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_Bottom_GND_Jumpers",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "pad": "J1.SH",
+   "net": "GND",
+   "pin_amps": 0.1,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_Bottom_GND_Jumpers",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "pad": "J1.SH",
+   "net": "GND",
+   "pin_amps": 0.1,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_Bottom_GND_Jumpers",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "pad": "J1.SH",
+   "net": "GND",
+   "pin_amps": 0.1,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_Bottom_GND_Jumpers",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "pad": "J2.3",
+   "net": "GND",
+   "pin_amps": 0.25,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_Bottom_GND_Jumpers",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "pad": "J2.4",
+   "net": "GND",
+   "pin_amps": 0.25,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_Bottom_GND_Jumpers",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "direction": [],
+ "locked": {
+  "track L1_Top_Signal_Parts": {
+   "locked": 43,
+   "unlocked": 0
+  },
+  "track L2_Bottom_GND_Jumpers": {
+   "locked": 5,
+   "unlocked": 0
+  },
+  "via": {
+   "locked": 12,
+   "unlocked": 0
+  },
+  "zone L1_Top_Signal_Parts": {
+   "locked": 1,
+   "unlocked": 0
+  },
+  "zone L2_Bottom_GND_Jumpers": {
+   "locked": 1,
+   "unlocked": 0
+  }
+ }
+}

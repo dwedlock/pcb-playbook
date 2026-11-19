@@ -1,0 +1,11 @@
+{
+ "board": "demo5v",
+ "approval_sha256": "94150e0e1df5366c73c79612aa3bb3bb1cb07b8d56d4fd8f274a52d7a152fa2a",
+ "cli_ok": true,
+ "removed": [],
+ "kept": [],
+ "fanout_kept": 0,
+ "open_net_kept": [],
+ "approved_kept": [],
+ "left": []
+}

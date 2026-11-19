@@ -1,0 +1,10 @@
+{
+ "board": "demo5v.kicad_pcb",
+ "check": "IPC check 6: impedance lines",
+ "mode": "enforce",
+ "nets": {},
+ "fails": [],
+ "warnings": [],
+ "accepted": {},
+ "ok": true
+}

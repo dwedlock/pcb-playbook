@@ -1,0 +1,11 @@
+{
+ "board": "demo5v.kicad_pcb",
+ "check": "IPC check 2: small-chip thermal balance",
+ "mode": "enforce",
+ "small_chips": 4,
+ "pads_on_spokes": 5,
+ "unbalanced": [],
+ "spokes_blocked": [],
+ "accepted": {},
+ "ok": true
+}

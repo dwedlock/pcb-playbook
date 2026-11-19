@@ -1,0 +1,44 @@
+{
+ "mpn": "BL5340PA 453-00076",
+ "manufacturer": "Ezurio (Laird Connectivity)",
+ "role": "nRF5340 + nRF21540 PA/LNA Bluetooth LE 5.2 (isochronous channels / LE Audio, datasheet v2.1 and v2.2 p.6-7) module, external MHF4 antenna variant",
+ "package": "21 x 10 x 2.45 mm, 97 LGA pads, 0.50 mm square on 0.8 mm pitch (official land pattern)",
+ "footprint": "kb/footprints/BL5340PA_453-00076.kicad_mod - from Ezurio's official DXF/PcbDoc (BL5340PA_PCB_Footprint_DXF.DXF): 0.50 x 0.50 mm pads, 0.0508 mm solder-mask expansion, 1:1 paste, module-centre origin. DXF -> KiCad: x = x_block - 0.30, y = -y_block (the Altium footprint origin is the pad-array centre, 0.30 mm off the module centre). An earlier raster reconstruction was within 0.044 mm but used 0.55 mm pads.",
+ "pins": {
+  "31": "VDD (3.0-3.6 V)",
+  "35": "VDD_HV (3.0-3.6 V, tie to VDD)",
+  "54": "nRESET",
+  "55": "SWDIO",
+  "56": "SWDCLK",
+  "12": "P0.22 (UART0 RX)",
+  "14": "P0.20 (INNER-ring pad: cannot be escaped at 0.8 mm pitch without via-in-pad; do not use)",
+  "11": "P0.21",
+  "15": "P0.19",
+  "9": "P1.06",
+  "8": "P1.07",
+  "7": "P1.08",
+  "5": "P1.09",
+  "60": "P0.23",
+  "40": "VBUS",
+  "36": "D+",
+  "42": "D-",
+  "3": "P0.24 (outer ring; used for UART0 TX on the HAT)"
+ },
+ "notes": {
+  "nc_pins": "10,13,41,43,51,52,58,63,72",
+  "gnd_pads": "1,19,21,29,30,33,39,44,59,66-71,73-97 (must all hit GND)",
+  "mhf4": "connector centre at (+4.1, -3.5) mm from module centre",
+  "antenna_variant": "453-00068 has a PCB antenna needing an edge position + 5x8.5 mm all-layer keep-out; -00076 needs none"
+ },
+ "datasheet": "https://www.ezurio.com/documentation/datasheet-bl5340pa-series",
+ "verified": "2026-09-29 (pads against Ezurio's official DXF and PcbDoc)",
+ "id": "bl5340pa",
+ "gotchas": [
+  "Pads on the even-numbered inner row (4,6,8,...18 etc., y=+2.78 mm from centre) sit between/behind the outer row: standard-rule tracks cannot escape them (0.25 mm gaps); route critical signals on outer-ring pads (odd 1-19 on the bottom edge, and the side/top edges). nRF5340 UART/I2S/GPIO functions are freely assignable, so move a signal instead of fighting the footprint. Two inner-row pins (8, 12) did route with dog-bone vias, pad 14 did not.",
+  "The DXF/PcbDoc Mechanical1 keep-out (5 x 8.5 mm) belongs to the 453-00068 PCB-antenna variant; the 453-00076 (MHF4) needs none.",
+  "MHF4 receptacle centre (not in the DXF): 6.40 mm from the pad-72/76 end, 1.50 mm from the pad-39..59 edge (datasheet Figure 14).",
+  "Datasheet section 8.2 note 4: no exposed copper under the module: tent every via under it.",
+  "MSL 4, reflow once only (260 C max, 30 s).",
+  "External antennas must come from the certified list (datasheet Table 48) to stay within the module's approvals."
+ ]
+}

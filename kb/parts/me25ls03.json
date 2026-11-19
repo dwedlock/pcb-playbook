@@ -1,0 +1,35 @@
+{
+ "mpn": "ME25LS03-SX1262 (AU915 hardware code 1N62TD-1)",
+ "manufacturer": "Minew",
+ "role": "nRF54L15 + SX1262 LoRa/BLE module",
+ "package": "15 x 25 x 3.2 mm, 36 castellated pads at 1.0 mm",
+ "footprint": "kb/footprints/Minew_ME25LS03.kicad_mod (pads 1.7x0.6 at x=+-6.95, pin1 7.25 mm below the antenna end)",
+ "pins": {
+  "1": "GND",
+  "2": "nRESET",
+  "3": "SWDIO",
+  "4": "SWDCLK",
+  "17": "VCC",
+  "18": "GND",
+  "19": "GND",
+  "35": "GND",
+  "36": "LR_ANT",
+  "31": "P1.09",
+  "10": "P1.08",
+  "29": "P1.10",
+  "24": "P2.01 (LoRa SPI, internal)",
+  "23": "P2.02 (internal)",
+  "22": "P2.04 (internal)"
+ },
+ "notes": {
+  "antenna": "BLE PCB antenna at the top ~7 mm: no copper/board/parts within 4 mm, best at a board edge -> outline notch ~17 x 6.4 mm with the module top flush with the edge",
+  "lora": "LR_ANT is a separate RF pad: 50 ohm line + pi network to an SMA",
+  "supply": "ferrite bead recommended on VCC (TX 159 mA)"
+ },
+ "datasheet": "https://en.minewsemi.com/file/ME25LS03_Datasheet_K_EN.pdf",
+ "verified": "2026-09-28",
+ "gotchas": [
+  "Minew store page summaries via web fetch were wrong (claimed nRF52840) - trust the datasheet."
+ ],
+ "id": "me25ls03"
+}

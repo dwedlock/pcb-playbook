@@ -1,0 +1,18 @@
+{
+ "board": "demo5v.kicad_pcb",
+ "vias_in_smd_pads": [],
+ "vippo_vias": 0,
+ "vias_in_big_own_net_pads": 0,
+ "vias_in_listed_pads": [],
+ "ipc_4761": {
+  "layers": 2,
+  "filled": false,
+  "pads": 0,
+  "fails": [],
+  "ep_open": [],
+  "accepted": {},
+  "note": "",
+  "checks_mode": "enforce"
+ },
+ "ok": true
+}

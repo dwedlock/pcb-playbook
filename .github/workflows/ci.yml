@@ -1,0 +1,116 @@
+# The checks on every pull request and on main.
+#   privacy     no email address, personal path, key or blocklisted name in the files or the pull request's commits
+#   placer      the placer's tests that need no camera
+#   tests       the engine's tests on the demo board (no network beyond the installs)
+#   demo-gate-a gate A rebuilt on the demo board must reproduce the hash its APPROVALS.json holds: an engine change
+#               that moves a placement, a rule or a project setting shows up here before it reaches a real board.
+#               This job fetches JLC pad data with easyeda2kicad, so it needs the internet.
+# Nothing here uploads, orders or approves anything.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KICAD_DIR: /usr
+  KICAD_CLI: /usr/bin/kicad-cli
+  KICAD_PY: /usr/bin/python3.12      # Ubuntu 24.04's own python: the one KiCad's pcbnew and wx are built for
+  KICAD_SHARE: /usr/share/kicad
+
+jobs:
+  privacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PRIVACY_BLOCKLIST: ${{ secrets.PRIVACY_BLOCKLIST }}     # optional: extra private names, one pattern per line
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 -m pip install --user pillow
+      - name: Privacy check (files and history)
+        run: python3 tools/privacy_check.py --history --require-exif
+
+  placer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (OpenCV without a display)
+        run: python -m pip install opencv-python-headless numpy "zxing-cpp>=2.2"
+      - name: Placer tests with no camera
+        working-directory: placer
+        run: |
+          python -m compileall -q .
+          python test_fab_import.py
+          python examples/demo_board/make_model.py
+          python prepare.py --name demo --model examples/demo_board/model.json
+          python test_scan.py demo
+
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad 10 (no 3D models, no demos)
+        run: |
+          sudo add-apt-repository -y ppa:kicad/kicad-10.0-releases
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad kicad-symbols kicad-footprints python3-numpy python3-pil
+      - name: Setup check
+        run: /usr/bin/python3.12 pipeline/setup_check.py --for test
+      - name: Every script compiles
+        run: /usr/bin/python3.12 -m compileall -q pipeline/engine pipeline/pcb.py pipeline/new_board.py pipeline/setup_check.py toolkit mcp
+      - name: Engine tests on the demo board
+        run: /usr/bin/python3.12 pipeline/pcb.py pipeline/examples/demo5v test
+      - name: Lessons index is up to date (a warning, not a failure)
+        run: /usr/bin/python3.12 toolkit/lessons_index.py --warn
+      - name: Keep the test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-log
+          path: pipeline/examples/demo5v/logs/
+          if-no-files-found: ignore
+
+  demo-gate-a:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FT_PLUGIN_DIR: /opt/kicad-plugins/ft/plugins
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad 10, Poppler, easyeda2kicad and the Fabrication Toolkit
+        run: |
+          sudo add-apt-repository -y ppa:kicad/kicad-10.0-releases
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad kicad-symbols kicad-footprints python3-numpy python3-pil \
+            python3-pip poppler-utils
+          sudo /usr/bin/python3.12 -m pip install --break-system-packages easyeda2kicad==1.0.1
+          # Fabrication Toolkit 5.3.1, pinned to its commit
+          sudo git clone https://github.com/bennymeg/Fabrication-Toolkit /opt/kicad-plugins/ft
+          sudo git -C /opt/kicad-plugins/ft checkout 642b069c28e1f12d357c625a8d16ab3d81230712
+      - name: Setup check
+        run: /usr/bin/python3.12 pipeline/setup_check.py --for gates
+      - name: Gate A on the demo board reproduces its approved hash
+        run: /usr/bin/python3.12 pipeline/pcb.py pipeline/examples/demo5v gate-a --rerun
+      - name: Keep the gate A log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-a-log
+          path: pipeline/examples/demo5v/logs/
+          if-no-files-found: ignore

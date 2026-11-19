@@ -1,0 +1,21 @@
+{
+ "board": "demo5v.kicad_pcb",
+ "check": "IPC check 3: stencil area ratio and exposed-pad paste",
+ "mode": "enforce",
+ "stencil": {
+  "by": "jlc",
+  "mm": 0.12
+ },
+ "area_ratio_min": 0.66,
+ "openings": 34,
+ "openings_under_ratio": {},
+ "all_pass_at_0_10_mm": true,
+ "exposed_pads": [],
+ "exposed_pad_range": [
+  0.5,
+  0.8
+ ],
+ "fails": [],
+ "accepted": {},
+ "ok": true
+}

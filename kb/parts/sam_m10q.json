@@ -1,0 +1,27 @@
+{
+ "mpn": "SAM-M10Q-00B",
+ "manufacturer": "u-blox",
+ "role": "GNSS module with integrated patch antenna",
+ "package": "15.5 x 15.5 mm LGA 20 pads",
+ "footprint": "KiCad stock RF_GPS:ublox_SAM-M8Q (pin-compatible)",
+ "pins": {
+  "17": "VCC",
+  "2": "V_IO",
+  "3": "V_BCKP",
+  "7": "TIMEPULSE",
+  "8": "SAFEBOOT_N",
+  "9": "SDA",
+  "12": "SCL",
+  "13": "TXD",
+  "14": "RXD",
+  "18": "RESET_N",
+  "19": "EXTINT",
+  "1,4,5,6,10,11,15,16,20": "GND"
+ },
+ "notes": {
+  "i2c": "DDC address 0x42. Fast-mode only: 320 kHz is the interface maximum (fSCL 0-320 kHz, datasheet UBX-22013293 Table 17); Standard-mode backwards compatibility is not supported, so keep a shared bus at 320 kHz or less while the module is on it (checked 2026-10-14)",
+  "layout": "keep tracks/vias off the top layer inside the pad ring; stay away from LoRa PA and switchers; needs sky view"
+ },
+ "verified": "2026-09-28",
+ "id": "sam_m10q"
+}

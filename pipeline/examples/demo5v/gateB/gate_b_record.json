@@ -1,0 +1,34 @@
+{
+ "board": "demo5v",
+ "approval_sha256": "94150e0e1df5366c73c79612aa3bb3bb1cb07b8d56d4fd8f274a52d7a152fa2a",
+ "checks": {
+  "summary": {
+   "ok": true,
+   "detail": "0 DRC errors, 0 power/ground, scripted or gate-B signal opens, 0 dangling, 0 gate B copper warnings (0 accepted with their reasons)"
+  },
+  "power_gate": {
+   "ok": true,
+   "detail": "4 paths ok; 0 vias ACCEPTED over its rule"
+  },
+  "dangling": {
+   "ok": true,
+   "detail": "0 removed, 0 left"
+  },
+  "keepout_boxes": {
+   "ok": true,
+   "detail": "no copper in a keep-out box but an allowed pad's net (0 boxes, 0 rule areas), none under a screw head (0 holes), no fill in a no-pour area, dead pads clear"
+  },
+  "report": {
+   "ok": true,
+   "detail": "gate_b_report.json and routing_room.json carry this board's hash"
+  },
+  "copper_style": {
+   "ok": true,
+   "detail": "tidy: no off-angle, stair, width-step, zone-edge or duplicate items"
+  }
+ },
+ "ok": true,
+ "gate_a_sha256": "42a0df6d647f35ffb35705686ff649644d9f940002dc879e236f8d71bf6bf285",
+ "gate_a_pending": false,
+ "written": "2026-11-13T01:05Z"
+}

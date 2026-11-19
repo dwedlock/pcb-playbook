@@ -1,0 +1,40 @@
+{
+ "mpn": "AS3935-BQFT",
+ "manufacturer": "ScioSense (ams)",
+ "role": "Franklin lightning sensor, 500 kHz LC antenna, SPI or I2C (SI pin), IRQ output",
+ "package": "MLPQ/QFN-16 4x4 mm 0.65 pitch",
+ "footprint": "KiCad stock QFN-16-1EP_4x4mm_P0.65mm_EP2.7x2.7mm (check EP size vs datasheet)",
+ "pins": {
+  "1": "ACG",
+  "2": "INN",
+  "3": "INP",
+  "4": "GND",
+  "5": "VDD",
+  "6": "VREG",
+  "7": "EN_VREG",
+  "8": "CS",
+  "9": "SI",
+  "10": "IRQ",
+  "11": "I2CL/SCL",
+  "12": "MISO",
+  "13": "I2CD/MOSI/SDA",
+  "14": "NC",
+  "15": "ADD0",
+  "16": "ADD1"
+ },
+ "circuit": {
+  "i2c": "SI = VDD, EN_VREG = VDD, CS and MISO to GND (datasheet fig 21), ADD1:ADD0 = I2C address 1..3 (00 reserved); ADD0=VREG, ADD1=GND -> 0x01",
+  "caps": "CBAT 1 uF on VDD, C3 1 uF on VREG, C2 10 uF on ACG",
+  "antenna": "Coilcraft MA5532-AE 100 uH || C1 (910 pF C0G + internal 8-120 pF tuning) || R1 (value not printed in datasheet; 10k placeholder), INN to GND",
+  "layout": "switchers must stay away from 500 kHz (use FPWM, avoid burst/PFM; 1.5-2.4 MHz converters are fine), keep away from LED data bursts and radios, non-metal case"
+ },
+ "registers": {
+  "0x00": "reset value 0x24"
+ },
+ "datasheet": "https://ams-osram.com/products/sensor-solutions/other-sensors/ams-as3935-franklin-lightning-sensor-ic",
+ "verified": "2026-09-28",
+ "gotchas": [
+  "Coilcraft parts are not on the stock aggregators - check Mouser by hand."
+ ],
+ "id": "as3935"
+}

@@ -1,0 +1,142 @@
+(footprint "LED_XL-2020RGBC-SK6812B_2.0x2.0mm"
+	(version 20241229)
+	(generator "mother_hat_gen")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -1.9 0)
+		(layer "F.SilkS")
+		(uuid "ca93a73f-f50d-5bdb-a282-c5ee3957fe6b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "LED_XL-2020RGBC-SK6812B_2.0x2.0mm"
+		(at 0 1.9 0)
+		(layer "F.Fab")
+		(uuid "cb363ebe-eb93-56b9-98eb-1b0eeffec6dd")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "35d98fb7-2e0b-5213-b86e-30d39714ed9a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(hide yes)
+		)
+	)
+	(property "Description" "Xinglight XL-2020RGBC-SK6812B addressable RGB LED, 2.0x2.0 mm, 6 pads: 1 DO, 2 NC (tie to DI1), 3 GND, 4 DI2, 5 DI1, 6 VDD. MSL 5"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "06b62a04-6d29-5664-ada0-f29dbfeb4bba")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(hide yes)
+		)
+	)
+	(attr smd)
+	(pad "1" smd rect
+		(at 0.675 0.8)
+		(size 0.85 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8cfd5ef1-992d-5b52-87fc-e85564f228f8")
+	)
+	(pad "2" smd rect
+		(at 0.675 0)
+		(size 0.85 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "373b5c41-2763-5d0b-bdde-53518d51816c")
+	)
+	(pad "3" smd rect
+		(at 0.675 -0.8)
+		(size 0.85 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f0f8701a-ff97-543d-8bf0-af9b3c6f4fbe")
+	)
+	(pad "4" smd rect
+		(at -0.675 -0.8)
+		(size 0.85 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b1f21abf-cf21-5c4f-b8e4-29777206defb")
+	)
+	(pad "5" smd rect
+		(at -0.675 0)
+		(size 0.85 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "47eb49fd-6141-5ffd-a241-12711129d3bf")
+	)
+	(pad "6" smd rect
+		(at -0.675 0.8)
+		(size 0.85 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "4db125fc-af6c-5232-86be-f86f68224018")
+	)
+	(fp_rect
+		(start -1 -1)
+		(end 1 1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "358cba45-a182-54df-a3d6-c80edcd4e305")
+	)
+	(fp_line
+		(start -1.15 -1.25)
+		(end 1.15 -1.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "abce42f6-325f-56f6-943a-c0082bb489ff")
+	)
+	(fp_line
+		(start -1.15 1.25)
+		(end 1.15 1.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9380a0ce-682f-5d26-9286-272b4b4c4a69")
+	)
+	(fp_circle
+		(center 1.5 1.4)
+		(end 1.65 1.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "b15de8e3-d22e-5412-bad6-9be9c7c9b5e9")
+	)
+	(fp_rect
+		(start -1.3 -1.3)
+		(end 1.3 1.3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "b2b27802-678b-5822-942b-e1c2cd9ff76f")
+	)
+	(embedded_fonts no)
+)

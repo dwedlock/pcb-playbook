@@ -1,0 +1,21 @@
+name: A lesson or an idea
+description: Something the playbook should know, check or explain better
+labels: [lesson]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong, or what is missing
+    validations:
+      required: true
+  - type: textarea
+    id: instead
+    attributes:
+      label: What to do instead
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: How do you know?
+      options: [Measured on hardware, Reviewed against a datasheet or fab page, Suspected]
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pcb-kb": {
+      "command": "python",
+      "args": ["mcp/pcb_kb_server.py"]
+    }
+  }
+}

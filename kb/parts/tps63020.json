@@ -1,0 +1,35 @@
+{
+ "mpn": "TPS63020DSJR",
+ "manufacturer": "Texas Instruments",
+ "role": "4 A switch buck-boost, 1.8-5.5 V in, adjustable out (TPS63021 = fixed 3.3 V); not a HotRod part (VSON with thermal pad)",
+ "package": "VSON-14 3 x 4 mm (DSJ), thermal pad = PGND",
+ "footprint": "KiCad stock Package_DFN_QFN:DFN-14-1EP_3x4mm_P0.5mm_EP1.7x3.3mm with the thermal-pad paste raised to about 80 % (cs_rad build_footprints ep_paste; the datasheet gives no stencil)",
+ "pins": {
+  "1": "VINA",
+  "2": "GND",
+  "3": "FB",
+  "4": "VOUT",
+  "5": "VOUT",
+  "6": "L2",
+  "7": "L2",
+  "8": "L1",
+  "9": "L1",
+  "10": "VIN",
+  "11": "VIN",
+  "12": "EN",
+  "13": "PS/SYNC",
+  "14": "PG",
+  "EP": "PGND"
+ },
+ "circuit": {
+  "divider": "VFB 0.5 V. The bottom resistor R2 (FB to GND) must stay near 200k (SLVS916I 8.2.3): 1M / 180k gives 3.28 V (TI's 3.3 V row). cs_rad first had 200k / 36k, caught at its gate B review 2026-10-26",
+  "l": "1.5 uH (TI's value; FXL0420-1R5-M, Isat 6 A)",
+  "cin": "2 x 10 uF at VIN, 100 nF at VINA (no more than 220 nF)",
+  "cout": "3 x 22 uF",
+  "ps_sync": "low = power save at light load: the output sits 0.6-5 % high there, so set it lower when a load has a tight maximum (GNSS 3.6 V)",
+  "en": "must not be left open"
+ },
+ "datasheet": "SLVS916I (October 2019)",
+ "verified": "2026-10-26",
+ "id": "tps63020"
+}

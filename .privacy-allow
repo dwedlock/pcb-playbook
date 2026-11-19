@@ -1,0 +1,6 @@
+# Matches tools/privacy_check.py lets through, one decision per line: <path glob>: <regex the whole match must fit>
+# the credits name the maintainer once
+README.md: D[a]vid|W[e]dlock
+# the checker's own patterns
+tools/privacy_check.py: /Users/.*|/tmp/claude
+.privacy-allow: /Users/.*|/tmp/claude

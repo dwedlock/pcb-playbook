@@ -1,0 +1,25 @@
+{
+ "mpn": "XL-2020RGBC-SK6812B (Xinglight)",
+ "manufacturer": "Xinglight",
+ "role": "addressable RGB LED 2x2 mm, 5 V, WS2812 protocol (GRB, 800 kHz)",
+ "footprint": "kb/footprints/LED_XL-2020RGBC-SK6812B_2.0x2.0mm.kicad_mod",
+ "pins": {
+  "1": "DO",
+  "2": "NC (must be tied to DI1)",
+  "3": "GND",
+  "4": "DI2 (backup input: previous LED's DI1 net)",
+  "5": "DI1 (main data in)",
+  "6": "VDD"
+ },
+ "land": "6 pads 0.85 x 0.45 mm, column centres x +-0.675, row pitch 0.80 mm; pin 1 (DO) at the package dot corner (+x,+y in KiCad top view), numbered counter-clockwise",
+ "gotchas": [
+  "SIX terminals, not four. The Normand SK6812-EC20 4-pad pinout (1 VDD, 2 DOUT, 3 GND, 4 DIN) does NOT apply: using it puts VDD on DO and leaves DI1 undriven. Same family name, different package.",
+  "Chain wiring from the datasheet application circuit: DO(n-1) -> DI1(n); NC(n-1) (= DI1(n-1)) -> DI2(n); first LED DI1 = DI2 = data in.",
+  "MSL 5: 24 h floor life, 3-month sealed shelf life, max 2 reflows within 8 h, 240+-5 C / 6 s preferred peak.",
+  "Reset low time: table 80 us min, timing figure >100 us: send ~128 zero bytes at 6.4 MHz SPI.",
+  "Datasheet asks for 20-2k series resistors on data I/O against hot-plug surges; its own application circuit omits them between LEDs.",
+  "Pi 5 cannot bit-bang WS2812: drive over SPI0 MOSI at 6.4 MHz (8 SPI bits per LED bit) through a 74AHCT1G125 3.3->5 V buffer."
+ ],
+ "verified": "2026-09-29 against the Xinglight datasheet p.11 (pin table and top view)",
+ "id": "sk6812_2020"
+}

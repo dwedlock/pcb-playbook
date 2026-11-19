@@ -1,0 +1,25 @@
+{
+ "mpn": "CAT24C32WI-GT3 (or any 24C32 SOIC-8)",
+ "role": "Raspberry Pi HAT+ ID EEPROM, I2C 0x50 on ID_SD/ID_SC (GPIO0/1) ONLY",
+ "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+ "pins": {
+  "1": "A0",
+  "2": "A1",
+  "3": "A2",
+  "4": "GND",
+  "5": "SDA",
+  "6": "SCL",
+  "7": "WP",
+  "8": "VCC"
+ },
+ "circuit": {
+  "pullups": "3.9k on ID_SD and ID_SC to 3V3 (HAT spec)",
+  "wp": "pull WP high (protected by default) with a test pad to short to GND when flashing",
+  "addressing": "16-bit"
+ },
+ "gotchas": [
+  "onsemi datasheet returned 403 - pinout is the standard 24Cxx one."
+ ],
+ "verified": "2026-09-28",
+ "id": "cat24c32"
+}

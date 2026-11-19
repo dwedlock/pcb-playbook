@@ -1,0 +1,17 @@
+{
+ "board": "demo5v",
+ "approval_sha256": "94150e0e1df5366c73c79612aa3bb3bb1cb07b8d56d4fd8f274a52d7a152fa2a",
+ "ok": true,
+ "boxes": 0,
+ "rule_areas": 0,
+ "keepout_boxes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "holes": 0,
+ "pour_rule_areas": 0,
+ "dead_pads": 0,
+ "dead_pad_clear_mm": null,
+ "violations": [],
+ "screw_heads": [],
+ "head_violations": [],
+ "pour_rule_violations": [],
+ "dead_pad_violations": []
+}

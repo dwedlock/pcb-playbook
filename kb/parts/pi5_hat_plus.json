@@ -1,0 +1,21 @@
+{
+ "mpn": "Raspberry Pi 5 + HAT+ mechanical",
+ "role": "geometry and rules for a Pi 5 HAT+",
+ "geometry": {
+  "frame": "origin lower-left of the Pi, x right, y up, mm",
+  "hat_size": "65 x 56.5, corner radius 3",
+  "holes": "(3.5,3.5) (61.5,3.5) (3.5,52.5) (61.5,52.5), M2.5",
+  "header": "2x20 centred x=32.5, odd pins y=51.23, even pins y=53.77, pin n column (n-1)//2 at x=32.5+(col-9.5)*2.54; 5 V = pins 2,4; 3V3 = 1,17; GND 6,9,14,20,25,30,34,39",
+  "keepouts": "camera/display FFC connectors x 47-57, y 1-16 (notch x 45-59, y 0-18); USB/Ethernet stacks start x~67 so a HAT is 65 wide; SoC block ~ x 24.6-41.8, y 14.2-31.4",
+  "socket": "a HAT carries a FEMALE 2x20 receptacle on its BOTTOM side (through-hole tails soldered on top); stacking height with the Active Cooler is >= ~15 mm"
+ },
+ "rules": [
+  "Power HAT+ must supply >=3 A (5 A recommended) at 5.1 V and may only SOURCE current (ideal diode / ORing)",
+  "must tolerate USB-C being plugged in at the same time",
+  "ID EEPROM on GPIO0/1 (CAT24C32 class, 16-bit addressing, WP pin, 3.9k pull-ups)",
+  "HAT 3.3 V regulators must switch off with the Pi's 3V3 rail (STANDBY)"
+ ],
+ "gpio_uart": "Pi 5 UARTs: uart0-pi5 GPIO14-17, uart2-pi5 GPIO4/5, uart4-pi5 GPIO12/13; I2S GPIO18-21; SPI0 MOSI GPIO10",
+ "verified": "2026-09-28",
+ "id": "pi5_hat_plus"
+}

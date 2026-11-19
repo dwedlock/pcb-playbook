@@ -1,0 +1,41 @@
+{
+ "mpn": "TPS16630PWPT",
+ "manufacturer": "Texas Instruments",
+ "role": "60 V 6 A eFuse with ADJUSTABLE overvoltage cut-off (TPS16632 has a fixed 39 V clamp - too high for 30 V parts)",
+ "package": "HTSSOP-20 PowerPAD (PWP0020T)",
+ "footprint": "KiCad stock: Package_SO:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm_ThermalVias (copper 3.4x6.5 and mask 2.96x2.96 match TI; its paste is four 1.19x1.19 windows, about 65% of TI's 2.96x2.96 stencil opening: confirm with the assembler)",
+ "pins": {
+  "1": "IN",
+  "2": "IN",
+  "3": "IN",
+  "4": "NC",
+  "5": "NC",
+  "6": "P_IN",
+  "7": "UVLO",
+  "8": "OVP",
+  "9": "GND",
+  "10": "dVdT",
+  "11": "ILIM",
+  "12": "MODE",
+  "13": "SHDN",
+  "14": "IMON",
+  "15": "FLT",
+  "16": "PGOOD",
+  "17": "NC",
+  "18": "OUT",
+  "19": "OUT",
+  "20": "OUT",
+  "21": "PAD(GND)"
+ },
+ "circuit": {
+  "uvlo_ovp": "divider IN-UVLO-OVP-GND, both rising thresholds 1.2 V: V_UV = 1.2*(R1+R2+R3)/(R2+R3), V_OV = 1.2*(R1+R2+R3)/R3. 137k/11k/10k -> UVLO 9.0 V, OVP 19.0 V",
+  "ilim": "I_OL = 18/RILIM(kohm): 4.02k -> 4.5 A",
+  "dvdt": "t = 20.8e3 * Vin * C: 22 nF at 12 V = 5.5 ms",
+  "mode": "GND = auto-retry, open = latch",
+  "shdn": "floats to ~2.7 V internally; leave open",
+  "unused": "IMON, PGOOD open; FLT open drain; P_IN must connect directly to IN"
+ },
+ "datasheet": "https://www.ti.com/lit/ds/symlink/tps1663.pdf",
+ "verified": "2026-09-28",
+ "id": "tps16630"
+}

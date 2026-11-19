@@ -1,0 +1,24 @@
+{
+ "mpn": "TPS62A02ADRLR",
+ "manufacturer": "Texas Instruments",
+ "role": "2 A 5.5 V buck, A = forced PWM",
+ "package": "SOT-563 (DRL)",
+ "footprint": "KiCad stock Package_TO_SOT_SMD:SOT-563",
+ "pins": {
+  "1": "GND",
+  "2": "SW",
+  "3": "VIN",
+  "4": "EN",
+  "5": "FB",
+  "6": "PG"
+ },
+ "circuit": {
+  "divider": "R1 100k / R2 22.1k -> 3.31 V (VFB 0.6 V)",
+  "l": "1 uH",
+  "cin": "4.7 uF",
+  "cout": "2x22 uF",
+  "en": "tie EN to the Pi's own 3V3 rail so the HAT is off in STANDBY (HAT+ requirement)"
+ },
+ "verified": "2026-09-28",
+ "id": "tps62a02a"
+}

@@ -1,0 +1,283 @@
+{
+ "board": "demo5v",
+ "board_file": "demo5v.kicad_pcb",
+ "approval_sha256": "a8d8536376c597ed97c28e53a8a14a1e8b23f82409f7607f52c850cbdd419466",
+ "temperature_c": 70.0,
+ "rho_ohm_mm": 2.062766e-05,
+ "via_amps_per_0_3mm": 1.5,
+ "via_plating_mm": 0.018,
+ "stack": {
+  "layers": [
+   "L1_Top_Signal_Parts",
+   "L2_Bottom_GND_Jumpers"
+  ],
+  "t": [
+   0.035,
+   0.035
+  ],
+  "z": [
+   0.0175,
+   1.5625
+  ],
+  "stackup_names": [
+   "F.Cu",
+   "B.Cu"
+  ]
+ },
+ "paths_sha256": "52b259dd64d1f9b2a74ee7819b35fa88971f4b190c9bbbbcf9eac6b9308badba",
+ "script_sha256": "bb646b5393970e2c1098ebbbd9747b10f4373f64cae823c990e804801bc31f71",
+ "geometry_file": "power_geom.json",
+ "geometry_sha256": "181074f5ee5aaa8073bb4b9e9aa603ce64c103cd7cd00c8bbda517379a89ccb8",
+ "unfilled": [],
+ "ok": true,
+ "paths": [
+  {
+   "path": "VBUS: USB-C J1 -> LDO U1 VIN",
+   "net": "VBUS",
+   "cite": "POWER_BUDGET_revA.md section SCOPE must-have 2",
+   "limit_mv": 50.0,
+   "amps": 0.5,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "f4f745e6072fc905aaa4b223f12a1f4dfc796d2b38cc56c029d77213ef3df362",
+   "crop_holds_net": true,
+   "whole_net": null,
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "U1.3"
+     ],
+     "amps": 0.5,
+     "drop_mv": 16.055
+    }
+   ],
+   "vias": [
+    {
+     "amps": 0.34,
+     "limit": 1.0,
+     "x_kicad": 30.538,
+     "y_kicad": 27.422,
+     "x": 10.54,
+     "y": 14.58,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.16,
+     "limit": 1.0,
+     "x_kicad": 29.744,
+     "y_kicad": 33.469,
+     "x": 9.74,
+     "y": 8.53,
+     "drill": 0.2
+    }
+   ],
+   "heating": [],
+   "cg_iterations": 2061,
+   "converged": true,
+   "i_src": 0.5,
+   "i_snk": 0.5,
+   "kcl_rel": 8.9474705422532e-10,
+   "loss_mw": 8.03,
+   "src_terminals": [
+    "J1.A4",
+    "J1.A9",
+    "J1.B4",
+    "J1.B9"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     14.48,
+     14.48,
+     55.5,
+     47.5
+    ],
+    "raster_mm": 0.0469,
+    "narrowest_track_mm": 0.375,
+    "copper_cells": 15570,
+    "vias": 2,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "VBUS: USB-C J1 -> header J2.1",
+   "net": "VBUS",
+   "cite": "POWER_BUDGET_revA.md section SCOPE must-have 2",
+   "limit_mv": 50.0,
+   "amps": 0.5,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "f4f745e6072fc905aaa4b223f12a1f4dfc796d2b38cc56c029d77213ef3df362",
+   "crop_holds_net": true,
+   "whole_net": null,
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "J2.1"
+     ],
+     "amps": 0.5,
+     "drop_mv": 10.457
+    }
+   ],
+   "vias": [
+    {
+     "amps": 0.34,
+     "limit": 1.0,
+     "x_kicad": 30.538,
+     "y_kicad": 27.422,
+     "x": 10.54,
+     "y": 14.58,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.16,
+     "limit": 1.0,
+     "x_kicad": 29.744,
+     "y_kicad": 33.469,
+     "x": 9.74,
+     "y": 8.53,
+     "drill": 0.2
+    }
+   ],
+   "heating": [],
+   "cg_iterations": 1994,
+   "converged": true,
+   "i_src": 0.5,
+   "i_snk": 0.5,
+   "kcl_rel": 7.559723957939468e-10,
+   "loss_mw": 5.23,
+   "src_terminals": [
+    "J1.A4",
+    "J1.A9",
+    "J1.B4",
+    "J1.B9"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     14.48,
+     14.48,
+     55.5,
+     47.5
+    ],
+    "raster_mm": 0.0469,
+    "narrowest_track_mm": 0.375,
+    "copper_cells": 15570,
+    "vias": 2,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "+3V3: LDO U1 VOUT -> header J2.2",
+   "net": "+3V3",
+   "cite": "POWER_BUDGET_revA.md section SCOPE must-have 2",
+   "limit_mv": 30.0,
+   "amps": 0.5,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "4de3ad53f7f41a8289e45529eb5e2ce133ca3e2d5957ee32ea828a4ce455ac34",
+   "crop_holds_net": true,
+   "whole_net": null,
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "J2.2"
+     ],
+     "amps": 0.5,
+     "drop_mv": 10.761
+    }
+   ],
+   "vias": [],
+   "heating": [],
+   "cg_iterations": 1360,
+   "converged": true,
+   "i_src": 0.5,
+   "i_snk": 0.5,
+   "kcl_rel": 1.8406355328792756e-09,
+   "loss_mw": 5.38,
+   "src_terminals": [
+    "U1.2"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     14.48,
+     14.48,
+     55.5,
+     47.5
+    ],
+    "raster_mm": 0.0469,
+    "narrowest_track_mm": 0.375,
+    "copper_cells": 14381,
+    "vias": 0,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "GND: USB-C J1 -> header J2.3-4",
+   "net": "GND",
+   "cite": "POWER_BUDGET_revA.md section SCOPE must-have 2",
+   "limit_mv": 30.0,
+   "amps": 0.5,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "9c1281b688dc325ab6059d719c83eaf7c022dd114ad14c54e8f14a4d2b5daacf",
+   "crop_holds_net": true,
+   "whole_net": null,
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "J2.3",
+      "J2.4"
+     ],
+     "amps": 0.5,
+     "drop_mv": 0.289
+    }
+   ],
+   "vias": [],
+   "heating": [],
+   "cg_iterations": 2674,
+   "converged": true,
+   "i_src": 0.5,
+   "i_snk": 0.5,
+   "kcl_rel": 4.2816896694830575e-09,
+   "loss_mw": 0.14,
+   "src_terminals": [
+    "J1.A1",
+    "J1.A12",
+    "J1.B1",
+    "J1.B12",
+    "J1.SH"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     14.5,
+     14.5,
+     55.5,
+     47.5
+    ],
+    "raster_mm": 0.1,
+    "narrowest_track_mm": 0.25,
+    "copper_cells": 111650,
+    "vias": 10,
+    "whole_net": false,
+    "grid_offset_cells": 0.0,
+    "grid_offsets_cells": [
+     0.0,
+     0.5
+    ]
+   },
+   "accepted_vias": []
+  }
+ ],
+ "accepted_vias": 0,
+ "paths_expected": 4,
+ "partial": false
+}

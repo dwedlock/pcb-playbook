@@ -1,0 +1,25 @@
+name: I built a board with this
+description: Tell us what worked and what did not, from scope to bring-up
+labels: [field report]
+body:
+  - type: textarea
+    id: board
+    attributes:
+      label: The board
+      description: What it does, size, layers, rough part count. A picture is welcome (check it for anything private first).
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked
+  - type: textarea
+    id: cost
+    attributes:
+      label: What cost you time or a board spin
+      description: This is how lessons get into docs/02.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: How far did it get?
+      options: [Fab package built, Ordered, Assembled, Powered and tested]

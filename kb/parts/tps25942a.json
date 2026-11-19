@@ -1,0 +1,46 @@
+{
+ "mpn": "TPS25942ARVCR",
+ "manufacturer": "Texas Instruments",
+ "role": "2.7-18 V eFuse with true reverse blocking, 0.6-5.3 A adjustable current limit, OVP, soft start, FLT and PGOOD; 42 mOhm typical, 58 mOhm max at TJ 85 C. 'A' = auto-retry after a fault. The non-HotRod swap for the TPS259470 (docs/04 Packages)",
+ "package": "WQFN-20 (RVC0020A), 3x4 mm, 0.5 mm pitch, exposed pad 1.6x2.6 mm",
+ "footprint": "KiCad stock Package_DFN_QFN:Texas_RVC0020A_WQFN-20-1EP_3x4mm_P0.5mm_EP1.6x2.6mm with the exposed pad's paste per TI's RVC0020A example stencil: <board>:Texas_RVC0020A_WQFN-20-1EP_3x4mm_P0.5mm_EP1.6x2.6mm_EPPaste81 (two 1.47 x 1.15 mm apertures at y +-0.675, 81 %; stock has two 1.29 x 1.05, 65 %), built by ep_paste() in cs_rad's and cs_ptz's build_footprints.py (byte-identical). 21 pads match JLC C181295's EasyEDA footprint at rotation 270 (jlc_cpl TABLE)",
+ "pins": {
+  "1": "DMODE",
+  "2": "PGOOD",
+  "3": "PGTH",
+  "4": "OUT",
+  "5": "OUT",
+  "6": "OUT",
+  "7": "OUT",
+  "8": "OUT",
+  "9": "IN",
+  "10": "IN",
+  "11": "IN",
+  "12": "IN",
+  "13": "IN",
+  "14": "EN/UVLO",
+  "15": "OVP",
+  "16": "GND",
+  "17": "ILIM",
+  "18": "dVdT",
+  "19": "IMON",
+  "20": "FLT",
+  "21": "PowerPAD (to GND)"
+ },
+ "circuit": {
+  "ilim": "I(LIM) = 89 / R(ILIM) in kOhm, R(ILIM) >= 16.9k (5.3 A). cs_ptz: 39k = 2.28 A",
+  "thresholds": "EN/UVLO, OVP and PGTH compare against 0.99 V rising. cs_ptz OVP: 49.9k over 10k = 5.93 V",
+  "dvdt": "t(dVdT) = 8.3e4 x V(IN) x C(dVdT) (gain 12, 1 uA). cs_ptz: 22 nF = about 9 ms to 5 V",
+  "dmode": "DMODE to GND = ideal-diode mode (true reverse blocking); high or open = non-ideal-diode mode (internal pull-down)",
+  "unused": "PGTH to GND with PGOOD open when not used; IMON may stay open",
+  "abs_max": "IN, OUT, EN, OVP, FLT, PGOOD 20 V abs max: inputs up to 18 V only, any input TVS clamps below 20 V"
+ },
+ "gotchas": [
+  "FLT goes low whenever EN/UVLO is low (pin 14 text; tOFF(dly) EN low to FLT low 2 us), not only on a fault. Do not wire-OR FLT with another open-drain alarm: while the load is off it holds the shared line low. Give FLT its own input and read it with EN high (cs_ptz 2026-10-26: moved off PWR_FAULT_N to its own expander pin).",
+  "JLC stock was 68 on 2026-10-26 (C181295): under the 1,000 rule, so it is consigned or bought from Digi-Key / Mouser.",
+  "WQFN power pins are 0.25 mm wide at 0.5 mm pitch: lay IN and OUT as pre-links (0.2 mm out of each pin onto a 0.3-0.6 mm bar) before the router; the PowerPAD takes 2 x 2 filled vias to GND."
+ ],
+ "datasheet": "https://www.ti.com/lit/ds/symlink/tps25942a.pdf",
+ "verified": "2026-10-26",
+ "id": "tps25942a"
+}

@@ -1,0 +1,28 @@
+# vendor PDFs and text extracts are re-downloadable (see kb/datasheets.md) and not ours to redistribute
+*.pdf
+ref/
+# generated / local
+__pycache__/
+*.pyc
+*.local.md
+CLAUDE.local.md
+.venv/
+route/
+renders/
+fab/
+*.ses
+*.dsn
+*.kicad_prl
+*-backups/
+tools/privacy_blocklist.txt
+logs/
+.privacy-blocklist*
+
+# placer: generated per board by prepare.py, bench state, photos (may show unreleased boards: review before sharing)
+placer/boards/
+placer/shots/
+placer/scans/
+placer/logs_placer.txt
+placer/howto/raw/
+placer/examples/demo_board/model.json
+placer/examples/demo_board/labels.png

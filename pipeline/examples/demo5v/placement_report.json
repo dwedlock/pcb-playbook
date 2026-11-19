@@ -1,0 +1,35 @@
+{
+ "overlaps": [],
+ "outside": [],
+ "area_used_top": 236.2104008935216,
+ "area_used_bottom": 0.0,
+ "bottom_parts": [],
+ "pin_anchor": [
+  {
+   "role": "c_ldo_out",
+   "ref": "C2",
+   "to": "U1.2",
+   "gap_mm": 0.79,
+   "limit_mm": 1.5
+  },
+  {
+   "role": "c_ldo_in",
+   "ref": "C1",
+   "to": "U1.3",
+   "gap_mm": 0.72,
+   "limit_mm": 1.5
+  },
+  {
+   "role": "c_ldo_hf",
+   "ref": "C3",
+   "to": "C2.1",
+   "gap_mm": 0.67,
+   "limit_mm": 1.5
+  }
+ ],
+ "pin_rows": [],
+ "chain": [],
+ "keepout": [],
+ "side_entry": [],
+ "escape": []
+}

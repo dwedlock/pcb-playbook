@@ -1,0 +1,2 @@
+# the fab package is checked by its own fab_files.sha256: keep its bytes exactly as written
+fab/** -text

@@ -1,0 +1,42 @@
+{
+ "mpn": "LM61495RPHR",
+ "manufacturer": "Texas Instruments",
+ "role": "3-36 V synchronous buck, 10 A rating (LM61480 8 A and LM62460 6 A share the package); at 2.2 MHz and 105 C ambient continuous current must be limited to 6 A (datasheet derating text)",
+ "package": "VQFN-HR 16 (RPH0016A/B), 3.5x4.5 mm",
+ "footprint": "NOT in KiCad. Generated from TI's vector 'example board layout' page: kb/footprints/LM61495_RPH0016A_VQFN-HR-16.kicad_mod (16 pads incl. L-shaped corner pads and a 0.35x2.975 mm SW pad)",
+ "pins": {
+  "1": "PGND2",
+  "2": "VIN2",
+  "3": "RBOOT",
+  "4": "CBOOT",
+  "5": "BIAS",
+  "6": "VCC",
+  "7": "FB",
+  "8": "AGND",
+  "9": "RT",
+  "10": "RESET",
+  "11": "SPSP",
+  "12": "SYNC/MODE",
+  "13": "EN",
+  "14": "VIN1",
+  "15": "PGND1",
+  "16": "SW"
+ },
+ "circuit": {
+  "frequency": "RT to GND = 2.2 MHz (RT to VCC = 400 kHz). Do not float RT, SPSP, SYNC/MODE, EN, FB.",
+  "mode": "SYNC/MODE high (tie to VCC) = forced PWM, low = PFM/auto",
+  "spread": "SPSP to GND = spread spectrum off",
+  "boot": "CBOOT 0.1 uF to SW, RBOOT-CBOOT joined by 0 ohm (fast edges); 700 ohm slows edges for EMI",
+  "table_9_2_2.2MHz_5V": "L 0.75 uH, COUT 3x22 uF, CIN 2x10 uF + 2x0.47 uF (one HF cap per VIN/PGND pin pair), CFF 10 pF + RFF 4.99k across RFBT",
+  "divider_5V1": "RFBT 41.2k / RFBB 10k, VFB = 1.0 V -> 5.12 V",
+  "bias": "BIAS to the output rail",
+  "ratings": "6 A at 2.2 MHz"
+ },
+ "gotchas": [
+  "Extraction recipe: pdftocairo -svg the drawing page; blue pad outlines are many separate 2-point paths each with its own transform - join segments into loops before classifying.",
+  "HotRod package (VQFN-HR): not for new boards (the owner, 2026-10-26). Swap: LM73606RNPR (WQFN-30 4 x 6 mm, wettable flanks), backup LMR51450FNDRRR (WSON); see docs/04 Packages."
+ ],
+ "datasheet": "https://www.ti.com/lit/ds/symlink/lm61495.pdf",
+ "verified": "2026-09-28",
+ "id": "lm61495"
+}

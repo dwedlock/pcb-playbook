@@ -1,0 +1,308 @@
+{
+ "board": "demo5v",
+ "rev": "A",
+ "pcb": "demo5v.kicad_pcb",
+ "size_mm": [
+  30.0,
+  22.0
+ ],
+ "origin_note": "x from the left edge, y down from the top edge, board seen from the top",
+ "gnd_points": [
+  {
+   "id": "G1",
+   "ref": "J1",
+   "pad": "SH",
+   "what": "J1 pin SH (USB-C 5V)",
+   "x": 7.33,
+   "y": 6.68
+  },
+  {
+   "id": "G2",
+   "ref": "TP3",
+   "pad": "1",
+   "what": "test pad TP3",
+   "x": 20.0,
+   "y": 3.5
+  },
+  {
+   "id": "G3",
+   "ref": "J2",
+   "pad": "4",
+   "what": "J2 pin 4 (OUT)",
+   "x": 26.5,
+   "y": 14.81
+  }
+ ],
+ "probes": [
+  {
+   "id": "P1",
+   "net": "+3V3",
+   "point": {
+    "net": "+3V3",
+    "ref": "TP2",
+    "pad": "1",
+    "what": "test pad TP2",
+    "x": 16.0,
+    "y": 3.5,
+    "side": "top",
+    "score": 100
+   },
+   "gnd": "G2",
+   "r_expect": Infinity,
+   "r_full": Infinity,
+   "short_below": 5.0,
+   "same_node": [],
+   "via": [],
+   "sets": [
+    "R3 1 k to LED_A"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P2",
+   "net": "VBUS",
+   "point": {
+    "net": "VBUS",
+    "ref": "TP1",
+    "pad": "1",
+    "what": "test pad TP1",
+    "x": 12.0,
+    "y": 3.5,
+    "side": "top",
+    "score": 100
+   },
+   "gnd": "G1",
+   "r_expect": Infinity,
+   "r_full": Infinity,
+   "short_below": 5.0,
+   "same_node": [],
+   "via": [],
+   "sets": [],
+   "note": ""
+  }
+ ],
+ "pairs": [],
+ "power_steps": [],
+ "vchecks": [],
+ "bridge_spots": [
+  {
+   "id": "B1",
+   "refs": [
+    "J1"
+   ],
+   "gap": 0.2,
+   "sev": 3,
+   "x": 8.25,
+   "y": 8.15,
+   "side": "top",
+   "empty": false,
+   "pairs": [
+    {
+     "a": "J1.A1",
+     "b": "J1.A4",
+     "na": "GND",
+     "nb": "VBUS",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A1",
+     "b": "J1.B9",
+     "na": "GND",
+     "nb": "VBUS",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A4",
+     "b": "J1.B12",
+     "na": "VBUS",
+     "nb": "GND",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.B9",
+     "b": "J1.B12",
+     "na": "VBUS",
+     "nb": "GND",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A9",
+     "b": "J1.A12",
+     "na": "VBUS",
+     "nb": "GND",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A9",
+     "b": "J1.B1",
+     "na": "VBUS",
+     "nb": "GND",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A12",
+     "b": "J1.B4",
+     "na": "GND",
+     "nb": "VBUS",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.B1",
+     "b": "J1.B4",
+     "na": "GND",
+     "nb": "VBUS",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A9",
+     "b": "J1.B5",
+     "na": "VBUS",
+     "nb": "/CC2",
+     "gap": 0.25,
+     "why": "supply onto a pin"
+    },
+    {
+     "a": "J1.B4",
+     "b": "J1.B5",
+     "na": "VBUS",
+     "nb": "/CC2",
+     "gap": 0.25,
+     "why": "supply onto a pin"
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "refs": [
+    "C3"
+   ],
+   "gap": 0.4,
+   "sev": 3,
+   "x": 13.35,
+   "y": 18.3,
+   "side": "top",
+   "empty": false,
+   "pairs": [
+    {
+     "a": "C3.1",
+     "b": "C3.2",
+     "na": "+3V3",
+     "nb": "GND",
+     "gap": 0.4,
+     "why": "short across a supply"
+    }
+   ]
+  }
+ ],
+ "bridge_spots_total": 2,
+ "polarity": [
+  {
+   "ref": "D1",
+   "value": "green",
+   "fp": "LED_0603_1608Metric",
+   "side": "top",
+   "x": 21.0,
+   "y": 18.0,
+   "pin1": {
+    "x": 21.0,
+    "y": 18.79
+   },
+   "where": "bottom",
+   "mark": "cathode (band / K mark) at the bottom end",
+   "pins": 2,
+   "pitch": 1.58,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "J1",
+   "value": "USB-C 5V",
+   "fp": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "side": "top",
+   "x": 4.2,
+   "y": 11.0,
+   "pin1": {
+    "x": 8.25,
+    "y": 7.75
+   },
+   "where": "top",
+   "mark": "pin 1 top (dot, bevel or notch on that corner)",
+   "pins": 17,
+   "pitch": 0.5,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "J2",
+   "value": "OUT",
+   "fp": "PinHeader_1x04_P2.54mm_Vertical",
+   "side": "top",
+   "x": 26.5,
+   "y": 7.2,
+   "pin1": {
+    "x": 26.5,
+    "y": 7.19
+   },
+   "where": "top",
+   "mark": "pin 1 top (dot, bevel or notch on that corner)",
+   "pins": 4,
+   "pitch": 2.54,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U1",
+   "value": "AMS1117-3.3",
+   "fp": "SOT-223-3_TabPin2",
+   "side": "top",
+   "x": 16.0,
+   "y": 11.0,
+   "pin1": {
+    "x": 13.7,
+    "y": 14.15
+   },
+   "where": "bottom-left",
+   "mark": "pin 1 bottom-left (dot, bevel or notch on that corner)",
+   "pins": 3,
+   "pitch": 2.3,
+   "diode": false,
+   "rotated": false
+  }
+ ],
+ "windows": [
+  {
+   "id": "W1",
+   "side": "top",
+   "box": [
+    0.4,
+    4.0,
+    24.4,
+    22.0
+   ],
+   "refs": [
+    "C3",
+    "D1",
+    "J1",
+    "U1"
+   ]
+  }
+ ],
+ "absent": [],
+ "orphans": [],
+ "fit_before_power": {},
+ "fitted_count": {
+  "top": 10,
+  "bottom": 0
+ },
+ "net_notes": [],
+ "problems": [],
+ "cfg": "fab/arrival/inspect_used.json"
+}

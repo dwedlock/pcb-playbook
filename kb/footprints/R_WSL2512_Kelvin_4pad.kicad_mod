@@ -1,0 +1,141 @@
+(footprint "R_WSL2512_Kelvin_4pad"
+	(version 20241229)
+	(generator "mother_hat_gen")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -2.9 0)
+		(layer "F.SilkS")
+		(uuid "6ad7aefd-c5f0-5526-858e-e3cb3afc9358")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "R_WSL2512_Kelvin_4pad"
+		(at 0 2.9 0)
+		(layer "F.Fab")
+		(uuid "60b5779f-6144-5e50-b7e1-02412a50839c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.vishay.com/docs/30100/wsl.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "9eb88624-1329-52b1-b886-a294711efdae")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(hide yes)
+		)
+	)
+	(property "Description" "Vishay WSL2512 current shunt (5 mOhm), Vishay land pattern a=2.11 b=3.68 l=3.18, split into power pads 1/4 and Kelvin sense pads 2/3 at the terminal inner edges"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f0695569-5600-5f73-b38f-d6e942d0bee0")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(hide yes)
+		)
+	)
+	(attr smd)
+	(pad "1" smd custom
+		(at -2.6600 -0.2300)
+		(size 0.1 0.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts (xy 1.0700 -0.4600) (xy -0.0300 -0.4600) (xy -0.0300 -1.6100) (xy -1.0400 -1.6100) (xy -1.0400 2.0700) (xy 1.0700 2.0700))
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "33151b35-b29e-5944-8402-4b8298a302f4")
+	)
+	(pad "2" smd rect
+		(at -2.14 -1.24)
+		(size 0.7 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "05858260-a149-5a6b-be44-7923a9030a28")
+	)
+	(pad "4" smd custom
+		(at 2.6600 -0.2300)
+		(size 0.1 0.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts (xy -1.0700 -0.4600) (xy 0.0300 -0.4600) (xy 0.0300 -1.6100) (xy 1.0400 -1.6100) (xy 1.0400 2.0700) (xy -1.0700 2.0700))
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "f0df22d9-58d5-5b7c-896f-7a91473974f3")
+	)
+	(pad "3" smd rect
+		(at 2.14 -1.24)
+		(size 0.7 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "182c55ee-03e5-5dd7-baeb-f13bda19a44d")
+	)
+	(fp_rect
+		(start -3.175 -1.59)
+		(end 3.175 1.59)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a7edbab6-5b87-52bb-b23c-382baeefa603")
+	)
+	(fp_line
+		(start -1.2 -1.85)
+		(end 1.2 -1.85)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "27d01793-482f-5788-9535-36c2cb26965c")
+	)
+	(fp_line
+		(start -1.2 1.85)
+		(end 1.2 1.85)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8ba6a6bb-33fd-5866-9aa4-3a2e4f7cac38")
+	)
+	(fp_rect
+		(start -3.95 -2.1)
+		(end 3.95 2.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "62c92d06-f5a2-59c3-973f-834e93af1db1")
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,12 @@
+POWER GATE demo5v (demo5v_power.kicad_pcb, approval hash 94150e0e1df5366c73c79612aa3bb3bb1cb07b8d56d4fd8f274a52d7a152fa2a)
+copper at 70 degC (rho 1.724e-05 ohm*mm x 1.196); stack L1_Top_Signal_Parts 35.0 um, L2_Bottom_GND_Jumpers 35.0 um; vias at most 1.5 A per 0.3 mm of drill (18 um plating); each path also solved on its net's whole copper; currents and limits: docs/POWER_BUDGET_revA.md section 8
+path                                                      A  drop mV  limit  R mOhm  loss mW  worst via A/lim   iter  result
+VBUS: USB-C J1 -> LDO U1 VIN                           0.50     16.1   50.0   32.11      8.0        0.34/1.00   2061  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+VBUS: USB-C J1 -> header J2.1                          0.50     10.5   50.0   20.91      5.2        0.34/1.00   1994  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
++3V3: LDO U1 VOUT -> header J2.2                       0.50     10.8   30.0   21.52      5.4                -   1360  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+GND: USB-C J1 -> header J2.3-4                         0.50      0.3   30.0    0.58      0.1                -   2664  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+POWER GATE: PASS (4 paths)

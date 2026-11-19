@@ -1,0 +1,30 @@
+{
+ "mpn": "LM74700MDDFREP",
+ "manufacturer": "Texas Instruments",
+ "role": "Ideal-diode controller for an external N-FET (reverse-polarity protection, ORing)",
+ "package": "SOT-23-THIN 8 (DDF) - the only orderable stock found; the DBV part is a 6-pin SOT-23-6 with different numbering",
+ "footprint": "KiCad stock: Package_TO_SOT_SMD:SOT-23-8",
+ "pins": {
+  "1": "EN",
+  "2": "GND",
+  "3": "NC",
+  "4": "VCAP",
+  "5": "ANODE",
+  "6": "GATE",
+  "7": "NC",
+  "8": "CATHODE"
+ },
+ "circuit": {
+  "wiring": "ANODE = FET source (input side), CATHODE = FET drain (load side), GATE = FET gate, VCAP -> 0.1 uF to ANODE, EN tied to ANODE (always on), GND",
+  "min_anode": "needs ANODE >= ~3.2 V",
+  "fets": "Infineon BSC014N04LSI (40 V, 1.4 mOhm, PG-TDSON-8 FL): NOT KiCad TDSON-8-1 (separate source pads are wrong for the FL package, pins 1-3 are one 3.2 x 1.1 mm source bar); use the custom Infineon_PG-TDSON-8_FL footprint (mother_hat round 2, REVIEW_CHECKLIST). Pins 1-3 S, 4 G, 5 D",
+  "tvs_placement": "put the unidirectional TVS AFTER the reverse FET (before it, it conducts on reverse hook-up)"
+ },
+ "gotchas": [
+  "LTC4359 datasheet URLs were unreachable (403/reset) - chose LM74700 instead.",
+  "Its VCAP cap goes to ANODE (the FET source). The LM74502 (kb/parts/lm74502.json) looks alike but takes its VCAP cap to VS: do not copy this wiring over."
+ ],
+ "datasheet": "https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf",
+ "verified": "2026-09-28",
+ "id": "lm74700"
+}

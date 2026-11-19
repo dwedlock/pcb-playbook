@@ -1,0 +1,21 @@
+# per-run state of pipeline/pcb.py (never committed)
+.tmp/
+logs/
+.pcb.lock
+.freerouting/
+__pycache__/
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.3dshapes/
+route_baseline.kicad_pcb
+# the playbook's root .gitignore leaves out route/, fab/, *.pdf, *.ses and *.dsn (vendor and board outputs); this worked
+# example keeps them, so a reader sees the whole package
+!route/
+!fab/
+!*.pdf
+!*.ses
+!*.dsn
+
+# trial workspaces of the parallel routing trials (per-run state)
+route/trials/

@@ -1,0 +1,190 @@
+# pipeline: several boards from scope to a JLCPCB-ready fab package
+
+One board-neutral engine (`engine/`), one entry point (`pcb.py`), one folder per board. The process around it (threads,
+gate windows, effort levels, market review) is `docs/09-multi-board-process.md`; the stages and gates are `docs/01`,
+`docs/06` and `docs/08`; the IPC checks each gate runs are `docs/11`. KiCad only. Generated files are never edited by hand. Only the owner orders.
+
+## Set up a machine
+
+```
+python pipeline/setup_check.py [--for test|gates|route|fab]
+```
+
+says which tools it found (KiCad 10 and its python, the Fabrication Toolkit plugin, `easyeda2kicad`, Poppler, Java and the
+Freerouting jar, the 3D models), what is missing for the stage you want to reach, and the environment variables to set. It
+changes nothing. Tool paths always come from the environment (`engine/toolpaths.py`), never from the repo.
+
+## Start a board
+
+```
+python pipeline/new_board.py <repo>/hardware/<board> --outline "W x H"
+```
+
+writes the board folder: `board.py` (settings), `scripts/design.py`, `scripts/placement.py`, `scripts/symbols_<name>.py`,
+`scripts/power_paths.py` (skeletons), its own `fp-lib-table` and `sym-lib-table`, `README.md`, `.gitignore`, and
+`SCOPE_<name>.md` copied from the template in `docs/06-scope-intake.md` as it stands when you run it (`--scope-template`
+takes another copy). It never overwrites a folder that has a `board.py`. `examples/demo5v/` is a finished small board.
+
+## Stages
+
+```
+python pipeline/pcb.py <board dir> <stage>
+```
+
+| Stage | Does | Writes (all inside the board folder) | Stops for |
+|---|---|---|---|
+| `next` | reads the gate records and prints the one next action: a command to run, or STOP with the line the owner types, and the `docs/02` sections to read first. Start every session with it | | |
+| `scope-check` | every must-have answered (no `___`, `<...>`, `yes / no` left), market review table filled | `logs/` | the owner's scope answers |
+| `gate-s` | (boards whose `board.py` `GATES` holds S: every board begun from 2026-11-03) scope-check, the frozen scope and its numbered review sheet (`engine/gates_spfr.py`) | `gateS/` | **gate S**: the owner approves |
+| `approve-s <hash> "<words>"` | records gate S (full hash, words verbatim, the frozen copy committed) | `APPROVALS.json`, `docs/DECISIONS.md` row | |
+| `gate-p` | after gate S: symbols, footprints, schematic (`board.py` `SCH_STYLE`: `pages`, a page per group with the parts wired at their pins, `gen_sch_pages.py`; or `sheet`, one sheet of label stubs, `gen_sch.py`), ERC, netlist and net-class checks, passives, BOM, the live stock gate, schematic PDF; frozen parts (refs, values, footprints, nets with classes, net-class rules; order codes free) and review sheet (each part, each rail from `RAILS`, `STRAPS`, each net class, the stock gate) | `gateP/` | one independent schematic review (`gateP/SCHEMATIC_REVIEW.md`, naming the parts hash), then **gate P** |
+| `approve-p <hash> "<words>"` | records gate P; refused without the schematic review or on a stale gate S | `APPROVALS.json` | |
+| `floorplan [--rerun]` | after gate P: the placement as it stands, the routing budget, renders; frozen outline, connector sides and edges, holes and keep-outs | `gateF/` | **check F**: one tap |
+| `approve-f <hash> "<words>"` | records the floorplan check (the tap's label as the words) | `APPROVALS.json` | |
+| `gate-a` | symbols, footprints, KiCad project (first run), schematic, ERC, netlist and net-class checks, passives (JLC numbers), placement, placement DRC, the board's own checks, renders, group map, BOM, schematic PDF, CPL check, placement diff, frozen copy + hash; with `FANOUT_AT_PLACEMENT`, every fine-pitch IC's via rows (small parts nudged out of them first, `FANOUT_NUDGE`) and an escape check that fails any pin with no way out on the top layer; the router visual check (`gateA/routability/`); with `GATE_A_LINK_TRIAL`, the link trial below; with gates P and F, the parts must be the approved ones and the outline and connector edges the approved floorplan | `<name>.kicad_*`, `gateA/` | **gate A**: the owner approves |
+| `approve <hash>... "<words>"` | records the owner's words verbatim with the canonical hash (one hash per board of `GATE_A_SET`); with gates S, P, F, each must be approved and current and the gate A copy must carry their parts and floorplan | `APPROVALS.json`, `docs/DECISIONS.md` row | |
+| `link-trial` | (planes recipe) gate B's first copper on a scratch copy of the live placement: the power stage, the scripted nets, the via arrays and trunks, the GND pads' vias, then the short local links with their via phase; every short pair it leaves is walled in by the placement, to fix before the gate A approval while a part can still move (a report, not a gate; about 15 min on cs_probe) | `gateA/link_trial/` | |
+| `gate-b` | power copper from the approved gate A copy (`GATE_B_RECIPE`: `planes` for 6+ layer island stacks, `routed` for 2/4 layers), on pour-first boards the GND pad roles, the L1 / L6 GND pours, the GND reach check (again on the finished board, a gate B record check) and the ground map (`gateB/ground_map.png`), with `LOCAL_LINKS` every short signal pair laid at its parts before the power copper walls it in (a neck-checked signal via where no one layer holds it; `local_links.py`), with `PIN_ESCAPE` a new via at once for each fine-pitch pin whose fan-out via a pre-link or trunk took (`pin_escape.py --gate-b`, step `pin_escape_b`), with `NET_VOLTAGE` the voltage-spacing check (IPC-2221B gaps written into the `.kicad_dru`, docs/02 section 44), every gate B check, the copper style check, the router visual check (`gateB/routability/`), renders, report (it lists any via array of `POWER_LINK_ARRAYS` with fewer of its vias on the board than `board.py` asks, `power_arrays.py`, and the gate B record then refuses the board), frozen copy + hash; refuses after gate B is approved (`REOPEN_GATE_B=1`); `GATE_B_FROM=<step>` (planes recipe) resumes a stopped run from that step on the board as it stands | `gateB/` | **gate B**: the owner approves |
+| `trial` | after `gate-b`, before the review: the frozen gate B copy routed on a scratch copy of the board folder (`GATE_B_PENDING`); open links, DRC errors and a map of the opens | `gateB/trial_route.json`, `gateB/trial/` | goes in the gate B package |
+| `approve-b <hash> "<words>"` | records gate B; refused before gate A is approved, and on a board with gate R (`GATE_B_TRIAL`) without a trial route of that copy | `APPROVALS.json` | |
+| `route` | from the approved gate B copy: the owner's captured hand routes, scripted sense lines, a via for each fine-pitch pin still to route that has none (`pin_escape.py`, `PIN_ESCAPE`), Freerouting (it, the escapes before it and the tail after it keep out of `placement.ROUTE_KEEPOUTS`), the A* finish (a coarse corridor for long pairs; a piece of routing copper with no pad that an open pair ends on taken out and the pads joined straight, `FINISH_FLOATING`; routing copper ripped up and relaid round an end still walled in, `FINISH_RIPUP`), dangling rounds (never opening a joined net: an item whose deletion alone would split its net stays, or a track is cut back to the copper that joins it), impedance lines over their via budget joined again with dearer vias (`zline_vias.py`), on pour-first boards the GND joins and stitching (`gnd_repair.py`; for a piece no join reaches, `gnd_ripup.py` moves routing copper for its via: off a spot in its fill, out of the room the fill gets back, or off a short track from its pad) and the pour-neck trim (`pour_necks.py`), copper tidy, relief vias beside any via the routing left over its current (`power_vias.py`: GND's paths solved as the power gate solves them, a via of the net put in the same piece of pour beside each hot one, solved again; `POWER_VIAS_NETS` for other nets), 3D bodies, CPL fields, end checks. `ROUTE_FROM=<step>` re-runs the tail from that step on the routed board, then the end checks | `route/` | |
+| `capture` | the owner's hand-finished tracks (saved in KiCad) into `hand_routes.json`, replayed by the next `route` | | |
+| `tidy` | after hand finishing, stitching and the final pour (any board; the standing finish step of pour-first GND): GND tracks the pour bridges and GND vias no pad rule keeps are removed, each removal proven by a full DRC (0 unconnected, no new error) and the power gate, else put back; then stubs, doubled tracks and needless bends of the routed copper (`track_tidy.py --keep` the gate B board, docs/02 section 73) | `route/gnd_tidy.json` | |
+| `finish` | every gate again on the routed board: DRC (0 errors, 0 unconnected, schematic parity), ERC, power gate, layer rules, via-in-pad, small-chip thermal balance, paste, impedance lines (docs/11), keep-outs, approved copper kept, copper style, track tidy (no stub, overshoot or doubled track in the routed copper); `HAND_FINISH.md` lists leftovers; the record names the SHA-256 of each design file the gates ran on (board, schematic, project, rules), the playbook commit and the KiCad, Freerouting and Java versions (`engine/tool_versions.py`) | `route/gates.json` | all gates pass |
+| `gate-r` | after `finish` passes on this exact board and gate B is approved: frozen final board with its rules, layer PDF, renders, KiCad review zip, review sheet | `gateR/` | **gate R**: the owner approves |
+| `approve-r <hash> "<words>"` | records gate R; `fab` then builds only from that board | `APPROVALS.json` | |
+| `part-numbers` | after an order-code change in `design.py` that keeps the footprint and pins (the owner's card 2026-10-19 "At fab time": no gate re-opens): schematic, ERC, netlist and net-class checks, the board's Value / MPN / LCSC fields (`engine/part_numbers.py`, refused if anything else or any copper changes), JLC rotation fields and the CPL check (it stops on a new code with no `jlc_cpl` TABLE row: `jlc_cpl.py fit <board> --only <LCSC> --write`, then run it again), the gate A BOM and the live stock gate; run it after every `route` (which starts from the approved copy) and before `finish`; a `gate-a --rerun` after it still keeps the approved copy (docs/02 section 76) | `gateA/BOM_<name>.csv`, `gateA/STOCK_CHECK.csv`, `gateA/jlc_cpl_check.csv` | fields only |
+| `fab` | final DRC, JLC Gerbers + drill zip, BOM and CPL (Fabrication Toolkit CLI, automatic translations on), the BOM merged to one line per LCSC part number (`engine/jlc_bom.py`: JLC leaves a part split over several lines unselected, docs/02 section 59), CPL check against the EasyEDA pads, 3D-body check, STEP, PDFs, renders, interactive BOM, the owner's shopping list (`SHOPPING_LIST.md` plus DigiKey, Mouser and LCSC BOM-upload CSVs: consigned, hand-fit and unsourced parts), `fab/gates.json` (the finish record plus the SHA-256 of the Gerber zip made here; the package is not ready to order if the board changed after the finish gates, docs/02 section 69), fab README, `fab_files.sha256`; with `engine/arrival.py` the order check (`fab/arrival/`: a part fitted in the design but in neither the fab BOM nor the owner's fit list stops the package) | `fab/` | the owner orders |
+| `arrival` [`--no-render`], `arrival score <readings.txt>` | when the boards come back (`docs/10`): the arrival pack from the board, `inspect.json` (optional; board.py `FAB_HAND_FIT` counts as the owner's fit list) and the fab BOM, then the owner's meter readings scored against it | `arrival/` | the owner inspects and measures before fitting or powering anything |
+| `status` | the gates the board holds, approvals, frozen hashes, finish gates, fab package | | |
+| `test [name...]` | every engine `test_*.py` and the board's own `scripts/test_*.py` under KiCad's python with the board's environment; pass counts per file | `logs/test.log` | |
+| `run [--kicad] <script> [args]` | one engine or board script with the board's environment (paths are from your folder) | | |
+
+Each stage logs to `logs/<stage>.log` and prints only what matters. Gate A and B approvals use `canon.py`'s hash (UUIDs
+stripped, footprints by Role, plus the `.kicad_pro` and `.kicad_dru`), so a gate A rerun reproduces it and a real change is
+caught. A gate B rerun does not always reproduce it: `power_join` takes its open pairs from kicad-cli's DRC, and KiCad 10.0.7
+reports different unconnected end points on the same file from run to run (three DRCs of one cs_core board gave three
+different lists of 65 pairs). The frozen `gateB/` copy is the record; `route` starts from it, never from a rerun.
+
+## What the owner approves
+
+1. The scope (`SCOPE_<name>.md`), including the market review.
+2. Gate A: parts, symbols and footprints, placement (`gateA/`: renders, BOM, group map, schematic PDF, CPL check).
+3. Gate B: power copper (`gateB/`: layer renders, plane map, gate B report, copper style, power gate).
+4. The order. Nothing in this pipeline uploads or orders anything.
+
+The owner's words go into `APPROVALS.json` verbatim, with the hash and the commit holding the frozen copy (commit and push it
+first).
+
+### Re-opening a gate
+
+One rule, the same for every gate: **changing approved work re-opens its gate, and only the owner re-opens one.** When a
+stage refuses because approved work changed (the message says STOP):
+
+1. Stop. Do not set a switch to get past it.
+2. Tell the owner what changed, why, and which later gates it rebuilds (a gate A change rebuilds B and R).
+3. If the change was not meant, restore the frozen copy from git and carry on.
+4. If the owner says to go ahead, run the stage again with `REOPEN_GATE_<X>=1` (S, P, F, A, B or R). The new copy is
+   frozen under a new hash and waits for the owner's typed approval like any other gate.
+
+An order-code change that keeps the footprint and pins re-opens nothing (`part-numbers`). To move only a few parts at a
+gate A re-open, hold the rest first: `pcb.py <board> run pin_placed` writes `scripts/pinned_revA.json` from the approved
+copy, `placement.py` loads it as `PINNED` and pops the parts it re-lays; after the re-run, `render_moves.py <approved>
+<new> <out dir>` draws each moved area before and after for the owner.
+
+### Tidying approved copper after routing
+
+The route stage and `tidy` run `engine/track_tidy.py` on the routing's own copper only (`--keep` the gate B board), and
+`finish` fails while a stub, an overshoot or a doubled track is left in it (docs/02 section 73). Faults in approved
+gate B copper (a pre-link the router laid a second track along, a fan-out lead routing never used) are the owner's to
+release: that is a gate B re-open, by the rule above. After their yes, without routing again:
+
+1. Copy the board folder to a sibling (`<board>__tidy`), as the trial route does, and work there.
+2. `pcb.py <copy> run --kicad track_tidy <copy>/<name>.kicad_pcb --refill --approved <copy>/gateB/<name>_power.kicad_pcb
+   --ops ops.json --json track_tidy.json` tidies the routed board, approved copper included, and lists the approved
+   items that changed. Keep the tidied board aside.
+3. Put the frozen gate B board in the live board's place and carry the list onto it:
+   `pcb.py <copy> run --kicad regate ops.json <tidied board> <copy>/<name>.kicad_pcb`. Its open-link count must not rise.
+4. `REOPEN_GATE_B=1 GATE_B_FROM=lock_all pcb.py <copy> gate-b` runs every gate B check on it and freezes it under a
+   new hash; the owner approves it (`approve-b`).
+5. Put the tidied board back as the live board and run `finish` (approved copper kept, the power gate on every path,
+   track tidy), then `fab`. Copy the folder's results back and delete the sibling.
+
+## A board folder
+
+| File | What |
+|---|---|
+| `board.py` | name, outline, rev, owner; `GATE_A_SET`, gate recipes, `LAYER_STACK`, `GATE_B_CHECKS`, `KEEPOUT_COUNTS`, `COPPER_STYLE`, `COPPER_STYLE_ALL` (finish: every track H, V or 45 degrees), `STEP_ENV`, `SKIP_STEPS`, the fan-out and early-link switches (`FANOUT_AT_PLACEMENT`, `FANOUT_NUDGE`, `FANOUT_NETS_ADD`, `GATE_A_LINK_TRIAL`, `LOCAL_LINKS`, `NO_UNDER_BODY`, `PIN_ESCAPE`), `NET_VOLTAGE` and `VSPACE_GROUPS` (voltage spacing), fab notes (`FAB_SETTINGS`, `FAB_CONSIGNED`, `FAB_HAND_FIT`, `FAB_QTY`); for `planes` boards the power tables (`POWER_LINKS`, `POWER_TRUNKS`, `ISLAND_NETS`, ...). Every key is optional (`board_template/board.py` lists them) |
+| `scripts/design.py` | parts wired by pin name, LCSC numbers |
+| `scripts/placement.py` | outline, fixed parts, groups, anchors, net classes, routing settings |
+| `scripts/symbols_<name>.py` | the board's symbols from the datasheets' pin tables (or `SYMBOLS_BUILDER` writes it) |
+| `scripts/power_paths.py` | the high-current paths the power gate solves |
+| `scripts/<anything>.py` | a board-only check or step; a script with an engine script's name replaces it for this board |
+
+The engine never names a board: every engine script reads the board through `engine/board_cfg.py` (`PCB_PROJECT`, set by
+`pcb.py` and `engine/run.py`). Parts knowledge stays shared: `engine/jlc_cpl.py`'s `TABLE` (JLC rotation and offset per LCSC
+number) and `engine/models3d.py`'s `MODELS`. `pcb.py <board> run jlc_cpl fetch <board>.kicad_pcb` then `... fit ... --write`
+merges a new board's parts into `TABLE` without dropping any other board's rows; a polarised part with no pin names needs a
+hand-checked `HAND:` row.
+
+## Engine tests
+
+The engine's tests import the board's `design` and `placement` modules and need `PCB_PROJECT` and `pcbnew`, so they run
+through a board, not on their own:
+
+```
+python pipeline/pcb.py pipeline/examples/demo5v test
+```
+
+Run them on the demo after any engine change, and on each board that will rerun a gate (2026-11-13 on the demo: 20 of 20
+files, 178 checks). CI runs them on every pull request (`.github/workflows/ci.yml`), together with a rebuild of the demo's
+gate A, which must reproduce the hash in its `APPROVALS.json`: if an engine change moves the demo's placement, rules or
+project settings, rebuild the demo and record new DEMO ONLY approvals in the same pull request (`examples/demo5v/README.md`). A slow board test listed in `board.py` `TEST_SKIP` runs only when named (`test test_escape_mutations`).
+
+## Running boards in parallel
+
+- **One folder, one thread, one branch per board.** Every output, log, temp file (`.tmp/`), Freerouting settings folder
+  (`.freerouting/`) and library table of a board stays in its folder; nothing uses a global KiCad library table or a shared
+  temp path. Two boards in two processes do not touch each other's files.
+- **One stage per board at a time.** `pcb.py` holds `.pcb.lock` in the board folder while a stage runs and refuses a second
+  stage on the same board.
+- **Shared files, one writer at a time:** the engine (this folder), `jlc_cpl.py`'s `TABLE`, `models3d.py`'s `MODELS`, the
+  parts library. Pull, change, commit, push, then the next writer. An engine change reaches a running board only between gates,
+  and the rerun must reproduce the approved hash.
+- **Sibling boards** (a gate A set, a borrowed footprint library) name each other in `board.py` (`GATE_A_SET`, `FP_LIBS`,
+  `RESEARCH_DIR`, `JLC_CACHE`); run their stages one after the other.
+- **Checked:** gate A on `examples/demo5v` and cs_io, run at the same time in two processes, gave the same
+  approval hashes and the same BOM, CPL check, passives and placement report as running them one after the other.
+
+## Parallel routing trials
+
+Freerouting routes on one thread, and its optimizer is held to one (`FR_THREADS=1`) because more threads give different
+copper on every run. So one pass used one core. `engine/route_trials.py` runs N trials of a pass side by side instead,
+each on its own copy of the board (`route/trials/<pass>/tNN/`) with one optimizer thread and its own Freerouting user
+folder, and keeps the best.
+
+- **N:** `FR_TRIALS`, else `board.py` `FR_TRIALS`, else `cpu_count - 2`, capped by memory (`FR_TRIAL_MEM_GB` per trial,
+  default 2) and by `FR_TRIALS_MAX`. N = 1 is the plain `route_fr.py` run.
+- **Where:** every Freerouting pass of the route stage (`host` on routed boards, `signals_first` and `planes` on plane
+  boards). Gate B runs trials only when `board.py` sets `GATE_B_FR_TRIALS`, a fixed N, so the frozen hash does not depend
+  on the machine's core count.
+- **Trials:** trial 0 is the pass's own settings (the single run), so N trials never score worse than one. Trial k > 0
+  takes its settings from a fixed table by k (`trial_settings`): the DSN's net order shuffled with seed k, via cost,
+  rip-up cost, wrong-way cost scale and pass count.
+- **Score, lowest wins:** open connections (DRC unconnected items), DRC errors, wrong-way share of the new copper, new
+  vias, new track length, then the trial id.
+- **Record:** `route/trials/<pass>/trials.json` holds every trial's settings, score and time, and the winner. The winner's
+  board, DSN, SES and log replace the pass's own. `FR_TRIAL=<k> FR_THREADS=1 python pipeline/pcb.py <board> run --kicad
+  route_fr <pass>` reruns that one trial alone and gives the same copper.
+- **Other loops:** `route_fr.py`'s `FR_TRIES` (rerun until the pass's nets close) is a sequential version of the same
+  idea; inside a trial it is 1. The engine's other retry loops are fallbacks that stop at the first fit (`power_join`
+  tries the straightened path, then the raw one; `route_scripted` checks via spots nearest first) and take seconds, so
+  they stay sequential.
+
+## Environment
+
+`KICAD_CLI`, `KICAD_PY` (KiCad's python with `pcbnew`), `KICAD_SHARE`, `FREEROUTING_JAR`, `JAVA_EXE`, `NGSPICE_DLL` and
+`FT_PLUGIN_DIR` (the Fabrication Toolkit plugin folder; the interactive BOM plugin sits beside it) come from the
+environment (`engine/toolpaths.py`), on Linux and on Windows alike. KiCad's python needs Pillow 12 (10.2 fails in
+`power_join`'s drawing). A new board's `.kicad_pro` starts from `engine/templates/kicad10.kicad_pro` unless
+`KICAD_PRO_TEMPLATE` names another.

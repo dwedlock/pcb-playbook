@@ -1,0 +1,20 @@
+{
+ "mpn": "INA226AIDGSR",
+ "manufacturer": "Texas Instruments",
+ "role": "36 V bidirectional current/power monitor, I2C 0x40-0x4F (A0/A1 strap)",
+ "package": "VSSOP-10 (MSOP-10)",
+ "footprint": "KiCad stock: Package_SO:MSOP-10_3x3mm_P0.5mm",
+ "symbol": "KiCad Sensor_Energy:INA226 (pins 1 A1,2 A0,3 ALERT,4 SDA,5 SCL,6 VS,7 GND,8 VBUS,9 VIN-,10 VIN+)",
+ "registers": {
+  "0xFE": "manufacturer id 0x5449",
+  "0xFF": "die id 0x2260",
+  "0x01": "shunt voltage 2.5 uV/LSB signed",
+  "0x02": "bus voltage 1.25 mV/LSB"
+ },
+ "gotchas": [
+  "INA228 had zero DigiKey stock on 2026-09-28."
+ ],
+ "datasheet": "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+ "verified": "2026-09-28",
+ "id": "ina226"
+}

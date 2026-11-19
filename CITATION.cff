@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "PCB Playbook: AI-assisted PCB design, from idea to fab files"
+type: software
+authors:
+  - name: "PCB Playbook contributors"
+date-released: 2027-01-19
+license:
+  - MIT
+  - CERN-OHL-P-2.0
+  - CC-BY-4.0
+keywords:
+  - PCB design
+  - KiCad
+  - AI-assisted engineering
+  - electronics

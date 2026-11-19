@@ -1,0 +1,30 @@
+{
+ "mpn": "LM74502DDFR",
+ "manufacturer": "Texas Instruments",
+ "role": "High-side switch controller for two back-to-back N-FETs (common source): reverse polarity to -65 V, adjustable UVLO and overvoltage cut-off, 3.2-65 V (3.9 V start-up). LM74502H = fast turn-on variant",
+ "package": "SOT-23-THIN 8 (DDF)",
+ "footprint": "KiCad stock: Package_TO_SOT_SMD:TSOT-23-8 (cs_ptz)",
+ "pins": {
+  "1": "EN/UVLO",
+  "2": "GND",
+  "3": "NC",
+  "4": "VCAP",
+  "5": "VS",
+  "6": "GATE",
+  "7": "OV",
+  "8": "SRC"
+ },
+ "circuit": {
+  "vcap": "Charge pump capacitor across VCAP and VS (SNOSDE5A 8.3.2, Figure 9-1): at least 10 x the FETs' effective Ciss (TI picks 0.22 uF); VCAP-VS cycles 11.6-12.4 V (13.9 V max), 15 V abs max, so use a 25-50 V part and allow for DC bias",
+  "vs": "100 nF from VS to GND, close to the pin",
+  "src": "SRC to the FETs' common source, GATE to both gates with short traces",
+  "uvlo_ov": "EN/UVLO and OV each compare against about 1.24-1.25 V rising; one ladder from the input can set both (cs_ptz: 187k / 24k / 10k = UVLO 8.06 V, OVP 27.6 V)",
+  "layout": "VCAP cap near pins 4-5 and away from the FETs (heat lowers its capacitance)"
+ },
+ "gotchas": [
+  "VCAP is referenced to VS, not to SRC. The LM74700 (kb/parts/lm74700.json) puts its VCAP cap to ANODE, the FET source; copied over to the LM74502 that becomes VCAP-SRC, which is wrong. cs_ptz rev A had it so until 2026-10-26 (caught by the cs_probe thread before any order)."
+ ],
+ "datasheet": "https://www.ti.com/lit/ds/symlink/lm74502.pdf",
+ "verified": "2026-10-26",
+ "id": "lm74502"
+}

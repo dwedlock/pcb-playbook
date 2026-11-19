@@ -1,0 +1,59 @@
+{
+ "board": [
+  30.1,
+  22.1
+ ],
+ "scale": 1.0,
+ "layers": {
+  "h": [],
+  "v": [],
+  "outer": [
+   "L1_Top_Signal_Parts",
+   "L2_Bottom_GND_Jumpers"
+  ]
+ },
+ "capacity_mm_per_mm2": {
+  "h": 0.54,
+  "v": 0.54
+ },
+ "config": {
+  "util": 0.5,
+  "pitch": 0.28,
+  "fanout_mm": 2.5,
+  "site_pitch": 0.65,
+  "outer_weight": 0.3,
+  "ratio_limit": 1.0,
+  "fanout_limit": 1.3,
+  "cell": 0.25,
+  "smooth_mm": 3.0
+ },
+ "signal_nets": 3,
+ "signal_wire_mm": 7,
+ "via_sites": 1332,
+ "ic_signal_pads": 2,
+ "global_ratio": 0.01,
+ "ratio_mean": 0.022,
+ "ratio_p95": 0.192,
+ "ratio_p99": 0.513,
+ "ratio_max": 0.684,
+ "area_over_limit": 0.0,
+ "scale_needed": 1.0,
+ "opens": 0,
+ "open_ratio_median": null,
+ "opens_over_limit": 0,
+ "fanout_short": [],
+ "fanout": [
+  {
+   "ref": "J1",
+   "side": "F",
+   "pads": 22,
+   "signal_pads": 2,
+   "via_sites": 254,
+   "budget": 127.0,
+   "at": [
+    5.7,
+    11.0
+   ]
+  }
+ ]
+}

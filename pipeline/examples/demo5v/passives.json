@@ -1,0 +1,29 @@
+{
+ "C1": {
+  "lcsc": "C15850",
+  "mfr": "CL21A106KAYNNNE",
+  "stock": 3845722,
+  "basic": true,
+  "desc": "1e-05 F 25 V X5R 0805",
+  "role": "c_ldo_in",
+  "key": "10uF 10V|0805"
+ },
+ "C2": {
+  "lcsc": "C45783",
+  "mfr": "CL21A226MAQNNNE",
+  "stock": 3399966,
+  "basic": true,
+  "desc": "2.2e-05 F 25 V X5R 0805",
+  "role": "c_ldo_out",
+  "key": "22uF 10V|0805"
+ },
+ "C3": {
+  "lcsc": "C1525",
+  "mfr": "CL05B104KO5NNNC",
+  "stock": 22941717,
+  "basic": true,
+  "desc": "1e-07 F 16 V X7R 0402",
+  "role": "c_ldo_hf",
+  "key": "100nF|0402"
+ }
+}

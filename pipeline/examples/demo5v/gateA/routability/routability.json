@@ -1,0 +1,90 @@
+{
+ "board": "demo5v.kicad_pcb",
+ "stage": "A",
+ "res_mm": 0.05,
+ "verdict": "PASS",
+ "counts": {
+  "nets": 3,
+  "blocked": 0,
+  "blocked_pins": 0,
+  "boxed": 0,
+  "top_only": 0,
+  "far": 0,
+  "tight": 0,
+  "gnd_clusters": 16,
+  "stage_skipped": 2
+ },
+ "blocked": [],
+ "boxed": [],
+ "top_only": [],
+ "far": [],
+ "tight": [],
+ "congestion": {
+  "p95": 0.045,
+  "max": 0.16,
+  "hot_spots": [],
+  "dense": [],
+  "connections": 3
+ },
+ "ics": [
+  {
+   "ref": "J1",
+   "at": [
+    4.25,
+    11.05
+   ],
+   "pins": {
+    "escape": 2
+   },
+   "problems": []
+  }
+ ],
+ "stage_skipped": [
+  "+3V3",
+  "VBUS"
+ ],
+ "config": {
+  "res": 0.05,
+  "router_margin": 0.01,
+  "margin": 2.5,
+  "window_pad": 5.0,
+  "private_mm2": 900.0,
+  "far_mm": 2.5,
+  "tight_mm": 0.05,
+  "cell": 0.5,
+  "smooth_mm": 3.0,
+  "util": 0.5,
+  "pitch": 0.28,
+  "outer_weight": 0.3,
+  "min_box_mm": 1.0,
+  "ratio_limit": 1.0,
+  "dense_ratio": 0.5,
+  "png_px_mm": 10,
+  "crop_px_mm": 40,
+  "crop_pad": 2.5,
+  "route_keepouts": true,
+  "default_width": 0.127,
+  "signal_via": [
+   0.35,
+   0.2
+  ],
+  "rail_via": [
+   0.45,
+   0.2
+  ],
+  "via_pad_margin": 0.05
+ },
+ "route_keepouts": [],
+ "crops": [
+  "routability_J1.png"
+ ],
+ "runtime_s": 0.2,
+ "pins": {
+  "D1.2": "escape",
+  "J1.A5": "escape",
+  "J1.B5": "escape",
+  "R1.1": "escape",
+  "R2.1": "escape",
+  "R3.2": "escape"
+ }
+}

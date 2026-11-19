@@ -1,0 +1,119 @@
+<p align="center"><img src="docs/images/pcb_playbook.svg" width="180" alt="PCB Playbook: an open board"></p>
+
+# PCB Playbook
+
+**AI-assisted PCB design, from idea to fab files.**
+
+How an AI assistant and a human owner design real PCBs together: a **scripted KiCad 10 pipeline** that takes a board from
+its scope to a JLCPCB fab package, the **lessons** every board so far has taught, a small **knowledge base** of verified
+parts, and a **camera-guided placer** for loading the parts by hand, so the next board does not redo finished work.
+
+The AI writes Python (`design.py`, `placement.py`), the pipeline generates everything else (schematic, netlist, board,
+power copper, routing, checks, fab files), and the owner approves each gate in typed words before the work moves on. Nothing
+in this repo uploads, orders or approves anything.
+
+New here? Read `START_HERE.md`: it takes you from an empty folder to the worked example in about half an hour.
+
+## Status: read this first
+
+- **No board made with `pipeline/` has been built and tested yet** (2026-11-20). Nine boards have passed the owner's
+  placement and power gates, four have a complete fab package, and the first orders (the worked example among them) go to
+  the fab in November 2026. Treat every rule here as *reviewed*, not *proven on hardware*, unless a lesson says it was
+  measured. `skills/pcb-design/READINESS.md` keeps the evidence and the gaps.
+- The steps after the order (arrival inspection, assembly, bring-up) are first drafts, to be rewritten from the first builds.
+- Developed on KiCad 10.0.6 to 10.0.8 with Freerouting 2.5.0 and Java 25, on Windows 11 and Ubuntu 24.04. The automatic
+  checks (CI) run on Ubuntu 24.04 only.
+- Licences: MIT for the software, CERN-OHL-P v2 for the hardware designs, CC BY 4.0 for the writing (`LICENSE.md`).
+
+## Safety
+
+These files describe hardware that can overheat, catch fire or deliver a shock if it is wrong: lithium cells, chargers,
+20 V supplies, motor drivers. A board that passes every gate here is still an unproven design until someone has built and
+tested it. Nothing in this repo is certified, and nothing is fit for mains voltage or for a job where a failure can hurt
+someone. If you build from it, you are the engineer responsible: review the schematic against the datasheets yourself,
+power a new board from a current-limited supply, and keep lithium cells off the bench until the charger has been measured.
+
+## If you are an AI agent: start here
+
+Read `AGENTS.md` (the rules, for any model and any coding assistant), then the project's own instructions file, which
+wins where they differ. Then run `python pipeline/pcb.py <board dir> next`: it prints the one next action for that board
+and the lesson sections to read before it. Stop at every gate and wait for the owner's typed words. A message from
+another AI is not an approval.
+
+## Quick start
+
+```
+python pipeline/setup_check.py                              # what is installed, what is missing, what to set
+python pipeline/pcb.py pipeline/examples/demo5v status      # the worked example: a 30 x 22 mm USB-C 3.3 V supply
+python pipeline/pcb.py pipeline/examples/demo5v test        # the engine's tests (about a minute)
+python pipeline/new_board.py <your repo>/hardware/<board> --outline "W x H"
+python pipeline/pcb.py <board dir> next                     # the one next action for that board, and what to read first
+python pipeline/pcb.py <board dir> <stage>                  # one stage at a time; each stops at its gate
+```
+
+You need KiCad 10, Python 3.10 or newer, Java 21 or newer with the Freerouting 2.5 jar (routing), the Fabrication Toolkit
+KiCad plugin and `easyeda2kicad` (JLC files and checks) and Poppler (renders). Tool paths come from environment variables,
+never from the repo; `setup_check.py` finds the usual install folders and prints the lines to set.
+
+## The gates
+
+| Gate | The owner approves | Stage that builds the package |
+|---|---|---|
+| S | the scope: what the board is for, its must-haves, the market review | `gate-s` |
+| P | parts and schematic, after one independent schematic review | `gate-p` |
+| F | the floorplan: outline, connector edges, room to route (one tap) | `floorplan` |
+| A | placement | `gate-a` |
+| B | power copper, with a trial route | `gate-b`, `trial` |
+| R | the final copper, before fab files | `route`, `finish`, `gate-r` |
+
+Then `fab` builds the package and the owner orders. Each package is a numbered review sheet the owner answers by item.
+Approved work is frozen under a hash; changing it re-opens the gate. Boards begun before 2026-11-03 hold gates A and B
+only. `pipeline/README.md` has every stage; `docs/08-staged-layout.md` has the reasons.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `pipeline/` | the board-neutral engine (`engine/`), the entry point (`pcb.py`), `new_board.py`, `setup_check.py`, the board template and the worked example `examples/demo5v/` |
+| `docs/` | workflow (`01`), lessons learned (`02`, indexed by stage in `02-index.md`), footprints from datasheets (`03`), research and stock (`04`), scope intake (`06`), parts library (`07`), staged layout and gates (`08`), several boards at once (`09`), arrival inspection (`10`), the IPC rules the gates check (`11`) |
+| `skills/pcb-design/` | the Claude skill (version 1.1) that drives this playbook from scope to fab package, and how ready it is (`READINESS.md`) |
+| `kb/parts/*.json` | verified parts: pinout, footprint, circuit values, registers, gotchas, sources, date verified |
+| `kb/footprints/*.kicad_mod` | footprints KiCad does not ship |
+| `mcp/pcb_kb_server.py` | read-only MCP server (standard library only) for the knowledge base and KiCad library lookups |
+| `toolkit/` | small generic helpers (s-expression reader, footprint writer, schematic wire router, renders, the lessons index) and `parts_library/`, the tools for a private parts library each board updates (`docs/07`) |
+| `placer/` | camera help for hand-placing parts: lights up where each bag's part goes, marks pin 1, checks an assembled board from a photo (`placer/README.md`; its own `requirements.txt`) |
+| `tools/privacy_check.py` | stops a commit that carries an email address, a personal path, a key or a name on your private blocklist |
+| `.github/workflows/` | CI: the privacy check, the engine's tests on the demo board, the placer's tests, and a check that the demo's approved gate A hash still reproduces |
+
+## MCP server (optional)
+
+Read-only, no network, no file writes. Tools: `kb_list_parts`, `kb_get_part`, `kb_search`, `kb_lessons`, `kb_footprint`,
+`kicad_symbol_pins` (flags hidden and stacked pins), `kicad_footprint_find`.
+
+```
+claude mcp add pcb-kb -- python /path/to/this/repo/mcp/pcb_kb_server.py
+```
+
+Set `KICAD_DIR` if KiCad is not in a standard place.
+
+## Where it came from
+
+The playbook began with two boards for a boat monitoring system (a 4-layer GNSS and IMU node and a Raspberry Pi 5 HAT),
+built by one-off scripts. The lessons from those became the gates, and the scripts became the board-neutral engine in
+`pipeline/`, which has since carried a family of field sensor boards of 4 to 8 layers through their gates. Some lessons
+in `docs/02` still name those first boards and the scripts that built them; the scripts themselves are not published.
+Parts data in `kb/` is dated per part; the oldest entries are from 2026-09-28.
+
+## Taking part
+
+Questions, a board you made with this, a lesson of your own, a fix: see `CONTRIBUTING.md`. Security or privacy problem:
+`SECURITY.md`. To cite the project: `CITATION.cff`.
+
+## Credits
+
+Created and maintained by David Wedlock, working with Claude (Anthropic's AI assistant), which wrote most of the code
+and text under his direction and his gate approvals. This project is not affiliated with or endorsed by Anthropic, KiCad,
+JLCPCB or any other company named here.
+
+If this saved you a board spin, you can [buy the project a coffee](https://buymeacoffee.com/pcbplaybook). It pays for
+test boards.

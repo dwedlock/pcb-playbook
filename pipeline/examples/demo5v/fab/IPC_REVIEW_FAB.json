@@ -1,0 +1,5 @@
+{
+ "R2": "coating plan: keep 5 part(s) bare (list in the IPC review file), clean flux first",
+ "R6": "bare-board arrival check (IPC-A-600 class 2): mask, rings, plating, edges, bow and twist",
+ "R7": "solder-joint check (IPC-A-610 class 2): chip overhang and end joint, bottom-terminated parts, bridges"
+}

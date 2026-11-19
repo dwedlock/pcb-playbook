@@ -1,0 +1,25 @@
+gate B report: demo5v.kicad_pcb
+
+decoupling caps (placement.ANCHOR): pad on the pin's net, gap to the pin, path, GND vias
+cap    pin      net        gap mm  path          GND vias <=1 mm nearest
+C1     U1.3     VBUS         0.72  L1                          1    0.33
+C2     U1.2     +3V3         0.79  L1                          3    0.33
+C3     C2.1     +3V3         0.67  L1                          1    0.33
+  3 of 3 caps joined to their pin on their own side's outer layer; 0 with no GND via within 1 mm of their GND pad
+
+switcher hot loops (pads in loop order): pad-centre polygon area, cap GND and IC power GND joined on L1, GND vias within 1 mm
+
+THT pads in pours (list 11 item 15): per layer solid or spokes (count x width, their IPC-2221 10 degC current), the pin's current at the power gate's worst case
+  J1.SH    GND           0.1 A  L1_Top solid; L2_Bot solid
+  J1.SH    GND           0.1 A  L1_Top solid; L2_Bot solid
+  J1.SH    GND           0.1 A  L1_Top solid; L2_Bot solid
+  J1.SH    GND           0.1 A  L1_Top solid; L2_Bot solid
+  J2.3     GND          0.25 A  L1_Top solid; L2_Bot solid
+  J2.4     GND          0.25 A  L1_Top solid; L2_Bot solid
+
+locked (locked / not locked)
+  track L1_Top_Signal_Parts           43 / 0
+  track L2_Bottom_GND_Jumpers          5 / 0
+  via                                 12 / 0
+  zone L1_Top_Signal_Parts             1 / 0
+  zone L2_Bottom_GND_Jumpers           1 / 0

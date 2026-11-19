@@ -1,0 +1,90 @@
+{
+ "board": "demo5v",
+ "layers": [
+  "L1",
+  "L2"
+ ],
+ "tracks_only": [],
+ "limits": {
+  "escape": 0.5,
+  "step": 0.3,
+  "stair": 4,
+  "neck": 1.0,
+  "ang_tol": 0.5,
+  "lat_tol": 0.05
+ },
+ "fail": {},
+ "note": {
+  "duplicate": [
+   {
+    "layer": "L1",
+    "net": "GND",
+    "segments": 10,
+    "len": 3.3,
+    "at": [
+     12.59,
+     3.7
+    ]
+   }
+  ],
+  "width": [
+   {
+    "layer": "L1",
+    "net": "VBUS",
+    "at": [
+     9.43,
+     13.47
+    ],
+    "widths": [
+     0.5,
+     0.375
+    ]
+   }
+  ]
+ },
+ "widths": {
+  "L2": {
+   "VBUS": [
+    0.5
+   ]
+  },
+  "L1": {
+   "+3V3": [
+    0.375,
+    0.5
+   ],
+   "CC1": [
+    0.15
+   ],
+   "CC2": [
+    0.15
+   ],
+   "LED_A": [
+    0.15
+   ],
+   "GND": [
+    0.25
+   ],
+   "VBUS": [
+    0.375,
+    0.5
+   ]
+  }
+ },
+ "kinds": [
+  "angle",
+  "stair"
+ ],
+ "result": "PASS",
+ "approval_sha256": "a8d8536376c597ed97c28e53a8a14a1e8b23f82409f7607f52c850cbdd419466",
+ "args": {
+  "layers": "all",
+  "tracks_only": "",
+  "nets": ".",
+  "escape": 0.5,
+  "step": 0.3,
+  "stair": 4,
+  "neck": 1.0,
+  "kinds": "angle,stair"
+ }
+}
