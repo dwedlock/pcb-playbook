@@ -32,7 +32,7 @@ power, final copper), "AB" (the default) for the boards begun before. engine/gat
                   the set: this board, then board.GATE_A_SET)
     gate-b        power copper from the approved gate A copy (board.GATE_B_RECIPE: "planes" for plane/island stacks,
                   "routed" for 2/4-layer boards), every gate B check, the copper style check, renders, report, frozen
-                  copy gateB/<name>_power.*. STOP: the owner reviews gate B. GATE_B_FROM=<step> (planes recipe)
+                  copy gateB/<name>_power.*. STOP: the owner reviews gate B. GATE_B_FROM=<step> (planes recipe; routed: lock_all)
                   resumes a stopped run from that step on the board as it stands (gate_b_steps). With PIN_ESCAPE, a
                   fine-pitch pin whose fan-out via a pre-link or trunk took gets a new via at once (pin_escape_b)
     trial         a trial route of the frozen gate B copy on a scratch copy of the board (GATE_B_PENDING), before the
@@ -874,10 +874,19 @@ def gate_b_planes(B):
 
 def gate_b_routed(B):
     """run_gate_b_io.sh (cs_io): 2 / 4-layer boards, the rails by Freerouting from the approved gate A copy."""
-    s = B.skip
+    start = os.environ.get("GATE_B_FROM")
+    if start and start != "lock_all":
+        raise SystemExit(f"GATE_B_FROM={start}: the routed recipe resumes at lock_all only (copper carried onto the "
+                         f"live board is locked, checked and frozen; pipeline/README.md, 'Carrying approved copper')")
+    s = (lambda label: label != "lock_all" or B.skip(label)) if start else B.skip
     B.head("lock: gate A approved; gate B starts from the approved frozen copy")
     B.script("approvals", "check", tail=1)
-    copy_set(B, os.path.join(B.bd, "gateA", f"{B.name}_placement"), os.path.join(B.bd, B.name))
+    if start:
+        # the owner released a copy of approved copper onto this board (pipeline/README.md, 'Carrying approved
+        # copper'): no copper step runs again; the placement must still be the approved gate A placement
+        B.head("resume at lock_all on the live board as it stands (GATE_B_FROM): no copper step run again")
+    else:
+        copy_set(B, os.path.join(B.bd, "gateA", f"{B.name}_placement"), os.path.join(B.bd, B.name))
     B.script("placement_diff", B.pcb, tail=1)
     B.head("pre-links, USB-C crossovers, supply rails (route_fr power), isolated side (route_fr barrier), GND vias, pours")
     fr = {"FR_THREADS": "1"}           # one optimizer thread: every pass, and the frozen hash, repeat on a rerun (list 10)
@@ -927,7 +936,8 @@ def gate_b_routed(B):
             B.script(script, *sargs, kicad=kicad, env=dict(env, **B.step_env(label)), label=label, tail=1)
     # power_join fills with KiCad's python (no .kicad_dru): refill under the project's rules
     rep = os.path.join(B.bd, "gateB", "_refill.json")
-    B.cli("refill", "pcb", "drc", "--refill-zones", "--save-board", "--format", "json", "-o", rep, B.pcb, fatal=False)
+    if not start:
+        B.cli("refill", "pcb", "drc", "--refill-zones", "--save-board", "--format", "json", "-o", rep, B.pcb, fatal=False)
     if os.path.exists(rep):
         os.remove(rep)
     for label in ("copper_tidy", "lock_all"):

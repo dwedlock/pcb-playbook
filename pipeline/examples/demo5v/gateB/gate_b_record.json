@@ -1,6 +1,6 @@
 {
  "board": "demo5v",
- "approval_sha256": "94150e0e1df5366c73c79612aa3bb3bb1cb07b8d56d4fd8f274a52d7a152fa2a",
+ "approval_sha256": "577ff87a5590db482920d237175590e5136941fbed44a7d3a8ee1685b5c274e6",
  "checks": {
   "summary": {
    "ok": true,
@@ -28,7 +28,7 @@
   }
  },
  "ok": true,
- "gate_a_sha256": "42a0df6d647f35ffb35705686ff649644d9f940002dc879e236f8d71bf6bf285",
+ "gate_a_sha256": "7c78047974bf90c8308e7ba75f3593255a2d75ee520615a1f4de98dabfe9566b",
  "gate_a_pending": false,
- "written": "2026-11-13T01:05Z"
+ "written": "2026-11-19T22:54Z"
 }

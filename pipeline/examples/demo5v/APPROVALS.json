@@ -53,7 +53,7 @@
    "outline": "30 x 22",
    "date": "2026-11-13",
    "words": "DEMO ONLY (pipeline demo board, no owner involved): approved",
-   "status": "approved",
+   "status": "superseded (re-approved 2026-11-19)",
    "approval_sha256": "42a0df6d647f35ffb35705686ff649644d9f940002dc879e236f8d71bf6bf285",
    "placement_sha256": "b6e5279ec9e1fba9d9d62e7ee544e5e41b1c168c8fd6b94d45567a50521d876b",
    "pro_sha256": "bf12440ae6919973c51de7190c589d75cbb315681d7412fd47d1a49fa55fc8d8",
@@ -67,7 +67,7 @@
    "outline": "30 x 22",
    "date": "2026-11-13",
    "words": "DEMO ONLY (pipeline demo board, no owner involved): approved",
-   "status": "approved",
+   "status": "superseded (gate A re-approved 2026-11-19)",
    "approval_sha256": "94150e0e1df5366c73c79612aa3bb3bb1cb07b8d56d4fd8f274a52d7a152fa2a",
    "power_sha256": "20bef2b667059e70979d02d578f4245fabc2c6aab813767d426ac4122f16f7e6",
    "gate_a_sha256": "42a0df6d647f35ffb35705686ff649644d9f940002dc879e236f8d71bf6bf285",
@@ -91,6 +91,20 @@
     "report": "gate_b_report.json and routing_room.json carry this board's hash",
     "copper_style": "tidy: no off-angle, stair, width-step, zone-edge or duplicate items"
    }
+  },
+  {
+   "gate": "A",
+   "board": "demo5v",
+   "outline": "30 x 22",
+   "date": "2026-11-19",
+   "words": "DEMO ONLY (pipeline demo board, no owner involved): approved",
+   "status": "approved",
+   "approval_sha256": "7c78047974bf90c8308e7ba75f3593255a2d75ee520615a1f4de98dabfe9566b",
+   "placement_sha256": "5d3ca648dc9edd7975791e705de0ab6d71deb1b1edc65c52db874d4ca403aea4",
+   "pro_sha256": "bf12440ae6919973c51de7190c589d75cbb315681d7412fd47d1a49fa55fc8d8",
+   "dru_sha256": "e5df673522ca280e331348b1ddb3b2203d5284777c4f93818ac512e6dd046e47",
+   "frozen": "pipeline/examples/demo5v/gateA/demo5v_placement.kicad_pcb",
+   "commit": "a51feb6f8af5690a4ce2ec7652c245c83cc54105"
   }
  ]
 }

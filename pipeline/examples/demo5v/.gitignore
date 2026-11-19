@@ -9,13 +9,13 @@ __pycache__/
 fp-info-cache
 *.3dshapes/
 route_baseline.kicad_pcb
-# the playbook's root .gitignore leaves out route/, fab/, *.pdf, *.ses and *.dsn (vendor and board outputs); this worked
-# example keeps them, so a reader sees the whole package
+# the root .gitignore leaves out route/, fab/ and *.pdf (vendor and board outputs); this worked example keeps them,
+# so a reader sees the whole package. The router's own input, output and log (*.dsn, *.ses, route/*.log) stay out:
+# they are per-run files and carry the folder they were run in.
 !route/
 !fab/
 !*.pdf
-!*.ses
-!*.dsn
+route/*.log
 
 # trial workspaces of the parallel routing trials (per-run state)
 route/trials/

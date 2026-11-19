@@ -1,6 +1,6 @@
 {
  "board": "demo5v.kicad_pcb",
- "approval_sha256": "94150e0e1df5366c73c79612aa3bb3bb1cb07b8d56d4fd8f274a52d7a152fa2a",
+ "approval_sha256": "577ff87a5590db482920d237175590e5136941fbed44a7d3a8ee1685b5c274e6",
  "decoupling": [
   {
    "cap": "C1",
@@ -203,5 +203,6 @@
    "locked": 1,
    "unlocked": 0
   }
- }
+ },
+ "power_arrays": null
 }

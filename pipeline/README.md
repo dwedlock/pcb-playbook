@@ -110,6 +110,23 @@ release: that is a gate B re-open, by the rule above. After their yes, without r
 5. Put the tidied board back as the live board and run `finish` (approved copper kept, the power gate on every path,
    track tidy), then `fab`. Copy the folder's results back and delete the sibling.
 
+### Carrying approved copper across a re-opened gate A
+
+The router does not lay the same copper twice. When gate A is re-opened for a change that moves no part and no net (a
+title block, a part-number field) and boards with the approved copper are already ordered, the owner can release the
+approved copper onto the new placement instead of routing again. That is an exception to "generated files are never
+edited", so it needs the owner's words. After their yes:
+
+1. Re-run and approve gate A as usual.
+2. Write the approved gate B board as the live board with only the released change applied by a script, and show that
+   every footprint, track, via and zone is unchanged.
+3. `GATE_B_FROM=lock_all pcb.py <board> gate-b` (routed recipe) runs no copper step: it checks the placement against the
+   approved gate A copy, locks the copper, runs every gate B check and freezes it under a new hash; the owner approves it.
+4. Do the same for the routed board, then `finish` (approved gate B copper kept, every finish gate) and `fab`. The Gerber
+   and drill files must equal the ordered ones.
+
+Record what was carried and why in the board's README.
+
 ## A board folder
 
 | File | What |
