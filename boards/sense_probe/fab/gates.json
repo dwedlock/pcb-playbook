@@ -1,0 +1,39 @@
+{
+ "time": "2026-11-17T06:22:27",
+ "board": "cs_probe",
+ "all_pass": true,
+ "gates": {
+  "DRC (0 errors, 0 unconnected, 0 schematic parity errors)": true,
+  "schematic ERC (0 errors)": true,
+  "power gate (every path; trace heating, IPC check 5)": true,
+  "layer rules (check_layer_rules.py)": true,
+  "via-in-pad (via_in_pad.py; IPC-4761)": true,
+  "small-chip thermal balance (tombstone.py; IPC-7351)": true,
+  "stencil and exposed-pad paste (paste_check.py; IPC-7525, IPC-7093)": true,
+  "impedance lines: width, reference plane, vias (ref_plane.py; IPC-2141A)": true,
+  "keep-outs and screw heads (keepout_check.py)": true,
+  "approved gate B copper kept (canon.py --kept)": true,
+  "copper style (copper_style.py)": true,
+  "every track H/V/45 (copper_style.py --layers all --nets .)": true,
+  "no stub, overshoot or doubled track in the routed copper (track_tidy.py --check)": true
+ },
+ "gate_a_approval": "49538319792d81fb75a11230833f6af9015229c6b2246f9b7187153967d9d324",
+ "gate_b_approval": "25fb08e50f359719bb1cae683ace0efc007e7ef70c56e5cc41c722e5c31c61ae",
+ "pending": null,
+ "escape_record": null,
+ "sha256": {
+  "cs_probe.kicad_pcb": "72514cf9bf65e138427b724c8198a509b53f1f84dcb70d0e40cd782dabead0f6",
+  "cs_probe.kicad_sch": "b041c0c6c8cfc30d6db018ebf3536f5adcdef9aeecdbe582c287daa544c6818a",
+  "cs_probe.kicad_pro": "914e73a2f3193e7f4879dc3b246e8210bc3747d2ee951856e70af1a921e8ca08",
+  "cs_probe.kicad_dru": "c64e4f720d81699c648cb5516f915c3e790a7f8a80e7d2dc9d44219587c942ab",
+  "fab/jlc/cs_probe_pocket_bench_probe_A.zip": "a43b308b7f996255abfc404f7ef484a08a23e2d69dd00d92df99dd3f93a012ad"
+ },
+ "tools": {
+  "playbook": "a389992b0ce34a938d740045e4ff0cf3e12b12c8",
+  "kicad": "10.0.8",
+  "kicad_python": "10.0.8",
+  "freerouting": "2.5.0",
+  "java": "25.0.5.0.3",
+  "python": "3.12.3"
+ }
+}

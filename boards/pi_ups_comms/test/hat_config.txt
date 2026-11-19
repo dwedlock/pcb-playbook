@@ -1,0 +1,40 @@
+# mother_hat: Raspberry Pi 5 configuration (append to /boot/firmware/config.txt, then reboot)
+# Rev A. Overlay names checked against /boot/firmware/overlays on the hub Pi (Debian 13, kernel 6.18) on 2026-09-29.
+# Comments must be on their own lines: config.txt treats anything after a value as part of that value.
+
+# I2C1 on GPIO2/3: INA226 0x40 (rev B: the BQ24133 charger has no I2C), AS3935 0x01, SAM-M10Q 0x42
+# 100 kHz: margin for the AS3935 (its low level is only specified at 1 mA) and the long HAT traces
+dtparam=i2c_arm=on
+dtparam=i2c_arm_baudrate=100000
+
+# ID bus (GPIO0/1): leave it alone. To read/program the ID EEPROM at 0x50, use the HAT+ spec's bit-banged bus 9 at runtime
+# (see mother_hat_eeprom.txt): sudo dtoverlay i2c-gpio i2c_gpio_sda=0 i2c_gpio_scl=1 bus=9. Do not enable i2c_vc as well,
+# or two drivers claim GPIO0/1.
+
+# SPI0: only MOSI (GPIO10) is used, for the SK6812 chain through the SN74AHCT1G125 buffer
+dtparam=spi=on
+
+# UARTs (Pi 5 names): UART0 GPIO14-17 = BL5340PA with hardware flow control (ctsrts muxes GPIO16/17 as CTS0/RTS0),
+# UART2 GPIO4/5 = ME25LS03, UART4 GPIO12/13 = SAM-M10Q
+dtoverlay=uart0-pi5,ctsrts
+dtoverlay=uart2-pi5
+dtoverlay=uart4-pi5
+# free the login console from UART0 if it is bound there: `sudo raspi-config nonint do_serial_cons 1`
+
+# I2S on GPIO18-21 (Pi = clock master). Pick the codec/overlay that matches the audio software you run on the Pi;
+# the BL5340PA firmware must be I2S slave (SCK/LRCK inputs on P1.06/P1.07, SDOUT P1.08, SDIN P1.09).
+dtparam=i2s=on
+
+# Interrupt / timing inputs. On a Pi 5 unclaimed GPIOs sit in function 'none' and read '--', so configure them as inputs:
+# GPIO6 AS3935 IRQ, GPIO23 BL5340PA IRQ, GPIO25 ME25LS03 IRQ, GPIO26 GNSS PPS and GPIO27 PWR_IRQ (no pull: 10k pull-ups on the HAT;
+# the PPS one keeps the GNSS out of safeboot at power-up)
+gpio=6,23,25=ip,pd
+gpio=26,27=ip,pn
+# Module reset lines (GPIO22 BL5340PA, GPIO24 ME25LS03): inputs with no pull, so the HAT's 10k pull-ups hold the modules out of reset.
+# The HAT pull-ups already win against the Pi 5's default ~50k pull-down at power-up; this just removes the fight once the firmware runs.
+gpio=22,24=ip,pn
+
+# Power: the ID EEPROM is at 0x50 and the HAT uses GPIO2-27, so this is a Standard-class HAT+ and the Pi does NOT enable the
+# 5 A USB budget from it (only a MODE1 Power-class HAT+ at 0x53 does that).
+# Keep this line permanently (or set PSU_MAX_CURRENT=5000 in the bootloader config with `sudo rpi-eeprom-config -e`):
+usb_max_current_enable=1

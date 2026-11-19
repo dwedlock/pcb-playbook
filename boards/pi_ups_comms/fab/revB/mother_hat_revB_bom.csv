@@ -1,0 +1,83 @@
+Designators,Qty,Value,Footprint,MPN family,DNP,Sourcing note,Description
+"C1,C40",2,0.22uF 25V X7R,C_0603_1608Metric,,,,"C1: LM74700 charge-pump cap (VCAP to ANODE); datasheet minimum 0.1 uF effective at 12.4 V, so 0.22 uF | C40: LM74700 VCAP (>= 0.1 uF effective at 12.4 V)"
+R33,1,0R,R_0402_1005Metric,,,,LoRa pi network: series element (0 ohm)
+J1,1,12V IN,Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal,43045-0200,,,"Boat 12 V input, Molex Micro-Fit 43045-0200. Pin 1 = +12 V, pin 2 = GND. Fuse in the loom too"
+R1,1,137k 1%,R_0402_1005Metric,,,,"UVLO/OVP divider top: UVLO rises at 9.0 V, OVP cuts at 19.0 V"
+"C2,C3,C6,C8,C9,C18,C19,C32,C33",9,10uF 50V,C_1206_3216Metric,,,,"C2: 12 V input bulk | C3: eFuse input bulk | C6: eFuse output | C8: PVCC / buck-charger input, next to pins 2/3 and 22/23 (TI >= 10 uF, 20 uF for 2.5 A) | C9: PVCC / buck-charger input, next to pins 2/3 and 22/23 (TI >= 10 uF, 20 uF for 2.5 A) | C18: SYS bulk: SYS follows the adapter up to 16.8 V, so 50 V parts | C19: SYS bulk: SYS follows the adapter up to 16.8 V, so 50 V parts | C32: Buck input bulk: SYS up to 16.8 V, so 50 V parts | C33: Buck input bulk: SYS up to 16.8 V, so 50 V parts"
+R2,1,11k 1%,R_0402_1005Metric,,,,UVLO/OVP divider middle
+L2,1,1.0uH IHLP2525CZER1R0M01,L_Vishay_IHLP-2525,IHLP,,"JLC C845018, 9,060 (2026-10-26)","Buck inductor 1.0 uH (TI: >= VOUT / (3.6 x fSW) = 0.65 uH; ripple 14-27 % of 6 A over SYS 8-17 V), IHLP-2525CZ-01: Isat 22 A, DCR 9/10 mOhm (rev A's charger inductor)"
+"R3,R18",2,10k 1%,R_0402_1005Metric,,,,R3: UVLO/OVP divider bottom | R18: FB divider bottom
+L3,1,1.0uH IHLP1616BZER1R0M11,L_Vishay_IHLP-1616,IHLP,,,"3.3 V buck inductor: Irms 4.5 A, Isat 5.0 A (need >= 4 A: TPS62A02 limit 3.4 A typ), DCR 24/27 mOhm. Series rated to 1-2 MHz vs 2.4 MHz switching; ripple is only 0.5 A pk-pk, so check its temperature at bring-up"
+"C4,C10,C13,C14,C23,C34,C35",7,100nF 50V,C_0402_1005Metric,,,,"C4: eFuse input HF | C10: PVCC HF, next to pins 2/3 | C13: ACP-ACN differential filter (TI) | C14: ACP common-mode filter (TI) | C23: SYS HF, at Q4 / R44 | C34: Buck PVIN/PGND HF, at pins 20-22 / 23-26 | C35: Buck PVIN/PGND HF, at pins 20-22 / 23-26"
+L4,1,100uH MA5532-AE,Coilcraft_MA5532-AE,MA5532,,NOT on the aggregator: check Mouser/Coilcraft directly,Coilcraft MA5532-AE 500 kHz antenna coil (1029-1)
+R5,1,10R,R_0603_1608Metric,,,,AVCC filter (TI: 10 ohm from the input)
+"R6,R11,R20",3,100k 1%,R_0402_1005Metric,,,,R6: ISET divider top: VISET 0.423 V -> ICHG = VISET / (20 x 10 mOhm) = 2.1 A | R11: ACSET divider top: VACSET 0.597 V -> IDPM = 3.0 A (rev A's input limit) | R20: FB divider top: 3.31 V
+C7,1,1uF 50V,C_0603_1608Metric,,,,"AVCC bypass (TI 1 uF), next to pin 4"
+R7,1,14.7k 1%,R_0402_1005Metric,,,,ISET divider bottom (precharge and termination 0.21 A)
+R10,1,10k 1%,R_0402_1005Metric,,DNP,,"R10: stand-in for the 10k NTC at 25 C, NOT FITTED (the owner 2026-10-04: the pack NTC goes on J3). Fit it only for a bench run without a pack NTC: with both fitted TS reads hot and charging stops; with neither TS reads cold and charging is refused"
+"C11,C17",2,1uF 25V,C_0402_1005Metric,,,,C11: VREF 3.3 V bypass (TI 1 uF to AGND); same part as C17 | C17: REGN 6 V LDO (TI 1 uF to PGND). 0402 so the BATDRV/OVPSET/ACSET vias fit beside it
+C12,1,100nF 16V X7R,C_0402_1005Metric,,,,Fast-charge safety timer 5.6 min/nF -> 9.3 h (TI range 1-10 h)
+R12,1,1.5k,R_0402_1005Metric,,,,STAT LED resistor (TI fig 10-1: 1.5k from VREF)
+"R13,R32,R34,R35,R36",5,10k,R_0402_1005Metric,,,,R13: PWR_IRQ pull-up (INA226 ALERT; rev A also had the BQ25798 INT here) | R32: nRESET pull-up: 10k beats the Pi 5 GPIO24 default ~50k pull-down (100k would hold the module in reset) | R34: Tank damping (datasheet fig. 21 shows R1 without a value): tune on the bench | R35: nRESET pull-up: keeps the BL5340PA out of reset while GPIO22 floats or is pulled down | R36: PPS pull-up: stops the SAM-M10Q starting in safeboot against the Pi 5 GPIO26 reset pull-down
+R15,1,17.4k 1%,R_0402_1005Metric,,,,"RT: 2.2 MHz (TI table 1). MUST be fitted: RT open runs at 500 kHz, the AS3935 band"
+"C16,C22",2,100nF 25V,C_0402_1005Metric,,,,C16: SRP-SRN differential filter (TI) | C22: SRN common-mode filter (TI)
+R16,1,100k,R_0402_1005Metric,,,,EN pull-up to SYS
+"R24,R30,R31,R43",4,1k,R_0402_1005Metric,,,,"R24: EEPROM write-protect pull-up, 1k per HAT+ spec (WP has an internal pull-down); short TP to GND to program | R30: GPIO22 to nRESET series R (debugger can override) | R31: GPIO24 to nRESET series R | R43: BATDRV to the BATFET gate (TI 1k)"
+"C28,C48,C62,C63,C64,C66,C70,C71,C72",9,100nF,C_0402_1005Metric,,,,C28: INA226 VS | C48: EEPROM VCC | C62: BL5340PA VDD HF | C63: BL5340PA VDD HF | C64: BL5340PA VDD HF | C66: ME25LS03 VCC HF | C70: GNSS supply pin | C71: GNSS supply pin | C72: GNSS supply pin
+R38,1,1M 1%,R_0402_1005Metric,,,,OVPSET divider top: adapter valid from 5.3 V (0.5 V) to 16.8 V (1.6 V)
+R39,1,105k 1%,R_0402_1005Metric,,,,"OVPSET divider bottom. Above 16.8 V Q3 opens and SYS runs from the pack (PVCC/SW are 20 V abs max, 17 V working); the eFuse OVP stays at 19 V"
+"C43,C49,C52,C53,C54,C55,C56,C57,C58,C59",10,100nF 16V,C_0402_1005Metric,,,,C43: +5 V HF | C49: Buffer VCC | C52: LED decoupling | C53: LED decoupling | C54: LED decoupling | C55: LED decoupling | C56: LED decoupling | C57: LED decoupling | C58: LED decoupling | C59: LED decoupling
+"R44,R45",2,10m 1% 1W WSL2512R0100FEA,R_WSL2512_Kelvin_4pad_7m-500m,WSL2512R0100FEA,,"JLC C844901, 11,434 (2026-10-26)","R44: RAC, adapter current sense 10 mOhm (input limit IDPM = VACSET / (20 x RAC)). Kelvin pads: ACP/ACN go only to U3. Pin 1 is the SYS end so the sense pads face U3 with SYS toward PVCC (the part is not polarised) | R45: RSR, charge current sense 10 mOhm (TI). Kelvin pads: SRP/SRN go only to U3; SRN also sets the 8.4 V regulation. Pin 1 is the BAT end, beside R14 pad 4, so the sense pads face U3 (the part is not polarised)"
+"C60,C61,C65",3,10uF 10V,C_0805_2012Metric,,,,C60: BL5340PA VDD bulk | C61: BL5340PA VDD bulk | C65: ME25LS03 VCC bulk
+"C69,C76",2,10uF 10V,C_0603_1608Metric,,,,C69: GNSS VCC bulk | C76: C2 on ACG (datasheet)
+"C74,C75",2,1uF 10V,C_0603_1608Metric,,,,C74: CBAT (datasheet) | C75: C3 on VREG (datasheet)
+C5,1,22nF 50V,C_0402_1005Metric,,,,"dV/dt soft start, ~5 ms ramp at 12 V"
+"R21,R37",2,22.1k 1%,R_0402_1005Metric,,,,R21: FB divider bottom | R37: ACSET divider bottom
+"C24,C25",2,22uF 25V,C_1206_3216Metric,,,,Charger output (TI 20 uF for 2 A): ~11 uF each at 8.4 V
+C30,1,2.2uF 10V,C_0402_1005Metric,,,,"VCC bypass (TI 2.2 uF), 0402 so it fits right at pin 7 (TI layout rule 6)"
+"C36,C37,C38,C39,C41,C42,C45,C46,C47,C50,C51",11,22uF 10V,C_0805_2012Metric,,,,"C36: Buck output (TI table 3: 44 uF at 5 V, 2.2 MHz) | C37: Buck output (TI table 3: 44 uF at 5 V, 2.2 MHz) | C38: Buck output (TI table 3: 44 uF at 5 V, 2.2 MHz) | C39: Buck output (TI table 3: 44 uF at 5 V, 2.2 MHz) | C41: +5 V output, near the header | C42: +5 V output, near the header | C45: 3.3 V output | C46: 3.3 V output | C47: 3.3 V output | C50: LED chain bulk | C51: LED chain bulk"
+L1,1,3.3uH IHLP2525CZER3R3M01,L_Vishay_IHLP-2525,IHLP,,"JLC C506574, 10,277 (2026-10-26)","Charger inductor 3.3 uH (TI table 10-2 for 2 A), IHLP-2525CZ-01 (rated to 5 MHz). LC 3.3 uH x ~20 uF = 20 kHz (TI: 15-25 kHz)"
+R9,1,30.1k 1%,R_0402_1005Metric,,,,TS divider bottom (TI fig 10-1)
+"R22,R23",2,3.9k,R_0402_1005Metric,,,,ID bus pull-up (HAT spec)
+R25,1,330R,R_0402_1005Metric,,,,Data series resistor
+"R26,R27,R28,R29",4,33R,R_0402_1005Metric,,,,I2S series termination
+"R4,R40,R41",3,4.02k 1%,R_0402_1005Metric,,,,"R4: Overload limit = 18/R = 4.5 A | R40: ACDRV to the FET gates (TI 4.02k): with R41 and R42, >= 500k ACDRV-CMSRC | R41: CMSRC to the common source (TI 4.02k): sets the turn-on speed"
+"C15,C21",2,47nF 25V,C_0402_1005Metric,,,,C15: Bootstrap (TI 0.047 uF) | C21: ACFET gate-source cap (TI EVM 47 nF): keeps Q3 off on a hot-plug dV/dt
+R17,1,41.2k 1%,R_0402_1005Metric,,,,FB divider top: 1.006 V x 5.12 = 5.15 V
+C20,1,4.7nF 50V,C_0402_1005Metric,,,,"ACFET gate-drain cap (TI EVM 4.7 nF): slows Q3 turn-on, SYS inrush ~1 A (60 uA ACDRV pump / 4.7 nF ~ 13 V/ms into ~60 uF)"
+C29,1,470nF 16V,C_0402_1005Metric,,,,Bootstrap (TI 470 nF)
+R42,1,499k 1%,R_0402_1005Metric,,,,"Gate-source pull-down, holds Q3 off unpowered (TI fig 10-3 RGS)"
+C44,1,4.7uF 10V,C_0603_1608Metric,,,,3.3 V buck input
+F1,1,5A 125V 0451005.MRL,Fuse_Littelfuse-NANO2-451_453,0451005.MRL,,"Littelfuse Nano2 451, 5 A 125 V: stock NOT checked","One-time input fuse, Littelfuse Nano2 5 A 125 V (300 A interrupting at 32 VDC). Clears hard faults upstream of the eFuse (shorted TVS/FET/input cap); the eFuse does the resettable 4.5 A limiting"
+R8,1,5.23k 1%,R_0402_1005Metric,,,,"TS divider top (TI fig 10-1: 5.23k/30.1k with a 103AT, 0-45 C)"
+R14,1,5m 1% 1W WSL25125L000FEA,R_WSL2512_Kelvin_4pad,WSL25125L000FEA,,Vishay WSL2512 5 mOhm 1 %: stock NOT checked,"Battery current shunt, Vishay WSL2512 5 mOhm. Split Kelvin pads: sense nets ISNS_P (charger side) / ISNS_N (pack side) go only to the INA226"
+"FB1,FB2",2,600R@100MHz BLM18KG601SN1D,L_0603_1608Metric,BLM18KG601SN1D,,"Murata, 1.3 A, 0.15 ohm DC power-line bead (BLM18SP601SN1D is an equivalent): stock NOT checked",FB1: BL5340PA supply filter (VDD ripple must stay < 10 mV) | FB2: LoRa PA supply filter (Minew datasheet recommendation)
+C73,1,910pF C0G 2%,C_0402_1005Metric,,,,Tank cap: 910 pF + internal tuning (8-120 pF) -> 500 kHz with 100 uH
+Q3,1,AO4884,SOIC-8_3.9x4.9mm_P1.27mm,AO4884,,"JLC C485694, 1,098 (2026-10-26): just over the 1000 gate; second source AO4882 (C477943) after a pinout check","ACFET (half 1, drain = adapter) + RBFET (half 2, drain = RAC), common source (TI fig 10-3). 40 V, < 16 mOhm at 4.5 V gate"
+Q4,1,AO4407A,SOIC-8_3.9x4.9mm_P1.27mm,AO4407A,,"JLC C16072, 9,512 (2026-10-26)","BATFET: pack to SYS when no adapter (source = SYS, drain = pack, TI). 30 V, < 17 mOhm at the 6 V BATDRV swing"
+U13,1,AS3935-BQFT,QFN-16-1EP_4x4mm_P0.65mm_EP2.7x2.7mm,AS3935,,"DigiKey 1,301 (2026-09-28)","Lightning sensor, I2C mode (SI=VDD) address 0x01 (ADD0=1, ADD1=0), regulator on"
+"Q1,Q2",2,BSC014N04LSI,Infineon_PG-TDSON-8_FL,BSC014,,"DigiKey 27,918 (2026-09-28)",Q1: Reverse-polarity FET (source = input side) | Q2: ORing FET (source = buck side)
+U3,1,BQ24133RGYR,Texas_RGY_R-PVQFN-N24_EP2.05x3.1mm,BQ24133,,"JLC C44478, 4,711 (2026-10-26)","2S charger, 4.2 V/cell (CELL floating = 2 cells, TI table 9-1), 1.6 MHz. Charges on its own from the resistor settings, before and without the Pi"
+U10,1,BL5340PA-453-00076,BL5340PA_453-00076,BL5340PA,,Mouser (user checked); footprint from Ezurio's official DXF/PcbDoc. Antenna must be from datasheet Table 48 (e.g. EFG2400A3S-10MH4L),"LE Audio / BLE 5.4 + nRF21540 PA/LNA, external antenna (MHF4). Talks to the Pi over UART0 (GPIO14-17) and I2S (GPIO18-21)"
+U8,1,CAT24C32WI-GT3,SOIC-8_3.9x4.9mm_P1.27mm,CAT24C32,,>15k for the CAT24C32 family (2026-09-28),"HAT+ ID EEPROM, I2C address 0x50, 16-bit addressing (HAT+ spec). WP high = protected"
+"C31,C67,C68",3,DNP,C_0402_1005Metric,,DNP,,"C31: CFF across R17, not fitted (TI 7.3.10: not needed with RFBT <= 100k); fit 10-47 pF only if the bench load-step test asks for it | C67: LoRa pi network: shunt, tune on the bench (DNP) | C68: LoRa pi network: shunt, tune on the bench (DNP)"
+D2,1,GREEN,LED_0603_1608Metric,,,,"Charger status: on = charging, off = done or no adapter, 0.5 Hz blink = fault (TI table 9-2)"
+U4,1,INA226AIDGSR,MSOP-10_3x3mm_P0.5mm,INA226,,DigiKey ~88k (2026-09-28),"Battery voltage/current monitor, I2C 0x40. IN+ = charger side, IN- = pack side of R14, so + = charging current into the pack (this order lets the Kelvin pair reach the pins without crossing). VBUS tied to IN- (pack voltage), as on TI's INA226EVM"
+"U1,U6",2,LM74700MDDFREP,SOT-23-8,LM74700,,DigiKey 816 (2026-09-28) - only the 8-pin DDF package was in stock,"U1: Ideal-diode controller: reverse-polarity protection for the 12 V input | U6: Ideal diode: the HAT only sources current, USB-C on the Pi may also be connected (HAT+ rule)"
+U5,1,LM73606RNPR,LM73606_RNP0030A_WQFN-30,LM73606,,"JLC C544826, 2,552 (2026-10-26)","5.15 V buck: 2.2 MHz forced PWM (SYNC/MODE high, no burst noise near the 500 kHz lightning receiver), internal soft start (SS/TRK open), BIAS from the output (TI). NC pins to GND (TI)"
+J8,1,"MKDS 1,5/2-5,08","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",1715721,DNP,"Phoenix 1715721 (optional, DNP by default): stock NOT checked","OPTIONAL 12 V screw terminal, Phoenix MKDS 1,5/2-5,08 (1715721), wire entry facing the left board edge. Shares J1's position: fit J1 OR this, not both"
+U11,1,ME25LS03-SX1262-AU915,Minew_ME25LS03,ME25LS03,,Minew; order hardware code 1N62TD-1 (AU915),"nRF54L15 + SX1262, hardware code 1N62TD-1 (AU915). UART2 to the Pi (GPIO4/5)"
+J3,1,NTC 10k,JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal,S2B-PH-SM4-TB,,,"Pack NTC (103AT, 10k at 25 C). R10 (R_NTC_FIX) is not fitted"
+J2,1,PACK 2S,Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal,43045-0200,,,"External 2S Li-ion pack (pack has its own BMS). Pin 1 = pack +, pin 2 = pack -. Harness: 18 AWG (0.82 mm2, 8.5 A derated per PS-43045), 43030 crimps, 43025-0200 receptacle"
+J4,1,Pi 5 GPIO,PinSocket_2x20_HAT_Bottom,,,"PART TO CHOOSE: THT 2x20 2.54 mm female socket, 0.64 mm square tails, ~8.5 mm body (check the heat-pad gap); the Harwin M20-78 SMT part does NOT fit; stock NOT checked","2x20 through-hole female socket, body on the BOTTOM side (mates with the Pi's header), tails soldered from the top. 5 V on pins 2+4, 3V3 on 1+17. Pins 21/23/24/26 (SPI0 GPIO9/11/8/7) go only to bench test pads | ASSEMBLY: body on the BOTTOM side, tails soldered from the top, after reflow (not in the pick-and-place file)"
+D1,1,SMBJ18A,D_SMB,SMBJ18A,,Littelfuse SMBJ18A or equivalent: stock NOT checked,Unidirectional TVS after the reverse FET: clamps <= 29.2 V at 20.6 A (25 C) for the TPS16630 IN and LM74700 CATHODE (60 V). The charger relies on the eFuse OVP (19 V) plus D11 during the OVP delay. A sustained input above ~20 V makes D1 conduct and opens F1 (fail-safe)
+J7,1,SMA LoRa 915,SMA_Amphenol_132289_EdgeMount_NoBottomPaste,132289,,,Edge-mount SMA for the 915 MHz whip (50 ohm line from the module)
+U9,1,SN74AHCT1G125DBVR,SOT-23-5,SN74AHCT,,~6k (2026-09-28),3.3 V -> 5 V level shift for the WS2812-protocol LED chain (OE tied low)
+D11,1,SMBJ20A,D_SMB,SMBJ20A,,Littelfuse SMBJ20A or equivalent: stock NOT checked,Unidirectional TVS on VIN_EF (charger input): bounds VIN_EF during the eFuse OVP turn-off delay
+U12,1,SAM-M10Q-00B,ublox_SAM-M8Q,SAM-M10Q,,as used on NAV54,GNSS + patch antenna; UART4 (GPIO12/13) + DDC on I2C1 (0x42) + PPS on GPIO26
+U2,1,TPS16630PWPT,HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm_ThermalVias,TPS16630,,"DigiKey 1,147 (2026-09-28)","eFuse: UVLO ~9 V, OVP ~19 V, 4.5 A limit, auto-retry. SHDN floats (internal pull-up)"
+U7,1,TPS62A02ADRLR,SOT-563,TPS62A02,,in stock (2026-09-28),3.3 V/2 A forced-PWM buck. EN follows the Pi's own 3V3 rail so the HAT is off when the Pi is in STANDBY (HAT+ rule)
+"D3,D4,D5,D6,D7,D8,D9,D10",8,XL-2020RGBC-SK6812B,LED_XL-2020RGBC-SK6812B_2.0x2.0mm,XL-2020RGBC-SK6812B,,"80k at DigiKey (2026-09-28); 6-pad pinout from the Xinglight datasheet. MSL 5: 24 h floor life, max 2 reflows",D3: Status LED 1 of 8 (battery gauge / debug) | D4: Status LED 2 of 8 (battery gauge / debug) | D5: Status LED 3 of 8 (battery gauge / debug) | D6: Status LED 4 of 8 (battery gauge / debug) | D7: Status LED 5 of 8 (battery gauge / debug) | D8: Status LED 6 of 8 (battery gauge / debug) | D9: Status LED 7 of 8 (battery gauge / debug) | D10: Status LED 8 of 8 (battery gauge / debug)
+H1-H5,5,M2.5 mounting hole,MountingHole_2.7mm_M2.5_Pad4.3,,,,"H1-H4 Pi HAT+ hole pattern, H5 RF-overhang support to the case (nylon hardware) (no part)"
+"J5,J6",2,Tag-Connect TC2030-NL pads,Tag-Connect_TC2030-IDC-NL,,,,"footprint only, no part fitted (SWD programming cable pads)"
+"TP1,TP3,TP4,TP5,TP6,TP7,TP8,TP9,TP10,TP11,TP12,TP13,TP14,TP15,TP16,TP17,TP18,TP19,TP20,TP21,TP22,TP23,TP24,TP25,TP26,TP27,TP28,TP29,TP30,TP31,TP32,TP33,TP34,TP35,TP36,TP37,TP38,TP39,TP40,TP41,TP42,TP43,TP44,TP45,TP46,TP47,TP48,TP49,TP50,TP51,TP52",51,Test point pad D1.0,TestPoint_Pad_D1.0mm,,,,bare pad

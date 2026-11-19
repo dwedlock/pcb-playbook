@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "mother_hat")(type "KiCad")(uri "${KIPRJMOD}/mother_hat.pretty")(options "")(descr "Project footprints"))
+)

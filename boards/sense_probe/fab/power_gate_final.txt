@@ -1,0 +1,120 @@
+POWER GATE cs_probe (cs_probe.kicad_pcb, approval hash f96a44205049a5495c65ff7af3d4b8b02af9ec640a519c603469c904a783216a)
+copper at 40 degC (rho 1.724e-05 ohm*mm x 1.079); stack L1_Top_Signal_Parts 35.0 um, L2_GND 15.2 um, L3_Signal_H 15.2 um, L4_Signal_V 15.2 um, L5_Power_Islands 15.2 um, L6_Signal_H 15.2 um, L7_Signal_V 15.2 um, L8_Bottom_Signal 35.0 um; vias at most 1.5 A per 0.3 mm of drill (18 um plating); each path also solved on its net's whole copper; currents and limits: docs/POWER_BUDGET_revA.md section 8
+path                                                      A  drop mV  limit  R mOhm  loss mW  worst via A/lim   iter  result
+PTI_VBUS: USB-C IN J3 VBUS -> cut-off FET Q20 drain, 60% at A4/B9   7.60      7.0   15.0       -     47.8        0.11/1.50   1211  ok
+    A4/B9                                                         4.560 A      5.8 mV
+    A9/B4                                                         3.040 A      7.0 mV
+    whole net (0.079 mm raster): drop 6.9 mV, worst via 0.12/1.50 A
+PTI_VBUS: USB-C IN J3 VBUS -> cut-off FET Q20 drain, 60% at A9/B4   7.60     10.5   15.0       -     59.7        0.07/1.50   1210  ok
+    A4/B9                                                         3.040 A      3.9 mV
+    A9/B4                                                         4.560 A     10.5 mV
+    whole net (0.079 mm raster): drop 10.4 mV, worst via 0.08/1.50 A
+PT_VIN: cut-off FET Q20 -> ideal-diode FET Q2          7.60      9.9   15.0    1.30     75.3                -   4281  ok
+    whole net (0.126 mm raster): drop 9.7 mV, worst via -
+PT_VD1: Q2 drain -> sense R38.1                        7.60      3.2   10.0    0.42     24.3                -   1100  ok
+    whole net (0.059 mm raster): drop 3.6 mV, worst via -
+PT_VD2: sense R38.2 -> switch FET Q3 drain             7.60      4.6   10.0    0.61     35.1                -   1130  ok
+    whole net (0.049 mm raster): drop 4.8 mV, worst via -
+PT_VEF: Q3 source -> shunt R48.1                       7.60     19.1   20.0    2.51    145.0                -   6081  ok
+    whole net (0.057 mm raster): drop 19.3 mV, worst via -
+PT_VOUT: shunt R48.2 -> USB-C OUT J4 VBUS, 60% at A4/B9   7.60     11.2   30.0       -     64.0        1.59/2.00  14447  ok
+    A4/B9                                                         4.560 A     11.2 mV
+    A9/B4                                                         3.040 A      4.2 mV
+    track heating: 2.15 A in 0.4 mm x 1.39 mm on layer L1_Top_Signal_Parts: +35.6 degC at (174.59, 34.2) (listed)
+    track heating: 2.14 A in 0.4 mm x 1.76 mm on layer L1_Top_Signal_Parts: +35.3 degC at (174.54, 34.2) (listed)
+    track heating: 2.06 A in 0.4 mm x 1.58 mm on layer L1_Top_Signal_Parts: +32.1 degC at (174.49, 34.2) (listed)
+    whole net (0.065 mm raster): drop 11.7 mV, worst via 1.61/2.00 A
+PT_VOUT: shunt R48.2 -> USB-C OUT J4 VBUS, 60% at A9/B4   7.60      7.9   30.0       -     50.0        1.06/2.00  14253  ok
+    A4/B9                                                         3.040 A      7.9 mV
+    A9/B4                                                         4.560 A      5.7 mV
+    track heating: 2.62 A in 0.4 mm x 1.58 mm on layer L1_Top_Signal_Parts: +55.4 degC at (174.39, 39.1) (listed)
+    track heating: 1.43 A in 0.4 mm x 1.39 mm on layer L1_Top_Signal_Parts: +14.2 degC at (174.59, 34.2) (listed)
+    track heating: 1.43 A in 0.4 mm x 1.76 mm on layer L1_Top_Signal_Parts: +14.0 degC at (174.54, 34.2) (listed)
+    whole net (0.065 mm raster): drop 8.2 mV, worst via 1.07/2.00 A
+GND: USB-C OUT J4 -> USB-C IN J3 (pass-through return)   7.60      2.6   25.0    0.35     20.1        0.57/1.50   4433  ok
+    whole net (0.345 mm raster): drop 2.9 mV, worst via 0.44/1.50 A
+MTR_A: mA socket J11 -> fuse F2                        2.00      1.2   10.0    0.61      2.4                -   1620  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+MTR_SHUNT: fuse F2 -> shunt R119                       2.00      1.8   10.0    0.91      3.6                -   2309  ok
+    whole net (0.086 mm raster): drop 1.8 mV, worst via -
+GND: shunt R119 -> COM socket J9 (meter return)        2.00      1.3   10.0    0.67      2.7        0.41/1.50   8317  ok
+    whole net (0.345 mm raster): drop 1.0 mV, worst via 0.36/1.50 A
+BAT_CONN: battery J2 -> fuse F1                        2.00     11.3   20.0    5.65     22.6        1.18/1.50   1776  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+BAT_F: fuse F1 -> reverse FET Q1                       2.00      1.0   20.0    0.50      2.0                -    285  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+VBAT_P: reverse FET Q1 -> shunt R11.1                  2.00      1.0   20.0    0.49      2.0                -   2309  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+VBAT: shunt R11.2 -> charger BAT U2.13 / 14            2.00     17.0   20.0    8.48     33.9        0.97/1.25  11901  ok
+    whole net (0.071 mm raster): drop 17.2 mV, worst via 0.97/1.25 A
+GND: battery J2 -> charger U2 GND (charge return)      1.25      1.5   20.0    1.18      1.8        0.57/1.00   6656  ok
+    whole net (0.345 mm raster): drop 1.3 mV, worst via 0.57/1.00 A
+VBUS_OWN_IN: USB-C J1 VBUS -> OVP FET Q19 drain, 60% at A4/B9   1.67      7.5   20.0       -      8.2        1.00/1.50   2939  ok
+    A4/B9                                                         1.002 A      7.5 mV
+    A9/B4                                                         0.668 A      1.0 mV
+    whole net (0.054 mm raster): drop 7.6 mV, worst via 1.00/1.50 A
+VBUS_OWN_IN: USB-C J1 VBUS -> OVP FET Q19 drain, 60% at A9/B4   1.67      5.0   20.0       -      4.8        0.67/1.50   2950  ok
+    A4/B9                                                         0.668 A      5.0 mV
+    A9/B4                                                         1.002 A      1.4 mV
+    whole net (0.054 mm raster): drop 5.1 mV, worst via 0.67/1.50 A
+VBUS_OWN: Q19 source -> charger VBUS U2.1 / 24         1.67      6.3   20.0    3.75     10.5                -   2549  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+VSYS: charger SYS U2.15 / 16 / L1 -> converter links R12, R150, bench battery feed Q8   3.15     30.7   40.0       -     91.3        0.81/1.50   9789  ok
+    3V3 converter link R12                                        0.900 A     26.1 mV
+    VIO converter link R150                                       1.000 A     29.5 mV
+    bench battery feed Q8                                         1.250 A     30.7 mV
+    whole net (0.224 mm raster): drop 30.9 mV, worst via 0.87/1.50 A
+VSYS on battery: charger SYS U2.15 / 16 -> converter links R12, R150, bench battery feed Q8   2.00     27.2   40.0       -     47.7        0.35/1.00  10088  ok
+    3V3 converter link R12                                        0.375 A     22.4 mV
+    VIO converter link R150                                       0.375 A     14.2 mV
+    bench battery feed Q8                                         1.250 A     27.2 mV
+    whole net (0.224 mm raster): drop 27.8 mV, worst via 0.56/1.50 A
+VSYS_BB: link R12 -> 3V3 converter U4 VIN              0.90      0.9   20.0    0.99      0.8                -   3265  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+VSYS_VT: link R150 -> VIO converter U43 VIN            1.00      2.7   20.0    2.71      2.7        0.34/1.00   5226  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+3V3: converter U4 VOUT -> S3 link R16                  0.50     12.1   30.0   24.28      6.1        0.30/1.00  15735  ok
+    whole net (0.336 mm raster): drop 9.7 mV, worst via 0.35/1.00 A
+3V3_S3: link R16 -> S3 module U7 3V3                   0.50      1.9   20.0    3.79      0.9        0.26/1.00   6956  ok
+    whole net (0.144 mm raster): drop 2.0 mV, worst via 0.26/1.00 A
+VT_BB: VIO converter U43 VOUT -> shunt R158            0.50      2.5   20.0    5.06      1.3        0.50/1.25  10457  ok
+    whole net (0.044 mm raster): drop 2.4 mV, worst via 0.50/1.25 A
+VIO: shunt R158 -> probe header J16.1                  0.50     12.9   30.0   25.71      6.4        0.21/1.25  22884  ok
+    whole net (0.139 mm raster): drop 12.9 mV, worst via 0.21/1.25 A
+PT_VIN: cut-off FET Q20 -> bench ideal-diode FET Q5    7.60      8.8   15.0    1.16     66.9                -   4317  ok
+    whole net (0.126 mm raster): drop 9.2 mV, worst via -
+BN_VD1: Q5 drain -> sense R55.1                        7.60      5.1   10.0    0.67     38.8                -   5403  ok
+    whole net (0.052 mm raster): drop 5.3 mV, worst via -
+BN_VD2: sense R55.2 -> switch FET Q6 drain             7.60      5.1   10.0    0.67     38.8                -   2634  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
+BENCH_VIN: Q6 source -> high-side FET Q11 drain        7.60     26.9   40.0    3.54    204.7        1.00/1.50  21198  ok
+    track heating: 2.61 A in 0.8 mm x 0.63 mm on layer L1_Top_Signal_Parts: +17.6 degC at (154.27, 21.16) (listed)
+    track heating: 2.58 A in 0.8 mm x 0.81 mm on layer L1_Top_Signal_Parts: +17.2 degC at (120.8, 24.33) (listed)
+    track heating: 2.26 A in 0.8 mm x 1.5 mm on layer L1_Top_Signal_Parts: +12.7 degC at (153.92, 21.36) (listed)
+    whole net (0.092 mm raster): drop 27.4 mV, worst via 1.00/1.50 A
+BN_BAT_VD1: battery feed Q8 drain -> sense R65.1       1.25      0.9   10.0    0.70      1.1                -   7270  ok
+    whole net (0.043 mm raster): drop 0.9 mV, worst via -
+BN_BAT_VD2: sense R65.2 -> switch FET Q9 drain         1.25      0.8   10.0    0.66      1.0                -   3352  ok
+    whole net (0.044 mm raster): drop 0.9 mV, worst via -
+BENCH_VIN: battery feed Q9 source -> Q11 drain         1.25      6.6   20.0    5.26      8.2        0.14/2.00  18327  ok
+    whole net (0.092 mm raster): drop 6.1 mV, worst via 0.15/2.00 A
+BN_SW1: Q11 source / Q12 drain -> coil L3.1            6.35      6.4   20.0    1.01     40.9                -   5392  ok
+    whole net (0.060 mm raster): drop 6.6 mV, worst via -
+BN_SW2: Q13 source / Q14 drain -> coil L3.2            6.35      9.5   20.0    1.50     60.4                -   3857  ok
+    whole net (0.069 mm raster): drop 10.1 mV, worst via -
+BN_CS: low-side FETs Q12 / Q14 source -> sense R74.1   6.35      7.9   15.0    1.25     50.4                -   3377  ok
+    whole net (0.053 mm raster): drop 8.1 mV, worst via -
+BN_VOUT: Q13 drain -> shunt R86.1                      6.35      8.4   30.0    1.33     53.6                -   4046  ok
+    whole net (0.086 mm raster): drop 8.8 mV, worst via -
+BN_OUT1: shunt R86.2 -> bypass FET Q15 drain           6.35     29.5   30.0    4.64    187.3                -   7800  ok
+    whole net (0.088 mm raster): drop 29.7 mV, worst via -
+BENCH_OUT: bypass FET Q15 source -> XT30 J5.1          6.35     27.0   40.0    4.25    171.4        0.83/1.00  14820  ok
+    track heating: 4.92 A in 2.0 mm x 19.43 mm on layer L8_Bottom_Signal: +16.4 degC at (159.95, 51.29) (listed)
+    whole net (0.066 mm raster): drop 26.9 mV, worst via 0.81/1.00 A
+GND: XT30 J5.2 -> sense R74.2 (bench output return)    6.35      8.2   30.0    1.29     52.2        1.18/1.50   8985  ok
+    whole net (0.345 mm raster): drop 5.1 mV, worst via 0.92/1.50 A
+GND: sense R74.2 -> USB-C IN J3 (bench input return)   7.60     11.8   50.0    1.55     89.3        0.82/1.00   8710  ok
+    whole net (0.345 mm raster): drop 6.7 mV, worst via 1.08/1.50 A
+GND: sense R74.2 -> battery J2 (bench battery feed return)   1.25      1.3   20.0    1.01      1.6        0.13/1.00   7076  ok
+    whole net (0.345 mm raster): drop 1.0 mV, worst via 0.17/1.50 A
+POWER GATE: PASS (44 paths)

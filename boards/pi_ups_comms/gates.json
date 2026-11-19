@@ -1,0 +1,20 @@
+{
+  "time": "2026-11-19T23:10:00",
+  "rev": "B",
+  "all_pass": true,
+  "gates": {
+    "DRC (0 errors, 0 unconnected, 0 parity)": true,
+    "power paths (R and via current)": true,
+    "via-in-pad": true,
+    "schematic ERC": true,
+    "spec vs PCB pad nets": true,
+    "simulated Pi self-test on the PCB": true,
+    "mutation test": true
+  },
+  "sha256": {
+    "mother_hat.kicad_pcb": "d6e6a50630a006a62d0d8a5510c6d46cd520ea78b3d6392dd4cd79a1cf02ab59",
+    "mother_hat.kicad_sch": "91a047f04613fe99d44b980f7f89ce88eff0418aa4cab93e31d6f762be4f08ee",
+    "fab/revB/mother_hat_revB_gerbers.zip": "729db95978f2ccee993eb050f5f0a2d645eb908e37f9a471c1193aec6c3e16db"
+  },
+  "note": "public copy: each gate of scripts/after_route.sh run on these files (no routing or finish step run again)"
+}

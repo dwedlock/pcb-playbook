@@ -1,0 +1,5 @@
+# board folders keep their fab files, PDFs and renders (the root .gitignore leaves those out elsewhere)
+!fab/
+!*.pdf
+!renders/
+!*.step
