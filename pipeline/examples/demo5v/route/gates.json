@@ -1,5 +1,5 @@
 {
- "time": "2026-11-19T09:59:02",
+ "time": "2026-11-19T22:55:09",
  "board": "demo5v",
  "all_pass": true,
  "gates": {
@@ -16,18 +16,18 @@
   "every track H/V/45 (copper_style.py --layers all --nets .)": true,
   "no stub, overshoot or doubled track in the routed copper (track_tidy.py --check)": true
  },
- "gate_a_approval": "42a0df6d647f35ffb35705686ff649644d9f940002dc879e236f8d71bf6bf285",
- "gate_b_approval": "94150e0e1df5366c73c79612aa3bb3bb1cb07b8d56d4fd8f274a52d7a152fa2a",
+ "gate_a_approval": "7c78047974bf90c8308e7ba75f3593255a2d75ee520615a1f4de98dabfe9566b",
+ "gate_b_approval": "577ff87a5590db482920d237175590e5136941fbed44a7d3a8ee1685b5c274e6",
  "pending": null,
  "escape_record": null,
  "sha256": {
-  "demo5v.kicad_pcb": "580ac544c045a2605e4098f90a2e4efae0d067e91ea863770c321438d9b0c710",
-  "demo5v.kicad_sch": "8b9c5ad605588830a112fa5ef87ea7fa985e5c5975f323d4f242fbb8dbbcdfb5",
+  "demo5v.kicad_pcb": "ed1c376fd3e23751383dbeb95d613e9bc853b6383216d8393bf0a398c91a7434",
+  "demo5v.kicad_sch": "2bc8be90fdcc7783b54f6553b2aeb687ae0f579db540c89111012204ffd028e2",
   "demo5v.kicad_pro": "bf12440ae6919973c51de7190c589d75cbb315681d7412fd47d1a49fa55fc8d8",
   "demo5v.kicad_dru": "e5df673522ca280e331348b1ddb3b2203d5284777c4f93818ac512e6dd046e47"
  },
  "tools": {
-  "playbook": "88e44c934a2b7633e33603666a25869bdf0d7275+changes",
+  "playbook": "c49cc644d6a00839304516ed2200fa116593dd6e",
   "kicad": "10.0.8",
   "kicad_python": "10.0.8",
   "freerouting": "2.5.0",

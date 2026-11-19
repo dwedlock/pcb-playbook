@@ -4,8 +4,8 @@ Only the owner orders. Nothing here has been uploaded or ordered.
 
 ## Made from
 
-- Board: `demo5v.kicad_pcb` (routed), gate A `42a0df6d647f35ffb35705686ff649644d9f940002dc879e236f8d71bf6bf285` (approved)
-- Gate B copy: `94150e0e1df5366c73c79612aa3bb3bb1cb07b8d56d4fd8f274a52d7a152fa2a` (approved)
+- Board: `demo5v.kicad_pcb` (routed), gate A `7c78047974bf90c8308e7ba75f3593255a2d75ee520615a1f4de98dabfe9566b` (approved)
+- Gate B copy: `577ff87a5590db482920d237175590e5136941fbed44a7d3a8ee1685b5c274e6` (approved)
 
 ## Final DRC (full, schematic parity)
 
@@ -27,9 +27,9 @@ Only the owner orders. Nothing here has been uploaded or ordered.
 - copper style (copper_style.py): PASS
 - every track H/V/45 (copper_style.py --layers all --nets .): PASS
 - no stub, overshoot or doubled track in the routed copper (track_tidy.py --check): PASS
-- board SHA-256 580ac544c045a2605e4098f90a2e4efae0d067e91ea863770c321438d9b0c710
+- board SHA-256 ed1c376fd3e23751383dbeb95d613e9bc853b6383216d8393bf0a398c91a7434
 
-Built with KiCad 10.0.8, Freerouting 2.5.0, Java 25.0.5.0.3, playbook 88e44c9+changes.
+Built with KiCad 10.0.8, Freerouting 2.5.0, Java 25.0.5.0.3, playbook c49cc64.
 
 ## Order-day settings (JLCPCB)
 

@@ -76,7 +76,7 @@
   "stair"
  ],
  "result": "PASS",
- "approval_sha256": "a8d8536376c597ed97c28e53a8a14a1e8b23f82409f7607f52c850cbdd419466",
+ "approval_sha256": "85ea8671ede574761620d27a60267074db61f342b0a0c6336ffbee50edd8e02d",
  "args": {
   "layers": "all",
   "tracks_only": "",

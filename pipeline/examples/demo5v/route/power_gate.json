@@ -1,7 +1,7 @@
 {
  "board": "demo5v",
  "board_file": "demo5v.kicad_pcb",
- "approval_sha256": "a8d8536376c597ed97c28e53a8a14a1e8b23f82409f7607f52c850cbdd419466",
+ "approval_sha256": "85ea8671ede574761620d27a60267074db61f342b0a0c6336ffbee50edd8e02d",
  "temperature_c": 70.0,
  "rho_ohm_mm": 2.062766e-05,
  "via_amps_per_0_3mm": 1.5,
@@ -25,7 +25,7 @@
   ]
  },
  "paths_sha256": "52b259dd64d1f9b2a74ee7819b35fa88971f4b190c9bbbbcf9eac6b9308badba",
- "script_sha256": "bb646b5393970e2c1098ebbbd9747b10f4373f64cae823c990e804801bc31f71",
+ "script_sha256": "7b94bc94c3c7555464cb4fbfae7f19121ac748d29c9ad556cd892b4255975ca8",
  "geometry_file": "power_geom.json",
  "geometry_sha256": "181074f5ee5aaa8073bb4b9e9aa603ce64c103cd7cd00c8bbda517379a89ccb8",
  "unfilled": [],
