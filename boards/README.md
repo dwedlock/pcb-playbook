@@ -28,7 +28,9 @@ credited: [`FINDINGS.md`](FINDINGS.md).
 
 ## What a board folder holds
 
-- `README.md`: what the board does, its status, what is known to be wrong, and which files are sources;
+- `README.md`: what the board does, its status, and which files are sources;
+- `KNOWN_ISSUES.md`: everything already known to be wrong or untidy on this revision. Every board has one, findings
+  are added to it, and the next revision works through the list;
 - the sources (`scripts/design.py`, `scripts/placement.py`, `board.py`) and the KiCad project generated from them;
 - `fab/`: the files as ordered (Gerbers, drill, BOM, pick-and-place) with their checksums;
 - the bring-up log, once boards exist.

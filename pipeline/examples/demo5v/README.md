@@ -25,6 +25,8 @@ a board begun today holds S, P, F, A, B and R (`pipeline/README.md`).
 `DISCLAIMER.md` at the top of the repository applies to this board as to everything here: it is not certified, and
 building it is your own responsibility under your local rules.
 
+`KNOWN_ISSUES.md` lists what is already known to be imperfect on this revision.
+
 | Source (edit) | What |
 | --- | --- |
 | `SCOPE_demo5v.md` | the must-haves (answered for the demo) and a placeholder market review row |
