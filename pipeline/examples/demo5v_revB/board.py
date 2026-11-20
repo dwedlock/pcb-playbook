@@ -278,6 +278,7 @@ MAX_AMBIENT_C = 70.0              # power gate: copper temperature rise is check
 # IPC_CHECKS = "enforce"          # "report": print only (trying the checks on an old board); "off": skip
 # IPC_ACCEPT = {}                 # {check: [(item, the owner's words and date)]}: via_in_pad "U2.1", tombstone "C12",
 #                                 # paste "U10.89", hand_lands "J1", heating "VSYS", ref_plane "LORA_ANT"
+IPC_ACCEPT = {"paste": [("Q1.2", "the owner 2026-11-20, card \"Accept it for Q1's tab\": AOD409 DPAK tab, a leaded power part, not bottom-terminated; KiCad's stock TO-252-2 four-window paste (90 %) stays")]}
 # SMALL_CHIP_SPOKES = True        # 0402 / 0201 pads meet pours through thermal spokes (chip_spokes.py)
 # STENCIL = dict(by="jlc", mm=0.12)   # by="home" when the owner prints paste: openings under 0.66 then fail
 # EP_PASTE = (0.5, 0.8)           # exposed-pad paste coverage

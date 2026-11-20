@@ -451,7 +451,15 @@ def match_parts(d_live):
         elif x != y:
             out.append(f"{r}: " + ", ".join(f"{k} {x.get(k)!r} -> {y.get(k)!r}" for k in sorted(set(x) | set(y))
                                             if x.get(k) != y.get(k)))
-    for n in sorted(set(a["nets"]) | set(b["nets"])):
+    # A net the schematic only re-paged is the same approved net: same pins, same class and the same name after its
+    # sheet path (/mcu/X -> /mcu_1/X, or /mcu/X -> X when it now crosses pages). The owner's pick 2026-11-20 (demo5v:
+    # placement anchors grew the MCU page past A3, it split, 12 names moved, all 91 nets kept their pins).
+    base = lambda n: n.rsplit("/", 1)[-1]
+    key = lambda n, x: (base(n), tuple(sorted(x["pins"])), x["cls"])
+    gone = {key(n, x): n for n, x in a["nets"].items() if n not in b["nets"]}
+    moved = {n for n, y in b["nets"].items() if n not in a["nets"] and key(n, y) in gone}
+    moved |= {gone[key(n, b["nets"][n])] for n in list(moved)}
+    for n in sorted((set(a["nets"]) | set(b["nets"])) - moved):
         x, y = a["nets"].get(n), b["nets"].get(n)
         if x != y:
             out.append(f"net {n}: " + ("added" if x is None else "removed" if y is None else

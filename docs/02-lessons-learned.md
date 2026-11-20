@@ -2708,3 +2708,17 @@ review rounds.
   Before approval every field change stays a difference, so the reviewer sees it.
 - **Check it.** After any `part-numbers` run on the demo board, `python pipeline/pcb.py pipeline/examples/demo5v
   gate-a --rerun` must end "frozen copy kept" with the approved hash, as CI runs it.
+
+## 81. Gate A stopped on net names that only moved to a new schematic page (playbook demo5v rev B, 2026-11-20)
+
+- **What happened.** Gate P was approved with an empty `placement.ANCHOR`. At gate A the decoupling anchors went in,
+  and `gen_sch_pages.py` draws each anchored cap beside its supply pin (it reads `placement.ANCHOR`). The MCU page grew
+  past A3 and split into `mcu_1` and `mcu_2`, so 11 local nets became `/mcu_1/...` and `/mcu/BOOT0` became the global
+  `BOOT0`. The gate P match listed 24 differences, yet all 91 nets kept exactly their pins and classes.
+- **Rule now.** The gate P match (`gates_spfr.match_parts`) pairs a removed and an added net when both have the same
+  pins, the same class and the same name after the sheet path; that is a re-paged net, not a change (the owner's pick
+  2026-11-20). A pin, class or base-name change still stops gate A. On an SPFABR board, expect the schematic drawing
+  (and its PDF) to change at gate A as the anchors arrive; the gate A package carries the new PDF.
+- **Also met.** KiCad's stock DPAK (`TO-252-2`) has 90 % tab paste in four windows; the 50-80 % exposed-pad rule is
+  for bottom-terminated parts, so the owner accepted Q1.2 in `IPC_ACCEPT["paste"]`. JLC's KT-0603 yellow LED
+  (C2287) numbers its anode 1, like the red one: it needs the PADMAP swap, or the pad-number fit turns it backwards.
