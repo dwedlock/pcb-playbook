@@ -1,0 +1,39 @@
+name: I found a flaw in a board
+description: A layout, schematic or documentation flaw in one of the published boards (boards/FINDINGS.md)
+labels: [board finding]
+body:
+  - type: dropdown
+    id: board
+    attributes:
+      label: Which board?
+      options: [demo5v, sense_probe, pi_ups_comms, another]
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Layer and a reference designator, net name or coordinates
+      placeholder: "L1, between U20 and R64"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and why it matters
+      description: A screenshot helps. Say what you would do instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: How serious?
+      options: ["Cosmetic (tidiness, silk, style)", "Could affect function", "Safety: could hurt someone or damage equipment"]
+    validations:
+      required: true
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: Credit my GitHub name in boards/FINDINGS.md if this is a first report

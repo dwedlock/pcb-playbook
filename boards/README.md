@@ -21,6 +21,11 @@ not a certification, and it says nothing about your build. The Safety section of
 every board here, and so does [`DISCLAIMER.md`](../DISCLAIMER.md): none of these boards is certified, and building one
 is your own engineering responsibility under your local rules.
 
+## Found something wrong?
+
+Good. These boards are published as they are, small flaws included, and the first person to report a real one is
+credited: [`FINDINGS.md`](FINDINGS.md).
+
 ## What a board folder holds
 
 - `README.md`: what the board does, its status, what is known to be wrong, and which files are sources;

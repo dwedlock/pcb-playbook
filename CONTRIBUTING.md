@@ -6,6 +6,8 @@ Thank you for looking. This is a small project with one maintainer, so replies c
 
 - **Tell us what happened.** You ran the pipeline or the placer and something failed, confused you or worked: open an
   issue with the form that fits. A board that was built and powered is the most useful report of all.
+- **Find a flaw in a board.** Look closely at a board in `boards/` and report what a careful reviewer would mark.
+  First reports are credited in `boards/FINDINGS.md`.
 - **Add a lesson.** Something cost you a board spin or a day: write it as a section of `docs/02-lessons-learned.md` (what
   went wrong, what to do instead, how it was found: measured, reviewed or suspected) and add its number to a stage in
   `toolkit/lessons_index.py`.
