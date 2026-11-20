@@ -1,7 +1,7 @@
 # Sense bench probe (`cs_probe`) rev A
 
-**Status: designed, order being placed; not verified** (2026-11). The files in `fab/jlc/` are the ones prepared for
-the fab. No board exists yet. Do not build from this until its status says verified, unless you are ready to find its faults yourself.
+**Status: ordered, not verified** (ordered 2026-11-20). The files in `fab/jlc/` are the ones sent to the fab. No
+board has arrived or been tested yet. Do not build from this until its status says verified, unless you are ready to find its faults yourself.
 
 A pocket bench tool that an AI assistant drives from a phone over Bluetooth, for checking other boards:
 
