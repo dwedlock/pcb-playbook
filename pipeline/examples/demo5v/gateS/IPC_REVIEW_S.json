@@ -1,0 +1,4 @@
+{
+ "R1": "laminate temperature: 70.0 degC ambient + 20 degC copper rise + 25 degC margin needs a Tg of 115 degC or more; laminate not recorded (LAMINATE_TG): confirm on the order page",
+ "R2": "coating plan: what stays bare (connectors, test pads, buttons, sensors that breathe or see) and cleaning before coating"
+}
