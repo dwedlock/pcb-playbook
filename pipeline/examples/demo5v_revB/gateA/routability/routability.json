@@ -20,35 +20,35 @@
  "far": [],
  "tight": [],
  "congestion": {
-  "p95": 1.895,
-  "max": 3.155,
+  "p95": 1.818,
+  "max": 2.855,
   "hot_spots": [
    {
     "at": [
-     31.48,
-     27.94
+     34.99,
+     24.59
     ],
-    "area_mm2": 465.8,
-    "max_ratio": 3.15,
+    "area_mm2": 589.0,
+    "max_ratio": 2.86,
     "dir": "H",
-    "nets": 49,
+    "nets": 54,
     "some": [
      "BL_PA15",
      "BL_PB6",
      "BL_PB7",
+     "BOOST_FB",
      "BOOT0",
      "CC1",
      "CC1_ADC",
-     "CC2",
-     "CC2_ADC"
+     "CC2"
     ]
    },
    {
     "at": [
-     51.74,
+     51.78,
      4.11
     ],
-    "area_mm2": 44.8,
+    "area_mm2": 45.0,
     "max_ratio": 2.1,
     "dir": "H",
     "nets": 7,
@@ -64,58 +64,22 @@
    },
    {
     "at": [
-     43.34,
-     41.47
+     43.89,
+     40.33
     ],
-    "area_mm2": 21.2,
-    "max_ratio": 1.52,
+    "area_mm2": 43.0,
+    "max_ratio": 1.67,
     "dir": "H",
-    "nets": 6,
+    "nets": 14,
     "some": [
+     "CLRn",
      "DBG_RX",
      "DBG_TX",
      "LED_ON",
+     "LED_RED_DRV",
      "NRST",
-     "REV_E",
-     "UART_RX"
-    ]
-   },
-   {
-    "at": [
-     48.69,
-     10.77
-    ],
-    "area_mm2": 85.5,
-    "max_ratio": 1.5,
-    "dir": "H",
-    "nets": 16,
-    "some": [
-     "CCCL_C",
-     "CC_N",
-     "CC_O",
-     "CLRn",
-     "CVCL_B",
-     "CVCL_C",
-     "CV_O",
-     "DRIVE"
-    ]
-   },
-   {
-    "at": [
-     49.9,
-     19.95
-    ],
-    "area_mm2": 5.0,
-    "max_ratio": 1.18,
-    "dir": "H",
-    "nets": 6,
-    "some": [
-     "CCCL_C",
-     "DRIVE",
-     "ISET_DAC",
-     "NTC_V",
-     "OUT_EN",
-     "SINK_C"
+     "OUT_ARM",
+     "OUT_EN"
     ]
    },
    {
@@ -145,6 +109,20 @@
      "CLRn",
      "NRST"
     ]
+   },
+   {
+    "at": [
+     52.37,
+     40.48
+    ],
+    "area_mm2": 4.0,
+    "max_ratio": 1.08,
+    "dir": "H",
+    "nets": 2,
+    "some": [
+     "LED_ON",
+     "NRST"
+    ]
    }
   ],
   "dense": [
@@ -168,6 +146,17 @@
  },
  "ics": [
   {
+   "ref": "J1",
+   "at": [
+    4.25,
+    22.55
+   ],
+   "pins": {
+    "via": 2
+   },
+   "problems": []
+  },
+  {
    "ref": "U5",
    "at": [
     23.05,
@@ -186,17 +175,6 @@
    ],
    "pins": {
     "via": 3
-   },
-   "problems": []
-  },
-  {
-   "ref": "J1",
-   "at": [
-    4.25,
-    22.55
-   ],
-   "pins": {
-    "via": 2
    },
    "problems": []
   }
@@ -248,11 +226,11 @@
  },
  "route_keepouts": [],
  "crops": [
+  "routability_J1.png",
   "routability_U5.png",
-  "routability_U8.png",
-  "routability_J1.png"
+  "routability_U8.png"
  ],
- "runtime_s": 5.2,
+ "runtime_s": 4.9,
  "pins": {
   "C18.1": "escape",
   "C19.1": "escape",

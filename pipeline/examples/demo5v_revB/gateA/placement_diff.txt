@@ -1,0 +1,5 @@
+placement diff (demo5v): board file (no frozen copy at that commit) pipeline/examples/demo5v_revB/demo5v.kicad_pcb at HEAD -> demo5v.kicad_pcb
+reference: approval hash 4c81c22130cb2b5394c492e800dc3a5fd1f13aaf1336733d1cb7db84db35a091 (computed with today's canon.py), file sha256 b252f9073c4f8bdd5c599240a075b59f68efcc890a42c47e5ddd52cb46d20441
+new board: approval hash 1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93, file sha256 fa86efc9f26b94bd106e53703db545f7ff665eb35832390f3bc0acc03023ed0e
+matched by role
+0 difference(s); 0 part(s) moved more than 1 mm

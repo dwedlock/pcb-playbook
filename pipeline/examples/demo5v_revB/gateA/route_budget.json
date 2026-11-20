@@ -32,15 +32,15 @@
   "smooth_mm": 3.0
  },
  "signal_nets": 62,
- "signal_wire_mm": 1591,
- "via_sites": 4883,
+ "signal_wire_mm": 1600,
+ "via_sites": 4854,
  "ic_signal_pads": 58,
- "global_ratio": 0.176,
- "ratio_mean": 0.206,
- "ratio_p95": 0.633,
- "ratio_p99": 0.845,
- "ratio_max": 1.191,
- "area_over_limit": 0.003,
+ "global_ratio": 0.177,
+ "ratio_mean": 0.207,
+ "ratio_p95": 0.612,
+ "ratio_p99": 0.819,
+ "ratio_max": 1.192,
+ "area_over_limit": 0.002,
  "scale_needed": 1.0,
  "opens": 0,
  "open_ratio_median": null,
@@ -76,11 +76,11 @@
    "side": "F",
    "pads": 8,
    "signal_pads": 6,
-   "via_sites": 83,
-   "budget": 13.83,
+   "via_sites": 81,
+   "budget": 13.5,
    "at": [
-    41.5,
-    26.9
+    42.0,
+    26.8
    ]
   },
   {
@@ -112,8 +112,8 @@
    "side": "F",
    "pads": 8,
    "signal_pads": 3,
-   "via_sites": 49,
-   "budget": 16.33,
+   "via_sites": 58,
+   "budget": 19.33,
    "at": [
     43.0,
     33.0
