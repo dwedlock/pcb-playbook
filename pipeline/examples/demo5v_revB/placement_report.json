@@ -1,0 +1,182 @@
+{
+ "overlaps": [],
+ "outside": [],
+ "area_used_top": 1677.4285813231268,
+ "area_used_bottom": 0.0,
+ "bottom_parts": [],
+ "pin_anchor": [
+  {
+   "role": "c_vdd2",
+   "ref": "C12",
+   "to": "U5.36",
+   "gap_mm": 5.71,
+   "limit_mm": 6.5
+  },
+  {
+   "role": "c_6v2",
+   "ref": "C6",
+   "to": "R23.1",
+   "gap_mm": 5.05,
+   "limit_mm": 6.0
+  },
+  {
+   "role": "c_loop",
+   "ref": "C28",
+   "to": "U7.8",
+   "gap_mm": 3.82,
+   "limit_mm": 4.0
+  },
+  {
+   "role": "c_isense",
+   "ref": "C23",
+   "to": "U6.5",
+   "gap_mm": 3.1,
+   "limit_mm": 3.5
+  },
+  {
+   "role": "c_nrst",
+   "ref": "C18",
+   "to": "U5.7",
+   "gap_mm": 2.47,
+   "limit_mm": 3.5
+  },
+  {
+   "role": "c_vdd_bulk",
+   "ref": "C14",
+   "to": "U5.48",
+   "gap_mm": 2.37,
+   "limit_mm": 3.5
+  },
+  {
+   "role": "c_vdda2",
+   "ref": "C17",
+   "to": "U5.9",
+   "gap_mm": 1.91,
+   "limit_mm": 2.0
+  },
+  {
+   "role": "c_vbus_hf",
+   "ref": "C2",
+   "to": "U1.5",
+   "gap_mm": 1.89,
+   "limit_mm": 2.5
+  },
+  {
+   "role": "c_vbus",
+   "ref": "C1",
+   "to": "U2.5",
+   "gap_mm": 1.66,
+   "limit_mm": 2.5
+  },
+  {
+   "role": "c_ldo_out",
+   "ref": "C8",
+   "to": "U3.2",
+   "gap_mm": 1.63,
+   "limit_mm": 3.0
+  },
+  {
+   "role": "c_vdda1",
+   "ref": "C16",
+   "to": "U5.9",
+   "gap_mm": 1.54,
+   "limit_mm": 2.0
+  },
+  {
+   "role": "c_boost1",
+   "ref": "C3",
+   "to": "D2.1",
+   "gap_mm": 1.36,
+   "limit_mm": 1.5
+  },
+  {
+   "role": "c_out4",
+   "ref": "C27",
+   "to": "D5.1",
+   "gap_mm": 1.31,
+   "limit_mm": 1.5
+  },
+  {
+   "role": "c_sup",
+   "ref": "C10",
+   "to": "U4.3",
+   "gap_mm": 0.95,
+   "limit_mm": 1.5
+  },
+  {
+   "role": "c_vdd1",
+   "ref": "C11",
+   "to": "U5.24",
+   "gap_mm": 0.82,
+   "limit_mm": 2.0
+  },
+  {
+   "role": "c_vdd3",
+   "ref": "C13",
+   "to": "U5.48",
+   "gap_mm": 0.82,
+   "limit_mm": 2.0
+  },
+  {
+   "role": "c_vbat",
+   "ref": "C15",
+   "to": "U5.1",
+   "gap_mm": 0.8,
+   "limit_mm": 2.0
+  },
+  {
+   "role": "c_latch",
+   "ref": "C31",
+   "to": "U8.8",
+   "gap_mm": 0.78,
+   "limit_mm": 2.0
+  },
+  {
+   "role": "c_boost2",
+   "ref": "C4",
+   "to": "C3.1",
+   "gap_mm": 0.75,
+   "limit_mm": 2.5
+  },
+  {
+   "role": "c_6v1",
+   "ref": "C5",
+   "to": "FB1.2",
+   "gap_mm": 0.75,
+   "limit_mm": 2.5
+  },
+  {
+   "role": "c_out3",
+   "ref": "C26",
+   "to": "D5.1",
+   "gap_mm": 0.75,
+   "limit_mm": 1.5
+  },
+  {
+   "role": "c_3v3a",
+   "ref": "C9",
+   "to": "R5.2",
+   "gap_mm": 0.71,
+   "limit_mm": 1.5
+  },
+  {
+   "role": "c_ldo_in",
+   "ref": "C7",
+   "to": "U3.3",
+   "gap_mm": 0.7,
+   "limit_mm": 1.5
+  },
+  {
+   "role": "c_trip",
+   "ref": "C33",
+   "to": "U9.8",
+   "gap_mm": 0.7,
+   "limit_mm": 1.5
+  }
+ ],
+ "pin_rows": [],
+ "chain": [],
+ "keepout": [],
+ "side_entry": [],
+ "escape": []
+}

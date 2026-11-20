@@ -3,22 +3,51 @@
 gen_pcb.py places PLACE (fixed: connectors, mounting holes, anything the case fixes) and PINNED parts, then auto-places
 the rest group by group from GROUP_SEED, each part near its ANCHOR (a pad of another part, or a board-frame spot).
 The owner approves the result at gate A; a change afterwards re-opens gate A."""
-W, H, RCORNER = 60, 40, 1.0          # board outline (mm) and corner radius
+W, H, RCORNER = 70, 45, 1.0          # board outline (mm) and corner radius
 COPPER_LAYERS = 4
 STACKUP = "stackup4"                       # engine/stackup4.py: JLC's standard 4-layer 1.6 mm stack
 CUTOUTS = []                               # (x0, y0, x1, y1) slots inside the outline
 PLACE = {
-    # "j_usb": (0.0, H / 2, 270, "F"),     # role: (x, y, rotation deg, side F / B)
+    # role: (x, y, rotation deg, side F / B)
+    "j_usb": (4.2, 22.5, 270, "F"),       # mouth on the left edge (the shell 0.45 mm past it, as the HRO drawing)
+    "j_out": (65.7, 25.0, 90, "F"),       # screw terminal: its wire entries face the right edge, 0.5 mm in
+    "j_dbg": (25.0, 42.5, 90, "F"),
+    "u_mcu": (23.0, 27.0, 180, "F"),     # turned so its analogue pins face the output stage and its USB pins face J1       # debug header (not fitted) along the top edge
+    "h1": (3.5, 3.5, 0, "F"), "h2": (W - 3.5, 3.5, 0, "F"), "h3": (3.5, H - 3.5, 0, "F"), "h4": (W - 3.5, H - 3.5, 0, "F"),
 }
 PINNED = {}                                # auto-placed parts held where an earlier run put them
-GROUP_SEED = {"power": (W / 2, H / 2)}     # where each group's auto-placement starts
+GROUP_SEED = {"usb": (11.0, 22.5), "power": (16.0, 10.0), "mcu": (24.0, 27.0), "setpoints": (38.0, 22.0),
+              "output": (46.0, 14.0), "latch": (43.0, 33.0), "debug": (25.0, 38.0), "test": (34.0, 22.0)}
 DEFAULT_SIDE = {}                          # group -> "B" for bottom-side groups (default top)
 SIDE = {}                                  # role -> "B"
-ANCHOR = {}                                # role -> (role, pad[, max mm]) or (x, y): decoupling caps at their pins
+ANCHOR = {                                 # role -> (role, pad[, max mm]) or (x, y): every cap at its pin
+    "r_cc1": ("j_usb", "A5"), "r_cc2": ("j_usb", "B5"), "u_esd": ("j_usb", "A6", 8.0), "u_esd_cc": ("j_usb", "B5", 8.0),
+    "f_in": ("j_usb", "A4", 8.0), "d_tvs": ("f_in", "2"), "c_vbus": ("u_boost", "5", 2.5), "c_vbus_hf": ("u_esd", "5", 2.5),
+    "l_boost": ("u_boost", "1"), "d_boost": ("u_boost", "1"), "c_boost1": ("d_boost", "1"), "c_boost2": ("c_boost1", "1", 2.5),
+    "r_bfb1": ("u_boost", "3"), "r_bfb2": ("u_boost", "3"), "fb_6v": ("c_boost1", "1"),
+    "c_6v1": ("fb_6v", "2", 2.5), "c_6v2": ("r_sense", "1", 6.0),
+    "c_ldo_in": ("u_ldo", "3"), "c_ldo_out": ("u_ldo", "2", 3.0), "c_sup": ("u_sup", "3"),
+    "c_vdd1": ("u_mcu", "24"), "c_vdd2": ("u_mcu", "36", 6.0), "c_vdd3": ("u_mcu", "48"), "c_vdd_bulk": ("u_mcu", "48", 3.0),
+    "c_vbat": ("u_mcu", "1"), "c_vdda1": ("u_mcu", "9"), "c_vdda2": ("u_mcu", "9"), "c_nrst": ("u_mcu", "7", 3.0),
+    "r_nrst": ("u_mcu", "7"), "r_boot": ("u_mcu", "44"), "c_3v3a": ("r_3v3a", "2"),
+    "c_isense": ("u_isense", "5", 3.5), "c_loop": ("u_loop", "8", 4.0), "c_latch": ("u_latch", "8"), "c_trip": ("u_trip", "8"),
+    "r_gs": ("q_pass", "1"), "q_drv": ("q_pass", "1", 8.0), "th_pass": (51.8, 14.0),
+    "d_block": ("q_pass", "2", 10.0), "c_out1": (58.0, 22.0), "c_out2": (58.0, 19.5),
+    "c_out3": ("d_block", "1"), "c_out4": ("d_block", "1"), "tl_out": (57.0, 31.0), "tl_gnd": (57.0, 35.0),
+    "u_isense": ("r_sense", "2", 6.0), "d_pwr": (14.0, 41.5), "d_on": (54.0, 41.5), "d_red": (50.0, 41.5),
+    # test pads in one labelled column down the middle of the board, for probing
+    "tp_vbus": (33.5, 39.0), "tp_6v": (33.5, 36.4), "tp_3v3": (33.5, 33.8), "tp_3v3a": (33.5, 31.2), "tp_vset": (33.5, 28.6),
+    "tp_iset": (33.5, 26.0), "tp_isense": (33.5, 23.4), "tp_drive": (33.5, 20.8), "tp_fb": (33.5, 18.2), "tp_clr": (33.5, 15.6),
+    "tp_en": (33.5, 13.0), "tp_nrst": (33.5, 10.4), "tp_gnd": (33.5, 7.8),
+    "d_clr_mcu": ("u_latch", "6"), "d_cv_cl": ("q_cv_cl", "3", 6.0),
+    "r_red": ("d_red", "2"), "r_bl_pa15": (9.0, 31.5), "r_bl_pb6": (9.0, 30.0), "r_bl_pb7": (9.0, 28.5),
+    "d_cc": (52.5, 5.5), "d_cc_cl": (56.0, 5.5), "d_gate": (60.5, 9.5),
+    "sw_off": (60.0, 36.0), "sw_boot": (12.0, 36.0),
+}
 ALLOWED_OVERLAP = set()                    # frozenset({role, role}) courtyard overlaps that are intended
 FIDUCIALS = [(1.5, 1.5), (W - 1.5, H - 1.5), (W - 1.5, 1.5)]   # JLC assembly fiducials (top)
 KEEPOUT_BOXES = []                         # (x0, y0, x1, y1, side, why): no auto-placed part inside
-MAX_REACH = 5.0                            # mm a small part may sit from its anchor
+MAX_REACH = 8.0                            # mm a small part may sit from its anchor
 MAX_REACH_BIG = 15.0                       # mm for ICs, connectors, switches
 MAX_REACH_BOTTOM = 8.0
 TOP_ONLY = set()                           # roles that never go to the bottom side
@@ -42,6 +71,21 @@ def annotate(b, text, K):
     """Silk text: the board name and revision (JLC minimum 1.0 mm high, 0.153 mm stroke)."""
     import pcbnew
     text(b, "demo5v rev B", W / 2, 1.2, layer=pcbnew.F_SilkS, size=1.0)
+
+
+def stack():
+    """4-layer roles (pcbnew ids), as the scope: L1 parts and signals, L2 solid GND, L3 power areas (VBUS, +6V, OUT)
+    and signals, L4 signals (no parts)."""
+    import pcbnew
+    return dict(names={pcbnew.F_Cu: "L1_Top_Signal_Parts", pcbnew.In1_Cu: "L2_GND", pcbnew.In2_Cu: "L3_Power_Signal",
+                       pcbnew.B_Cu: "L4_Bottom_Signal"},
+                gnd_planes=(pcbnew.In1_Cu,), rail_planes={}, power=None, power_fill=None, inner_signal=(pcbnew.In2_Cu,),
+                canon={"F.Cu": pcbnew.F_Cu, "In1.Cu": pcbnew.In1_Cu, "In2.Cu": pcbnew.In2_Cu, "B.Cu": pcbnew.B_Cu},
+                route_layers=("F.Cu", "In2.Cu", "B.Cu"), direction={"In2.Cu": "vertical"})
+
+
+# the router's layer costs (route_fr.layer_costs): L3 vertical, the outer layers horizontal and dearer on top
+ROUTE_LAYER_COSTS = {"F.Cu": ("horizontal", 1.2, 2.5), "In2.Cu": ("vertical", 1.0, 3.0), "B.Cu": ("horizontal", 1.0, 3.0)}
 
 
 NETCLASSES = {

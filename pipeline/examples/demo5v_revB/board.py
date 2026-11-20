@@ -4,7 +4,7 @@ Every key is optional: a key left out takes the default named beside it. Engine 
 engine/board_cfg.py; nothing in the engine names a board."""
 
 NAME = "demo5v"                 # KiCad project name: demo5v.kicad_pcb / .kicad_sch / .pretty / .kicad_sym
-OUTLINE = "60 x 40"           # for reports: "W x H" mm
+OUTLINE = "70 x 45"           # for reports: "W x H" mm
 REV = "B"
 OWNER = "the owner"                   # who approves the gates (the owner's words go into APPROVALS.json verbatim)
 GATES = "SPFABR"                  # the gates this board holds (owner's pick 2026-11-03): S scope, P parts and schematic,
@@ -286,7 +286,7 @@ MAX_AMBIENT_C = 70.0              # power gate: copper temperature rise is check
 # LAMINATE_TG = 135               # the order's laminate Tg (review item R1)
 
 # ---- fab
-FAB_SETTINGS = ["60 x 40 mm, 4 layers, 1.6 mm, JLC standard stack (engine/stackup4.py), HASL lead-free",
+FAB_SETTINGS = ["70 x 45 mm, 4 layers, 1.6 mm, JLC standard stack (engine/stackup4.py), HASL lead-free",
                 "assembly: Economic PCBA, top side only, one reflow (smallest part 0603, finest pitch 0.5 mm)",
                 "J2 (2-way screw terminal) is through-hole: JLC hand-solders it; J3 is not fitted"]
 #               + ["vias epoxy filled and capped (JLC: free on 6 layers and up)"] on 6 layers or more (IPC check 1)
