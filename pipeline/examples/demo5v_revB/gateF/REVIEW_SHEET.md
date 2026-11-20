@@ -1,6 +1,6 @@
 # demo5v gate F (floorplan) review sheet
 
-Approval hash `74551cc3095c0c7d29930a6bd03fafc180a9fa1e3af697be7e2b2ca083981ea1`, built on gate P `0b2697b90764`.
+Approval hash `74551cc3095c0c7d29930a6bd03fafc180a9fa1e3af697be7e2b2ca083981ea1`, built on gate P `fd878502b22a`.
 
 Answer each item OK, change or question (by number), then approve in one tap:
 
@@ -15,4 +15,4 @@ Answer each item OK, change or question (by number), then approve in one tap:
 | 5 | SW1 (BOOT): top side, top edge, 9.0 mm in | |
 | 6 | SW2 (OFF): top side, top edge, 8.59 mm in | |
 | 7 | Mounting holes: H1 (23.5, 61.5), H2 (86.5, 61.5), H3 (23.5, 23.5), H4 (86.5, 23.5) | |
-| 8 | Routing room: demand ratio p95 0.633, spread needed x1.0; ICs short of fan-out room: none (gateF/route_budget.png) | |
+| 8 | Routing room: demand ratio p95 0.612, spread needed x1.0; ICs short of fan-out room: none (gateF/route_budget.png) | |
