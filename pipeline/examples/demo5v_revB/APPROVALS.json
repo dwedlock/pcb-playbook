@@ -61,6 +61,20 @@
    "built_on": "fd878502b22a96454378024960b21caf0653988da4a96eda8062d81d39671b95",
    "frozen": "pipeline/examples/demo5v_revB/gateF/floorplan.json",
    "commit": "c0d8411eddcf20cdc5b0df29d77d33500df58242"
+  },
+  {
+   "gate": "A",
+   "board": "demo5v",
+   "outline": "70 x 45",
+   "date": "2026-11-20",
+   "words": "demo5v gate A approved 1aa824c3, items 1 to 18 OK",
+   "status": "approved",
+   "approval_sha256": "1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93",
+   "placement_sha256": "fa86efc9f26b94bd106e53703db545f7ff665eb35832390f3bc0acc03023ed0e",
+   "pro_sha256": "ac11798b25d93ae8e2f0d606abe247eb4cb74a2c7ee256fb73d6037eef1cfc34",
+   "dru_sha256": "37a261e327117e71c7b02874346dafd4a4f1c8e3d51f46c2c444ffd2f5656304",
+   "frozen": "pipeline/examples/demo5v_revB/gateA/demo5v_placement.kicad_pcb",
+   "commit": "add88e23f64df60569a69b429ea25b782d23ae99"
   }
  ]
 }
