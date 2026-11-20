@@ -34,6 +34,7 @@ with `pipeline/new_board.py`.
 
 ## Read before you rely on it
 
+- **`KNOWN_ISSUES.md`** lists what is already known to be wrong or untidy on this revision.
 - **[`DISCLAIMER.md`](../../DISCLAIMER.md) applies.** This board charges a lithium pack and handles up to 5 A. It is not
   certified, and nothing here is professional advice. Follow your local rules and get qualified review before building it.
 - **How this copy differs from the built boards.** The built boards carry a private project name on the bottom silk
