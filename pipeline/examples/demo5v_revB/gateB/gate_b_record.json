@@ -1,0 +1,38 @@
+{
+ "board": "demo5v",
+ "approval_sha256": "e15a7b20044d8bb9bdcea444e881e9e289fb1d9caf7c20920a00b16fe8e6a57d",
+ "checks": {
+  "summary": {
+   "ok": true,
+   "detail": "0 DRC errors, 0 power/ground, scripted or gate-B signal opens, 0 dangling, 0 gate B copper warnings (0 accepted with their reasons)"
+  },
+  "power_gate": {
+   "ok": true,
+   "detail": "10 paths ok; 0 vias ACCEPTED over its rule"
+  },
+  "dangling": {
+   "ok": true,
+   "detail": "0 removed, 0 left"
+  },
+  "keepout_boxes": {
+   "ok": true,
+   "detail": "no copper in a keep-out box but an allowed pad's net (0 boxes, 0 rule areas), none under a screw head (4 holes), no fill in a no-pour area, dead pads clear"
+  },
+  "report": {
+   "ok": true,
+   "detail": "gate_b_report.json and routing_room.json carry this board's hash"
+  },
+  "copper_style": {
+   "ok": true,
+   "detail": "tidy: no off-angle, stair, width-step, zone-edge or duplicate items"
+  },
+  "gnd_reach": {
+   "ok": true,
+   "detail": "every GND pad reaches a tied pour piece (39 GND vias, 40 tracks)"
+  }
+ },
+ "ok": true,
+ "gate_a_sha256": "1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93",
+ "gate_a_pending": false,
+ "written": "2026-11-20T21:16Z"
+}

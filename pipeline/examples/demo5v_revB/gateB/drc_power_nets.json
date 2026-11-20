@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-20T20:43:52",
+    "date": "2026-11-20T21:11:42",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -36,31 +36,7 @@
     "kicad_version": "10.0.8",
     "schematic_parity": [],
     "source": "_nets_only.kicad_pcb",
-    "unconnected_items": [
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Track [+3V3] on L1_Top_Signal_Parts, length 4.1047 mm",
-                    "pos": {
-                        "x": 54.4069,
-                        "y": 33.5069
-                    },
-                    "uuid": "fc7fd3f7-b7d6-4fa2-a99d-1518a4eb66ee"
-                },
-                {
-                    "description": "Track [+3V3] on L3_Power_Signal, length 4.3000 mm",
-                    "pos": {
-                        "x": 60.3,
-                        "y": 32.0
-                    },
-                    "uuid": "0902521b-a3c0-4914-8dce-6db580dcb622"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        }
-    ],
+    "unconnected_items": [],
     "violations": [
         {
             "description": "Front solder mask aperture bridges items with different nets",
@@ -894,6 +870,52 @@
             "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
             "items": [
                 {
+                    "description": "Pad A5 [<no net>] of J1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 41.25
+                    },
+                    "uuid": "e6ddce78-9033-45f9-90be-f0f4b05f6fec"
+                },
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 29.245,
+                        "y": 41.25
+                    },
+                    "uuid": "b5f2026e-4412-4b45-9df6-6db85ccbc2fd"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Pad B5 [<no net>] of J1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 44.25
+                    },
+                    "uuid": "aa769ec9-3bf3-4dcc-8729-a591d2f7119a"
+                },
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 29.245,
+                        "y": 44.25
+                    },
+                    "uuid": "1e3b6baa-8af0-4545-891f-712b84af418d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
                     "description": "Pad 30 [<no net>] of U5 on L1_Top_Signal_Parts",
                     "pos": {
                         "x": 38.8375,
@@ -931,29 +953,6 @@
                         "y": 39.75
                     },
                     "uuid": "71fd877b-14bb-4ba1-bab1-effcc21dce45"
-                }
-            ],
-            "severity": "error",
-            "type": "hole_clearance"
-        },
-        {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
-            "items": [
-                {
-                    "description": "Pad A5 [<no net>] of J1 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 28.245,
-                        "y": 41.25
-                    },
-                    "uuid": "e6ddce78-9033-45f9-90be-f0f4b05f6fec"
-                },
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 29.245,
-                        "y": 41.25
-                    },
-                    "uuid": "b5f2026e-4412-4b45-9df6-6db85ccbc2fd"
                 }
             ],
             "severity": "error",
@@ -1046,29 +1045,6 @@
                         "y": 43.175
                     },
                     "uuid": "5baef414-d17e-4ca9-8efc-b12416522dc9"
-                }
-            ],
-            "severity": "error",
-            "type": "hole_clearance"
-        },
-        {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
-            "items": [
-                {
-                    "description": "Pad B5 [<no net>] of J1 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 28.245,
-                        "y": 44.25
-                    },
-                    "uuid": "aa769ec9-3bf3-4dcc-8729-a591d2f7119a"
-                },
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 29.245,
-                        "y": 44.25
-                    },
-                    "uuid": "1e3b6baa-8af0-4545-891f-712b84af418d"
                 }
             ],
             "severity": "error",

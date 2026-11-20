@@ -1,0 +1,1047 @@
+{
+ "board": "demo5v",
+ "board_file": "demo5v.kicad_pcb",
+ "approval_sha256": "e15a7b20044d8bb9bdcea444e881e9e289fb1d9caf7c20920a00b16fe8e6a57d",
+ "temperature_c": 70.0,
+ "rho_ohm_mm": 2.062766e-05,
+ "via_amps_per_0_3mm": 1.5,
+ "via_plating_mm": 0.018,
+ "stack": {
+  "layers": [
+   "L1_Top_Signal_Parts",
+   "L2_GND",
+   "L3_Power_Signal",
+   "L4_Bottom_Signal"
+  ],
+  "t": [
+   0.035,
+   0.0152,
+   0.0152,
+   0.035
+  ],
+  "z": [
+   0.0175,
+   0.253,
+   1.3332,
+   1.5687
+  ],
+  "stackup_names": [
+   "F.Cu",
+   "In1.Cu",
+   "In2.Cu",
+   "B.Cu"
+  ]
+ },
+ "paths_sha256": "b18991447d56953e2ad964d24d4c12f80c3727247b9bd117e0b9d6a629dc6d2d",
+ "script_sha256": "7b94bc94c3c7555464cb4fbfae7f19121ac748d29c9ad556cd892b4255975ca8",
+ "geometry_file": "power_geom.json",
+ "geometry_sha256": "cba594384a7e36e36d69cca5e366de16239cae7ad41c3c0a7d5815a12ea5570f",
+ "unfilled": [],
+ "ok": true,
+ "paths": [
+  {
+   "path": "VBUS: USB-C J1 -> fuse F1",
+   "net": "VBUS",
+   "cite": "POWER_BUDGET_revA.md section SCOPE rail table: VBUS",
+   "limit_mv": 50.0,
+   "amps": 0.9,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "7bb65b4ef8be337557353eec4475437e74fa105a155340e2b0a6c10ee532ee10",
+   "crop_holds_net": true,
+   "whole_net": null,
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "F1.1"
+     ],
+     "amps": 0.9,
+     "drop_mv": 1.322
+    }
+   ],
+   "vias": [
+    {
+     "amps": 0.062,
+     "limit": 1.5,
+     "x_kicad": 29.651,
+     "y_kicad": 40.142,
+     "x": 9.65,
+     "y": 24.86,
+     "drill": 0.3
+    },
+    {
+     "amps": 0.062,
+     "limit": 1.5,
+     "x_kicad": 29.635,
+     "y_kicad": 44.9,
+     "x": 9.63,
+     "y": 20.1,
+     "drill": 0.3
+    }
+   ],
+   "heating": [],
+   "cg_iterations": 486,
+   "converged": true,
+   "i_src": 0.9,
+   "i_snk": 0.9,
+   "kcl_rel": 1.9026370602483036e-09,
+   "loss_mw": 1.19,
+   "src_terminals": [
+    "J1.A4",
+    "J1.A9",
+    "J1.B4",
+    "J1.B9"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     21.52,
+     33.75,
+     39.47,
+     51.25
+    ],
+    "raster_mm": 0.0469,
+    "narrowest_track_mm": 0.375,
+    "copper_cells": 5457,
+    "vias": 2,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "VBUS_F: fuse F1 -> boost inductor L1",
+   "net": "VBUS_F",
+   "cite": "POWER_BUDGET_revA.md section SCOPE rail table: VBUS",
+   "limit_mv": 100.0,
+   "amps": 0.9,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "8d2c9c7ede17abc5003af5bbe2f63f2ad57ebee2eedc083ec4e8db61fd7fc55a",
+   "crop_holds_net": false,
+   "whole_net": {
+    "sinks": [
+     {
+      "label": "sink",
+      "terminals": [
+       "L1.1"
+      ],
+      "amps": 0.9,
+      "drop_mv": 22.485
+     }
+    ],
+    "vias": [],
+    "geometry": {
+     "crop_kicad_mm": [
+      22.31,
+      24.68,
+      56.53,
+      61.37
+     ],
+     "raster_mm": 0.0949,
+     "narrowest_track_mm": 0.2,
+     "copper_cells": 6327,
+     "vias": 5,
+     "whole_net": true,
+     "grid_offset_cells": 0.0,
+     "grid_offsets_cells": [
+      0.0,
+      0.5
+     ]
+    },
+    "error": null,
+    "cg_iterations": 2270,
+    "accepted_vias": []
+   },
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "L1.1"
+     ],
+     "amps": 0.9,
+     "drop_mv": 21.675
+    }
+   ],
+   "vias": [],
+   "heating": [],
+   "cg_iterations": 9038,
+   "converged": true,
+   "i_src": 0.9,
+   "i_snk": 0.9,
+   "kcl_rel": 3.062426300203135e-08,
+   "loss_mw": 19.51,
+   "src_terminals": [
+    "F1.2"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     22.38,
+     30.05,
+     39.47,
+     61.37
+    ],
+    "raster_mm": 0.025,
+    "narrowest_track_mm": 0.2,
+    "copper_cells": 61730,
+    "vias": 3,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "+6V_SW: boost diode D2 -> bead FB1",
+   "net": "+6V_SW",
+   "cite": "POWER_BUDGET_revA.md section SCOPE rail table: +6V",
+   "limit_mv": 50.0,
+   "amps": 0.6,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "60aa4284e65ea0b325be8bea6a831b226af9789f87eae9cbf914c94d2bfcd597",
+   "crop_holds_net": false,
+   "whole_net": {
+    "sinks": [
+     {
+      "label": "sink",
+      "terminals": [
+       "FB1.1"
+      ],
+      "amps": 0.6,
+      "drop_mv": 0.689
+     }
+    ],
+    "vias": [],
+    "geometry": {
+     "crop_kicad_mm": [
+      29.95,
+      38.45,
+      44.5,
+      58.91
+     ],
+     "raster_mm": 0.05,
+     "narrowest_track_mm": 0.5,
+     "copper_cells": 9068,
+     "vias": 2,
+     "whole_net": true,
+     "grid_offset_cells": 0.0
+    },
+    "error": null,
+    "cg_iterations": 975,
+    "accepted_vias": []
+   },
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "FB1.1"
+     ],
+     "amps": 0.6,
+     "drop_mv": 0.689
+    }
+   ],
+   "vias": [],
+   "heating": [],
+   "cg_iterations": 573,
+   "converged": true,
+   "i_src": 0.6,
+   "i_snk": 0.6,
+   "kcl_rel": 1.7085447871304875e-09,
+   "loss_mw": 0.41,
+   "src_terminals": [
+    "D2.1"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     29.95,
+     38.45,
+     44.15,
+     54.73
+    ],
+    "raster_mm": 0.05,
+    "narrowest_track_mm": 0.5,
+    "copper_cells": 6635,
+    "vias": 1,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "+6V: bead FB1 -> sense resistor R23",
+   "net": "+6V",
+   "cite": "POWER_BUDGET_revA.md section SCOPE rail table: +6V",
+   "limit_mv": 50.0,
+   "amps": 0.6,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "f589d8b06dd0ba3d4e2c0149a4dac1c2b4c6af0816a79f122a3fb52ce4ddfc40",
+   "crop_holds_net": false,
+   "whole_net": {
+    "sinks": [
+     {
+      "label": "sink",
+      "terminals": [
+       "R23.1"
+      ],
+      "amps": 0.6,
+      "drop_mv": 29.138
+     }
+    ],
+    "vias": [
+     {
+      "amps": 0.6,
+      "limit": 1.5,
+      "x_kicad": 63.483,
+      "y_kicad": 50.564,
+      "x": 43.48,
+      "y": 14.44,
+      "drill": 0.3
+     },
+     {
+      "amps": 0.6,
+      "limit": 1.5,
+      "x_kicad": 37.905,
+      "y_kicad": 41.764,
+      "x": 17.91,
+      "y": 23.24,
+      "drill": 0.3
+     }
+    ],
+    "geometry": {
+     "crop_kicad_mm": [
+      30.95,
+      27.53,
+      67.95,
+      62.72
+     ],
+     "raster_mm": 0.1005,
+     "narrowest_track_mm": 0.375,
+     "copper_cells": 7814,
+     "vias": 5,
+     "whole_net": true,
+     "grid_offset_cells": 0.0,
+     "grid_offsets_cells": [
+      0.0,
+      0.5
+     ]
+    },
+    "error": null,
+    "cg_iterations": 3031,
+    "accepted_vias": []
+   },
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "R23.1"
+     ],
+     "amps": 0.6,
+     "drop_mv": 28.68
+    }
+   ],
+   "vias": [
+    {
+     "amps": 0.6,
+     "limit": 1.5,
+     "x_kicad": 63.483,
+     "y_kicad": 50.564,
+     "x": 43.48,
+     "y": 14.44,
+     "drill": 0.3
+    },
+    {
+     "amps": 0.6,
+     "limit": 1.5,
+     "x_kicad": 37.905,
+     "y_kicad": 41.764,
+     "x": 17.91,
+     "y": 23.24,
+     "drill": 0.3
+    }
+   ],
+   "heating": [],
+   "cg_iterations": 4047,
+   "converged": true,
+   "i_src": 0.6,
+   "i_snk": 0.6,
+   "kcl_rel": 1.6298503287733488e-09,
+   "loss_mw": 17.21,
+   "src_terminals": [
+    "FB1.2"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     30.95,
+     36.3,
+     65.07,
+     60.87
+    ],
+    "raster_mm": 0.05,
+    "narrowest_track_mm": 0.5,
+    "copper_cells": 19936,
+    "vias": 3,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "PASS_S: R23 -> Q1 source",
+   "net": "PASS_S",
+   "cite": "POWER_BUDGET_revA.md section SCOPE rail table: OUT (inside the loop)",
+   "limit_mv": 30.0,
+   "amps": 0.55,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "6070b8e90ca0ec2a322caaddad3c00c8d4e57cc653d738bce92def14841814e9",
+   "crop_holds_net": false,
+   "whole_net": {
+    "sinks": [
+     {
+      "label": "sink",
+      "terminals": [
+       "Q1.3"
+      ],
+      "amps": 0.55,
+      "drop_mv": 1.012
+     }
+    ],
+    "vias": [],
+    "geometry": {
+     "crop_kicad_mm": [
+      51.28,
+      43.55,
+      68.06,
+      59.88
+     ],
+     "raster_mm": 0.0469,
+     "narrowest_track_mm": 0.375,
+     "copper_cells": 6901,
+     "vias": 0,
+     "whole_net": true,
+     "grid_offset_cells": 0.0
+    },
+    "error": null,
+    "cg_iterations": 683,
+    "accepted_vias": []
+   },
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "Q1.3"
+     ],
+     "amps": 0.55,
+     "drop_mv": 1.012
+    }
+   ],
+   "vias": [],
+   "heating": [],
+   "cg_iterations": 683,
+   "converged": true,
+   "i_src": 0.55,
+   "i_snk": 0.55,
+   "kcl_rel": 7.959035450901616e-10,
+   "loss_mw": 0.56,
+   "src_terminals": [
+    "R23.2"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     51.28,
+     44.81,
+     68.06,
+     59.88
+    ],
+    "raster_mm": 0.0469,
+    "narrowest_track_mm": 0.375,
+    "copper_cells": 6785,
+    "vias": 0,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "PASS_D: Q1 drain -> blocking diode D5",
+   "net": "PASS_D",
+   "cite": "POWER_BUDGET_revA.md section SCOPE rail table: OUT (inside the loop)",
+   "limit_mv": 30.0,
+   "amps": 0.55,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "4b93500a1a8246b8a0b800115176472c77728de02bdd082c8ecc741ba6733938",
+   "crop_holds_net": true,
+   "whole_net": null,
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "D5.2"
+     ],
+     "amps": 0.55,
+     "drop_mv": 1.183
+    }
+   ],
+   "vias": [],
+   "heating": [],
+   "cg_iterations": 162,
+   "converged": true,
+   "i_src": 0.55,
+   "i_snk": 0.55,
+   "kcl_rel": 5.482222756566815e-10,
+   "loss_mw": 0.65,
+   "src_terminals": [
+    "Q1.2"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     58.05,
+     42.1,
+     77.53,
+     63.47
+    ],
+    "raster_mm": 0.05,
+    "narrowest_track_mm": 0.5,
+    "copper_cells": 17203,
+    "vias": 0,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "OUT: D5 -> output terminal J2.1",
+   "net": "OUT",
+   "cite": "POWER_BUDGET_revA.md section SCOPE rail table: OUT, 0.05 V at J2",
+   "limit_mv": 50.0,
+   "amps": 0.55,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "3fa9371ba67cfe5823b728e2129d9d8e514797a153636d3f04b2a37a44d94fbe",
+   "crop_holds_net": false,
+   "whole_net": {
+    "sinks": [
+     {
+      "label": "sink",
+      "terminals": [
+       "J2.1"
+      ],
+      "amps": 0.55,
+      "drop_mv": 13.887
+     }
+    ],
+    "vias": [],
+    "geometry": {
+     "crop_kicad_mm": [
+      39.45,
+      19.66,
+      93.1,
+      63.47
+     ],
+     "raster_mm": 0.1337,
+     "narrowest_track_mm": 0.375,
+     "copper_cells": 8136,
+     "vias": 3,
+     "whole_net": true,
+     "grid_offset_cells": 0.0,
+     "grid_offsets_cells": [
+      0.0,
+      0.5
+     ]
+    },
+    "error": null,
+    "cg_iterations": 2533,
+    "accepted_vias": []
+   },
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "J2.1"
+     ],
+     "amps": 0.55,
+     "drop_mv": 13.102
+    }
+   ],
+   "vias": [],
+   "heating": [],
+   "cg_iterations": 4966,
+   "converged": true,
+   "i_src": 0.55,
+   "i_snk": 0.55,
+   "kcl_rel": 2.3630664697743047e-08,
+   "loss_mw": 7.21,
+   "src_terminals": [
+    "D5.1"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     67.0,
+     32.6,
+     93.1,
+     63.47
+    ],
+    "raster_mm": 0.05,
+    "narrowest_track_mm": 0.5,
+    "copper_cells": 35460,
+    "vias": 1,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "+3V3: regulator U3 -> MCU U5",
+   "net": "+3V3",
+   "cite": "POWER_BUDGET_revA.md section SCOPE rail table: +3V3",
+   "limit_mv": 100.0,
+   "amps": 0.1,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "633b79087ee4d8a2a3e8949856ff9aba0d656a391625658774feb4c4d8d981ba",
+   "crop_holds_net": false,
+   "whole_net": {
+    "sinks": [
+     {
+      "label": "sink",
+      "terminals": [
+       "U5.1",
+       "U5.24",
+       "U5.36",
+       "U5.48"
+      ],
+      "amps": 0.1,
+      "drop_mv": 1.317
+     }
+    ],
+    "vias": [],
+    "geometry": {
+     "crop_kicad_mm": [
+      23.21,
+      20.57,
+      77.66,
+      65.15
+     ],
+     "raster_mm": 0.139,
+     "narrowest_track_mm": 0.2,
+     "copper_cells": 6958,
+     "vias": 7,
+     "whole_net": true,
+     "grid_offset_cells": 0.0,
+     "grid_offsets_cells": [
+      0.0,
+      0.5
+     ]
+    },
+    "error": null,
+    "cg_iterations": 4155,
+    "accepted_vias": []
+   },
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "U5.1",
+      "U5.24",
+      "U5.36",
+      "U5.48"
+     ],
+     "amps": 0.1,
+     "drop_mv": 1.599
+    }
+   ],
+   "vias": [],
+   "heating": [],
+   "cg_iterations": 8443,
+   "converged": true,
+   "i_src": 0.1,
+   "i_snk": 0.1,
+   "kcl_rel": 9.487290120180347e-10,
+   "loss_mw": 0.16,
+   "src_terminals": [
+    "U3.2"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     32.09,
+     27.09,
+     53.9,
+     65.15
+    ],
+    "raster_mm": 0.0275,
+    "narrowest_track_mm": 0.2,
+    "copper_cells": 85634,
+    "vias": 3,
+    "whole_net": false,
+    "grid_offset_cells": 0.0
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "GND: USB-C J1 -> output terminal J2.2",
+   "net": "GND",
+   "cite": "POWER_BUDGET_revA.md section SCOPE rail table: OUT return",
+   "limit_mv": 30.0,
+   "amps": 0.55,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "830e0c20bd4d6254488820994808622efcb333d6f6390484063fdb0f033571c1",
+   "crop_holds_net": false,
+   "whole_net": {
+    "sinks": [
+     {
+      "label": "sink",
+      "terminals": [
+       "J2.2"
+      ],
+      "amps": 0.55,
+      "drop_mv": 0.467
+     }
+    ],
+    "vias": [],
+    "geometry": {
+     "crop_kicad_mm": [
+      16.27,
+      19.17,
+      93.1,
+      65.69
+     ],
+     "raster_mm": 0.1611,
+     "narrowest_track_mm": 0.25,
+     "copper_cells": 316919,
+     "vias": 39,
+     "whole_net": true,
+     "grid_offset_cells": 0.0,
+     "grid_offsets_cells": [
+      0.0,
+      0.5
+     ]
+    },
+    "error": null,
+    "cg_iterations": 6870,
+    "accepted_vias": []
+   },
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "J2.2"
+     ],
+     "amps": 0.55,
+     "drop_mv": 0.85
+    }
+   ],
+   "vias": [
+    {
+     "amps": 0.034,
+     "limit": 1.0,
+     "x_kicad": 68.054,
+     "y_kicad": 36.323,
+     "x": 48.05,
+     "y": 28.68,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.03,
+     "limit": 1.0,
+     "x_kicad": 59.431,
+     "y_kicad": 31.819,
+     "x": 39.43,
+     "y": 33.18,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.027,
+     "limit": 1.0,
+     "x_kicad": 50.266,
+     "y_kicad": 43.224,
+     "x": 30.27,
+     "y": 21.78,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.025,
+     "limit": 1.0,
+     "x_kicad": 47.994,
+     "y_kicad": 44.985,
+     "x": 27.99,
+     "y": 20.01,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.022,
+     "limit": 1.0,
+     "x_kicad": 53.144,
+     "y_kicad": 38.531,
+     "x": 33.14,
+     "y": 26.47,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.022,
+     "limit": 1.0,
+     "x_kicad": 36.518,
+     "y_kicad": 44.369,
+     "x": 16.52,
+     "y": 20.63,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.022,
+     "limit": 1.0,
+     "x_kicad": 29.641,
+     "y_kicad": 38.129,
+     "x": 9.64,
+     "y": 26.87,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.022,
+     "limit": 1.0,
+     "x_kicad": 35.3,
+     "y_kicad": 38.068,
+     "x": 15.3,
+     "y": 26.93,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.021,
+     "limit": 1.0,
+     "x_kicad": 80.375,
+     "y_kicad": 45.5,
+     "x": 60.37,
+     "y": 19.5,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.021,
+     "limit": 1.0,
+     "x_kicad": 48.373,
+     "y_kicad": 38.965,
+     "x": 28.37,
+     "y": 26.03,
+     "drill": 0.2
+    }
+   ],
+   "heating": [],
+   "cg_iterations": 6204,
+   "converged": true,
+   "i_src": 0.55,
+   "i_snk": 0.55,
+   "kcl_rel": 2.636909478649262e-09,
+   "loss_mw": 0.47,
+   "src_terminals": [
+    "J1.A1",
+    "J1.A12",
+    "J1.B1",
+    "J1.B12",
+    "J1.SH"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     16.3,
+     27.6,
+     93.1,
+     53.32
+    ],
+    "raster_mm": 0.1,
+    "narrowest_track_mm": 0.25,
+    "copper_cells": 466085,
+    "vias": 23,
+    "whole_net": false,
+    "grid_offset_cells": 0.0,
+    "grid_offsets_cells": [
+     0.0,
+     0.5
+    ]
+   },
+   "accepted_vias": []
+  },
+  {
+   "path": "GND: USB-C J1 -> boost U2",
+   "net": "GND",
+   "cite": "POWER_BUDGET_revA.md section SCOPE rail table: VBUS return",
+   "limit_mv": 30.0,
+   "amps": 0.9,
+   "ok": true,
+   "reasons": [],
+   "net_geometry_sha256": "830e0c20bd4d6254488820994808622efcb333d6f6390484063fdb0f033571c1",
+   "crop_holds_net": false,
+   "whole_net": {
+    "sinks": [
+     {
+      "label": "sink",
+      "terminals": [
+       "U2.2"
+      ],
+      "amps": 0.9,
+      "drop_mv": 0.97
+     }
+    ],
+    "vias": [
+     {
+      "amps": 0.578,
+      "limit": 1.0,
+      "x_kicad": 35.85,
+      "y_kicad": 55.0,
+      "x": 15.85,
+      "y": 10.0,
+      "drill": 0.2
+     },
+     {
+      "amps": 0.05,
+      "limit": 1.0,
+      "x_kicad": 42.825,
+      "y_kicad": 58.15,
+      "x": 22.83,
+      "y": 6.85,
+      "drill": 0.2
+     },
+     {
+      "amps": 0.035,
+      "limit": 1.0,
+      "x_kicad": 38.55,
+      "y_kicad": 61.383,
+      "x": 18.55,
+      "y": 3.62,
+      "drill": 0.2
+     },
+     {
+      "amps": 0.03,
+      "limit": 1.0,
+      "x_kicad": 42.336,
+      "y_kicad": 63.67,
+      "x": 22.34,
+      "y": 1.33,
+      "drill": 0.2
+     },
+     {
+      "amps": 0.026,
+      "limit": 1.0,
+      "x_kicad": 29.395,
+      "y_kicad": 45.75,
+      "x": 9.39,
+      "y": 19.25,
+      "drill": 0.2
+     },
+     {
+      "amps": 0.02,
+      "limit": 1.0,
+      "x_kicad": 42.475,
+      "y_kicad": 60.748,
+      "x": 22.47,
+      "y": 4.25,
+      "drill": 0.2
+     }
+    ],
+    "geometry": {
+     "crop_kicad_mm": [
+      16.27,
+      19.17,
+      90.69,
+      65.69
+     ],
+     "raster_mm": 0.1611,
+     "narrowest_track_mm": 0.25,
+     "copper_cells": 316919,
+     "vias": 39,
+     "whole_net": true,
+     "grid_offset_cells": 0.0,
+     "grid_offsets_cells": [
+      0.0,
+      0.5
+     ]
+    },
+    "error": null,
+    "cg_iterations": 7114,
+    "accepted_vias": []
+   },
+   "sinks": [
+    {
+     "label": "sink",
+     "terminals": [
+      "U2.2"
+     ],
+     "amps": 0.9,
+     "drop_mv": 1.037
+    }
+   ],
+   "vias": [
+    {
+     "amps": 0.649,
+     "limit": 1.0,
+     "x_kicad": 35.85,
+     "y_kicad": 55.0,
+     "x": 15.85,
+     "y": 10.0,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.054,
+     "limit": 1.0,
+     "x_kicad": 38.55,
+     "y_kicad": 61.383,
+     "x": 18.55,
+     "y": 3.62,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.028,
+     "limit": 1.0,
+     "x_kicad": 29.395,
+     "y_kicad": 45.75,
+     "x": 9.39,
+     "y": 19.25,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.023,
+     "limit": 1.0,
+     "x_kicad": 29.017,
+     "y_kicad": 46.37,
+     "x": 9.02,
+     "y": 18.63,
+     "drill": 0.2
+    }
+   ],
+   "heating": [],
+   "cg_iterations": 4486,
+   "converged": true,
+   "i_src": 0.9,
+   "i_snk": 0.9,
+   "kcl_rel": 1.2516226326968964e-09,
+   "loss_mw": 0.93,
+   "src_terminals": [
+    "J1.A1",
+    "J1.A12",
+    "J1.B1",
+    "J1.B12",
+    "J1.SH"
+   ],
+   "geometry": {
+    "crop_kicad_mm": [
+     16.3,
+     31.6,
+     41.52,
+     61.3
+    ],
+    "raster_mm": 0.1,
+    "narrowest_track_mm": 0.25,
+    "copper_cells": 166202,
+    "vias": 11,
+    "whole_net": false,
+    "grid_offset_cells": 0.0,
+    "grid_offsets_cells": [
+     0.0,
+     0.5
+    ]
+   },
+   "accepted_vias": []
+  }
+ ],
+ "accepted_vias": 0,
+ "paths_expected": 10,
+ "partial": false
+}

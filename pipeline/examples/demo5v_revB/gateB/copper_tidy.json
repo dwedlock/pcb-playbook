@@ -2,17 +2,7 @@
  "zero_length_deleted": [],
  "octilinear_fixed": [],
  "octilinear_left": [],
- "via_ends_joined": [
-  {
-   "net": "+3V3",
-   "at": [
-    17.438,
-    24.062
-   ],
-   "off_mm": 0.2,
-   "width_mm": 0.2
-  }
- ],
+ "via_ends_joined": [],
  "via_ends_left": [],
  "island_zones_deleted": [],
  "narrow_joints_fixed": [],

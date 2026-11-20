@@ -1,0 +1,108 @@
+{
+ "board": "demo5v",
+ "layers": [
+  "L1",
+  "L4"
+ ],
+ "tracks_only": [],
+ "limits": {
+  "escape": 0.5,
+  "step": 0.3,
+  "stair": 4,
+  "neck": 1.0,
+  "ang_tol": 0.5,
+  "lat_tol": 0.05
+ },
+ "fail": {},
+ "note": {},
+ "widths": {
+  "L4": {
+   "+3V3": [
+    0.5
+   ],
+   "+3V3A": [
+    0.5
+   ],
+   "+6V": [
+    0.5
+   ],
+   "+6V_SW": [
+    0.5
+   ],
+   "OUT": [
+    0.5
+   ],
+   "VBUS": [
+    0.5
+   ],
+   "VBUS_F": [
+    0.5
+   ]
+  },
+  "L1": {
+   "+3V3": [
+    0.2,
+    0.25,
+    0.26,
+    0.28,
+    0.3,
+    0.375,
+    0.5
+   ],
+   "+3V3A": [
+    0.21,
+    0.25,
+    0.3,
+    0.375,
+    0.5
+   ],
+   "+6V": [
+    0.375,
+    0.5
+   ],
+   "PASS_D": [
+    0.5
+   ],
+   "PASS_S": [
+    0.375,
+    0.5
+   ],
+   "+6V_SW": [
+    0.5
+   ],
+   "OUT": [
+    0.375,
+    0.5
+   ],
+   "VBUS": [
+    0.375,
+    0.5
+   ],
+   "VBUS_F": [
+    0.2,
+    0.3,
+    0.375,
+    0.5
+   ]
+  }
+ },
+ "kinds": [
+  "angle",
+  "stair",
+  "width",
+  "zone_edge",
+  "duplicate"
+ ],
+ "result": "PASS",
+ "approval_sha256": "e15a7b20044d8bb9bdcea444e881e9e289fb1d9caf7c20920a00b16fe8e6a57d",
+ "args": {
+  "layers": "F.Cu,B.Cu",
+  "tracks_only": "",
+  "nets": null,
+  "escape": 0.5,
+  "step": 0.3,
+  "stair": 4,
+  "neck": 1.0,
+  "kinds": "angle,stair,width,zone_edge,duplicate"
+ }
+}

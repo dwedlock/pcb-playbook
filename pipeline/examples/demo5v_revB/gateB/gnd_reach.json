@@ -1,19 +1,28 @@
 {
  "board": "demo5v",
- "approval_sha256": "ea4901d1669b872cf7ef1e6b4a44058624e40532530fdbba1dea3b38b27df65b",
- "verified": false,
+ "approval_sha256": "e15a7b20044d8bb9bdcea444e881e9e289fb1d9caf7c20920a00b16fe8e6a57d",
+ "verified": true,
  "roles": {
-  "decap": 31,
-  "pour": 41,
-  "power": 5
+  "decap": 33,
+  "pour": 38,
+  "power": 6
  },
- "pour_pads": 41,
+ "pour_pads": 38,
  "bare_role_pads": [],
- "vias_added": [],
- "added_keys": [],
+ "vias_added": [
+  "U1.2 (gate B step)"
+ ],
+ "added_keys": [
+  [
+   "U1",
+   "2",
+   31556053,
+   42873018
+  ]
+ ],
  "piece_ties": [],
  "still_unreached": {},
- "gnd_vias": 35,
- "gnd_tracks": 36,
+ "gnd_vias": 39,
+ "gnd_tracks": 40,
  "ok": true
 }

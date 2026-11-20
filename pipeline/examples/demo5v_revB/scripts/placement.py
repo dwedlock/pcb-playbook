@@ -97,7 +97,23 @@ PRE_LINKS = [
     # U8.2's side joins the L1 +3V3 trunk; pins 7-8 and C31 on the far side were left an island: an L3 run under U8
     # from U8.2's via to a via by C31 joins them (clear of the OUT_ARM, CLRn and OUT_EN fan-out vias)
     ("+3V3", [(40.3, 33.0), (44.6, 33.0), (45.1, 33.5), (46.6, 33.5)], (0.3,), "In2"),
-    ("+3V3", [(46.6, 33.5), (46.6, 33.9), ("c_latch", "1")], (0.3,), "F"),
+    ("+3V3", [(46.6, 33.5), (46.6, 34.07), ("c_latch", "1")], (0.3,), "F"),
+    # and U8's group to the rail itself: the router's L1 trunk reached U8.2's via in some trials and not others, so an
+    # L3 run west from that via (stepping clear of C34's GND via) to a via beside TP5, the +3V3 test pad, ties it fixed
+    ("+3V3", [(40.3, 33.0), (39.7, 32.4), (35.4, 32.4), (34.3, 31.3)], (0.3,), "In2"),
+    ("+3V3", [(34.3, 31.3), (33.5, 32.1), (33.5, 32.4)], (0.3,), "F"),
+    # and a fixed +3V3 spine on L3 under U5's body, so no router trial can leave an MCU supply pin apart: from TP5's via
+    # west under U5's top pin row, down under its left row and east under its bottom row to a via by C12. On the way it
+    # takes C11 (U5.24's cap, through a via beside it) and U5.36 (out of the pin to a via left of it: its own cap C12
+    # sits 6 mm off by pin 48, gate A item 7); C12 then joins C13 at U5.48 on L1
+    ("+3V3", [(34.3, 31.3), (19.0, 31.3), (19.0, 24.25), (19.0, 23.2), (19.6, 22.6), (24.15, 22.6), (24.75, 22.0), (24.75, 21.4)],
+     (0.3,), "In2"),
+    ("+3V3", [(19.0, 32.2), (19.0, 31.3)], (0.3,), "In2"),
+    ("+3V3", [(19.0, 32.2), (19.56, 32.76), ("c_vdd1", "1")], (0.3,), "F"),
+    ("+3V3", [("u_mcu", "36"), (17.75, 24.25)], (0.2,), "F"),
+    ("+3V3", [(17.75, 24.25), (19.0, 24.25)], (0.3,), "In2"),
+    ("+3V3", [(24.75, 21.4), ("c_vdd2", "1")], (0.3,), "F"),
+    ("+3V3", [("c_vdd2", "1"), (26.04, 20.41), ("c_vdd3", "1")], (0.3,), "F"),
     # +3V3A: U6.5 (INA180 supply) and R34's side were two islands, and the L1 join ran under U7's body: an L3 run from
     # a via above U6.5 to a via above R34.1 joins them
     ("+3V3A", [("u_isense", "5"), (35.56, 9.85)], (0.3,), "F"),
@@ -106,7 +122,8 @@ PRE_LINKS = [
 ]
 PRE_VIAS = [("+3V3", (40.3, 33.0), (0.35, 0.2)), ("VBUS_F", (11.91, 18.75), (0.35, 0.2)),
             ("+3V3", (46.6, 33.5), (0.35, 0.2)), ("+3V3A", (35.56, 9.85), (0.35, 0.2)),
-            ("+3V3A", (43.74, 10.35), (0.35, 0.2))]
+            ("+3V3A", (43.74, 10.35), (0.35, 0.2)), ("+3V3", (34.3, 31.3), (0.35, 0.2)),
+            ("+3V3", (19.0, 32.2), (0.35, 0.2)), ("+3V3", (17.75, 24.25), (0.35, 0.2)), ("+3V3", (24.75, 21.4), (0.35, 0.2))]
 ROUTE_LAYER_COSTS = {"F.Cu": ("horizontal", 1.2, 2.5), "In2.Cu": ("vertical", 1.0, 3.0), "B.Cu": ("horizontal", 1.0, 3.0)}
 
 
