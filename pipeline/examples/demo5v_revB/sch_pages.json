@@ -3,7 +3,8 @@
  "pages": [
   "demo5v_usb.kicad_sch",
   "demo5v_power.kicad_sch",
-  "demo5v_mcu.kicad_sch",
+  "demo5v_mcu_1.kicad_sch",
+  "demo5v_mcu_2.kicad_sch",
   "demo5v_setpoints.kicad_sch",
   "demo5v_output.kicad_sch",
   "demo5v_debug.kicad_sch",

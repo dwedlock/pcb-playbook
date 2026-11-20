@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "demo5v.kicad_sch")
-		(date "2026-11-20T05:25:30")
+		(date "2026-11-20T07:09:28")
 		(tool "Eeschema 10.0.8-10.0.8~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -150,17 +150,17 @@
 		)
 		(sheet
 			(number "4")
-			(name "/mcu/")
-			(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+			(name "/mcu_1/")
+			(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			(title_block
 				(title "USB bench supply, 0-5 V 0.5 A (pipeline demo)")
 				(company)
 				(rev "B")
 				(date "2026-11-20")
-				(source "demo5v_mcu.kicad_sch")
+				(source "demo5v_mcu_1.kicad_sch")
 				(comment
 					(number "1")
-					(value "Microcontroller")
+					(value "Microcontroller (1 of 2)")
 				)
 				(comment
 					(number "2")
@@ -198,6 +198,54 @@
 		)
 		(sheet
 			(number "5")
+			(name "/mcu_2/")
+			(tstamps "/eaa801e5-224a-5f29-882f-c8af17935afe/")
+			(title_block
+				(title "USB bench supply, 0-5 V 0.5 A (pipeline demo)")
+				(company)
+				(rev "B")
+				(date "2026-11-20")
+				(source "demo5v_mcu_2.kicad_sch")
+				(comment
+					(number "1")
+					(value "Microcontroller (2 of 2)")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "6")
 			(name "/setpoints/")
 			(tstamps "/d4c737b7-b742-5cb6-a21a-988bddf3d50f/")
 			(title_block
@@ -245,7 +293,7 @@
 			)
 		)
 		(sheet
-			(number "6")
+			(number "7")
 			(name "/output/")
 			(tstamps "/3180bfc1-3e2d-5efb-b504-38df122af58e/")
 			(title_block
@@ -293,7 +341,7 @@
 			)
 		)
 		(sheet
-			(number "7")
+			(number "8")
 			(name "/debug/")
 			(tstamps "/2a0850ec-55ff-5d73-b456-b3db35b2ef8e/")
 			(title_block
@@ -341,7 +389,7 @@
 			)
 		)
 		(sheet
-			(number "8")
+			(number "9")
 			(name "/latch/")
 			(tstamps "/57dbefb9-1d74-5ba1-a348-1322673fb29b/")
 			(title_block
@@ -389,7 +437,7 @@
 			)
 		)
 		(sheet
-			(number "9")
+			(number "10")
 			(name "/test/")
 			(tstamps "/bd996825-69dd-5bb3-8f4a-f19bb48fd429/")
 			(title_block
@@ -2392,11 +2440,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -2407,8 +2455,8 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "48e06243-0257-5135-bb0e-2a91f761249f")
 			(units
@@ -2460,11 +2508,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -2475,8 +2523,8 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "58fb11a7-cf87-582d-b754-2bc75cb69b0e")
 			(units
@@ -2528,11 +2576,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -2543,8 +2591,8 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "ad2797ad-c7cb-5df7-800c-3be315336d3a")
 			(units
@@ -2596,11 +2644,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -2611,8 +2659,8 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "9eba1f80-0192-5499-87c6-c4ee2359630a")
 			(units
@@ -2664,11 +2712,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -2679,8 +2727,8 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "21c67e73-c98a-516a-af3a-ac5dadc19b6b")
 			(units
@@ -2732,11 +2780,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -2747,8 +2795,8 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "f1bdee90-e420-59ee-b9a5-dfe2fae14beb")
 			(units
@@ -2800,11 +2848,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -2815,8 +2863,8 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "237962dd-3616-53db-b4bb-918cea522908")
 			(units
@@ -2868,11 +2916,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -2883,8 +2931,8 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "2c5bef79-7b98-587a-886a-6bd2a34b38d1")
 			(units
@@ -2936,11 +2984,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -2951,8 +2999,8 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "c3c47c71-f7d5-5d3d-8b3d-5c3942389564")
 			(units
@@ -3004,11 +3052,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3019,8 +3067,8 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "bceb2764-b577-58f5-b96b-891d06156c90")
 			(units
@@ -3070,11 +3118,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3085,8 +3133,8 @@
 				(value "LED* LED_SMD:* LED_THT:*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "332db10d-e4a7-53aa-a2bb-4dd9e9bc4f83")
 			(units
@@ -3138,11 +3186,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3153,8 +3201,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "2baf2eda-ea72-5fe4-98cc-c9fb63959fc2")
 			(units
@@ -3206,11 +3254,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3221,8 +3269,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "af272bc5-c086-54c0-bb95-230e6f7ea6c4")
 			(units
@@ -3274,11 +3322,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3289,8 +3337,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "b78f9f77-4b74-5a46-9d22-d990791c2e96")
 			(units
@@ -3342,11 +3390,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3357,8 +3405,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "6d8d85cf-ebb8-51e8-b15f-0d7db566fcfc")
 			(units
@@ -3410,11 +3458,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3425,8 +3473,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "b0d1ec61-a9fa-5f65-b70d-8a39bae33aa9")
 			(units
@@ -3478,11 +3526,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3493,8 +3541,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "ec5c705a-7ec6-56c4-a3a9-18a1a39cf25a")
 			(units
@@ -3546,11 +3594,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3561,8 +3609,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "4966c9ef-a4bb-5255-8e34-57e70eb90464")
 			(units
@@ -3614,11 +3662,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3629,8 +3677,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "ad40b455-4f78-5741-8507-896c4d3f50d9")
 			(units
@@ -3682,11 +3730,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3697,8 +3745,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "701ace0b-2e35-5055-b079-c60d672f1b03")
 			(units
@@ -3750,11 +3798,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3765,8 +3813,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "aa60fae8-0a79-59e1-aae0-6883cb648a2a")
 			(units
@@ -3818,11 +3866,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3833,8 +3881,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "f8c34f34-78c8-514c-a2b8-0daf156b4a4b")
 			(units
@@ -3886,11 +3934,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3901,8 +3949,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "74c9d656-898f-5f66-8f06-4ee4ff9d7405")
 			(units
@@ -3954,11 +4002,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -3969,8 +4017,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "127638ec-8f0d-5f96-a911-746c6fa64914")
 			(units
@@ -4022,11 +4070,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -4037,8 +4085,8 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "fe0a9001-9de5-5521-a061-b5738a6559fc")
 			(units
@@ -4090,11 +4138,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -4105,68 +4153,10 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "13bb1cc8-09ff-56bb-a523-6c47f0c347fb")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "SW1")
-			(value "BOOT")
-			(footprint "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A")
-			(description "hold while plugging in: the chip starts its USB bootloader")
-			(fields
-				(field
-					(name "MPN") "TS-1187A-B-A-B")
-				(field
-					(name "LCSC") "C318884")
-				(field
-					(name "Footprint") "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "hold while plugging in: the chip starts its USB bootloader")
-			)
-			(libsource
-				(lib "demo5v")
-				(part "SW_PUSH")
-				(description "TS-1187A push button, normally open (pads 1-1 and 2-2)")
-			)
-			(property
-				(name "MPN")
-				(value "TS-1187A-B-A-B")
-			)
-			(property
-				(name "LCSC")
-				(value "C318884")
-			)
-			(property
-				(name "Sheetname")
-				(value "mcu")
-			)
-			(property
-				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
-			)
-			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
-			)
-			(tstamps "2f5323c0-46c4-5a4a-8d2a-297c4b32f062")
 			(units
 				(unit
 					(name "A")
@@ -4214,15 +4204,15 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "mcu")
+				(value "mcu_1")
 			)
 			(property
 				(name "Sheetfile")
-				(value "demo5v_mcu.kicad_sch")
+				(value "demo5v_mcu_1.kicad_sch")
 			)
 			(sheetpath
-				(names "/mcu/")
-				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+				(names "/mcu_1/")
+				(tstamps "/c5401ef6-de90-51ad-97c9-af9208f0c2e4/")
 			)
 			(tstamps "9825add7-9cec-5eef-9490-4fda13c52ce5")
 			(units
@@ -4372,6 +4362,64 @@
 						)
 						(pin
 							(num "46")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "BOOT")
+			(footprint "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A")
+			(description "hold while plugging in: the chip starts its USB bootloader")
+			(fields
+				(field
+					(name "MPN") "TS-1187A-B-A-B")
+				(field
+					(name "LCSC") "C318884")
+				(field
+					(name "Footprint") "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "hold while plugging in: the chip starts its USB bootloader")
+			)
+			(libsource
+				(lib "demo5v")
+				(part "SW_PUSH")
+				(description "TS-1187A push button, normally open (pads 1-1 and 2-2)")
+			)
+			(property
+				(name "MPN")
+				(value "TS-1187A-B-A-B")
+			)
+			(property
+				(name "LCSC")
+				(value "C318884")
+			)
+			(property
+				(name "Sheetname")
+				(value "mcu_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "demo5v_mcu_2.kicad_sch")
+			)
+			(sheetpath
+				(names "/mcu_2/")
+				(tstamps "/eaa801e5-224a-5f29-882f-c8af17935afe/")
+			)
+			(tstamps "2f5323c0-46c4-5a4a-8d2a-297c4b32f062")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -12697,7 +12745,7 @@
 		)
 		(net
 			(code "13")
-			(name "/mcu/BL_PA15")
+			(name "/mcu_1/BL_PA15")
 			(class "Default")
 			(node
 				(ref "R54")
@@ -12713,7 +12761,7 @@
 		)
 		(net
 			(code "14")
-			(name "/mcu/BL_PB6")
+			(name "/mcu_1/BL_PB6")
 			(class "Default")
 			(node
 				(ref "R55")
@@ -12729,7 +12777,7 @@
 		)
 		(net
 			(code "15")
-			(name "/mcu/BL_PB7")
+			(name "/mcu_1/BL_PB7")
 			(class "Default")
 			(node
 				(ref "R56")
@@ -12745,29 +12793,7 @@
 		)
 		(net
 			(code "16")
-			(name "/mcu/BOOT0")
-			(class "Default")
-			(node
-				(ref "R8")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "SW1")
-				(pin "2")
-				(pinfunction "B_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "44")
-				(pinfunction "BOOT0_44")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "17")
-			(name "/mcu/CC1_ADC")
+			(name "/mcu_1/CC1_ADC")
 			(class "Default")
 			(node
 				(ref "R9")
@@ -12782,8 +12808,8 @@
 			)
 		)
 		(net
-			(code "18")
-			(name "/mcu/CC2_ADC")
+			(code "17")
+			(name "/mcu_1/CC2_ADC")
 			(class "Default")
 			(node
 				(ref "R10")
@@ -12798,8 +12824,8 @@
 			)
 		)
 		(net
-			(code "19")
-			(name "/mcu/DRIVE_MON")
+			(code "18")
+			(name "/mcu_1/DRIVE_MON")
 			(class "Default")
 			(node
 				(ref "C20")
@@ -12819,8 +12845,8 @@
 			)
 		)
 		(net
-			(code "20")
-			(name "/mcu/LED_RED")
+			(code "19")
+			(name "/mcu_1/LED_RED")
 			(class "Default")
 			(node
 				(ref "D4")
@@ -12835,8 +12861,8 @@
 			)
 		)
 		(net
-			(code "21")
-			(name "/mcu/LED_RED_DRV")
+			(code "20")
+			(name "/mcu_1/LED_RED_DRV")
 			(class "Default")
 			(node
 				(ref "R18")
@@ -12851,8 +12877,8 @@
 			)
 		)
 		(net
-			(code "22")
-			(name "/mcu/VBUS_ADC")
+			(code "21")
+			(name "/mcu_1/VBUS_ADC")
 			(class "Default")
 			(node
 				(ref "R11")
@@ -12872,8 +12898,8 @@
 			)
 		)
 		(net
-			(code "23")
-			(name "/mcu/VOUT_ADC")
+			(code "22")
+			(name "/mcu_1/VOUT_ADC")
 			(class "Default")
 			(node
 				(ref "C19")
@@ -12898,8 +12924,8 @@
 			)
 		)
 		(net
-			(code "24")
-			(name "/mcu/VRAIL_ADC")
+			(code "23")
+			(name "/mcu_1/VRAIL_ADC")
 			(class "Default")
 			(node
 				(ref "R13")
@@ -12919,7 +12945,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "24")
 			(name "/output/CCCL_B")
 			(class "Default")
 			(node
@@ -12935,7 +12961,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "25")
 			(name "/output/CCCL_C")
 			(class "Default")
 			(node
@@ -12952,7 +12978,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "26")
 			(name "/output/CC_F")
 			(class "Default")
 			(node
@@ -12967,7 +12993,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "27")
 			(name "/output/CC_N")
 			(class "Default")
 			(node
@@ -12994,7 +13020,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "28")
 			(name "/output/CC_O")
 			(class "Default")
 			(node
@@ -13023,7 +13049,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "29")
 			(name "/output/CVCL_B")
 			(class "Default")
 			(node
@@ -13039,7 +13065,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "30")
 			(name "/output/CVCL_C")
 			(class "Default")
 			(node
@@ -13056,7 +13082,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "31")
 			(name "/output/CV_F")
 			(class "Default")
 			(node
@@ -13071,7 +13097,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "32")
 			(name "/output/CV_O")
 			(class "Default")
 			(node
@@ -13093,7 +13119,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "33")
 			(name "/output/DRV_B")
 			(class "Default")
 			(node
@@ -13114,7 +13140,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "34")
 			(name "/output/DRV_E")
 			(class "Default")
 			(node
@@ -13130,7 +13156,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "35")
 			(name "/output/PASS_D")
 			(class "Power")
 			(node
@@ -13147,7 +13173,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "36")
 			(name "/output/PASS_G")
 			(class "Default")
 			(node
@@ -13169,7 +13195,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "37")
 			(name "/output/PASS_S")
 			(class "Power")
 			(node
@@ -13196,7 +13222,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "38")
 			(name "/output/SINK_B")
 			(class "Default")
 			(node
@@ -13217,7 +13243,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "39")
 			(name "/output/SINK_C")
 			(class "Default")
 			(node
@@ -13240,7 +13266,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "40")
 			(name "/output/SINK_E")
 			(class "Default")
 			(node
@@ -13256,7 +13282,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "41")
 			(name "/power/+6V_SW")
 			(class "Power")
 			(node
@@ -13287,7 +13313,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "42")
 			(name "/power/BOOST_FB")
 			(class "Default")
 			(node
@@ -13308,7 +13334,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "43")
 			(name "/power/BOOST_SW")
 			(class "SwitchNode")
 			(node
@@ -13331,7 +13357,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "44")
 			(name "/power/LED_PWR")
 			(class "Default")
 			(node
@@ -13343,6 +13369,28 @@
 			(node
 				(ref "R6")
 				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "BOOT0")
+			(class "Default")
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "44")
+				(pinfunction "BOOT0_44")
 				(pintype "passive")
 			)
 		)

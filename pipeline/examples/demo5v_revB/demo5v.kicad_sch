@@ -154,8 +154,8 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "195530a8-389d-5241-88e4-736a8698ddbb")
-		(property "Sheetname" "mcu"
+		(uuid "c5401ef6-de90-51ad-97c9-af9208f0c2e4")
+		(property "Sheetname" "mcu_1"
 			(at 21 57.3 0)
 			(effects
 				(font
@@ -164,7 +164,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "demo5v_mcu.kicad_sch"
+		(property "Sheetfile" "demo5v_mcu_1.kicad_sch"
 			(at 52 57.3 0)
 			(effects
 				(font
@@ -182,7 +182,7 @@
 			)
 		)
 	)
-	(text "4  Microcontroller"
+	(text "4  Microcontroller (1 of 2)"
 		(exclude_from_sim no)
 		(at 53 57.3 0)
 		(effects
@@ -207,8 +207,8 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "d4c737b7-b742-5cb6-a21a-988bddf3d50f")
-		(property "Sheetname" "setpoints"
+		(uuid "eaa801e5-224a-5f29-882f-c8af17935afe")
+		(property "Sheetname" "mcu_2"
 			(at 21 66.3 0)
 			(effects
 				(font
@@ -217,7 +217,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "demo5v_setpoints.kicad_sch"
+		(property "Sheetfile" "demo5v_mcu_2.kicad_sch"
 			(at 52 66.3 0)
 			(effects
 				(font
@@ -235,7 +235,7 @@
 			)
 		)
 	)
-	(text "5  Set points (voltage, current)"
+	(text "5  Microcontroller (2 of 2)"
 		(exclude_from_sim no)
 		(at 53 66.3 0)
 		(effects
@@ -260,8 +260,8 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "3180bfc1-3e2d-5efb-b504-38df122af58e")
-		(property "Sheetname" "output"
+		(uuid "d4c737b7-b742-5cb6-a21a-988bddf3d50f")
+		(property "Sheetname" "setpoints"
 			(at 21 75.3 0)
 			(effects
 				(font
@@ -270,7 +270,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "demo5v_output.kicad_sch"
+		(property "Sheetfile" "demo5v_setpoints.kicad_sch"
 			(at 52 75.3 0)
 			(effects
 				(font
@@ -288,7 +288,7 @@
 			)
 		)
 	)
-	(text "6  Linear output stage"
+	(text "6  Set points (voltage, current)"
 		(exclude_from_sim no)
 		(at 53 75.3 0)
 		(effects
@@ -313,8 +313,8 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "2a0850ec-55ff-5d73-b456-b3db35b2ef8e")
-		(property "Sheetname" "debug"
+		(uuid "3180bfc1-3e2d-5efb-b504-38df122af58e")
+		(property "Sheetname" "output"
 			(at 21 84.3 0)
 			(effects
 				(font
@@ -323,7 +323,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "demo5v_debug.kicad_sch"
+		(property "Sheetfile" "demo5v_output.kicad_sch"
 			(at 52 84.3 0)
 			(effects
 				(font
@@ -341,7 +341,7 @@
 			)
 		)
 	)
-	(text "7  Debug header (not fitted)"
+	(text "7  Linear output stage"
 		(exclude_from_sim no)
 		(at 53 84.3 0)
 		(effects
@@ -366,8 +366,8 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "57dbefb9-1d74-5ba1-a348-1322673fb29b")
-		(property "Sheetname" "latch"
+		(uuid "2a0850ec-55ff-5d73-b456-b3db35b2ef8e")
+		(property "Sheetname" "debug"
 			(at 21 93.3 0)
 			(effects
 				(font
@@ -376,7 +376,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "demo5v_latch.kicad_sch"
+		(property "Sheetfile" "demo5v_debug.kicad_sch"
 			(at 52 93.3 0)
 			(effects
 				(font
@@ -394,7 +394,7 @@
 			)
 		)
 	)
-	(text "8  Output latch and hardware trips"
+	(text "8  Debug header (not fitted)"
 		(exclude_from_sim no)
 		(at 53 93.3 0)
 		(effects
@@ -419,8 +419,8 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "bd996825-69dd-5bb3-8f4a-f19bb48fd429")
-		(property "Sheetname" "test"
+		(uuid "57dbefb9-1d74-5ba1-a348-1322673fb29b")
+		(property "Sheetname" "latch"
 			(at 21 102.3 0)
 			(effects
 				(font
@@ -429,7 +429,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "demo5v_test.kicad_sch"
+		(property "Sheetfile" "demo5v_latch.kicad_sch"
 			(at 52 102.3 0)
 			(effects
 				(font
@@ -447,7 +447,7 @@
 			)
 		)
 	)
-	(text "9  Test points and feet"
+	(text "9  Output latch and hardware trips"
 		(exclude_from_sim no)
 		(at 53 102.3 0)
 		(effects
@@ -457,6 +457,59 @@
 			(justify left bottom)
 		)
 		(uuid "a9ca22fc-ab36-5f11-81e7-50d07cd7ef75")
+	)
+	(sheet
+		(at 20 108)
+		(size 30 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "bd996825-69dd-5bb3-8f4a-f19bb48fd429")
+		(property "Sheetname" "test"
+			(at 21 111.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "demo5v_test.kicad_sch"
+			(at 52 111.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "demo5v"
+				(path "/03ee82e0-9ef4-5012-9c6f-070e57b4068c"
+					(page "10")
+				)
+			)
+		)
+	)
+	(text "10  Test points and feet"
+		(exclude_from_sim no)
+		(at 53 111.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a24c2431-57a1-5292-89e0-61111336a969")
 	)
 	(sheet_instances
 		(path "/"
