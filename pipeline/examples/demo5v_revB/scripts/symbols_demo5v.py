@@ -58,7 +58,7 @@ SYMS = {
                   ds=LCSC + "C7955", desc="LM393 dual comparator, open-collector outputs (SOIC-8)"),
     "LVC1G74": dict(pins=_p([("1", "CP"), ("2", "D"), ("3", "Qn"), ("4", "GND", "power_in"), ("5", "Q"), ("6", "RDn"),
                              ("7", "SDn"), ("8", "VCC", "power_in")]),
-                    left=["2", "1", "7", "6", "8"], fp="Package_SO:VSSOP-8_2.3x2mm_P0.5mm", ref="U",
+                    left=["2", "1", "7", "6", "8"], fp="demo5v:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A", ref="U",
                     ds=LCSC + "C70285",
                     desc="SN74LVC1G74DCUR D flip-flop with preset and clear (DCU VSSOP-8, DS pin table: 1 CLK, 2 D, "
                          "3 Q-bar, 4 GND, 5 Q, 6 CLR, 7 PRE, 8 VCC)"),

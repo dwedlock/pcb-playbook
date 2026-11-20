@@ -68,7 +68,8 @@ PART_NOTES = {
     "J2": "screw terminal the scope asks for; this one is 5.0 mm pitch, not 5.08 (item below)",
     "J3": "not fitted: holes only, for anyone who wants SWD (with reset) or a UART",
     "U8": "one flip-flop is the whole 'stays off' promise: set by a clock edge only, cleared by any trip "
-          "(TI SN74LVC1G74DCUR, VSSOP-8; KiCad's stock footprint covers TI's own land pattern)",
+          "(TI SN74LVC1G74DCUR, VSSOP-8 on TI's own DCU0008A land, 0.3 mm pads 0.2 mm apart: KiCad's generic "
+          "VSSOP-8 land left 0.15 mm, under the power clearance; gate P re-opened for it, the owner's card 2026-11-20)",
     "U9": "open-collector outputs wire straight onto CLRn; powered from +6V so it works before 3.3 V is up",
     "TH1": "0603 thermistor against Q1's tab: read by the firmware and by the hardware trip",
     "H1-H4": "M3 holes for stick-on feet or stand-offs",

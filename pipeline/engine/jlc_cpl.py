@@ -382,7 +382,6 @@ TABLE = {
     'C33196': ('Package_SO:VSSOP-8_2.3x2mm_P0.5mm', 180, 0, 0, True, 'pad numbers (8 matched), residual 0.05, pin names 7 agree/0 differ'),
     'C53434': ('Package_SO:VSSOP-8_2.3x2mm_P0.5mm', 270, 0, 0, True, 'pad numbers (8 matched), residual 0.15, pin names 5 agree/0 differ'),
     'C701641': ('Package_SO:VSSOP-8_2.3x2mm_P0.5mm', 180, 0, 0, True, 'pad numbers (8 matched), residual 0.00, pin names 7 agree/0 differ'),
-    'C70285': ('Package_SO:VSSOP-8_2.3x2mm_P0.5mm', 180, 0, 0, True, 'HAND: demo5v U8 2026-11-20: the 3 differing names are the same pins (EasyEDA CLK/~CLR/~PRE, ours CP/RDn/SDn on pads 1/6/7, SN74LVC1G74 DCU pin table); 8 pads matched at 180, residual 0.05'),
     'C110543': ('Package_SO:VSSOP-8_3x3mm_P0.65mm', 270, 0, 0, True, 'pad numbers (8 matched), residual 0.02, pin names 1 agree/0 differ'),
     'C398356': ('Package_SO:VSSOP-8_3x3mm_P0.65mm', 270, 0, 0, True, 'pad numbers (8 matched), residual 0.09, pin names 8 agree/0 differ'),
     'C5214797': ('Package_SO:VSSOP-8_3x3mm_P0.65mm', 270, 0, 0, True, 'pad numbers (8 matched), residual 0.09, pin names 8 agree/0 differ'),
@@ -716,6 +715,7 @@ TABLE = {
     'C95063': ('cs_satpower:SOT-23F_Diodes', 180, -0.087, 0, True, 'HAND: cs_satpower 2026-11-09 ZXMS6004FF: EasyEDA pin 1 IN is the gate (our G); pads 1-3 land by number; residual 0.35'),
     'C3236215': ('cs_satpower:TI_DDF0008A', 270, 0, 0, True, 'pad numbers (8 matched), residual 0.04, pin names 6 agree/0 differ'),
     'C2887910': ('cs_satpower:TI_DGS0010A', 270, 0, 0, True, 'pad numbers (10 matched), residual 0.15, pin names 8 agree/0 differ'),
+    'C70285': ('demo5v:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A', 180, 0, 0, True, 'HAND: demo5v U8 2026-11-20, on TI DCU0008A land: 8 pads matched by number at 180, residual 0.20 (EasyEDA rows sit 0.2 mm nearer the centre than the TI land); pin names agree through LCSC_SYN (EasyEDA CLK/~CLR/~PRE = ours CP/RDn/SDn, the DCU pin table)'),
     'C404329': ('nav54l:MMC5983MA_LGA-16_3x3mm_P0.5mm', 180, 0, 0, True, 'pad numbers (16 matched), residual 0.01, pin names 8 agree/0 differ'),
 }
 # ---- end TABLE ----------------------------------------------------------------------------------------------------

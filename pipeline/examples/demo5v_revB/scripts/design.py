@@ -228,7 +228,7 @@ r("r_rxpu", "100k", "+3V3", "UART_RX", "keeps the receive pin idle-high with not
 
 # ======================================================================================== trip latch
 group("latch")
-IC("U", "u_latch", "demo5v:LVC1G74", "SN74LVC1G74", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+IC("U", "u_latch", "demo5v:LVC1G74", "SN74LVC1G74", "demo5v:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A",
    named("LVC1G74", {"CP": "OUT_ARM", "D": "+3V3", "Qn": None, "GND": GND, "Q": "OUT_EN", "RDn": "CLRn",
                      "SDn": "+3V3", "VCC": "+3V3"}),
    "the output latch: set only by a clock edge from the microcontroller, cleared by anything that pulls CLRn low, "

@@ -1,10 +1,10 @@
 # demo5v gate P (parts and schematic) review sheet
 
-Approval hash `0b2697b90764016a2649ddd0a90e6a7db7fec28b04001e7e533411e788e7918c`, built on gate S `15d28461de54`.
+Approval hash `fd878502b22a96454378024960b21caf0653988da4a96eda8062d81d39671b95`, built on gate S `15d28461de54`.
 
 Answer each item OK, change or question (by number), then approve in typed words:
 
-    demo5v gate P approved 0b2697b9, items 1 to 75 OK
+    demo5v gate P approved fd878502, items 1 to 75 OK
 
 | # | Item | Answer |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Answer each item OK, change or question (by number), then approve in typed words
 | 27 | U5: STM32F072CBT6, LQFP-48_7x7mm_P0.5mm, MPN STM32F072CBT6, LCSC C81720, JLC. Why: USB with no crystal, a ROM USB bootloader (no programmer), two DACs, LQFP-48 a beginner can inspect; the C8T6 (64 KB) is a drop-in if the CB runs short. Test: it answers 'selftest'; a flash check-sum | |
 | 28 | U6: INA180A1, SOT-23-5, MPN INA180A1IDBVR, LCSC C122228, JLC. Why: high-side sense amplifier, gain 20, common mode to 26 V: gives 2 V per amp for both the loop and the read-back. Test: self-test: with a known resistor on J2 the current read-back matches the voltage read-back to 2 % + 5 mA | |
 | 29 | U7: MCP6002, SOIC-8_3.9x4.9mm_P1.27mm, MPN MCP6002T-I/SN, LCSC C7377, JLC. Why: rail-to-rail in and out at 3.3 V, 1 MHz: the loops were simulated with this amplifier's limits. Test: as Q1 (voltage loop) and D8 (current loop) | |
-| 30 | U8: SN74LVC1G74, VSSOP-8_2.3x2mm_P0.5mm, MPN SN74LVC1G74DCUR, LCSC C70285, JLC. Why: one flip-flop is the whole 'stays off' promise: set by a clock edge only, cleared by any trip (TI SN74LVC1G74DCUR, VSSOP-8; KiCad's stock footprint covers TI's own land pattern). Test: self-test: arm, read OUT_EN high through R57; pull CLRn low through D14, read OUT_EN low and staying low. The firmware sees trips only as OUT_EN falling (it cannot read CLRn) | |
+| 30 | U8: SN74LVC1G74, VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A, MPN SN74LVC1G74DCUR, LCSC C70285, JLC. Why: one flip-flop is the whole 'stays off' promise: set by a clock edge only, cleared by any trip (TI SN74LVC1G74DCUR, VSSOP-8 on TI's own DCU0008A land, 0.3 mm pads 0.2 mm apart: KiCad's generic VSSOP-8 land left 0.15 mm, under the power clearance; gate P re-opened for it, the owner's card 2026-11-20). Test: self-test: arm, read OUT_EN high through R57; pull CLRn low through D14, read OUT_EN low and staying low. The firmware sees trips only as OUT_EN falling (it cannot read CLRn) | |
 | 31 | U9: LM393, SOIC-8_3.9x4.9mm_P1.27mm, MPN LM393DR2G, LCSC C7955, JLC. Why: open-collector outputs wire straight onto CLRn; powered from +6V so it works before 3.3 V is up. Test: bench test, once per board. A: firmware test mode sets the limit DAC above the trip (0.7 A) into a 5 ohm load at 5 V; the output must switch off by itself near 0.62 A. B: warm Q1's copper with hot air; the output must switch off at about 88 C on the firmware's temperature read-out | |
 | 32 | Passives: 57 resistors, 35 capacitors, 0 ferrites: values in gateP/BOM_demo5v.csv | |
 | 33 | Rail +3V3 (Power, 28 pins): source U3 AMS1117-3.3 from +6V, v_max 3.37 V, i_max 0.05 A (0.14 W in U3), protection U3 current limit and thermal shutdown; U4 holds the output stage off below 2.93 V | |

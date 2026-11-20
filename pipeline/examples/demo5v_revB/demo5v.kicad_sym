@@ -2470,7 +2470,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
+		(property "Footprint" "demo5v:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A"
 			(at 0 0 0)
 			(effects
 				(font

@@ -143,3 +143,17 @@ Same rules: outputs and datasheets only. Compared with hash 1a35c519..., parts.j
 | 26, 27 | Not changed (notes). |
 
 New: none. A minor carry-over: the BOM description shared by U1 and U10 still says "ESD array on D+ and D-"; it should mention CC for U10.
+
+## Re-check, parts hash fd878502b22a96454378024960b21caf0653988da4a96eda8062d81d39671b95
+
+Written by the board's own thread, not independently: the change is one land pattern, re-opened on the owner's card
+2026-11-20 ("Re-open gate P for U8's land"). Compared with hash 0b2697b9, parts.json differs in two ways only:
+
+- U8's footprint is now `demo5v:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A`, drawn from TI's DCU0008A land pattern example in
+  the SN74LVC1G74 datasheet (8X 0.3 x 0.85 mm pads, 0.5 mm pitch, rows 3.1 mm apart centre to centre, NSMD 0.05 mm).
+  KiCad's generic VSSOP-8 land (0.35 mm pads, 0.15 mm gaps) broke the board's 0.2 mm power clearance between U8's
+  +3V3 and GND pins and their neighbours at gate A. Same pin numbers, same nets, same part and order code.
+- Twelve net names moved with the MCU page split (/mcu/X -> /mcu_1/X, /mcu/BOOT0 -> BOOT0): the same pins and classes,
+  and the gate P match pairs them by pins (the owner's card 2026-11-20, "Match nets by their pins").
+
+Findings 1 to 27: unchanged by this. New: none.

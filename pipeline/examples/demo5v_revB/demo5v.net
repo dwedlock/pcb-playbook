@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "demo5v.kicad_sch")
-		(date "2026-11-20T07:35:33")
+		(date "2026-11-20T08:12:17")
 		(tool "Eeschema 10.0.8-10.0.8~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -9507,7 +9507,7 @@
 		(comp
 			(ref "U8")
 			(value "SN74LVC1G74")
-			(footprint "Package_SO:VSSOP-8_2.3x2mm_P0.5mm")
+			(footprint "demo5v:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A")
 			(description "the output latch: set only by a clock edge from the microcontroller, cleared by anything that pulls CLRn low, and it stays cleared")
 			(fields
 				(field
@@ -9515,7 +9515,7 @@
 				(field
 					(name "LCSC") "C70285")
 				(field
-					(name "Footprint") "Package_SO:VSSOP-8_2.3x2mm_P0.5mm")
+					(name "Footprint") "demo5v:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A")
 				(field
 					(name "Datasheet")
 				)
@@ -11479,7 +11479,7 @@
 				(field
 					(name "Value") "LVC1G74")
 				(field
-					(name "Footprint") "Package_SO:VSSOP-8_2.3x2mm_P0.5mm")
+					(name "Footprint") "demo5v:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A")
 				(field
 					(name "Datasheet") "https://jlcpcb.com/partdetail/C70285")
 				(field

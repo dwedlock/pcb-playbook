@@ -1,7 +1,7 @@
 {
  "overlaps": [],
  "outside": [],
- "area_used_top": 1677.4285813231268,
+ "area_used_top": 1678.8725813164363,
  "area_used_bottom": 0.0,
  "bottom_parts": [],
  "pin_anchor": [
@@ -125,13 +125,6 @@
    "limit_mm": 2.0
   },
   {
-   "role": "c_latch",
-   "ref": "C31",
-   "to": "U8.8",
-   "gap_mm": 0.78,
-   "limit_mm": 2.0
-  },
-  {
    "role": "c_boost2",
    "ref": "C4",
    "to": "C3.1",
@@ -151,6 +144,13 @@
    "to": "D5.1",
    "gap_mm": 0.75,
    "limit_mm": 1.5
+  },
+  {
+   "role": "c_latch",
+   "ref": "C31",
+   "to": "U8.8",
+   "gap_mm": 0.74,
+   "limit_mm": 2.0
   },
   {
    "role": "c_3v3a",

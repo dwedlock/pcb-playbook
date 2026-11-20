@@ -1246,7 +1246,7 @@
   "U8": {
    "description": "the output latch: set only by a clock edge from the microcontroller, cleared by anything that pulls CLRn low, and it stays cleared",
    "dnp": false,
-   "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+   "footprint": "demo5v:VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A",
    "lcsc": "C70285",
    "mpn": "SN74LVC1G74DCUR",
    "value": "SN74LVC1G74"
@@ -1397,50 +1397,42 @@
     "R53.1"
    ]
   },
-  "/mcu/BL_PA15": {
+  "/mcu_1/BL_PA15": {
    "cls": "Default",
    "pins": [
     "R54.2",
     "U5.38"
    ]
   },
-  "/mcu/BL_PB6": {
+  "/mcu_1/BL_PB6": {
    "cls": "Default",
    "pins": [
     "R55.2",
     "U5.42"
    ]
   },
-  "/mcu/BL_PB7": {
+  "/mcu_1/BL_PB7": {
    "cls": "Default",
    "pins": [
     "R56.2",
     "U5.43"
    ]
   },
-  "/mcu/BOOT0": {
-   "cls": "Default",
-   "pins": [
-    "R8.1",
-    "SW1.2",
-    "U5.44"
-   ]
-  },
-  "/mcu/CC1_ADC": {
+  "/mcu_1/CC1_ADC": {
    "cls": "Default",
    "pins": [
     "R9.2",
     "U5.10"
    ]
   },
-  "/mcu/CC2_ADC": {
+  "/mcu_1/CC2_ADC": {
    "cls": "Default",
    "pins": [
     "R10.2",
     "U5.11"
    ]
   },
-  "/mcu/DRIVE_MON": {
+  "/mcu_1/DRIVE_MON": {
    "cls": "Default",
    "pins": [
     "C20.1",
@@ -1448,21 +1440,21 @@
     "U5.19"
    ]
   },
-  "/mcu/LED_RED": {
+  "/mcu_1/LED_RED": {
    "cls": "Default",
    "pins": [
     "D4.2",
     "R18.2"
    ]
   },
-  "/mcu/LED_RED_DRV": {
+  "/mcu_1/LED_RED_DRV": {
    "cls": "Default",
    "pins": [
     "R18.1",
     "U5.29"
    ]
   },
-  "/mcu/VBUS_ADC": {
+  "/mcu_1/VBUS_ADC": {
    "cls": "Default",
    "pins": [
     "R11.2",
@@ -1470,7 +1462,7 @@
     "U5.12"
    ]
   },
-  "/mcu/VOUT_ADC": {
+  "/mcu_1/VOUT_ADC": {
    "cls": "Default",
    "pins": [
     "C19.1",
@@ -1479,7 +1471,7 @@
     "U5.16"
    ]
   },
-  "/mcu/VRAIL_ADC": {
+  "/mcu_1/VRAIL_ADC": {
    "cls": "Default",
    "pins": [
     "R13.2",
@@ -1648,6 +1640,14 @@
    "pins": [
     "D3.2",
     "R6.2"
+   ]
+  },
+  "BOOT0": {
+   "cls": "Default",
+   "pins": [
+    "R8.1",
+    "SW1.2",
+    "U5.44"
    ]
   },
   "CC1": {
