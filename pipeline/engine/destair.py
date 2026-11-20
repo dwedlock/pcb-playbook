@@ -120,9 +120,16 @@ def set_ends(t, a, c):
     t.SetStart(pcbnew.VECTOR2I(MM(a[0]), MM(a[1]))); t.SetEnd(pcbnew.VECTOR2I(MM(c[0]), MM(c[1])))
 
 
+# Tracks taken off the board stay referenced here for the life of the run: on KiCad 10.0.7, letting the wrapper of a
+# removed track be garbage-collected broke every later SWIG return type (GetEnabledLayers() and GetStart() came back
+# bare SwigPyObjects; demo5v rev B gate B, 2026-11-21, reproduced with five removed tracks and gc.collect()).
+REMOVED = []
+
+
 def fix(b, st, boxes):
     """Replace one stair; returns a line saying what landed, or None (the board unchanged)."""
     layer, net, (P, p0, pa), mid, (Q, qb, q1) = st
+    REMOVED.extend(t for t, _, _ in mid)
     dP, dQ = unit(p0, pa), unit(qb, q1)
     plans = []
     x = solve(dP, (-dQ[0], -dQ[1]), (qb[0] - p0[0], qb[1] - p0[1]))     # p0 + s dP = qb - t dQ ... = q1 - (...)
@@ -142,8 +149,9 @@ def fix(b, st, boxes):
             M = (p0[0] + s * dP[0], p0[1] + s * dP[1])
             if math.dist(M, pa) < REACH:
                 plans.append(("jog", M, qb))
-    saved = [(t, pcbnew.VECTOR2I(int(t.GetStart().x), int(t.GetStart().y)), pcbnew.VECTOR2I(int(t.GetEnd().x),
-             int(t.GetEnd().y))) for t in (P, Q)]
+    # restore from the run's own end points, not GetStart(): after an earlier failed plan removed and re-added tracks,
+    # KiCad 10's SWIG returned a bare SwigPyObject for a neighbour's GetStart() (demo5v rev B gate B, 2026-11-21)
+    saved = [(P, p0, pa), (Q, qb, q1)]
     for kind, M, to in plans:
         for t, _, _ in mid:
             b.Remove(t)
@@ -159,10 +167,11 @@ def fix(b, st, boxes):
                     f"segment(s) replaced, {what}")
         for t in made:
             b.Remove(t)
+            REMOVED.append(t)
         for t, _, _ in mid:
             b.Add(t)
         for t, a, c in saved:
-            t.SetStart(a); t.SetEnd(c)
+            set_ends(t, a, c)
     return None
 
 

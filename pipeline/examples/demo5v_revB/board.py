@@ -252,6 +252,9 @@ NO_UNDER_BODY = True              # no new signal copper under an IC's body on t
 # GROUND_NETS = ("ISO_GND",)    # grounds besides GND (an isolated side): never treated as another net's power zone
 # STEP_ENV = {"gnd_pour": {"STITCH_PITCH": "4.0"}}   # extra environment for one recipe step (the routed gate B pours
 #                                 # with GND_STITCH=0: stitching vias follow routing, docs/02 s12)
+STEP_ENV = {"route_fr_power": {"FR_FIX_H2H": "1"}}   # Freerouting put a VBUS via 0.488 mm hole to hole from J1's
+#                                 # CC2 fan-out via (2026-11-21): nudge such a via clear with its tracks, as the signal pass does;
+#                                 # post_check still fails the run if any stays under 0.5 mm
 # POWER_NETS_EXTRA = ()           # supply rails outside the Power / HighCurrent net classes, routed as power at gate B
 # VIPPO_PAD = ("u_mcu", "33")     # a pad given filled, capped vias (or a list of them); no via in any other pad
 # VIPPO_ARRAY = (4, 1.1)          # n x n vias at a pitch (mm) in every VIPPO_PAD pad, or rows (role, pad, n, pitch):
@@ -260,9 +263,11 @@ NO_UNDER_BODY = True              # no new signal copper under an IC's body on t
 # RAIL_WIDEN = {"5V": (2.0, 1.5)} # routed gate B, power_assist: the rail's runs widened to the first width that fits,
 #                                 # or dict(widths=..., between=((role, pad), (role, pad))) for one path's runs only
 # VIA_IN_PAD = []                # [(role, pad)]: pads a via may sit in (each larger than 1 x 1 mm; the owner 2026-10-17)
-# GATE_B_SCRIPTED = True        # routed recipe: lay RF / crystal / switch-node nets (route_scripted) before the rails
+DECAP_LINKS = ("u_mcu", "u_latch")   # gate B: each anchored decap linked to its pin at the pin's own width, and
+#                                 # same-net pin bridges, before the rails (U5 and U8 are 0.5 mm pitch; 2026-11-21)
+GATE_B_SCRIPTED = True          # routed recipe: lay RF / crystal / switch-node nets (route_scripted) before the rails
 # FR_TRIALS = 6                   # route stage: Freerouting trials per pass (default FR_TRIALS, else cpu_count - 2)
-# GATE_B_FR_TRIALS = 4            # gate B: trials per Freerouting pass, a fixed N (default none: one plain run)
+GATE_B_FR_TRIALS = 8              # gate B: trials per Freerouting pass, a fixed N (default none: one plain run)
 # TEST_SKIP = ()                  # slow scripts/test_*.py that `test` runs only when named
 # SKIP_STEPS = ()                 # recipe step labels this board does not run (also GATE_B_SKIP, ROUTE_SKIP)
 # SIGNAL_VIA = (0.35, 0.2)        # signal via (pad, hole) mm; default 0.35 / 0.2 (engine/vias.py, docs/02 section 22)

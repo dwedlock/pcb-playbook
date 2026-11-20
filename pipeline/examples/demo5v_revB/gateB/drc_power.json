@@ -1,0 +1,3660 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-20T20:43:48",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        },
+        {
+            "description": "Footprint doesn't match copy in library",
+            "key": "lib_footprint_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "demo5v.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 15 [ISET_DAC] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 44.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "6f085833-b208-483c-b621-63ad484fa9f0"
+                },
+                {
+                    "description": "Pad 1 [ISET_DAC] of R22 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.308032,
+                        "y": 63.745584
+                    },
+                    "uuid": "0faa71a4-07bf-4a2b-9f65-d19914c8aaa4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [ISET_DAC] of R22 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.308032,
+                        "y": 63.745584
+                    },
+                    "uuid": "0faa71a4-07bf-4a2b-9f65-d19914c8aaa4"
+                },
+                {
+                    "description": "Pad 1 [ISET_DAC] of R21 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 75.579839,
+                        "y": 60.042536
+                    },
+                    "uuid": "f0d8407b-91df-4ca6-a3c6-0e553638dc61"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [+3V3] on L1_Top_Signal_Parts, length 4.1047 mm",
+                    "pos": {
+                        "x": 54.4069,
+                        "y": 33.5069
+                    },
+                    "uuid": "fc7fd3f7-b7d6-4fa2-a99d-1518a4eb66ee"
+                },
+                {
+                    "description": "Track [+3V3] on L3_Power_Signal, length 4.3000 mm",
+                    "pos": {
+                        "x": 60.3,
+                        "y": 32.0
+                    },
+                    "uuid": "0902521b-a3c0-4914-8dce-6db580dcb622"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/CV_O] of R35 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.894054,
+                        "y": 51.920853
+                    },
+                    "uuid": "c40d36cc-544f-46e2-b3bb-33e791ee2e03"
+                },
+                {
+                    "description": "Pad 1 [/output/CV_O] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.21095,
+                        "y": 57.391582
+                    },
+                    "uuid": "495c8134-008b-4233-89b3-e73a589b4b92"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/output/CV_O] of Q4 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 73.8125,
+                        "y": 51.95
+                    },
+                    "uuid": "2d970748-3487-45cb-b860-91744794c8e5"
+                },
+                {
+                    "description": "Pad 1 [/output/CV_O] of R35 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.894054,
+                        "y": 51.920853
+                    },
+                    "uuid": "c40d36cc-544f-46e2-b3bb-33e791ee2e03"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [DRIVE] of R36 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 55.532948,
+                        "y": 44.097548
+                    },
+                    "uuid": "c95a830d-8f2f-4dff-a605-0d75c448f251"
+                },
+                {
+                    "description": "Pad 1 [DRIVE] of TP10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 53.608154999999996,
+                        "y": 44.532869
+                    },
+                    "uuid": "38dcb72b-677f-4d9e-afc8-44321224bf8c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [DRIVE] of R36 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 55.532948,
+                        "y": 44.097548
+                    },
+                    "uuid": "c95a830d-8f2f-4dff-a605-0d75c448f251"
+                },
+                {
+                    "description": "Pad 2 [DRIVE] of R40 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 57.19798,
+                        "y": 38.770767
+                    },
+                    "uuid": "2364830e-28ea-4bf6-baf4-d68bb5ada451"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [DRIVE] of R25 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 55.817169,
+                        "y": 45.761897
+                    },
+                    "uuid": "3c47dda3-0a6b-418f-8758-b15ade7a06ab"
+                },
+                {
+                    "description": "Pad 1 [DRIVE] of R36 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 55.532948,
+                        "y": 44.097548
+                    },
+                    "uuid": "c95a830d-8f2f-4dff-a605-0d75c448f251"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [DRIVE] of R25 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 55.817169,
+                        "y": 45.761897
+                    },
+                    "uuid": "3c47dda3-0a6b-418f-8758-b15ade7a06ab"
+                },
+                {
+                    "description": "Pad 2 [DRIVE] of R35 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.894054,
+                        "y": 50.270853
+                    },
+                    "uuid": "da714f7c-a9ad-44f7-ae61-11f658ad184b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [DRIVE] of R40 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 57.19798,
+                        "y": 38.770767
+                    },
+                    "uuid": "2364830e-28ea-4bf6-baf4-d68bb5ada451"
+                },
+                {
+                    "description": "Pad 1 [DRIVE] of R17 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 39.164323,
+                        "y": 29.914297
+                    },
+                    "uuid": "165e3ad3-e5c7-4784-928c-6f1d018220d9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [DRIVE] of R35 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.894054,
+                        "y": 50.270853
+                    },
+                    "uuid": "da714f7c-a9ad-44f7-ae61-11f658ad184b"
+                },
+                {
+                    "description": "Pad 2 [DRIVE] of R37 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 74.747383,
+                        "y": 48.303453
+                    },
+                    "uuid": "89bbdb71-aad2-4bd3-91ff-6351f6e653e6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [DRIVE] of D8 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 75.42563,
+                        "y": 62.796943
+                    },
+                    "uuid": "f83c8689-cf16-469d-ada0-87b435c5c52a"
+                },
+                {
+                    "description": "Pad 1 [DRIVE] of R39 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 77.52563,
+                        "y": 63.621943
+                    },
+                    "uuid": "ede0361e-2a2d-4f42-9caa-f6ccd76b00f6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [DRIVE] of R39 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 77.52563,
+                        "y": 63.621943
+                    },
+                    "uuid": "ede0361e-2a2d-4f42-9caa-f6ccd76b00f6"
+                },
+                {
+                    "description": "Pad 3 [DRIVE] of D10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 81.775695,
+                        "y": 55.239542
+                    },
+                    "uuid": "ff240ab8-f319-49f2-a522-5eaf71108cb6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [DRIVE] of D10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 81.775695,
+                        "y": 55.239542
+                    },
+                    "uuid": "ff240ab8-f319-49f2-a522-5eaf71108cb6"
+                },
+                {
+                    "description": "Pad 2 [DRIVE] of R37 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 74.747383,
+                        "y": 48.303453
+                    },
+                    "uuid": "89bbdb71-aad2-4bd3-91ff-6351f6e653e6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VSET] of C21 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 53.016362,
+                        "y": 28.371432
+                    },
+                    "uuid": "6a33519a-0f4d-4d4d-a3e0-6b96d9c73a26"
+                },
+                {
+                    "description": "Pad 2 [VSET] of R20 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 51.266362,
+                        "y": 27.596432
+                    },
+                    "uuid": "91ba2073-5fc8-4582-84ec-fafce5e4bfc7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VSET] of TP7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 55.850994,
+                        "y": 33.351176
+                    },
+                    "uuid": "57d78174-fed2-4d22-b850-581fc2143877"
+                },
+                {
+                    "description": "Pad 1 [VSET] of C21 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 53.016362,
+                        "y": 28.371432
+                    },
+                    "uuid": "6a33519a-0f4d-4d4d-a3e0-6b96d9c73a26"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [VSET] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.21095,
+                        "y": 59.931582
+                    },
+                    "uuid": "2026252e-fb30-4f3b-bd6c-7ff1dda29f27"
+                },
+                {
+                    "description": "Pad 1 [VSET] of TP7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 55.850994,
+                        "y": 33.351176
+                    },
+                    "uuid": "57d78174-fed2-4d22-b850-581fc2143877"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/power/LED_PWR] of D3 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 34.7875,
+                        "y": 23.5
+                    },
+                    "uuid": "28ccb064-baca-4b2c-b627-7b2c3f5ca41b"
+                },
+                {
+                    "description": "Pad 2 [/power/LED_PWR] of R6 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 45.094837,
+                        "y": 63.045066
+                    },
+                    "uuid": "8a6cd985-adad-45f8-af94-9be7f73766f1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/mcu_1/VBUS_ADC] of R11 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 46.061677,
+                        "y": 30.744312999999998
+                    },
+                    "uuid": "49fd1fcd-8196-483f-96ee-aababfde74fc"
+                },
+                {
+                    "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "pos": {
+                        "x": 47.1625,
+                        "y": 35.25
+                    },
+                    "uuid": "60b56032-ca85-410b-a347-528a1c616618"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "pos": {
+                        "x": 47.1625,
+                        "y": 35.25
+                    },
+                    "uuid": "60b56032-ca85-410b-a347-528a1c616618"
+                },
+                {
+                    "description": "Pad 1 [/mcu_1/VBUS_ADC] of R12 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 51.27689,
+                        "y": 32.813974
+                    },
+                    "uuid": "d2df6382-56bc-4d53-bcd2-d44444f76170"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [/latch/REV_C] of Q6 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 65.019059,
+                        "y": 28.671302
+                    },
+                    "uuid": "2dc1d751-e63b-4503-b7b4-85f8d97a6a0d"
+                },
+                {
+                    "description": "Pad 1 [/latch/REV_C] of R58 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 68.222883,
+                        "y": 26.556811
+                    },
+                    "uuid": "802511f4-f984-4ad9-b4fd-0d835e462034"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [CLRn] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 59.431016,
+                        "y": 36.299288
+                    },
+                    "uuid": "00b54430-cb17-4183-b751-8e877b1bc06f"
+                },
+                {
+                    "description": "Pad 1 [CLRn] of TP12 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 52.1,
+                        "y": 49.4
+                    },
+                    "uuid": "5733bbc4-cd91-44cf-bbac-5e5a596b6a94"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [CLRn] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.381016,
+                        "y": 37.569288
+                    },
+                    "uuid": "8716423b-af5e-469f-8cf9-eb35eb7edddd"
+                },
+                {
+                    "description": "Pad 2 [CLRn] of D14 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 67.021636,
+                        "y": 33.286633
+                    },
+                    "uuid": "f170cdd0-f11f-4e09-9bcc-fbc4173112d5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [CLRn] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.381016,
+                        "y": 37.569288
+                    },
+                    "uuid": "8716423b-af5e-469f-8cf9-eb35eb7edddd"
+                },
+                {
+                    "description": "Pad 1 [CLRn] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 59.431016,
+                        "y": 36.299288
+                    },
+                    "uuid": "00b54430-cb17-4183-b751-8e877b1bc06f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [CLRn] of D14 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 67.021636,
+                        "y": 33.286633
+                    },
+                    "uuid": "f170cdd0-f11f-4e09-9bcc-fbc4173112d5"
+                },
+                {
+                    "description": "Via [CLRn] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 65.25,
+                        "y": 32.25
+                    },
+                    "uuid": "783325e8-d4cd-4bc8-8871-57194ba1b48d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [CLRn] of R58 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 69.872883,
+                        "y": 26.556811
+                    },
+                    "uuid": "0dec4c6d-6f90-4abb-aa72-381f94d599ef"
+                },
+                {
+                    "description": "Pad 1 [CLRn] of C32 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 74.451596,
+                        "y": 26.048476
+                    },
+                    "uuid": "4957b77c-9cd3-4e80-8e5f-deda7a673545"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [CLRn] of R58 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 69.872883,
+                        "y": 26.556811
+                    },
+                    "uuid": "0dec4c6d-6f90-4abb-aa72-381f94d599ef"
+                },
+                {
+                    "description": "Pad 2 [CLRn] of D14 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 67.021636,
+                        "y": 33.286633
+                    },
+                    "uuid": "f170cdd0-f11f-4e09-9bcc-fbc4173112d5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [CLRn] of SW2 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 76.433688,
+                        "y": 26.71355
+                    },
+                    "uuid": "1a8f9dd4-0e68-45f6-afe6-183a0b6dd38a"
+                },
+                {
+                    "description": "Pad 1 [CLRn] of C32 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 74.451596,
+                        "y": 26.048476
+                    },
+                    "uuid": "4957b77c-9cd3-4e80-8e5f-deda7a673545"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [CLRn] of SW2 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 76.433688,
+                        "y": 26.71355
+                    },
+                    "uuid": "1a8f9dd4-0e68-45f6-afe6-183a0b6dd38a"
+                },
+                {
+                    "description": "Pad 2 [CLRn] of R45 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 77.907623,
+                        "y": 24.716331
+                    },
+                    "uuid": "73c5745d-fe6d-47c3-9c98-ad1f2117dcde"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [CLRn] of R45 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 77.907623,
+                        "y": 24.716331
+                    },
+                    "uuid": "73c5745d-fe6d-47c3-9c98-ad1f2117dcde"
+                },
+                {
+                    "description": "Pad 1 [CLRn] of SW2 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 82.433688,
+                        "y": 26.71355
+                    },
+                    "uuid": "bbd3054d-55c5-40a4-9f06-c4519ce3b054"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [CLRn] of D11 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 78.882394,
+                        "y": 23.171855
+                    },
+                    "uuid": "dbc9de7e-d9a8-4e2f-b2b0-b8139a6dc53e"
+                },
+                {
+                    "description": "Pad 2 [CLRn] of R45 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 77.907623,
+                        "y": 24.716331
+                    },
+                    "uuid": "73c5745d-fe6d-47c3-9c98-ad1f2117dcde"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [ISET] of TP8 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 54.55,
+                        "y": 40.818653
+                    },
+                    "uuid": "644484b0-62ba-40b7-ac98-de56729b03a7"
+                },
+                {
+                    "description": "Pad 5 [ISET] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 67.16095,
+                        "y": 61.201582
+                    },
+                    "uuid": "731b603f-8d0f-47b7-9414-79c66fd3165e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [ISET] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 67.16095,
+                        "y": 61.201582
+                    },
+                    "uuid": "731b603f-8d0f-47b7-9414-79c66fd3165e"
+                },
+                {
+                    "description": "Pad 1 [ISET] of C22 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 66.058032,
+                        "y": 62.920584
+                    },
+                    "uuid": "1d9380f3-e859-4f5e-847d-38f3f1d66e4e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [ISET] of R22 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.308032,
+                        "y": 62.095584
+                    },
+                    "uuid": "040718fb-20a7-4999-8a5c-32b994692079"
+                },
+                {
+                    "description": "Pad 5 [ISET] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 67.16095,
+                        "y": 61.201582
+                    },
+                    "uuid": "731b603f-8d0f-47b7-9414-79c66fd3165e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/mcu_1/VOUT_ADC] of R16 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 44.359949,
+                        "y": 28.713515
+                    },
+                    "uuid": "f5729ed6-4587-4e1b-80ac-34add4af06fc"
+                },
+                {
+                    "description": "Pad 2 [/mcu_1/VOUT_ADC] of R15 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 40.958402,
+                        "y": 28.482004
+                    },
+                    "uuid": "e78ac6f6-1a5f-4e0f-a251-a02eefce9142"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/mcu_1/VOUT_ADC] of R16 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 44.359949,
+                        "y": 28.713515
+                    },
+                    "uuid": "f5729ed6-4587-4e1b-80ac-34add4af06fc"
+                },
+                {
+                    "description": "Track [/mcu_1/VOUT_ADC] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "pos": {
+                        "x": 44.25,
+                        "y": 33.8375
+                    },
+                    "uuid": "4bf26cbe-9a18-40c9-a4ec-dd4a8e25366f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/mcu_1/VOUT_ADC] of C19 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 46.051871,
+                        "y": 27.329064
+                    },
+                    "uuid": "3a47c271-cc03-4e76-81e6-ddd4026f0f9e"
+                },
+                {
+                    "description": "Pad 1 [/mcu_1/VOUT_ADC] of R16 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 44.359949,
+                        "y": 28.713515
+                    },
+                    "uuid": "f5729ed6-4587-4e1b-80ac-34add4af06fc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/power/BOOST_FB] of R3 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 33.374052,
+                        "y": 57.436762
+                    },
+                    "uuid": "3b224cc8-7af1-47c1-b611-eb001304be5f"
+                },
+                {
+                    "description": "Pad 1 [/power/BOOST_FB] of R4 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 32.264496,
+                        "y": 59.10154
+                    },
+                    "uuid": "4deaa8f6-4e7c-46eb-860c-90e01e39549d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [/power/BOOST_FB] of U2 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 34.8625,
+                        "y": 55.95
+                    },
+                    "uuid": "5881d0c4-6173-4795-b40e-dd4e0195291f"
+                },
+                {
+                    "description": "Pad 2 [/power/BOOST_FB] of R3 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 33.374052,
+                        "y": 57.436762
+                    },
+                    "uuid": "3b224cc8-7af1-47c1-b611-eb001304be5f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [FB] of TP11 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 52.472945,
+                        "y": 47.018307
+                    },
+                    "uuid": "e370ae9a-60a6-4416-a828-7310a48294d3"
+                },
+                {
+                    "description": "Pad 2 [FB] of R32 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 60.003576,
+                        "y": 56.773566
+                    },
+                    "uuid": "25155f30-93c6-4e85-8a2b-4336cc8e6e5b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [FB] of C29 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 58.498727,
+                        "y": 42.433199
+                    },
+                    "uuid": "1ab60f08-c634-400d-b34a-649c597682df"
+                },
+                {
+                    "description": "Pad 1 [FB] of TP11 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 52.472945,
+                        "y": 47.018307
+                    },
+                    "uuid": "e370ae9a-60a6-4416-a828-7310a48294d3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [FB] of R32 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 60.003576,
+                        "y": 56.773566
+                    },
+                    "uuid": "25155f30-93c6-4e85-8a2b-4336cc8e6e5b"
+                },
+                {
+                    "description": "Pad 2 [FB] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.21095,
+                        "y": 58.661582
+                    },
+                    "uuid": "1835b83d-1b31-41d5-b303-b56209d1baaf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [FB] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.21095,
+                        "y": 58.661582
+                    },
+                    "uuid": "1835b83d-1b31-41d5-b303-b56209d1baaf"
+                },
+                {
+                    "description": "Pad 1 [FB] of R33 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 59.945029,
+                        "y": 61.674755
+                    },
+                    "uuid": "d5473d50-95f2-4e68-9142-7373edb04296"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [FB] of R34 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 65.386944,
+                        "y": 55.612758
+                    },
+                    "uuid": "15694e8e-be31-4824-b12f-0c7042d624b9"
+                },
+                {
+                    "description": "Pad 2 [FB] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.21095,
+                        "y": 58.661582
+                    },
+                    "uuid": "1835b83d-1b31-41d5-b303-b56209d1baaf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [FB] of D7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 78.065141,
+                        "y": 48.577457
+                    },
+                    "uuid": "0ef67d3a-8560-4ada-8c20-e4675d03c9b1"
+                },
+                {
+                    "description": "Pad 2 [FB] of R34 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 65.386944,
+                        "y": 55.612758
+                    },
+                    "uuid": "15694e8e-be31-4824-b12f-0c7042d624b9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 17 [ISENSE] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "58952b73-786a-485c-ba3b-e87876fc5043"
+                },
+                {
+                    "description": "Pad 1 [ISENSE] of TP9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 52.367376,
+                        "y": 42.422899
+                    },
+                    "uuid": "c132626a-22c8-4162-8970-80a361ca7b03"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [ISENSE] of TP9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 52.367376,
+                        "y": 42.422899
+                    },
+                    "uuid": "c132626a-22c8-4162-8970-80a361ca7b03"
+                },
+                {
+                    "description": "Pad 1 [ISENSE] of R47 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 57.165768,
+                        "y": 36.748489
+                    },
+                    "uuid": "413a29b9-d32e-4fa0-965e-a341216e76f2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [ISENSE] of U6 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 55.563723,
+                        "y": 58.536749
+                    },
+                    "uuid": "d47f1c1c-29a4-4d1a-b35b-3dbf257e45fa"
+                },
+                {
+                    "description": "Pad 1 [ISENSE] of R38 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.645899,
+                        "y": 63.155481
+                    },
+                    "uuid": "159018e2-f3a1-4c85-8f8d-71736e3528b4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [ISENSE] of U6 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 55.563723,
+                        "y": 58.536749
+                    },
+                    "uuid": "d47f1c1c-29a4-4d1a-b35b-3dbf257e45fa"
+                },
+                {
+                    "description": "Pad 1 [ISENSE] of TP9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 52.367376,
+                        "y": 42.422899
+                    },
+                    "uuid": "c132626a-22c8-4162-8970-80a361ca7b03"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [/output/CC_N] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 67.16095,
+                        "y": 59.931582
+                    },
+                    "uuid": "15863841-57a0-415b-8c3e-1a2e511156ed"
+                },
+                {
+                    "description": "Pad 2 [/output/CC_N] of R38 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.295899,
+                        "y": 63.155481
+                    },
+                    "uuid": "0f57d548-fcc8-42fa-b639-43a055da9001"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/output/CC_N] of C30 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 79.27563,
+                        "y": 61.196943
+                    },
+                    "uuid": "980648cc-c5d7-4b90-9ae6-359fc64bbb6c"
+                },
+                {
+                    "description": "Pad 1 [/output/CC_N] of D9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 79.83689,
+                        "y": 59.441706
+                    },
+                    "uuid": "cced68b1-0254-467a-b73b-d04b430413d2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/output/CC_N] of C30 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 79.27563,
+                        "y": 61.196943
+                    },
+                    "uuid": "980648cc-c5d7-4b90-9ae6-359fc64bbb6c"
+                },
+                {
+                    "description": "Pad 6 [/output/CC_N] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 67.16095,
+                        "y": 59.931582
+                    },
+                    "uuid": "15863841-57a0-415b-8c3e-1a2e511156ed"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [/output/CCCL_C] of Q5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.175761,
+                        "y": 45.337597
+                    },
+                    "uuid": "1e440fd8-8f29-4056-bc35-c54824467928"
+                },
+                {
+                    "description": "Pad 2 [/output/CCCL_C] of D9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 79.83689,
+                        "y": 56.141706
+                    },
+                    "uuid": "92ff1c98-c68f-4678-8bd0-157076e586bf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/latch/REV_E] of C35 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 60.913075,
+                        "y": 27.699505
+                    },
+                    "uuid": "34900e5e-229f-4bfa-ac80-e0effec35264"
+                },
+                {
+                    "description": "Pad 2 [/latch/REV_E] of Q6 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 63.144059,
+                        "y": 29.621302
+                    },
+                    "uuid": "fa51d948-48f2-4bca-9f17-f0e81de9c943"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/latch/REV_E] of Q6 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 63.144059,
+                        "y": 29.621302
+                    },
+                    "uuid": "fa51d948-48f2-4bca-9f17-f0e81de9c943"
+                },
+                {
+                    "description": "Pad 2 [/latch/REV_E] of D13 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 66.611167,
+                        "y": 25.449897
+                    },
+                    "uuid": "dfc41e9d-9217-4fa9-8154-ed5d38238510"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/CCCL_B] of R40 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 57.19798,
+                        "y": 40.420767
+                    },
+                    "uuid": "bcdf98df-2805-495d-9132-905118569dc4"
+                },
+                {
+                    "description": "Pad 1 [/output/CCCL_B] of Q5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.300761,
+                        "y": 44.387597
+                    },
+                    "uuid": "7589560b-e100-478b-a815-7a00c2af8f7d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/output/CC_O] of Q5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.300761,
+                        "y": 46.287597
+                    },
+                    "uuid": "f025e697-2dcf-49af-b6b5-9258bbda9b6b"
+                },
+                {
+                    "description": "Pad 7 [/output/CC_O] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 67.16095,
+                        "y": 58.661582
+                    },
+                    "uuid": "bdeaf452-b8f0-4b13-8d71-e1fc33764e7d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/CC_O] of D8 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 73.55063,
+                        "y": 61.846943
+                    },
+                    "uuid": "b7f701d8-7160-4e9d-89bf-e6355cf02db4"
+                },
+                {
+                    "description": "Pad 7 [/output/CC_O] of U7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 67.16095,
+                        "y": 58.661582
+                    },
+                    "uuid": "bdeaf452-b8f0-4b13-8d71-e1fc33764e7d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/output/CC_O] of D8 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 73.55063,
+                        "y": 63.746943
+                    },
+                    "uuid": "65409acc-5afc-4e76-ad4c-2e0c131c7f2c"
+                },
+                {
+                    "description": "Pad 1 [/output/CC_O] of D8 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 73.55063,
+                        "y": 61.846943
+                    },
+                    "uuid": "b7f701d8-7160-4e9d-89bf-e6355cf02db4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/output/PASS_G] of R24 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 59.566749,
+                        "y": 46.608786
+                    },
+                    "uuid": "a482b49f-9488-4fcc-b8c2-3ead791c4d36"
+                },
+                {
+                    "description": "Pad 3 [/output/PASS_G] of Q2 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 58.407286,
+                        "y": 48.458444
+                    },
+                    "uuid": "6a9b533d-591c-4431-8029-8107e3c359e2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/PASS_G] of Q1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 60.96,
+                        "y": 48.72
+                    },
+                    "uuid": "62ad17a8-9278-4279-afab-3ceb8306ab5c"
+                },
+                {
+                    "description": "Pad 2 [/output/PASS_G] of R24 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 59.566749,
+                        "y": 46.608786
+                    },
+                    "uuid": "a482b49f-9488-4fcc-b8c2-3ead791c4d36"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/latch/REV_K] of D13 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 63.311167,
+                        "y": 25.449897
+                    },
+                    "uuid": "6fbfe758-bcb0-43bc-ab07-f66ae48be549"
+                },
+                {
+                    "description": "Pad 1 [/latch/REV_K] of R53 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 66.858685,
+                        "y": 23.425754
+                    },
+                    "uuid": "aa4ffea3-6a42-4edf-9e4e-d5855d45eb91"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [BOOT0] of SW1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 35.0,
+                        "y": 30.875
+                    },
+                    "uuid": "56ace6cb-3f56-4db7-bcd2-7b88ae2f6162"
+                },
+                {
+                    "description": "Pad 2 [BOOT0] of SW1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 30.875
+                    },
+                    "uuid": "ca99f856-784f-4a41-af13-66b080a8930c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [BOOT0] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 42.1625
+                    },
+                    "uuid": "bd7a5a18-e327-4d4e-8d9a-47d2c67d6fc3"
+                },
+                {
+                    "description": "Pad 2 [BOOT0] of SW1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 35.0,
+                        "y": 30.875
+                    },
+                    "uuid": "56ace6cb-3f56-4db7-bcd2-7b88ae2f6162"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [BOOT0] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 43.175
+                    },
+                    "uuid": "5baef414-d17e-4ca9-8efc-b12416522dc9"
+                },
+                {
+                    "description": "Pad 1 [BOOT0] of R8 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 46.590743,
+                        "y": 45.9208
+                    },
+                    "uuid": "9a485bd3-72db-41df-a0df-3bcc45d267fb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/mcu_1/DRIVE_MON] of R17 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 39.164323,
+                        "y": 28.264297
+                    },
+                    "uuid": "e266cf7a-e310-4fb8-bb0e-8988398add7b"
+                },
+                {
+                    "description": "Track [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "a138a24c-0de8-42d7-aba4-429e1ced0e54"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/mcu_1/DRIVE_MON] of C20 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 41.097667,
+                        "y": 26.892697
+                    },
+                    "uuid": "14cb6185-8676-4fb6-8f1d-ae95a61f1f2a"
+                },
+                {
+                    "description": "Pad 2 [/mcu_1/DRIVE_MON] of R17 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 39.164323,
+                        "y": 28.264297
+                    },
+                    "uuid": "e266cf7a-e310-4fb8-bb0e-8988398add7b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [CC1] of R1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 27.025856,
+                        "y": 36.143976
+                    },
+                    "uuid": "9ebf9b20-9ea9-416e-8908-ef7f2ee965df"
+                },
+                {
+                    "description": "Track [CC1] on L1_Top_Signal_Parts, length 1.0000 mm",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 41.25
+                    },
+                    "uuid": "1f389fb2-bff3-4b30-af93-074de55b900a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [CC1] on L1_Top_Signal_Parts, length 1.0000 mm",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 41.25
+                    },
+                    "uuid": "1f389fb2-bff3-4b30-af93-074de55b900a"
+                },
+                {
+                    "description": "Pad 6 [CC1] of U10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 30.773243,
+                        "y": 48.9583
+                    },
+                    "uuid": "33515a9d-4e89-484b-8159-f3436c6c0580"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [CC1] on L1_Top_Signal_Parts, length 1.0000 mm",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 41.25
+                    },
+                    "uuid": "1f389fb2-bff3-4b30-af93-074de55b900a"
+                },
+                {
+                    "description": "Pad 1 [CC1] of R9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 47.936847,
+                        "y": 32.747916
+                    },
+                    "uuid": "c520acd4-2990-4218-a389-26c7e06f9d9e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [CC1] of U10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 30.773243,
+                        "y": 48.9583
+                    },
+                    "uuid": "33515a9d-4e89-484b-8159-f3436c6c0580"
+                },
+                {
+                    "description": "Pad 1 [CC1] of U10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 33.048243,
+                        "y": 48.9583
+                    },
+                    "uuid": "a21e934f-3f48-4775-92b5-94194d077a5e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad A6 [USB_DP] of J1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 42.25
+                    },
+                    "uuid": "0e01f472-7823-4c73-adf2-b2a40771bf2b"
+                },
+                {
+                    "description": "Pad B6 [USB_DP] of J1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 43.25
+                    },
+                    "uuid": "aed50811-da22-4d9c-b0b6-fd194e240e0a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [USB_DP] of U1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 30.606053,
+                        "y": 42.873018
+                    },
+                    "uuid": "adf6418c-e30a-4cd8-bb9b-309cef4aae9d"
+                },
+                {
+                    "description": "Pad B6 [USB_DP] of J1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 43.25
+                    },
+                    "uuid": "aed50811-da22-4d9c-b0b6-fd194e240e0a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [USB_DP] of U1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 30.606053,
+                        "y": 42.873018
+                    },
+                    "uuid": "adf6418c-e30a-4cd8-bb9b-309cef4aae9d"
+                },
+                {
+                    "description": "Pad 33 [USB_DP] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 39.25
+                    },
+                    "uuid": "245adb45-c9ae-4501-ad89-28ed29d436fa"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [USB_DP] of U1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 30.606053,
+                        "y": 45.148018
+                    },
+                    "uuid": "256d815b-c454-49bb-8ff3-4ed21d159a62"
+                },
+                {
+                    "description": "Pad 3 [USB_DP] of U1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 30.606053,
+                        "y": 42.873018
+                    },
+                    "uuid": "adf6418c-e30a-4cd8-bb9b-309cef4aae9d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad B7 [USB_DM] of J1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 41.75
+                    },
+                    "uuid": "ae33a129-b298-4927-a510-6d698d1e3778"
+                },
+                {
+                    "description": "Pad A7 [USB_DM] of J1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 42.75
+                    },
+                    "uuid": "287e7d15-b891-4a62-adc7-b478eb00cd6b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [USB_DM] of U1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 32.506053,
+                        "y": 42.873018
+                    },
+                    "uuid": "9252e373-e4ba-4781-9bbd-7ff10244e1e9"
+                },
+                {
+                    "description": "Pad A7 [USB_DM] of J1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 42.75
+                    },
+                    "uuid": "287e7d15-b891-4a62-adc7-b478eb00cd6b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [USB_DM] of U1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 32.506053,
+                        "y": 42.873018
+                    },
+                    "uuid": "9252e373-e4ba-4781-9bbd-7ff10244e1e9"
+                },
+                {
+                    "description": "Pad 32 [USB_DM] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 38.75
+                    },
+                    "uuid": "ede87d73-57f7-47c2-b9e0-f601800a3c5a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [USB_DM] of U1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 32.506053,
+                        "y": 45.148018
+                    },
+                    "uuid": "3c813573-7c09-4fdf-9a4d-0fd15efc0d84"
+                },
+                {
+                    "description": "Pad 1 [USB_DM] of U1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 32.506053,
+                        "y": 42.873018
+                    },
+                    "uuid": "9252e373-e4ba-4781-9bbd-7ff10244e1e9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [CC2] of R2 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 26.948325,
+                        "y": 48.769963
+                    },
+                    "uuid": "0807c87d-4174-47c6-b40f-cf7ff499d0ad"
+                },
+                {
+                    "description": "Pad 4 [CC2] of U10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 30.773243,
+                        "y": 47.0583
+                    },
+                    "uuid": "569c1652-9f5b-465d-bfca-857f8f2c70c5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [CC2] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 29.245,
+                        "y": 44.25
+                    },
+                    "uuid": "1e3b6baa-8af0-4545-891f-712b84af418d"
+                },
+                {
+                    "description": "Pad 4 [CC2] of U10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 30.773243,
+                        "y": 47.0583
+                    },
+                    "uuid": "569c1652-9f5b-465d-bfca-857f8f2c70c5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 4 [CC2] of U10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 30.773243,
+                        "y": 47.0583
+                    },
+                    "uuid": "569c1652-9f5b-465d-bfca-857f8f2c70c5"
+                },
+                {
+                    "description": "Pad 3 [CC2] of U10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 33.048243,
+                        "y": 47.0583
+                    },
+                    "uuid": "3f115d82-1c2b-477b-8814-6da5bdb494b3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [CC2] of U10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 33.048243,
+                        "y": 47.0583
+                    },
+                    "uuid": "3f115d82-1c2b-477b-8814-6da5bdb494b3"
+                },
+                {
+                    "description": "Pad 1 [CC2] of R10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 47.851683,
+                        "y": 31.089823
+                    },
+                    "uuid": "23b2f136-b603-43dd-a286-a5e1b590089b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/output/SINK_B] of R30 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.363234,
+                        "y": 42.547479
+                    },
+                    "uuid": "853db61d-e257-4c90-ac82-60e6471d61dd"
+                },
+                {
+                    "description": "Pad 1 [/output/SINK_B] of Q3 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 66.369794,
+                        "y": 44.604728
+                    },
+                    "uuid": "7b3ca300-87c8-4a48-9fd1-390011c678b1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/SINK_B] of R31 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 66.734509,
+                        "y": 40.94316
+                    },
+                    "uuid": "2380f727-e661-4cbf-bc64-7f7911278ad0"
+                },
+                {
+                    "description": "Pad 2 [/output/SINK_B] of R30 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.363234,
+                        "y": 42.547479
+                    },
+                    "uuid": "853db61d-e257-4c90-ac82-60e6471d61dd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/SINK_E] of R29 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 65.874257,
+                        "y": 42.66885
+                    },
+                    "uuid": "4a3f1e17-fcef-431b-b886-6a41d42d8486"
+                },
+                {
+                    "description": "Pad 2 [/output/SINK_E] of Q3 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 66.369794,
+                        "y": 46.504728
+                    },
+                    "uuid": "afb1ebc5-440f-45dc-b75b-43ca911fa947"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [/output/SINK_C] of Q3 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 68.244794,
+                        "y": 45.554728
+                    },
+                    "uuid": "e92ddf0e-49fb-443d-852f-5eb2c732c219"
+                },
+                {
+                    "description": "Pad 1 [/output/SINK_C] of D6 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.447541,
+                        "y": 44.858929
+                    },
+                    "uuid": "d19494d2-8faa-442c-9c6a-7f969a4b0bc8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/SINK_C] of D6 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.447541,
+                        "y": 44.858929
+                    },
+                    "uuid": "d19494d2-8faa-442c-9c6a-7f969a4b0bc8"
+                },
+                {
+                    "description": "Pad 2 [/output/SINK_C] of D6 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.447541,
+                        "y": 42.958929
+                    },
+                    "uuid": "46358940-b348-47ed-a5a4-415340b6a9bd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 30 [UART_TX] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 37.75
+                    },
+                    "uuid": "55efe80f-aad0-48ca-ba83-0b1916e4f381"
+                },
+                {
+                    "description": "Pad 1 [UART_TX] of R41 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 56.875,
+                        "y": 25.299999
+                    },
+                    "uuid": "dc28654d-3dc1-40b3-9098-ef11d3cada81"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 6 [/debug/DBG_TX] of J3",
+                    "pos": {
+                        "x": 57.7,
+                        "y": 22.5
+                    },
+                    "uuid": "ecb90ab2-f8af-4a69-a83a-3cdbc7efe309"
+                },
+                {
+                    "description": "Pad 2 [/debug/DBG_TX] of R41 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 58.525,
+                        "y": 25.299999
+                    },
+                    "uuid": "bb1263f2-7dd5-4eab-9944-caaedd088151"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/CV_F] of C29 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 56.948727,
+                        "y": 42.433199
+                    },
+                    "uuid": "f394fdc7-0c9e-478c-841d-ee7d54d7df7e"
+                },
+                {
+                    "description": "Pad 2 [/output/CV_F] of R36 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 57.182948,
+                        "y": 44.097548
+                    },
+                    "uuid": "24e24280-2d7e-491e-a603-822bfa1a9279"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/latch/LED_ON] of R46 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.629886,
+                        "y": 34.333447
+                    },
+                    "uuid": "f3eb1339-4812-4721-8bdf-5a12c208f6cd"
+                },
+                {
+                    "description": "Pad 2 [/latch/LED_ON] of D12 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 75.003811,
+                        "y": 22.83426
+                    },
+                    "uuid": "234fd309-c0a9-4ee9-81a7-1d7d6d570842"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/mcu_1/LED_RED] of D4 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 70.7875,
+                        "y": 23.5
+                    },
+                    "uuid": "2102c021-1616-4caf-8e4b-3ec2b1907397"
+                },
+                {
+                    "description": "Pad 2 [/mcu_1/LED_RED] of R18 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.223088,
+                        "y": 21.793876
+                    },
+                    "uuid": "6ff400a1-c689-4a9f-a9f7-d97ea94387e1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 18 [NTC_V] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 33.8375
+                    },
+                    "uuid": "d24a2820-2e0f-4430-84fd-c4bf5099f5e7"
+                },
+                {
+                    "description": "Pad 5 [NTC_V] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.381016,
+                        "y": 40.109288
+                    },
+                    "uuid": "ed360920-d524-4edb-8b22-16ec702837a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [NTC_V] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.381016,
+                        "y": 40.109288
+                    },
+                    "uuid": "ed360920-d524-4edb-8b22-16ec702837a3"
+                },
+                {
+                    "description": "Pad 1 [NTC_V] of TH1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 71.956818,
+                        "y": 46.557193
+                    },
+                    "uuid": "d375d064-4145-461a-b4e3-c4cc3fd7d826"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [NTC_V] of R50 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 66.646263,
+                        "y": 37.638489
+                    },
+                    "uuid": "249848b8-4083-45aa-8a07-d80c94094999"
+                },
+                {
+                    "description": "Pad 5 [NTC_V] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.381016,
+                        "y": 40.109288
+                    },
+                    "uuid": "ed360920-d524-4edb-8b22-16ec702837a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/DRV_B] of R26 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 54.61384,
+                        "y": 49.18759
+                    },
+                    "uuid": "431f4d0a-e3ff-4541-9420-00d23ca423eb"
+                },
+                {
+                    "description": "Pad 1 [/output/DRV_B] of Q2 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 56.532286,
+                        "y": 47.508444
+                    },
+                    "uuid": "4ece35db-0260-4a40-8e10-f9f41b8b77a6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/DRV_B] of Q2 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 56.532286,
+                        "y": 47.508444
+                    },
+                    "uuid": "4ece35db-0260-4a40-8e10-f9f41b8b77a6"
+                },
+                {
+                    "description": "Pad 2 [/output/DRV_B] of R25 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 57.467169,
+                        "y": 45.761897
+                    },
+                    "uuid": "16ca63b9-0046-4ee2-986d-e66f87caf6d0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [VSET_DAC] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "pos": {
+                        "x": 45.25,
+                        "y": 33.8375
+                    },
+                    "uuid": "0153a688-3098-407d-965a-1079380bb872"
+                },
+                {
+                    "description": "Pad 1 [VSET_DAC] of R19 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 49.391362,
+                        "y": 29.415086
+                    },
+                    "uuid": "8a908de4-1b9b-4146-aaf8-4014542c43b5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VSET_DAC] of R19 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 49.391362,
+                        "y": 29.415086
+                    },
+                    "uuid": "8a908de4-1b9b-4146-aaf8-4014542c43b5"
+                },
+                {
+                    "description": "Pad 1 [VSET_DAC] of R20 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 49.616362,
+                        "y": 27.596432
+                    },
+                    "uuid": "734e80d3-d847-4b49-8513-69c2da314d8a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 7 [/debug/DBG_RX] of J3",
+                    "pos": {
+                        "x": 60.24,
+                        "y": 22.5
+                    },
+                    "uuid": "878588d5-e5a6-44b8-890e-f38e812b6014"
+                },
+                {
+                    "description": "Pad 1 [/debug/DBG_RX] of R42 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 63.39,
+                        "y": 23.325
+                    },
+                    "uuid": "5513f542-524b-4d52-914d-6d8fa3a27346"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [UART_RX] of R42 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 63.39,
+                        "y": 21.675
+                    },
+                    "uuid": "d3f62149-aff2-4126-a3eb-0d7555cb7577"
+                },
+                {
+                    "description": "Pad 31 [UART_RX] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 38.25
+                    },
+                    "uuid": "8e9ad65a-460e-444f-b665-88fd79db2f27"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [UART_RX] of R43 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 65.08502,
+                        "y": 21.285207
+                    },
+                    "uuid": "4489212c-54a5-461a-aecb-fb3da10e8ba0"
+                },
+                {
+                    "description": "Pad 2 [UART_RX] of R42 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 63.39,
+                        "y": 21.675
+                    },
+                    "uuid": "d3f62149-aff2-4126-a3eb-0d7555cb7577"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 38 [/mcu_1/BL_PA15] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 40.75,
+                        "y": 42.1625
+                    },
+                    "uuid": "d51ccd69-781e-45ae-8000-ca396e426340"
+                },
+                {
+                    "description": "Pad 2 [/mcu_1/BL_PA15] of R54 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 29.825,
+                        "y": 33.5
+                    },
+                    "uuid": "38a19626-d42f-48f3-92b9-9edc2043ac1c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/latch/ISENSE_F] of R47 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 57.165768,
+                        "y": 35.098489
+                    },
+                    "uuid": "3e733228-e30d-40c9-b108-2cf9718b4d0b"
+                },
+                {
+                    "description": "Pad 2 [/latch/ISENSE_F] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 59.431016,
+                        "y": 37.569288
+                    },
+                    "uuid": "207f814d-9881-418b-a282-a7a48393d6db"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/latch/ISENSE_F] of C34 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 59.431016,
+                        "y": 34.144287
+                    },
+                    "uuid": "d0b81145-5d8a-483a-872e-370d2bfc45f4"
+                },
+                {
+                    "description": "Pad 2 [/latch/ISENSE_F] of R47 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 57.165768,
+                        "y": 35.098489
+                    },
+                    "uuid": "3e733228-e30d-40c9-b108-2cf9718b4d0b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [CLR_DRV] of D14 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 70.321636,
+                        "y": 33.286633
+                    },
+                    "uuid": "62f845f6-6b04-4fa1-a041-015974545734"
+                },
+                {
+                    "description": "Track [CLR_DRV] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "pos": {
+                        "x": 41.25,
+                        "y": 42.1625
+                    },
+                    "uuid": "ebca11c1-2b17-4e7a-beac-f4b3b6579dcd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 42.1625
+                    },
+                    "uuid": "4f04bcc1-5524-498e-98bb-161d43cde2a0"
+                },
+                {
+                    "description": "Pad 2 [/mcu_1/BL_PB6] of R55 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 26.505181,
+                        "y": 32.903826
+                    },
+                    "uuid": "df3c0fa6-6c05-42d8-9448-d6dd64fc54e4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/DRV_E] of R27 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 54.014182,
+                        "y": 51.179291
+                    },
+                    "uuid": "eb76e6c7-a2ec-4248-8ff3-73926f8d401b"
+                },
+                {
+                    "description": "Pad 2 [/output/DRV_E] of Q2 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 56.532286,
+                        "y": 49.408444
+                    },
+                    "uuid": "fbdc7433-804a-496f-beaf-dc28eebf4fa5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/output/CVCL_B] of R37 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 73.097383,
+                        "y": 48.303453
+                    },
+                    "uuid": "d970cb7a-ebe2-4366-b372-776c4a3f0872"
+                },
+                {
+                    "description": "Pad 1 [/output/CVCL_B] of Q4 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 73.8125,
+                        "y": 50.05
+                    },
+                    "uuid": "d3697917-fcfb-4efe-89f8-106c18a452b5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [SUP_RSTn] of U4 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 34.186466,
+                        "y": 61.481054
+                    },
+                    "uuid": "79fbd680-46a2-43d8-831e-dd3e2b05a32f"
+                },
+                {
+                    "description": "Pad 2 [SUP_RSTn] of D10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 80.825695,
+                        "y": 53.364542
+                    },
+                    "uuid": "8d02e064-2d5f-4d0b-b8bf-e41b6ad07828"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [SUP_RSTn] of D10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 80.825695,
+                        "y": 53.364542
+                    },
+                    "uuid": "8d02e064-2d5f-4d0b-b8bf-e41b6ad07828"
+                },
+                {
+                    "description": "Pad 2 [SUP_RSTn] of D11 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 80.757394,
+                        "y": 22.221855
+                    },
+                    "uuid": "233147ff-5f7d-4ba5-9075-0178d457bdee"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [NRST] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.775,
+                        "y": 37.75
+                    },
+                    "uuid": "37976c93-36b2-4f56-9395-d3ef1d7973a5"
+                },
+                {
+                    "description": "PTH pad 4 [NRST] of J3",
+                    "pos": {
+                        "x": 52.62,
+                        "y": 22.5
+                    },
+                    "uuid": "0297f8c9-10d6-4a8d-9cc1-d65f571b98fd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [NRST] of C18 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 50.819134,
+                        "y": 38.531416
+                    },
+                    "uuid": "07ba1c34-e429-4506-9569-765005442f05"
+                },
+                {
+                    "description": "Via [NRST] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.775,
+                        "y": 37.75
+                    },
+                    "uuid": "37976c93-36b2-4f56-9395-d3ef1d7973a5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [NRST] of R7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 50.948163,
+                        "y": 40.260833
+                    },
+                    "uuid": "1685c60f-3408-44d0-9b25-96da4d284581"
+                },
+                {
+                    "description": "Pad 1 [NRST] of C18 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 50.819134,
+                        "y": 38.531416
+                    },
+                    "uuid": "07ba1c34-e429-4506-9569-765005442f05"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [NRST] of R7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 50.948163,
+                        "y": 40.260833
+                    },
+                    "uuid": "1685c60f-3408-44d0-9b25-96da4d284581"
+                },
+                {
+                    "description": "Pad 1 [NRST] of TP14 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 54.6
+                    },
+                    "uuid": "58388513-0fa8-4041-bf6d-e14bae339eba"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [NRST] of D11 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 80.757394,
+                        "y": 24.121855
+                    },
+                    "uuid": "a372c45e-4f09-4849-a92e-8cee7caf93a0"
+                },
+                {
+                    "description": "PTH pad 4 [NRST] of J3",
+                    "pos": {
+                        "x": 52.62,
+                        "y": 22.5
+                    },
+                    "uuid": "0297f8c9-10d6-4a8d-9cc1-d65f571b98fd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/CC1_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.175,
+                        "y": 36.25
+                    },
+                    "uuid": "e14a838c-212a-4977-bbfc-477a9848f126"
+                },
+                {
+                    "description": "Pad 2 [/mcu_1/CC1_ADC] of R9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 49.586847,
+                        "y": 32.747916
+                    },
+                    "uuid": "ae06bace-03dd-4038-a8b6-5226807a7695"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/CC2_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.775,
+                        "y": 35.75
+                    },
+                    "uuid": "a7073986-1c39-4696-9df1-a2e819aaa677"
+                },
+                {
+                    "description": "Pad 2 [/mcu_1/CC2_ADC] of R10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 49.501683,
+                        "y": 31.089823
+                    },
+                    "uuid": "778ed7a1-9bb1-4536-9c94-2f1bb0538410"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "60260767-e8ef-4e6f-96a3-9110e4cc1649"
+                },
+                {
+                    "description": "Pad 1 [/mcu_1/VRAIL_ADC] of R14 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 42.694899,
+                        "y": 30.831525
+                    },
+                    "uuid": "31f15545-c931-45e8-9cd3-de0967bd6862"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/mcu_1/VRAIL_ADC] of R13 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 47.665352,
+                        "y": 29.060353
+                    },
+                    "uuid": "c02795d0-cafa-4aa9-83ce-34b579a042f8"
+                },
+                {
+                    "description": "Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "60260767-e8ef-4e6f-96a3-9110e4cc1649"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 29 [/mcu_1/LED_RED_DRV] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 37.25
+                    },
+                    "uuid": "0c48f89f-2cf9-4c7c-9995-fa03bbd51c95"
+                },
+                {
+                    "description": "Pad 1 [/mcu_1/LED_RED_DRV] of R18 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 69.573088,
+                        "y": 21.793876
+                    },
+                    "uuid": "f70a8622-a2f1-4c4c-b9b7-f6b84af890ee"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [SWDIO] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 39.75
+                    },
+                    "uuid": "f552b4be-7411-45d6-84ff-59577be6befa"
+                },
+                {
+                    "description": "PTH pad 2 [SWDIO] of J3",
+                    "pos": {
+                        "x": 47.54,
+                        "y": 22.5
+                    },
+                    "uuid": "fcffefcb-9a5f-40c6-a227-c6ef9665c9b1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 3 [SWCLK] of J3",
+                    "pos": {
+                        "x": 50.08,
+                        "y": 22.5
+                    },
+                    "uuid": "a7a55bab-4050-45c6-8a0d-fedbfb1b3de7"
+                },
+                {
+                    "description": "Track [SWCLK] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "pos": {
+                        "x": 40.25,
+                        "y": 42.1625
+                    },
+                    "uuid": "e7dfb4b0-25ce-4da4-8f50-17f16b0ab04b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [OUT_EN_SNS] of R57 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 68.549145,
+                        "y": 28.568217
+                    },
+                    "uuid": "b3aa026b-1e86-4741-9f28-63b2458f478c"
+                },
+                {
+                    "description": "Pad 40 [OUT_EN_SNS] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 41.75,
+                        "y": 42.1625
+                    },
+                    "uuid": "ac0498d1-ebde-468c-bc6b-4fb9794b9261"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [OUT_ARM] of R44 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 59.575,
+                        "y": 29.431346
+                    },
+                    "uuid": "fc7e3577-6663-4988-b445-9442984970c2"
+                },
+                {
+                    "description": "Track [OUT_ARM] on L1_Top_Signal_Parts, length 0.7000 mm",
+                    "pos": {
+                        "x": 61.45,
+                        "y": 31.25
+                    },
+                    "uuid": "4e58031a-5969-48db-877c-bb4514f7dba7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [OUT_ARM] on L1_Top_Signal_Parts, length 0.7000 mm",
+                    "pos": {
+                        "x": 61.45,
+                        "y": 31.25
+                    },
+                    "uuid": "4e58031a-5969-48db-877c-bb4514f7dba7"
+                },
+                {
+                    "description": "Track [OUT_ARM] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "pos": {
+                        "x": 42.25,
+                        "y": 42.1625
+                    },
+                    "uuid": "568d2a0c-0156-42f9-9773-9ba2f12b3066"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/BL_PB7] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 42.1625
+                    },
+                    "uuid": "24a06422-d665-49c3-b83b-2ec8618ea647"
+                },
+                {
+                    "description": "Pad 2 [/mcu_1/BL_PB7] of R56 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 24.75266,
+                        "y": 32.589127
+                    },
+                    "uuid": "f8f94f37-9a9e-4ec0-8873-86c7fb935db8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/latch/OT_REF] of R51 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 68.558007,
+                        "y": 37.575268
+                    },
+                    "uuid": "3f453ac2-7f6d-42f4-b95f-84d29a2789cb"
+                },
+                {
+                    "description": "Pad 6 [/latch/OT_REF] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.381016,
+                        "y": 38.839288
+                    },
+                    "uuid": "b68831bd-c3bc-4396-871a-ae769e77ef54"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/latch/OT_REF] of R52 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 70.331016,
+                        "y": 39.664288
+                    },
+                    "uuid": "fcae1552-dff9-4c85-8937-c4e40f1586e2"
+                },
+                {
+                    "description": "Pad 2 [/latch/OT_REF] of R51 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 68.558007,
+                        "y": 37.575268
+                    },
+                    "uuid": "3f453ac2-7f6d-42f4-b95f-84d29a2789cb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [OUT_EN] of R46 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.979886,
+                        "y": 34.333447
+                    },
+                    "uuid": "edfd2b27-579a-45eb-8174-f5f9cfa1f3b5"
+                },
+                {
+                    "description": "Pad 1 [OUT_EN] of TP13 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 52.1,
+                        "y": 52.0
+                    },
+                    "uuid": "7605862b-4a1c-46fc-8bc7-f7edf3053727"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 1.3000 mm",
+                    "pos": {
+                        "x": 64.55,
+                        "y": 32.75
+                    },
+                    "uuid": "601433c8-ce24-4624-94ce-9156944b6d38"
+                },
+                {
+                    "description": "Pad 1 [OUT_EN] of R46 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.979886,
+                        "y": 34.333447
+                    },
+                    "uuid": "edfd2b27-579a-45eb-8174-f5f9cfa1f3b5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 1.3000 mm",
+                    "pos": {
+                        "x": 64.55,
+                        "y": 32.75
+                    },
+                    "uuid": "601433c8-ce24-4624-94ce-9156944b6d38"
+                },
+                {
+                    "description": "Pad 1 [OUT_EN] of R57 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 66.899145,
+                        "y": 28.568217
+                    },
+                    "uuid": "67b59248-c0fa-41ac-9ee1-25da3086cff7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [OUT_EN] of D10 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 82.725695,
+                        "y": 53.364542
+                    },
+                    "uuid": "e85a4b62-25ff-4a14-aaf6-33cb25f922bf"
+                },
+                {
+                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 1.3000 mm",
+                    "pos": {
+                        "x": 64.55,
+                        "y": 32.75
+                    },
+                    "uuid": "601433c8-ce24-4624-94ce-9156944b6d38"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [/output/CVCL_C] of Q4 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 75.6875,
+                        "y": 51.0
+                    },
+                    "uuid": "c07afbc2-b0b2-44f8-a14f-18cb873fbc05"
+                },
+                {
+                    "description": "Pad 2 [/output/CVCL_C] of D7 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 78.065141,
+                        "y": 51.877457
+                    },
+                    "uuid": "4a380ff6-a9f7-4f73-a74e-237b6cbdafb8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/output/CC_F] of R39 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 77.52563,
+                        "y": 61.971943
+                    },
+                    "uuid": "6295af7c-5a99-41dc-aada-056920842fb1"
+                },
+                {
+                    "description": "Pad 1 [/output/CC_F] of C30 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 79.27563,
+                        "y": 62.746943
+                    },
+                    "uuid": "beb3e4ff-acfe-4ab0-88f1-058cccd696dc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [/latch/OC_REF] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 59.431016,
+                        "y": 38.839288
+                    },
+                    "uuid": "e81e9375-27e1-4dcb-993b-b5a095fe3a98"
+                },
+                {
+                    "description": "Pad 1 [/latch/OC_REF] of R49 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 55.436578,
+                        "y": 38.366416
+                    },
+                    "uuid": "c21e0c38-6fad-4726-9b12-d4efdab45ba0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [/latch/OC_REF] of R48 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 60.195589,
+                        "y": 41.787605
+                    },
+                    "uuid": "8760283b-53a6-4e81-8531-1bb729c8b8cc"
+                },
+                {
+                    "description": "Pad 3 [/latch/OC_REF] of U9 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 59.431016,
+                        "y": 38.839288
+                    },
+                    "uuid": "e81e9375-27e1-4dcb-993b-b5a095fe3a98"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 64.0
+                    },
+                    "uuid": "34f5bc74-8d3e-46e8-a7d9-3e0a7347cf61"
+                },
+                {
+                    "description": "Polygon of J2 on F.Silkscreen",
+                    "pos": {
+                        "x": 89.62,
+                        "y": 40.0
+                    },
+                    "uuid": "56c62aa1-f15f-4446-927d-be7e3c7d7032"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [ISET_DAC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 44.75,
+                        "y": 32.825
+                    },
+                    "uuid": "c7603ad2-df4c-4cfd-bb54-fec2b706818c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.175,
+                        "y": 35.25
+                    },
+                    "uuid": "a3f59b58-d973-4d38-b562-87fc3d193a30"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [CLRn] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 65.25,
+                        "y": 32.25
+                    },
+                    "uuid": "783325e8-d4cd-4bc8-8871-57194ba1b48d"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/VOUT_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 44.25,
+                        "y": 32.225
+                    },
+                    "uuid": "49b54cbf-e20c-4424-b43d-e192885128ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [ISENSE] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 32.825
+                    },
+                    "uuid": "6cdef2ee-3b0a-4a3e-b77a-c90671e20625"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [BOOT0] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 43.175
+                    },
+                    "uuid": "5baef414-d17e-4ca9-8efc-b12416522dc9"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 32.825
+                    },
+                    "uuid": "a138be05-2999-4b89-96c8-0fe1269db9ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [CC1] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 29.245,
+                        "y": 41.25
+                    },
+                    "uuid": "b5f2026e-4412-4b45-9df6-6db85ccbc2fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [CC2] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 29.245,
+                        "y": 44.25
+                    },
+                    "uuid": "1e3b6baa-8af0-4545-891f-712b84af418d"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [UART_TX] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 37.825,
+                        "y": 37.75
+                    },
+                    "uuid": "61bedb31-f06d-42ce-b789-ccbb85a0fa38"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [NTC_V] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 32.225
+                    },
+                    "uuid": "de44f03b-99c5-4c8d-8ab7-550a25863859"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [VSET_DAC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 45.25,
+                        "y": 32.225
+                    },
+                    "uuid": "ab45f3da-126a-4721-81da-3c44895ad47a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [UART_RX] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 37.225,
+                        "y": 38.25
+                    },
+                    "uuid": "a2cae294-d6cf-4d95-a156-c5e370987d51"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/BL_PA15] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 40.75,
+                        "y": 43.175
+                    },
+                    "uuid": "3f3604e7-b3f4-4301-b354-cf51fc269690"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [CLR_DRV] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 41.25,
+                        "y": 43.775
+                    },
+                    "uuid": "c4e901d0-a44c-44ee-8c96-b6c5b77ef6c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/BL_PB6] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 43.175
+                    },
+                    "uuid": "e4e8b14d-caeb-4763-9e6a-3f03db6c8e6c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [NRST] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.775,
+                        "y": 37.75
+                    },
+                    "uuid": "37976c93-36b2-4f56-9395-d3ef1d7973a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/CC1_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.175,
+                        "y": 36.25
+                    },
+                    "uuid": "e14a838c-212a-4977-bbfc-477a9848f126"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/CC2_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.775,
+                        "y": 35.75
+                    },
+                    "uuid": "a7073986-1c39-4696-9df1-a2e819aaa677"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 32.825
+                    },
+                    "uuid": "97a22d65-958d-4b99-b5ae-6ce205ed4d3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 37.225,
+                        "y": 37.25
+                    },
+                    "uuid": "edcc9ff5-5f83-4b6e-82ae-abaeb24d622c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [SWDIO] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 37.825,
+                        "y": 39.75
+                    },
+                    "uuid": "71fd877b-14bb-4ba1-bab1-effcc21dce45"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [SWCLK] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 40.25,
+                        "y": 43.775
+                    },
+                    "uuid": "c2af7739-c881-4637-bc3a-2ba50e8ea468"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [OUT_EN_SNS] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 41.75,
+                        "y": 43.175
+                    },
+                    "uuid": "6dfe672b-f61c-4a17-9cc2-7538c69d0ab9"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [OUT_ARM] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 42.25,
+                        "y": 43.775
+                    },
+                    "uuid": "acb43e70-304a-43db-9140-ec2e4a9c3934"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [OUT_ARM] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 60.75,
+                        "y": 31.25
+                    },
+                    "uuid": "fd4aece8-3224-46bb-95c5-114c57816024"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/BL_PB7] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 43.775
+                    },
+                    "uuid": "cb8beec9-6d65-495e-ac6b-af7d3fa93306"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [OUT_EN] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 65.849999,
+                        "y": 32.75
+                    },
+                    "uuid": "9b2aed72-c7e9-4974-8c0a-24a453916b91"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        }
+    ]
+}

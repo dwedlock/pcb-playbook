@@ -85,6 +85,28 @@ def stack():
 
 
 # the router's layer costs (route_fr.layer_costs): L3 vertical, the outer layers horizontal and dearer on top
+# gate B pre-links (board frame, laid and checked before any router; pre_links.py). Two supply pins the rail join
+# could not leave at the Power width (2026-11-21):
+#   U8.2 (D, tied high): out between U8's 0.5 mm pins at 0.2 mm, a 45-degree step clear of OUT_ARM's fan-out via, and
+#        down a via for the join to reach on an inner layer
+#   U1.5 (USBLC6 VBUS reference, microamps): down out of the pin, a 45-degree step into the gap between U10's pad rows,
+#        and a via there
+PRE_LINKS = [
+    ("+3V3", [("u_latch", "2"), (40.55, 33.25), (40.3, 33.0)], (0.2,), "F"),
+    ("VBUS_F", [("u_esd", "5"), (11.56, 19.1), (11.91, 18.75)], (0.2,), "F"),
+    # U8.2's side joins the L1 +3V3 trunk; pins 7-8 and C31 on the far side were left an island: an L3 run under U8
+    # from U8.2's via to a via by C31 joins them (clear of the OUT_ARM, CLRn and OUT_EN fan-out vias)
+    ("+3V3", [(40.3, 33.0), (44.6, 33.0), (45.1, 33.5), (46.6, 33.5)], (0.3,), "In2"),
+    ("+3V3", [(46.6, 33.5), (46.6, 33.9), ("c_latch", "1")], (0.3,), "F"),
+    # +3V3A: U6.5 (INA180 supply) and R34's side were two islands, and the L1 join ran under U7's body: an L3 run from
+    # a via above U6.5 to a via above R34.1 joins them
+    ("+3V3A", [("u_isense", "5"), (35.56, 9.85)], (0.3,), "F"),
+    ("+3V3A", [(35.56, 9.85), (35.56, 10.35), (43.74, 10.35)], (0.3,), "In2"),
+    ("+3V3A", [(43.74, 10.35), ("r_fb_bias", "1")], (0.3,), "F"),
+]
+PRE_VIAS = [("+3V3", (40.3, 33.0), (0.35, 0.2)), ("VBUS_F", (11.91, 18.75), (0.35, 0.2)),
+            ("+3V3", (46.6, 33.5), (0.35, 0.2)), ("+3V3A", (35.56, 9.85), (0.35, 0.2)),
+            ("+3V3A", (43.74, 10.35), (0.35, 0.2))]
 ROUTE_LAYER_COSTS = {"F.Cu": ("horizontal", 1.2, 2.5), "In2.Cu": ("vertical", 1.0, 3.0), "B.Cu": ("horizontal", 1.0, 3.0)}
 
 

@@ -1,0 +1,24 @@
+{
+ "approval_sha256": "bb9e5b1a435c760952bd5ca12cbeb508979472849946f79465ab4365a451865c",
+ "ok": false,
+ "drc_errors": 0,
+ "power_open": 1,
+ "scripted_open": 0,
+ "gate_b_signal_open": 0,
+ "dangling": 0,
+ "warnings_gate_b": 0,
+ "warnings": {},
+ "warnings_accepted": [],
+ "warnings_accepted_count": 0,
+ "accepted_ceiling_exceeded": [],
+ "drc_power_sha256": "abd675cf4075c4a38e9d082a5c5ba03a9eb1f82b1c855f995163d3c0c14430c9",
+ "drc_power_nets_sha256": "0f11eb9df3c907f4cd3ff229a1418269dfc655912dca9de36083c2bda9f9b566",
+ "warning_items": [],
+ "errors": {},
+ "power_unconnected": {
+  "+3V3": 1
+ },
+ "scripted_open_items": {},
+ "gate_b_signal_open_items": {},
+ "gate_b_signals": []
+}

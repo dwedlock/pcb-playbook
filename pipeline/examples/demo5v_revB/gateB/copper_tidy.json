@@ -1,0 +1,40 @@
+{
+ "zero_length_deleted": [],
+ "octilinear_fixed": [],
+ "octilinear_left": [],
+ "via_ends_joined": [
+  {
+   "net": "+3V3",
+   "at": [
+    17.438,
+    24.062
+   ],
+   "off_mm": 0.2,
+   "width_mm": 0.2
+  }
+ ],
+ "via_ends_left": [],
+ "island_zones_deleted": [],
+ "narrow_joints_fixed": [],
+ "narrow_joints_left": [],
+ "width_steps_widened": [
+  {
+   "net": "OUT",
+   "layer": "L1",
+   "at": [
+    57.05,
+    13.73
+   ],
+   "width_mm": [
+    0.375,
+    0.5
+   ]
+  }
+ ],
+ "stairs_straightened": [],
+ "style_left": [],
+ "every_net_octilinear_fixed": [],
+ "every_net_octilinear_left": [],
+ "every_net_stairs_straightened": [],
+ "every_net_stairs_left": []
+}

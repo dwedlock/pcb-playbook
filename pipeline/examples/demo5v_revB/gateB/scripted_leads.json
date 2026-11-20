@@ -1,0 +1,11 @@
+[
+ {
+  "net": "BOOST_SW",
+  "pin": [
+   34.862,
+   54.05
+  ],
+  "lead_before_mm": 0.2,
+  "lead_mm": 0.5
+ }
+]

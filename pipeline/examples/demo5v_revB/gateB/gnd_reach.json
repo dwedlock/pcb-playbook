@@ -1,0 +1,19 @@
+{
+ "board": "demo5v",
+ "approval_sha256": "ea4901d1669b872cf7ef1e6b4a44058624e40532530fdbba1dea3b38b27df65b",
+ "verified": false,
+ "roles": {
+  "decap": 31,
+  "pour": 41,
+  "power": 5
+ },
+ "pour_pads": 41,
+ "bare_role_pads": [],
+ "vias_added": [],
+ "added_keys": [],
+ "piece_ties": [],
+ "still_unreached": {},
+ "gnd_vias": 35,
+ "gnd_tracks": 36,
+ "ok": true
+}
