@@ -19,11 +19,11 @@
    {
     "layer": "L1",
     "net": "PASS_D",
-    "segments": 2,
-    "len": 6.8,
+    "segments": 1,
+    "len": 4.3,
     "at": [
      50.28,
-     8.43
+     10.98
     ]
    }
   ]
@@ -107,7 +107,7 @@
   "duplicate"
  ],
  "result": "PASS",
- "approval_sha256": "a85604dd7850766017f30bf90466f7879fbeb4d52724caa0543178bc0df3cb4e",
+ "approval_sha256": "b195cd2e2c9d94f369745d168cf07cf51abafa01d62eddba2146e50972664dca",
  "args": {
   "layers": "F.Cu,B.Cu",
   "tracks_only": "",

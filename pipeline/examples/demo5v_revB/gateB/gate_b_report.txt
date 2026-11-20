@@ -51,6 +51,6 @@ locked (locked / not locked)
   track L3_Power_Signal               17 / 0
   track L4_Bottom_Signal              30 / 0
   via                                111 / 0
-  zone L1_Top_Signal_Parts             2 / 0
+  zone L1_Top_Signal_Parts             3 / 0
   zone L2_GND                          1 / 0
   zone L4_Bottom_Signal                2 / 0

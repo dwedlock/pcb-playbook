@@ -127,14 +127,17 @@ PRE_VIAS = [("+3V3", (40.3, 33.0), (0.35, 0.2)), ("VBUS_F", (11.8, 18.66), (0.35
             ("+3V3", (19.0, 32.2), (0.35, 0.2)), ("+3V3", (17.75, 24.25), (0.35, 0.2)), ("+3V3", (24.75, 21.4), (0.35, 0.2))]
 # heat copper for Q1's tab (PASS_D, the DPAK drain; engine heat_copper.py at gate B): gate P's heat note says a DPAK
 # manages 1.0 to 1.5 W "and the layout decides which", and the tab had only its own pad. L1 copper round the tab down to
-# D5's anode pad, L4 copper under it, joined by 0.6 / 0.3 mm vias in a ring just off the tab pad (none in it: no
-# via-in-pad, the 90 % paste windows stay whole; none beside R35.2, DRIVE); the left side is the rails' (+6V and +3V3A vias)
+# D5's anode pad and L4 copper under the tab, kept off R34 and U7 (one rectangle boxed R34.2, FB, in), joined by
+# 0.6 / 0.3 mm vias in a ring just off the tab pad (none in it: no via-in-pad, the 90 % paste windows stay whole; none
+# beside R35.2, DRIVE). The left side is the rails' (+6V and +3V3A vias); L4 stops at x 51.6 so R35, Q4 and TH1 keep
+# their via escapes, and none under D5 (13 mm2 there left DRIVE open in the trial route: its L4 way under D5)
 HEAT_COPPER = [
-    ("PASS_D", (43.9, 7.3, 51.3, 17.9), ("F",),
+    ("PASS_D", (43.9, 10.25, 51.3, 17.9), ("F",),
      [(50.95, 11.4), (50.95, 12.6), (50.95, 13.8), (50.95, 16.2),
       (44.6, 17.4), (45.8, 17.4), (47.0, 17.4), (48.2, 17.4), (49.4, 17.4), (50.6, 17.4),
       (44.6, 10.6), (45.8, 10.6), (47.0, 10.6), (48.2, 10.6), (49.4, 10.6)], (0.6, 0.3), "Q1 tab, L1"),
-    ("PASS_D", (44.3, 6.0, 55.0, 20.0), ("B",), [], (0.6, 0.3), "Q1 tab, L4 under it"),
+    ("PASS_D", (48.6, 7.3, 51.3, 10.3), ("F",), [], (0.6, 0.3), "Q1 tab to D5's anode, L1"),
+    ("PASS_D", (44.3, 10.25, 51.6, 20.0), ("B",), [], (0.6, 0.3), "Q1 tab, L4 under it"),
 ]
 ROUTE_LAYER_COSTS = {"F.Cu": ("horizontal", 1.2, 2.5), "In2.Cu": ("vertical", 1.0, 3.0), "B.Cu": ("horizontal", 1.0, 3.0)}
 

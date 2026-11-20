@@ -2722,3 +2722,24 @@ review rounds.
 - **Also met.** KiCad's stock DPAK (`TO-252-2`) has 90 % tab paste in four windows; the 50-80 % exposed-pad rule is
   for bottom-terminated parts, so the owner accepted Q1.2 in `IPC_ACCEPT["paste"]`. JLC's KT-0603 yellow LED
   (C2287) numbers its anode 1, like the red one: it needs the PADMAP swap, or the pad-number fit turns it backwards.
+
+## 82. Gate B on a small linear supply: router variance, an empty paths list and a bare transistor tab (playbook demo5v rev B, 2026-11-21)
+
+- **What happened.** Seven power opens fell to one over a day of runs, and the last one moved: each run's Freerouting
+  winner joined a different pair of +3V3 groups (the MCU's three supply pins, the trip latch, the test pad), so a fix
+  for one run's open left another open in the next. Separately, the gate B record failed with "0 paths ok" once every
+  copper check passed: the board's `scripts/power_paths.py` still held only the template's commented example. And the
+  DPAK pass transistor's tab had only its own pad and a 0.5 mm track, although gate P said a DPAK manages 1.0 to 1.5 W
+  "and the layout decides which".
+- **Rule now.** When a rail's joins move between runs, stop chasing them: lay a fixed spine with `placement.PRE_LINKS`
+  (here one L3 run under the QFP's body, through vias by each supply pin's cap, to fixed copper only: pads and the
+  board's own pre-vias, never a router trunk). Put a vertex where another pre-link tees in (Freerouting joins wires
+  at their ends only). Fill `power_paths.py` from the scope's rail table before the first gate B run (peak amps, each
+  rail's drop split between its legs). Give a hot tab heat copper with `placement.HEAT_COPPER`
+  (engine `heat_copper.py`, both gate B recipes): zones on the outer layers and a checked via ring just off the pad,
+  never one rectangle over neighbours: the first try boxed in a feedback resistor's pad and, reaching under the next
+  parts, left their via escapes and one signal open in the trial route.
+- **Also met.** On KiCad 10 the destair step crashed when the wrapper of a track it had removed was garbage-collected
+  (every later SWIG call returned a bare `SwigPyObject`): `destair.py` now keeps removed tracks in a module list and
+  restores ends from saved points. A pre-link via 0.53 mm from a pad corner let the L1 GND pour run a 0.01 mm sliver
+  between them (a connection-width warning): 0.39 mm, under two pour clearances, keeps the pour out.

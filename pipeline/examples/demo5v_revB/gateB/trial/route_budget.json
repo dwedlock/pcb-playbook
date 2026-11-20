@@ -42,9 +42,9 @@
  "ratio_max": 1.192,
  "area_over_limit": 0.002,
  "scale_needed": 1.0,
- "opens": 0,
- "open_ratio_median": null,
- "opens_over_limit": 0,
+ "opens": 1,
+ "open_ratio_median": 1.12,
+ "opens_over_limit": 1,
  "fanout_short": [],
  "fanout": [
   {
