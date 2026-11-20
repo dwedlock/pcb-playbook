@@ -45,7 +45,7 @@ ANCHOR = {                                 # role -> (role, pad[, max mm]) or (x
     "sw_off": (60.0, 36.0), "sw_boot": (12.0, 36.0),
 }
 ALLOWED_OVERLAP = set()                    # frozenset({role, role}) courtyard overlaps that are intended
-FIDUCIALS = [(1.5, 1.5), (W - 1.5, H - 1.5), (W - 1.5, 1.5)]   # JLC assembly fiducials (top)
+FIDUCIALS = [(8.0, 1.5), (W - 1.5, H - 8.5), (W - 8.0, 1.5)]   # JLC assembly fiducials (top), clear of the M3 pads
 KEEPOUT_BOXES = []                         # (x0, y0, x1, y1, side, why): no auto-placed part inside
 MAX_REACH = 8.0                            # mm a small part may sit from its anchor
 MAX_REACH_BIG = 15.0                       # mm for ICs, connectors, switches
