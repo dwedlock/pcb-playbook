@@ -13,6 +13,18 @@
    "built_on": null,
    "frozen": "pipeline/examples/demo5v_revB/gateS/SCOPE_demo5v.md",
    "commit": "4e68e06b077b784d6a8812d7cc41c61d758df4f6"
+  },
+  {
+   "gate": "P",
+   "board": "demo5v",
+   "outline": "60 x 40",
+   "date": "2026-11-20",
+   "words": "demo5v gate P approved 0b2697b9, items 1 to 75 OK",
+   "status": "approved",
+   "approval_sha256": "0b2697b90764016a2649ddd0a90e6a7db7fec28b04001e7e533411e788e7918c",
+   "built_on": "15d28461de54bd89ae847029ebc5fdd915af72656658b605d3e576cbf7eeb595",
+   "frozen": "pipeline/examples/demo5v_revB/gateP/parts.json",
+   "commit": "bf1ef6790b2bf007576d4fb131ea0238733f9640"
   }
  ]
 }
