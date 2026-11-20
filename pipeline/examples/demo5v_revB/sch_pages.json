@@ -1,0 +1,13 @@
+{
+ "style": "pages",
+ "pages": [
+  "demo5v_usb.kicad_sch",
+  "demo5v_power.kicad_sch",
+  "demo5v_mcu.kicad_sch",
+  "demo5v_setpoints.kicad_sch",
+  "demo5v_output.kicad_sch",
+  "demo5v_debug.kicad_sch",
+  "demo5v_latch.kicad_sch",
+  "demo5v_test.kicad_sch"
+ ]
+}

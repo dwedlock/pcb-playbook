@@ -12,14 +12,144 @@ GATES = "SPFABR"                  # the gates this board holds (owner's pick 202
                                   # "AB" (the default when the key is missing) is the older two-gate process
 
 # ---- gate P review sheet (gateP/REVIEW_SHEET.md): what the owner checks per part, rail and strap
-RAILS = {}                        # {net: dict(source="J1 USB-C", v_max="5.5 V (20 V on a PD charger)", i_max="0.5 A",
-                                  #  protection="TVS D2, PTC F1")}: worst case per rail, hot-plug included
-STRAPS = []                       # ["U1 GPIO45 (VDD_SPI select): 10k pull-down, 3.3 V flash", ...]: boot and strap pins
-PART_NOTES = {}                   # {ref: why this part}: ICs, connectors, modules (and any passive worth a line)
-PART_TESTS = {}                   # {ref: its bring-up test}: what the board's test code checks for that part
-                                  # (a key of these three may list several: "U1, Q1, Q2", "U15-U24", "OUT1_GND, OUT2_GND")
-SHEET_ITEMS = {}                  # {"P": ["Cost: ... Recommended: ...", ...]}: the board's own items for a gate sheet
-                                  # (cost against the target, the owner's picks, known limits), after the generated ones
+RAILS = {
+    "GND": dict(source="J1 shell and GND pins", v_max="0 V", i_max="0.9 A return", protection="solid plane on L2"),
+    "VBUS": dict(source="J1 USB-C", v_max="5.5 V (rings to about 9 V at plug-in; 20 V from a faulty PD charger)",
+                 i_max="0.9 A (5.0 V 0.5 A out); firmware holds it to 0.5 A on a port that does not offer more",
+                 protection="F1 resettable fuse (1.5 A hold), then D1 clamp on VBUS_F"),
+    "VBUS_F": dict(source="VBUS through F1", v_max="10.3 V while D1 clamps a ring (U2 26 V, U1 and the capacitors 25 V)",
+                   i_max="0.9 A", protection="D1 SMF6.0A; a steady 20 V overheats D1 until F1 opens (D1 may not survive)"),
+    "+6V_SW": dict(source="U2 boost through D2", v_max="6.2 V (6.05 V set by R3 and R4 at 1 %, U2 reference 2 %; 25 V capacitors)", i_max="0.6 A",
+                   protection="F1; U2's 4 A switch limit"),
+    "+6V": dict(source="+6V_SW through FB1", v_max="6.2 V", i_max="0.6 A", protection="as +6V_SW"),
+    "+3V3": dict(source="U3 AMS1117-3.3 from +6V", v_max="3.37 V", i_max="0.05 A (0.14 W in U3)",
+                 protection="U3 current limit and thermal shutdown; U4 holds the output stage off below 2.93 V"),
+    "+3V3A": dict(source="+3V3 through R5 2.2 ohm", v_max="3.37 V", i_max="0.01 A", protection="as +3V3"),
+    "PASS_S": dict(source="+6V through R23 0.1 ohm", v_max="6.2 V", i_max="0.52 A, a few amps for microseconds into a short",
+                   protection="the current loop (U7B), the 0.62 A trip (U9A)"),
+    "PASS_D": dict(source="Q1 drain", v_max="6.2 V", i_max="0.52 A", protection="D5 blocks anything fed back from J2"),
+    "OUT": dict(source="Q1 through D5; or the user's load", v_max="5.0 V set; 12 V either way from a battery on J2",
+                i_max="0.5 A",
+                protection="D5 blocks a back-feed; Q6 switches the output off on a reverse voltage; 25 V capacitors"),
+}
+STRAPS = ["U5 BOOT0 (pin 44): R8 10k to GND = start the firmware; SW1 held at plug-in = ROM USB bootloader",
+          "U5 PA4 and PA5 (the two DAC set points): 1M to GND each, so both set points are 0 while the pins float",
+          "U5 PB5 (OUT_ARM, the latch clock): R44 100k to GND, so a floating pin cannot switch the output on",
+          "U8 latch: D and set tied high, clear on CLRn. CLRn is low (output off) at power-up through U4, and at "
+          "every microcontroller reset through D11",
+          "U5 PA10 (UART receive, also a bootloader pin): R43 100k to +3V3 so noise is not read as data"]
+PART_NOTES = {
+    "J1": "the scope's fixed USB-C family; the same receptacle rev A used (16 contacts, JLC stocks 100k+)",
+    "F1": "resettable, so a beginner's short on the boost side costs nothing; 24 V rated for a wrong charger",
+    "D1": "clamps the plug-in ring below every VBUS_F part's rating; 6 V stand-off so 5.5 V USB never leaks through it",
+    "U1": "ST's USB 2.0 ESD array, the usual part for D+ and D-",
+    "U2": "the cheapest stocked boost that makes 6 V at 0.6 A from 4.4 V; a true 5.0 V out of a linear stage needs it",
+    "L1": "shielded, so the sense amplifier 20 mm away stays quiet; 2.7 A saturation against a 1.2 A peak",
+    "D2, D5": "SS14, a JLC Basic part: 40 V 1 A Schottky (boost rectifier; output back-feed block)",
+    "U3": "Basic part, as rev A; fed from +6V for headroom",
+    "U4": "makes 'output off at power-up' a hardware fact, not a firmware promise",
+    "D3, D4, D12": "three colours as the scope asks: green power, yellow output on, red limiting or tripped",
+    "U5": "USB with no crystal, a ROM USB bootloader (no programmer), two DACs, LQFP-48 a beginner can inspect; "
+          "the C8T6 (64 KB) is a drop-in if the CB runs short",
+    "SW1, SW2": "one stocked button for both: BOOT (firmware update) and OFF (clears the latch directly)",
+    "U6": "high-side sense amplifier, gain 20, common mode to 26 V: gives 2 V per amp for both the loop and the read-back",
+    "Q1": "logic-level P-channel in a DPAK: turns fully on from a 6 V rail and spreads 1.5 W into the board",
+    "Q2, Q3, Q6": "MMBT3904, a Basic part: gate driver, standing load, reverse-voltage detector",
+    "Q4, Q5": "SS8550, a Basic PNP: the two anti-wind-up clamps the simulation showed are needed",
+    "D6, D8, D10, D11": "BAT54A dual Schottky (0.3 V drop): steering diodes, one part type for all four",
+    "D7, D9, D13": "1N4148W, a Basic part: one-way diodes in the clamps and the reverse detector",
+    "U7": "rail-to-rail in and out at 3.3 V, 1 MHz: the loops were simulated with this amplifier's limits",
+    "J2": "screw terminal the scope asks for; this one is 5.0 mm pitch, not 5.08 (item below)",
+    "J3": "not fitted: holes only, for anyone who wants SWD or a UART",
+    "U8": "one flip-flop is the whole 'stays off' promise: set by a clock edge only, cleared by any trip",
+    "U9": "open-collector outputs wire straight onto CLRn; powered from +6V so it works before 3.3 V is up",
+    "TH1": "0603 thermistor against Q1's tab: read by the firmware and by the hardware trip",
+    "H1-H4": "M3 holes for stick-on feet or stand-offs",
+    "FB1": "keeps boost ripple out of the linear stage",
+    "R23": "0.1 ohm 1 %: 50 mV at full current, 25 mW",
+}
+PART_TESTS = {
+    "J1": "self-test reads VBUS (4.4 to 5.5 V) and both CC pins; the PC sees the serial port",
+    "F1": "VBUS_F within 0.1 V of VBUS at full load (TP3)",
+    "D1": "no test on a good board (VBUS_F reads normally); checked by eye at arrival",
+    "U1": "USB enumerates; D+ and D- not shorted (arrival probe sheet)",
+    "U2": "self-test reads +6V at 5.8 to 6.2 V (TP4), at no load and at 0.5 A",
+    "L1": "as U2",
+    "D2, D5": "D2: +6V present. D5: with 5 V fed into J2 and the output off, the board draws under 15 mA from it",
+    "U3": "+3V3 at 3.23 to 3.37 V (TP5); the firmware reads its own supply against the internal reference",
+    "U4": "at power-up the output stays 0 V until the first 'on'; pull USB out slowly: no blip on OUT",
+    "D3, D4, D12": "self-test lights each in turn and asks the user to confirm",
+    "U5": "it answers 'selftest'; a flash check-sum",
+    "SW1, SW2": "SW1: hold and plug in, the PC lists a DFU device. SW2: press with the output on, it goes off and stays off",
+    "U6": "self-test: with a known resistor on J2 the current read-back matches the voltage read-back to 2 % + 5 mA",
+    "Q1": "self-test steps the output 0.5, 2.5, 5.0 V and reads each back within 1 % + 10 mV after calibration",
+    "Q2, Q3, Q6": "Q2: as Q1. Q3: the output falls from 5 V to under 0.5 V within 50 ms of 'off' with no load. "
+                  "Q6: bench test, -3 V through 100 ohm on J2 with the output on switches it off",
+    "Q4, Q5": "bench test: short the output at 5 V, release: overshoot under 0.3 V (scope or the firmware's peak read)",
+    "D6, D8, D10, D11": "D8: a short is limited to the set current. D10: output 0 V until armed. D11: reset the "
+                        "microcontroller with the output on, it goes off. D6: as Q3",
+    "D7, D9, D13": "as Q4, Q5 and Q6",
+    "U7": "as Q1 (voltage loop) and D8 (current loop)",
+    "J2": "continuity OUT+ and GND to the test holes; polarity against the silk",
+    "J3": "not fitted; no test",
+    "U8": "self-test: arm, read OUT_EN high; pull CLRn low from the firmware, read it low and staying low",
+    "U9": "bench test, once per board. A: firmware test mode sets the limit DAC above the trip (0.7 A) into a 5 ohm "
+          "load at 5 V; the output must switch off by itself near 0.62 A. B: warm Q1's copper with hot air; the "
+          "output must switch off at about 88 C on the firmware's temperature read-out",
+    "TH1": "self-test reads 15 to 35 C on a cold board",
+    "H1-H4": "none",
+    "FB1": "+6V equals +6V_SW within 0.2 V at full load",
+    "R23": "as U6",
+}
+SHEET_ITEMS = {"P": [
+    "COST, over the scope's budget (the scope says to ask first). My estimate is USD 22 to 25 a board at 5 off "
+    "against the USD 15 target: parts USD 7.50 a board (the microcontroller is 3.00 of it), JLC's one-off fees about "
+    "USD 62 (17 part types are 'Extended' at USD 3 each, set-up and stencil about 10, the hand-soldered terminal) and "
+    "the bare 4-layer boards. At 10 off it is about USD 16 a board. JLC's quote on order day is the real figure. "
+    "Recommended: accept at 5 off; the fees are one-off and every part earns its place. Answer 'change' to have me "
+    "look for cuts (each cut removes a protection or a light)",
+    "CHANGE FROM SCOPE, heat. The scope says 1.5 W continuous in the pass transistor. A DPAK on a 60 x 40 mm board "
+    "manages about 1.0 to 1.5 W before its copper passes 70 C, and the layout decides which. The firmware limit is "
+    "therefore by measured temperature (TH1), with 1.5 W as the ceiling: at low output voltages the full 500 mA may "
+    "last a minute or so, then the limit is lowered. The exact figure is measured at bring-up. Recommended: OK",
+    "CHANGE FROM SCOPE, reverse voltage on J2. The scope names 'a clamp diode'. A clamp diode would short-circuit "
+    "the user's battery. Instead D5 blocks a back-feed and Q6 switches the output off when J2 goes below about "
+    "-1.2 V; nothing on the board then conducts, up to 12 V either way. Recommended: OK",
+    "CHANGE FROM SCOPE, the button. The scope says the output turns on 'by a typed command or the button'. Here the "
+    "button only switches off (straight into the latch, firmware not needed); on is by typed command only. A press "
+    "also tells the firmware to clear a 'tripped' light. Recommended: OK (stricter than the scope)",
+    "CHANGE FROM SCOPE, the timed trip. The analogue loop holds the current limit by itself. The 'over the limit "
+    "for longer than a set time' trip is counted by the firmware, which then clears the hardware latch. With the "
+    "firmware stopped, a short is still limited, and the latch still trips by hardware on temperature (about 88 C), "
+    "on more than 0.62 A, on reverse voltage, on reset and on low supply. Recommended: OK",
+    "CHANGE FROM SCOPE, J2 pitch. The stocked terminal with a checked KiCad footprint is 5.0 mm pitch (MX126), not "
+    "5.08 mm. Same wires, same screwdriver. Recommended: OK",
+    "CHANGE FROM SCOPE, test loops. The two meter loops beside J2 are plated holes with no part (clip a probe in, or "
+    "solder a wire loop): a fitted loop is an Extended part and adds about USD 1.40 a board. Recommended: OK",
+    "ACCURACY needs a one-time calibration. Out of the box the output is within about 2 % + 15 mV (the 3.3 V "
+    "reference, resistor tolerance, amplifier offset). The scope's 1 % + 10 mV and 2 % + 5 mA are met after the "
+    "firmware's 'cal' step with a multimeter (two voltages, one current), stored in the chip. Recommended: OK",
+    "KNOWN BEHAVIOUR from the simulation (research/sim/, simple models, not the makers' own): a 0.4 A load step "
+    "dips the output about 0.2 V for about 1 ms; a short is limited within about 12 microseconds after a spike of "
+    "a few amps; when a short clears at a 500 mA limit the output overshoots about 0.2 V briefly. Voltage loop "
+    "9.5 kHz with 69 degrees of margin (32 degrees in the worst corner, or with 4700 uF connected and no load). The "
+    "five loop parts (R35, R36, C29, R39, C30) may need tuning on the first board. Recommended: OK, tune at bring-up",
+    "KNOWN LIMIT, the standing load. Q3 draws about 9 mA from the output so it can move down. That current also "
+    "passes the sense resistor, so the firmware subtracts it; while the output collapses into a short the limit can "
+    "be up to 9 mA off for a moment. From a battery left on J2 it draws up to 11 mA plus 1.3 mA in the dividers. "
+    "With the output off but a voltage still set, J2 shows about 0.2 V behind 15k; the firmware sets 0 when off",
+    "KNOWN LIMIT, a 20 V charger. A faulty USB-C charger that puts 20 V on VBUS overheats D1 until F1 opens; D1 "
+    "may be lost (a 4 cent part), everything after it survives. Recommended: OK",
+    "KNOWN LIMIT, USB inrush. 10 uF sits on VBUS at plug-in (USB's own figure); the boost then charges 100 uF "
+    "through its inductor, which a weak port may notice as a brief dip. Recommended: OK, measured at bring-up",
+    "KNOWN LIMIT, lights. The red light is driven by the firmware: with the firmware stopped a trip shows as the "
+    "yellow 'output on' light going out, not as red. An open (broken) thermistor is caught by the firmware "
+    "self-test only. No ESD diode on J2: 88 uF of output capacitors absorbs a hand's discharge. Recommended: OK",
+    "TESTS RUN: design lint, ERC, netlist check, value-against-order-code and the JLC stock gate (gateP/); the two "
+    "loops simulated (research/sim/RESULTS.md). Not simulated: the boost stage (datasheet circuit), the USB side",
+    "DATASHEETS: all fetched from LCSC without a login (research/PARTS.md); none is login-walled. FB1 has no "
+    "datasheet on LCSC; its values are from the JLC listing (600 ohm at 100 MHz, 0.5 A, 0.3 ohm)",
+]}
 # FLOORPLAN_TOL = 2.0             # mm a connector may move from its floorplan position at gate A (same side and edge)
 # FLOORPLAN_REFS = r"^(J|P|CN|USB|X|AE|ANT|BT|SW)\d"   # references the floorplan locks (side, edge, position)
 # SCHEMATIC_REVIEW_REQUIRED = True  # approve-p needs gateP/SCHEMATIC_REVIEW.md naming the parts hash
@@ -117,8 +247,9 @@ MAX_AMBIENT_C = 70.0              # power gate: copper temperature rise is check
 # LAMINATE_TG = 135               # the order's laminate Tg (review item R1)
 
 # ---- fab
-FAB_SETTINGS = ["60 x 40 mm, 2 layers, 1.6 mm, JLC standard stack (engine/stackup2.py)",
-                "assembly: top side only, one reflow"]
+FAB_SETTINGS = ["60 x 40 mm, 4 layers, 1.6 mm, JLC standard stack (engine/stackup4.py), HASL lead-free",
+                "assembly: Economic PCBA, top side only, one reflow (smallest part 0603, finest pitch 0.5 mm)",
+                "J2 (2-way screw terminal) is through-hole: JLC hand-solders it; J3 is not fitted"]
 #               + ["vias epoxy filled and capped (JLC: free on 6 layers and up)"] on 6 layers or more (IPC check 1)
 FAB_CONSIGNED = []                # parts the owner supplies to JLC
 # STOCK_WAIVED = {"C123456": "U7 (804 at JLC): waived for 5 boards (owner, date)"}   # the owner's stock-gate waivers

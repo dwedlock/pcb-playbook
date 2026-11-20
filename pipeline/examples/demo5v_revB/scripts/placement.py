@@ -1,11 +1,11 @@
-"""demo5v rev A placement plan (gate A). Board frame: origin lower-left, x right, y up, mm; top side = F.
+"""demo5v rev B placement plan (gate A). Board frame: origin lower-left, x right, y up, mm; top side = F.
 
 gen_pcb.py places PLACE (fixed: connectors, mounting holes, anything the case fixes) and PINNED parts, then auto-places
 the rest group by group from GROUP_SEED, each part near its ANCHOR (a pad of another part, or a board-frame spot).
 The owner approves the result at gate A; a change afterwards re-opens gate A."""
 W, H, RCORNER = 60, 40, 1.0          # board outline (mm) and corner radius
-COPPER_LAYERS = 2
-STACKUP = "stackup2"                       # engine/stackup2.py: JLC's standard 2-layer 1.6 mm stack
+COPPER_LAYERS = 4
+STACKUP = "stackup4"                       # engine/stackup4.py: JLC's standard 4-layer 1.6 mm stack
 CUTOUTS = []                               # (x0, y0, x1, y1) slots inside the outline
 PLACE = {
     # "j_usb": (0.0, H / 2, 270, "F"),     # role: (x, y, rotation deg, side F / B)
@@ -41,10 +41,15 @@ def keepouts(fps=None):
 def annotate(b, text, K):
     """Silk text: the board name and revision (JLC minimum 1.0 mm high, 0.153 mm stroke)."""
     import pcbnew
-    text(b, "demo5v rev A", W / 2, 1.2, layer=pcbnew.F_SilkS, size=1.0)
+    text(b, "demo5v rev B", W / 2, 1.2, layer=pcbnew.F_SilkS, size=1.0)
 
 
 NETCLASSES = {
-    "Power": dict(rules=dict(track_width=0.5, clearance=0.2), nets=["GND"]),
+    # every net that carries the supply or the load current (0.9 A at most, on VBUS): 0.5 mm tracks, or copper areas
+    "Power": dict(rules=dict(track_width=0.5, clearance=0.2, via_diameter=0.6, via_drill=0.3),
+                  nets=["GND", "VBUS", "VBUS_F", "+6V_SW", "+6V", "+3V3", "+3V3A", "PASS_S", "PASS_D", "OUT"]),
+    "SwitchNode": dict(rules=dict(track_width=0.5, clearance=0.2), nets=["BOOST_SW"]),   # 1.2 MHz, kept short
+    "USB90": dict(rules=dict(track_width=0.2, clearance=0.15, diff_pair_width=0.2, diff_pair_gap=0.15),
+                  nets=["USB_DP", "USB_DM"]),                                            # full speed, about 20 mm
 }
 DRU_EXTRA = []                             # extra .kicad_dru rules (KiCad custom rule syntax)

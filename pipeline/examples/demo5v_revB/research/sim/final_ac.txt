@@ -1,0 +1,10 @@
+-                                        fc=9453Hz PM=69 | out=4.980517e+00 is=8.176699e-01
+rload=10000                              fc=1260Hz PM=86 | out=4.980534e+00 is=2.154488e-02
+kp=60,cgd=1n,cgs=4n,cout=40u             fc=15872Hz PM=32 | out=4.980525e+00 is=8.175482e-01
+cload=1000u,rload=10000                  fc=79Hz PM=59 | out=4.980534e+00 is=2.154488e-02
+cload=4700u,rload=10000                  fc=30Hz PM=32 | out=4.980534e+00 is=2.154488e-02
+vset=0.2,rload=10000                     fc=892Hz PM=89 | out=4.534894e-01 is=1.250952e-02
+rload=2                                  fc=14145Hz PM=107 | out=9.803242e-01 is=9.999967e-01
+rload=0.05,vto=-1.2,kp=60,cgd=1n,cgs=4n  fc=19982Hz PM=91 | out=2.543925e-02 is=9.999974e-01
+rload=2,iset=0.1                         fc=3552Hz PM=96 | out=9.635476e-02 is=9.999678e-02
+rload=200,iset=0.02                      fc=1414Hz PM=92 | out=5.205702e-01 is=1.999681e-02

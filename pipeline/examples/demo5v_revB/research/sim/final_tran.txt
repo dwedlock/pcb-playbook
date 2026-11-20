@@ -1,0 +1,7 @@
+-                                            start_os=0.000 dip=0.205 rel_os=0.189 ring=0.015 ring2=0.007 ipk=2.133 icc=0.500 iccpp=0.000 sc_os=0.207
+cload=1000u                                  start_os=0.000 dip=0.173 rel_os=0.142 ring=0.017 ring2=0.039 ipk=0.500 icc=0.500 iccpp=0.000 sc_os=-2.704
+vset=0.4                                     start_os=0.000 dip=0.069 rel_os=0.066 ring=0.005 ring2=0.003 ipk=0.500 icc=0.500 iccpp=0.000 sc_os=0.206
+iset=0.2                                     start_os=0.000 dip=3.855 rel_os=0.076 ring=0.000 ring2=0.007 ipk=2.097 icc=0.100 iccpp=0.000 sc_os=0.076
+kp=60,cgd=1n,cgs=4n,cout=40u                 start_os=0.000 dip=0.170 rel_os=0.130 ring=0.010 ring2=0.005 ipk=7.241 icc=0.500 iccpp=0.000 sc_os=0.187
+vto=-1.2                                     start_os=0.000 dip=0.211 rel_os=0.195 ring=0.016 ring2=0.007 ipk=2.133 icc=0.500 iccpp=0.000 sc_os=0.214
+vto=-2.4                                     start_os=0.000 dip=0.203 rel_os=0.188 ring=0.015 ring2=0.007 ipk=2.115 icc=0.500 iccpp=0.000 sc_os=0.204
