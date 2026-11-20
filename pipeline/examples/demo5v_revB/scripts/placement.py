@@ -90,10 +90,11 @@ def stack():
 #   U8.2 (D, tied high): out between U8's 0.5 mm pins at 0.2 mm, a 45-degree step clear of OUT_ARM's fan-out via, and
 #        down a via for the join to reach on an inner layer
 #   U1.5 (USBLC6 VBUS reference, microamps): down out of the pin, a 45-degree step into the gap between U10's pad rows,
-#        and a via there
+#        and a via there, 0.39 mm from U10.4's corner: closer than two pour clearances, so the L1 GND pour does not
+#        run a 0.01 mm sliver between them (it did with the via 0.53 mm off)
 PRE_LINKS = [
     ("+3V3", [("u_latch", "2"), (40.55, 33.25), (40.3, 33.0)], (0.2,), "F"),
-    ("VBUS_F", [("u_esd", "5"), (11.56, 19.1), (11.91, 18.75)], (0.2,), "F"),
+    ("VBUS_F", [("u_esd", "5"), (11.56, 18.9), (11.8, 18.66)], (0.2,), "F"),
     # U8.2's side joins the L1 +3V3 trunk; pins 7-8 and C31 on the far side were left an island: an L3 run under U8
     # from U8.2's via to a via by C31 joins them (clear of the OUT_ARM, CLRn and OUT_EN fan-out vias)
     ("+3V3", [(40.3, 33.0), (44.6, 33.0), (45.1, 33.5), (46.6, 33.5)], (0.3,), "In2"),
@@ -120,10 +121,21 @@ PRE_LINKS = [
     ("+3V3A", [(35.56, 9.85), (35.56, 10.35), (43.74, 10.35)], (0.3,), "In2"),
     ("+3V3A", [(43.74, 10.35), ("r_fb_bias", "1")], (0.3,), "F"),
 ]
-PRE_VIAS = [("+3V3", (40.3, 33.0), (0.35, 0.2)), ("VBUS_F", (11.91, 18.75), (0.35, 0.2)),
+PRE_VIAS = [("+3V3", (40.3, 33.0), (0.35, 0.2)), ("VBUS_F", (11.8, 18.66), (0.35, 0.2)),
             ("+3V3", (46.6, 33.5), (0.35, 0.2)), ("+3V3A", (35.56, 9.85), (0.35, 0.2)),
             ("+3V3A", (43.74, 10.35), (0.35, 0.2)), ("+3V3", (34.3, 31.3), (0.35, 0.2)),
             ("+3V3", (19.0, 32.2), (0.35, 0.2)), ("+3V3", (17.75, 24.25), (0.35, 0.2)), ("+3V3", (24.75, 21.4), (0.35, 0.2))]
+# heat copper for Q1's tab (PASS_D, the DPAK drain; engine heat_copper.py at gate B): gate P's heat note says a DPAK
+# manages 1.0 to 1.5 W "and the layout decides which", and the tab had only its own pad. L1 copper round the tab down to
+# D5's anode pad, L4 copper under it, joined by 0.6 / 0.3 mm vias in a ring just off the tab pad (none in it: no
+# via-in-pad, the 90 % paste windows stay whole; none beside R35.2, DRIVE); the left side is the rails' (+6V and +3V3A vias)
+HEAT_COPPER = [
+    ("PASS_D", (43.9, 7.3, 51.3, 17.9), ("F",),
+     [(50.95, 11.4), (50.95, 12.6), (50.95, 13.8), (50.95, 16.2),
+      (44.6, 17.4), (45.8, 17.4), (47.0, 17.4), (48.2, 17.4), (49.4, 17.4), (50.6, 17.4),
+      (44.6, 10.6), (45.8, 10.6), (47.0, 10.6), (48.2, 10.6), (49.4, 10.6)], (0.6, 0.3), "Q1 tab, L1"),
+    ("PASS_D", (44.3, 6.0, 55.0, 20.0), ("B",), [], (0.6, 0.3), "Q1 tab, L4 under it"),
+]
 ROUTE_LAYER_COSTS = {"F.Cu": ("horizontal", 1.2, 2.5), "In2.Cu": ("vertical", 1.0, 3.0), "B.Cu": ("horizontal", 1.0, 3.0)}
 
 

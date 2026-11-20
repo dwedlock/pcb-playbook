@@ -47,10 +47,10 @@ layer direction (tracks; power copper is not allowed on these layers, check_laye
   L3_Power_Signal      vertical   along   10.10 mm, against  44.19 mm (81 %): +3V3 36.01, +3V3A 8.18
 
 locked (locked / not locked)
-  track L1_Top_Signal_Parts          401 / 0
+  track L1_Top_Signal_Parts          399 / 0
   track L3_Power_Signal               17 / 0
   track L4_Bottom_Signal              30 / 0
-  via                                 96 / 0
-  zone L1_Top_Signal_Parts             1 / 0
+  via                                111 / 0
+  zone L1_Top_Signal_Parts             2 / 0
   zone L2_GND                          1 / 0
-  zone L4_Bottom_Signal                1 / 0
+  zone L4_Bottom_Signal                2 / 0

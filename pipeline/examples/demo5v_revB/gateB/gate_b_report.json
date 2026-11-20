@@ -1,6 +1,6 @@
 {
  "board": "demo5v.kicad_pcb",
- "approval_sha256": "e15a7b20044d8bb9bdcea444e881e9e289fb1d9caf7c20920a00b16fe8e6a57d",
+ "approval_sha256": "a85604dd7850766017f30bf90466f7879fbeb4d52724caa0543178bc0df3cb4e",
  "decoupling": [
   {
    "cap": "C1",
@@ -549,7 +549,7 @@
  ],
  "locked": {
   "track L1_Top_Signal_Parts": {
-   "locked": 401,
+   "locked": 399,
    "unlocked": 0
   },
   "track L3_Power_Signal": {
@@ -561,11 +561,11 @@
    "unlocked": 0
   },
   "via": {
-   "locked": 96,
+   "locked": 111,
    "unlocked": 0
   },
   "zone L1_Top_Signal_Parts": {
-   "locked": 1,
+   "locked": 2,
    "unlocked": 0
   },
   "zone L2_GND": {
@@ -573,7 +573,7 @@
    "unlocked": 0
   },
   "zone L4_Bottom_Signal": {
-   "locked": 1,
+   "locked": 2,
    "unlocked": 0
   }
  },

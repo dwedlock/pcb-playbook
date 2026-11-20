@@ -849,7 +849,7 @@ def gate_b_planes(B):
                                  ("power_patch", "power_patch", []), ("power_join", "power_join", []),
                                  ("power_pours", "power_pours", []), ("power_links_zones", "power_links", ["zones"]),
                                  ("link_prune", "link_prune", []), ("pour_ties", "pour_ties", []), ("group_join", "group_join", []),
-                                 ("gnd_pour", "gnd_pour", []), ("gnd_reach", "gnd_reach", []),
+                                 ("heat_copper", "heat_copper", []), ("gnd_pour", "gnd_pour", []), ("gnd_reach", "gnd_reach", []),
                                  ("copper_tidy", "copper_tidy", []), ("lock_all", "lock_all", [])):
         if label in ("gnd_pour", "gnd_reach") and not pour_first(B):
             continue
@@ -914,6 +914,7 @@ def gate_b_routed(B):
             ("destair", "destair", [], True, {}),              # the router's staircases in a rail straightened (copper style)
             # GND pads join the pours: one via per group of a part's GND pads (fanout2 GND_FANOUT), and no stitching
             # grid until routing succeeds (docs/02 s12); the owner 2026-10-17, gate B vias are routing bottlenecks
+            ("heat_copper", "heat_copper", [], True, {}),      # placement.HEAT_COPPER: a hot tab's zones and vias
             ("power_fanout", "power_fanout", [], True,
              {"GND_FANOUT": "none" if _links_gnd_first(B) else "roles" if pour_first(B) else "cluster"}),
             # stitching follows routing (docs/02 s12); the pour stays out of the keep-out boxes' signal lanes

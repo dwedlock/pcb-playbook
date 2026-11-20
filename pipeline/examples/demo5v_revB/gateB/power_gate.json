@@ -1,7 +1,7 @@
 {
  "board": "demo5v",
  "board_file": "demo5v.kicad_pcb",
- "approval_sha256": "e15a7b20044d8bb9bdcea444e881e9e289fb1d9caf7c20920a00b16fe8e6a57d",
+ "approval_sha256": "a85604dd7850766017f30bf90466f7879fbeb4d52724caa0543178bc0df3cb4e",
  "temperature_c": 70.0,
  "rho_ohm_mm": 2.062766e-05,
  "via_amps_per_0_3mm": 1.5,
@@ -35,7 +35,7 @@
  "paths_sha256": "b18991447d56953e2ad964d24d4c12f80c3727247b9bd117e0b9d6a629dc6d2d",
  "script_sha256": "7b94bc94c3c7555464cb4fbfae7f19121ac748d29c9ad556cd892b4255975ca8",
  "geometry_file": "power_geom.json",
- "geometry_sha256": "cba594384a7e36e36d69cca5e366de16239cae7ad41c3c0a7d5815a12ea5570f",
+ "geometry_sha256": "ae250cc7f7a5021c21841a806eb9bf4a351dda5c58b0398ffc7439aad6eb3134",
  "unfilled": [],
  "ok": true,
  "paths": [
@@ -47,7 +47,7 @@
    "amps": 0.9,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "7bb65b4ef8be337557353eec4475437e74fa105a155340e2b0a6c10ee532ee10",
+   "net_geometry_sha256": "69533df33a5faa29810087f5c76f113828ce6b9dbea837188b5c154edba618c7",
    "crop_holds_net": true,
    "whole_net": null,
    "sinks": [
@@ -117,7 +117,7 @@
    "amps": 0.9,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "8d2c9c7ede17abc5003af5bbe2f63f2ad57ebee2eedc083ec4e8db61fd7fc55a",
+   "net_geometry_sha256": "a97409f48b5d7e25a532745a4e74117aed92281c0017d4c7a19d4cfa3ac28825",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -127,7 +127,7 @@
        "L1.1"
       ],
       "amps": 0.9,
-      "drop_mv": 22.485
+      "drop_mv": 20.425
      }
     ],
     "vias": [],
@@ -140,7 +140,7 @@
      ],
      "raster_mm": 0.0949,
      "narrowest_track_mm": 0.2,
-     "copper_cells": 6327,
+     "copper_cells": 6319,
      "vias": 5,
      "whole_net": true,
      "grid_offset_cells": 0.0,
@@ -150,7 +150,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 2270,
+    "cg_iterations": 2204,
     "accepted_vias": []
    },
    "sinks": [
@@ -160,17 +160,17 @@
       "L1.1"
      ],
      "amps": 0.9,
-     "drop_mv": 21.675
+     "drop_mv": 19.696
     }
    ],
    "vias": [],
    "heating": [],
-   "cg_iterations": 9038,
+   "cg_iterations": 7286,
    "converged": true,
    "i_src": 0.9,
    "i_snk": 0.9,
-   "kcl_rel": 3.062426300203135e-08,
-   "loss_mw": 19.51,
+   "kcl_rel": 9.338744962524478e-09,
+   "loss_mw": 17.73,
    "src_terminals": [
     "F1.2"
    ],
@@ -183,7 +183,7 @@
     ],
     "raster_mm": 0.025,
     "narrowest_track_mm": 0.2,
-    "copper_cells": 61730,
+    "copper_cells": 61977,
     "vias": 3,
     "whole_net": false,
     "grid_offset_cells": 0.0
@@ -198,7 +198,7 @@
    "amps": 0.6,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "60aa4284e65ea0b325be8bea6a831b226af9789f87eae9cbf914c94d2bfcd597",
+   "net_geometry_sha256": "b9b48a4ff5d939c8a076a5dfab4273209640524609e91574cc7c70bfcb019bd8",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -227,7 +227,7 @@
      "grid_offset_cells": 0.0
     },
     "error": null,
-    "cg_iterations": 975,
+    "cg_iterations": 974,
     "accepted_vias": []
    },
    "sinks": [
@@ -275,7 +275,7 @@
    "amps": 0.6,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "f589d8b06dd0ba3d4e2c0149a4dac1c2b4c6af0816a79f122a3fb52ce4ddfc40",
+   "net_geometry_sha256": "eecfc47df7770abaeb958f6971e0a68bf5e787c6e8d0ecc48d900ba1152fb76c",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -292,19 +292,19 @@
      {
       "amps": 0.6,
       "limit": 1.5,
-      "x_kicad": 63.483,
-      "y_kicad": 50.564,
-      "x": 43.48,
-      "y": 14.44,
+      "x_kicad": 37.905,
+      "y_kicad": 41.764,
+      "x": 17.91,
+      "y": 23.24,
       "drill": 0.3
      },
      {
       "amps": 0.6,
       "limit": 1.5,
-      "x_kicad": 37.905,
-      "y_kicad": 41.764,
-      "x": 17.91,
-      "y": 23.24,
+      "x_kicad": 63.483,
+      "y_kicad": 50.564,
+      "x": 43.48,
+      "y": 14.44,
       "drill": 0.3
      }
     ],
@@ -327,7 +327,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 3031,
+    "cg_iterations": 3080,
     "accepted_vias": []
    },
    "sinks": [
@@ -344,28 +344,28 @@
     {
      "amps": 0.6,
      "limit": 1.5,
-     "x_kicad": 63.483,
-     "y_kicad": 50.564,
-     "x": 43.48,
-     "y": 14.44,
-     "drill": 0.3
-    },
-    {
-     "amps": 0.6,
-     "limit": 1.5,
      "x_kicad": 37.905,
      "y_kicad": 41.764,
      "x": 17.91,
      "y": 23.24,
      "drill": 0.3
+    },
+    {
+     "amps": 0.6,
+     "limit": 1.5,
+     "x_kicad": 63.483,
+     "y_kicad": 50.564,
+     "x": 43.48,
+     "y": 14.44,
+     "drill": 0.3
     }
    ],
    "heating": [],
-   "cg_iterations": 4047,
+   "cg_iterations": 4084,
    "converged": true,
    "i_src": 0.6,
    "i_snk": 0.6,
-   "kcl_rel": 1.6298503287733488e-09,
+   "kcl_rel": 2.334007061695805e-09,
    "loss_mw": 17.21,
    "src_terminals": [
     "FB1.2"
@@ -394,7 +394,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "6070b8e90ca0ec2a322caaddad3c00c8d4e57cc653d738bce92def14841814e9",
+   "net_geometry_sha256": "f1720ef5c5c22fdeb30cdab85975d668ea36c3d7f93f8c5f3d87ab5483fe247b",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -471,7 +471,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "4b93500a1a8246b8a0b800115176472c77728de02bdd082c8ecc741ba6733938",
+   "net_geometry_sha256": "7c2a448690f72fca910b8a4e8290966bb7ac0a65a7e23a0cde218cb17620937f",
    "crop_holds_net": true,
    "whole_net": null,
    "sinks": [
@@ -481,17 +481,17 @@
       "D5.2"
      ],
      "amps": 0.55,
-     "drop_mv": 1.183
+     "drop_mv": 0.152
     }
    ],
    "vias": [],
    "heating": [],
-   "cg_iterations": 162,
+   "cg_iterations": 2437,
    "converged": true,
    "i_src": 0.55,
    "i_snk": 0.55,
-   "kcl_rel": 5.482222756566815e-10,
-   "loss_mw": 0.65,
+   "kcl_rel": 5.724459290428802e-10,
+   "loss_mw": 0.08,
    "src_terminals": [
     "Q1.2"
    ],
@@ -504,8 +504,8 @@
     ],
     "raster_mm": 0.05,
     "narrowest_track_mm": 0.5,
-    "copper_cells": 17203,
-    "vias": 0,
+    "copper_cells": 90725,
+    "vias": 15,
     "whole_net": false,
     "grid_offset_cells": 0.0
    },
@@ -519,7 +519,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "3fa9371ba67cfe5823b728e2129d9d8e514797a153636d3f04b2a37a44d94fbe",
+   "net_geometry_sha256": "0fa6288cee149fe5ba17b00647d4f3bd4437782bddf0625c5831ab126eebafdd",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -552,7 +552,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 2533,
+    "cg_iterations": 2523,
     "accepted_vias": []
    },
    "sinks": [
@@ -600,7 +600,7 @@
    "amps": 0.1,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "633b79087ee4d8a2a3e8949856ff9aba0d656a391625658774feb4c4d8d981ba",
+   "net_geometry_sha256": "fd768081f306ac42d3309ec1be8f2f9e62b850434f3075a827adbf8f6e1faf2e",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -636,7 +636,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 4155,
+    "cg_iterations": 4044,
     "accepted_vias": []
    },
    "sinks": [
@@ -687,7 +687,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "830e0c20bd4d6254488820994808622efcb333d6f6390484063fdb0f033571c1",
+   "net_geometry_sha256": "1c9bffcbb06686d383535e2f9e9e962b30d21eb86db172ae4ba3e5cce41edd5e",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -697,10 +697,29 @@
        "J2.2"
       ],
       "amps": 0.55,
-      "drop_mv": 0.467
+      "drop_mv": 0.517
      }
     ],
-    "vias": [],
+    "vias": [
+     {
+      "amps": 0.024,
+      "limit": 1.0,
+      "x_kicad": 68.054,
+      "y_kicad": 36.323,
+      "x": 48.05,
+      "y": 28.68,
+      "drill": 0.2
+     },
+     {
+      "amps": 0.022,
+      "limit": 1.0,
+      "x_kicad": 43.423,
+      "y_kicad": 26.893,
+      "x": 23.42,
+      "y": 38.11,
+      "drill": 0.2
+     }
+    ],
     "geometry": {
      "crop_kicad_mm": [
       16.27,
@@ -710,7 +729,7 @@
      ],
      "raster_mm": 0.1611,
      "narrowest_track_mm": 0.25,
-     "copper_cells": 316919,
+     "copper_cells": 309192,
      "vias": 39,
      "whole_net": true,
      "grid_offset_cells": 0.0,
@@ -720,7 +739,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 6870,
+    "cg_iterations": 6909,
     "accepted_vias": []
    },
    "sinks": [
@@ -730,12 +749,12 @@
       "J2.2"
      ],
      "amps": 0.55,
-     "drop_mv": 0.85
+     "drop_mv": 0.946
     }
    ],
    "vias": [
     {
-     "amps": 0.034,
+     "amps": 0.047,
      "limit": 1.0,
      "x_kicad": 68.054,
      "y_kicad": 36.323,
@@ -744,16 +763,7 @@
      "drill": 0.2
     },
     {
-     "amps": 0.03,
-     "limit": 1.0,
-     "x_kicad": 59.431,
-     "y_kicad": 31.819,
-     "x": 39.43,
-     "y": 33.18,
-     "drill": 0.2
-    },
-    {
-     "amps": 0.027,
+     "amps": 0.044,
      "limit": 1.0,
      "x_kicad": 50.266,
      "y_kicad": 43.224,
@@ -762,7 +772,16 @@
      "drill": 0.2
     },
     {
-     "amps": 0.025,
+     "amps": 0.035,
+     "limit": 1.0,
+     "x_kicad": 59.431,
+     "y_kicad": 31.819,
+     "x": 39.43,
+     "y": 33.18,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.026,
      "limit": 1.0,
      "x_kicad": 47.994,
      "y_kicad": 44.985,
@@ -771,7 +790,34 @@
      "drill": 0.2
     },
     {
-     "amps": 0.022,
+     "amps": 0.024,
+     "limit": 1.0,
+     "x_kicad": 48.373,
+     "y_kicad": 38.965,
+     "x": 28.37,
+     "y": 26.03,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.024,
+     "limit": 1.0,
+     "x_kicad": 35.3,
+     "y_kicad": 38.068,
+     "x": 15.3,
+     "y": 26.93,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.023,
+     "limit": 1.0,
+     "x_kicad": 29.641,
+     "y_kicad": 38.129,
+     "x": 9.64,
+     "y": 26.87,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.023,
      "limit": 1.0,
      "x_kicad": 53.144,
      "y_kicad": 38.531,
@@ -789,24 +835,6 @@
      "drill": 0.2
     },
     {
-     "amps": 0.022,
-     "limit": 1.0,
-     "x_kicad": 29.641,
-     "y_kicad": 38.129,
-     "x": 9.64,
-     "y": 26.87,
-     "drill": 0.2
-    },
-    {
-     "amps": 0.022,
-     "limit": 1.0,
-     "x_kicad": 35.3,
-     "y_kicad": 38.068,
-     "x": 15.3,
-     "y": 26.93,
-     "drill": 0.2
-    },
-    {
      "amps": 0.021,
      "limit": 1.0,
      "x_kicad": 80.375,
@@ -814,24 +842,15 @@
      "x": 60.37,
      "y": 19.5,
      "drill": 0.2
-    },
-    {
-     "amps": 0.021,
-     "limit": 1.0,
-     "x_kicad": 48.373,
-     "y_kicad": 38.965,
-     "x": 28.37,
-     "y": 26.03,
-     "drill": 0.2
     }
    ],
    "heating": [],
-   "cg_iterations": 6204,
+   "cg_iterations": 6298,
    "converged": true,
    "i_src": 0.55,
    "i_snk": 0.55,
-   "kcl_rel": 2.636909478649262e-09,
-   "loss_mw": 0.47,
+   "kcl_rel": 1.310361718121943e-09,
+   "loss_mw": 0.52,
    "src_terminals": [
     "J1.A1",
     "J1.A12",
@@ -848,7 +867,7 @@
     ],
     "raster_mm": 0.1,
     "narrowest_track_mm": 0.25,
-    "copper_cells": 466085,
+    "copper_cells": 453845,
     "vias": 23,
     "whole_net": false,
     "grid_offset_cells": 0.0,
@@ -867,7 +886,7 @@
    "amps": 0.9,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "830e0c20bd4d6254488820994808622efcb333d6f6390484063fdb0f033571c1",
+   "net_geometry_sha256": "1c9bffcbb06686d383535e2f9e9e962b30d21eb86db172ae4ba3e5cce41edd5e",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -877,7 +896,7 @@
        "U2.2"
       ],
       "amps": 0.9,
-      "drop_mv": 0.97
+      "drop_mv": 0.971
      }
     ],
     "vias": [
@@ -891,7 +910,7 @@
       "drill": 0.2
      },
      {
-      "amps": 0.05,
+      "amps": 0.049,
       "limit": 1.0,
       "x_kicad": 42.825,
       "y_kicad": 58.15,
@@ -918,7 +937,7 @@
       "drill": 0.2
      },
      {
-      "amps": 0.026,
+      "amps": 0.027,
       "limit": 1.0,
       "x_kicad": 29.395,
       "y_kicad": 45.75,
@@ -934,6 +953,15 @@
       "x": 22.47,
       "y": 4.25,
       "drill": 0.2
+     },
+     {
+      "amps": 0.02,
+      "limit": 1.0,
+      "x_kicad": 29.017,
+      "y_kicad": 46.37,
+      "x": 9.02,
+      "y": 18.63,
+      "drill": 0.2
      }
     ],
     "geometry": {
@@ -945,7 +973,7 @@
      ],
      "raster_mm": 0.1611,
      "narrowest_track_mm": 0.25,
-     "copper_cells": 316919,
+     "copper_cells": 309192,
      "vias": 39,
      "whole_net": true,
      "grid_offset_cells": 0.0,
@@ -955,7 +983,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 7114,
+    "cg_iterations": 7121,
     "accepted_vias": []
    },
    "sinks": [
@@ -988,7 +1016,7 @@
      "drill": 0.2
     },
     {
-     "amps": 0.028,
+     "amps": 0.029,
      "limit": 1.0,
      "x_kicad": 29.395,
      "y_kicad": 45.75,
@@ -997,7 +1025,7 @@
      "drill": 0.2
     },
     {
-     "amps": 0.023,
+     "amps": 0.024,
      "limit": 1.0,
      "x_kicad": 29.017,
      "y_kicad": 46.37,
@@ -1007,11 +1035,11 @@
     }
    ],
    "heating": [],
-   "cg_iterations": 4486,
+   "cg_iterations": 4384,
    "converged": true,
    "i_src": 0.9,
    "i_snk": 0.9,
-   "kcl_rel": 1.2516226326968964e-09,
+   "kcl_rel": 1.2331438339588077e-09,
    "loss_mw": 0.93,
    "src_terminals": [
     "J1.A1",
@@ -1029,7 +1057,7 @@
     ],
     "raster_mm": 0.1,
     "narrowest_track_mm": 0.25,
-    "copper_cells": 166202,
+    "copper_cells": 165414,
     "vias": 11,
     "whole_net": false,
     "grid_offset_cells": 0.0,

@@ -2,34 +2,126 @@
  "board": "demo5v.kicad_pcb",
  "stage": "B",
  "res_mm": 0.05,
- "verdict": "PASS",
+ "verdict": "FAIL",
  "counts": {
   "nets": 61,
-  "blocked": 0,
-  "blocked_pins": 0,
-  "boxed": 0,
-  "top_only": 0,
-  "far": 0,
+  "blocked": 1,
+  "blocked_pins": 1,
+  "boxed": 1,
+  "top_only": 1,
+  "far": 1,
   "tight": 0,
   "gnd_clusters": 0,
   "stage_skipped": 0
  },
- "blocked": [],
- "boxed": [],
- "top_only": [],
- "far": [],
+ "blocked": [
+  {
+   "net": "FB",
+   "cls": "Default",
+   "kind": "signal",
+   "layers": [
+    "L1_Top_Signal_Parts",
+    "L3_Power_Signal",
+    "L4_Bottom_Signal"
+   ],
+   "groups": [
+    {
+     "pads": [
+      "R32.2",
+      "R33.1",
+      "TP11.1",
+      "C29.2",
+      "D7.1",
+      "U7.2"
+     ],
+     "n_pads": 6,
+     "at": [
+      41.92,
+      12.53
+     ],
+     "clusters": [
+      21,
+      25,
+      74,
+      87,
+      188,
+      211
+     ]
+    },
+    {
+     "pads": [
+      "R34.2"
+     ],
+     "n_pads": 1,
+     "at": [
+      45.44,
+      9.44
+     ],
+     "clusters": [
+      83
+     ]
+    }
+   ],
+   "gaps": [
+    [
+     [
+      42.26,
+      6.39
+     ],
+     [
+      45.44,
+      9.44
+     ]
+    ]
+   ],
+   "mode": "shared"
+  }
+ ],
+ "boxed": [
+  {
+   "pad": "R34.2",
+   "net": "FB",
+   "at": [
+    45.44,
+    9.44
+   ],
+   "reach": "enclosed"
+  }
+ ],
+ "top_only": [
+  {
+   "pad": "R35.2",
+   "net": "DRIVE",
+   "at": [
+    51.94,
+    14.78
+   ],
+   "reach": "window edge"
+  }
+ ],
+ "far": [
+  {
+   "pad": "R35.1",
+   "net": "CV_O",
+   "at": [
+    51.94,
+    13.13
+   ],
+   "escape_mm": 3.05
+  }
+ ],
  "tight": [],
  "congestion": {
-  "p95": 2.168,
-  "max": 3.51,
+  "p95": 2.385,
+  "max": 3.564,
   "hot_spots": [
    {
     "at": [
-     36.02,
-     24.05
+     36.9,
+     23.34
     ],
-    "area_mm2": 824.2,
-    "max_ratio": 3.51,
+    "area_mm2": 881.5,
+    "max_ratio": 3.56,
     "dir": "H",
     "nets": 61,
     "some": [
@@ -45,11 +137,11 @@
    },
    {
     "at": [
-     10.44,
-     17.66
+     10.46,
+     17.62
     ],
-    "area_mm2": 7.0,
-    "max_ratio": 1.22,
+    "area_mm2": 7.2,
+    "max_ratio": 1.24,
     "dir": "H",
     "nets": 2,
     "some": [
@@ -75,11 +167,11 @@
   "dense": [
    {
     "at": [
-     14.71,
-     7.89
+     14.79,
+     7.88
     ],
-    "area_mm2": 8.5,
-    "max_ratio": 0.66,
+    "area_mm2": 10.5,
+    "max_ratio": 0.68,
     "dir": "H",
     "nets": 3,
     "some": [
@@ -166,7 +258,7 @@
   "routability_U5.png",
   "routability_U8.png"
  ],
- "runtime_s": 5.6,
+ "runtime_s": 4.7,
  "pins": {
   "C18.1": "escape",
   "C19.1": "escape",
@@ -259,9 +351,9 @@
   "R31.1": "escape",
   "R32.2": "escape",
   "R33.1": "escape",
-  "R34.2": "escape",
-  "R35.1": "escape",
-  "R35.2": "escape",
+  "R34.2": "boxed",
+  "R35.1": "far",
+  "R35.2": "top_only",
   "R36.1": "escape",
   "R36.2": "escape",
   "R37.1": "escape",
