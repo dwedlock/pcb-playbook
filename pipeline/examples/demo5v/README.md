@@ -8,11 +8,11 @@ route, route, finish, fab (DRC 0 errors, 0 unconnected; every finish gate passes
 It is not a product. Its first five boards are being ordered in November 2026 to prove the pipeline on real copper;
 their bring-up log will be added here (`fab/arrival/` holds the arrival checks).
 
-On 2026-11-20 gate A was re-opened to blank the title block's company field, the only change. Because the first boards
-were already on order, the owner released the approved copper onto the new placement instead of routing again
+On 2026-11-20 gate A was re-opened to blank the title block's company field, the only change. Because the order package for the
+first boards was already with the owner, the owner released the approved copper onto the new placement instead of routing again
 (`pipeline/README.md`, "Carrying approved copper"): every footprint, track, via and zone is the one from the 2026-11-19
-build, every gate was run again, and the 13 Gerber and drill files, the BOM and the CPL in `fab/jlc/` equal the ordered
-ones. The router's own files for that build (`route/*.dsn`, `*.ses`, logs) are not kept.
+build, every gate was run again, and the 13 Gerber and drill files, the BOM and the CPL in `fab/jlc/` equal the ones in that
+package. The router's own files for that build (`route/*.dsn`, `*.ses`, logs) are not kept.
 
 The approvals in `APPROVALS.json` say **DEMO ONLY**: no owner approved anything. They name the commits of this repo that
 hold the frozen gate A and gate B copies. After an engine change that moves the placement, the rules file or the project
