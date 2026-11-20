@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "demo5v.kicad_sch")
-		(date "2026-11-20T04:52:44")
+		(date "2026-11-20T05:25:30")
 		(tool "Eeschema 10.0.8-10.0.8~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -1016,6 +1016,76 @@
 			)
 		)
 		(comp
+			(ref "U10")
+			(value "USBLC6-2SC6")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(description "ESD array on CC1 and CC2 (the scope puts the CC pins under ESD too); same part as U1. Its VBUS pin is left open: on VBUS_F its diodes would feed the source's CC current into an unpowered VBUS, and a 3 A charger could hold off")
+			(fields
+				(field
+					(name "MPN") "USBLC6-2SC6")
+				(field
+					(name "LCSC") "C7519")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "ESD array on CC1 and CC2 (the scope puts the CC pins under ESD too); same part as U1. Its VBUS pin is left open: on VBUS_F its diodes would feed the source's CC current into an unpowered VBUS, and a 3 A charger could hold off")
+			)
+			(libsource
+				(lib "demo5v")
+				(part "USBLC6")
+				(description "USBLC6-2SC6 USB ESD array (DS fig. 1: 1 and 6 I/O1, 3 and 4 I/O2, 2 GND, 5 VBUS)")
+			)
+			(property
+				(name "MPN")
+				(value "USBLC6-2SC6")
+			)
+			(property
+				(name "LCSC")
+				(value "C7519")
+			)
+			(property
+				(name "Sheetname")
+				(value "usb")
+			)
+			(property
+				(name "Sheetfile")
+				(value "demo5v_usb.kicad_sch")
+			)
+			(sheetpath
+				(names "/usb/")
+				(tstamps "/4d0a2c08-8736-510d-9bbb-2abfdb386903/")
+			)
+			(tstamps "1ca82e31-6037-5b59-932c-d73b029d9d39")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "C3")
 			(value "22uF 25V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
@@ -1693,21 +1763,21 @@
 		)
 		(comp
 			(ref "FB1")
-			(value "600R 0.5A")
+			(value "100R 0.8A")
 			(footprint "Inductor_SMD:L_0805_2012Metric")
-			(description "keeps the 1.2 MHz ripple out of the linear stage")
+			(description "keeps the 1.2 MHz ripple out of the linear stage; rated 0.8 A against 0.62 A at the trip, 0.15 ohm")
 			(fields
 				(field
-					(name "MPN") "GZ2012D601TF")
+					(name "MPN") "GZ2012D101TF")
 				(field
-					(name "LCSC") "C1017")
+					(name "LCSC") "C1015")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "keeps the 1.2 MHz ripple out of the linear stage")
+					(name "Description") "keeps the 1.2 MHz ripple out of the linear stage; rated 0.8 A against 0.62 A at the trip, 0.15 ohm")
 			)
 			(libsource
 				(lib "Device")
@@ -1716,11 +1786,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "GZ2012D601TF")
+				(value "GZ2012D101TF")
 			)
 			(property
 				(name "LCSC")
-				(value "C1017")
+				(value "C1015")
 			)
 			(property
 				(name "Sheetname")
@@ -3850,6 +3920,210 @@
 			)
 		)
 		(comp
+			(ref "R54")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "PA15 idle-high: a ROM bootloader pin (USART2 RX, I2C1), so noise cannot pick the wrong bootloader interface (ST AN2606)")
+			(fields
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "PA15 idle-high: a ROM bootloader pin (USART2 RX, I2C1), so noise cannot pick the wrong bootloader interface (ST AN2606)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "mcu")
+			)
+			(property
+				(name "Sheetfile")
+				(value "demo5v_mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/mcu/")
+				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+			)
+			(tstamps "127638ec-8f0d-5f96-a911-746c6fa64914")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R55")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "PB6 idle-high: a ROM bootloader pin (USART2 RX, I2C1), so noise cannot pick the wrong bootloader interface (ST AN2606)")
+			(fields
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "PB6 idle-high: a ROM bootloader pin (USART2 RX, I2C1), so noise cannot pick the wrong bootloader interface (ST AN2606)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "mcu")
+			)
+			(property
+				(name "Sheetfile")
+				(value "demo5v_mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/mcu/")
+				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+			)
+			(tstamps "fe0a9001-9de5-5521-a061-b5738a6559fc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R56")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "PB7 idle-high: a ROM bootloader pin (USART2 RX, I2C1), so noise cannot pick the wrong bootloader interface (ST AN2606)")
+			(fields
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "PB7 idle-high: a ROM bootloader pin (USART2 RX, I2C1), so noise cannot pick the wrong bootloader interface (ST AN2606)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "mcu")
+			)
+			(property
+				(name "Sheetfile")
+				(value "demo5v_mcu.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/mcu/")
+				(tstamps "/195530a8-389d-5241-88e4-736a8698ddbb/")
+			)
+			(tstamps "13bb1cc8-09ff-56bb-a523-6c47f0c347fb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "SW1")
 			(value "BOOT")
 			(footprint "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A")
@@ -4241,9 +4515,9 @@
 		)
 		(comp
 			(ref "R19")
-			(value "1M")
+			(value "2M")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(description "voltage set point 0 V while the pin floats (reset, bootloader); 1M so it barely loads the DAC")
+			(description "voltage set point near 0 V while the pin floats (reset, bootloader); 2M (a Basic part): above the DAC's 1.5M minimum load with its buffer off")
 			(fields
 				(field
 					(name "MPN")
@@ -4257,7 +4531,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "voltage set point 0 V while the pin floats (reset, bootloader); 1M so it barely loads the DAC")
+					(name "Description") "voltage set point near 0 V while the pin floats (reset, bootloader); 2M (a Basic part): above the DAC's 1.5M minimum load with its buffer off")
 			)
 			(libsource
 				(lib "Device")
@@ -4377,7 +4651,7 @@
 		)
 		(comp
 			(ref "R21")
-			(value "1M")
+			(value "2M")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(description "current set point 0 A while the pin floats")
 			(fields
@@ -7303,8 +7577,8 @@
 		(comp
 			(ref "J3")
 			(value "DEBUG")
-			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
-			(description "debug header, not fitted: SWD and a UART (3.3 V levels)")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical")
+			(description "debug header, not fitted: SWD with reset, and a UART (3.3 V levels)")
 			(fields
 				(field
 					(name "MPN")
@@ -7313,17 +7587,17 @@
 					(name "LCSC")
 				)
 				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "debug header, not fitted: SWD and a UART (3.3 V levels)")
+					(name "Description") "debug header, not fitted: SWD with reset, and a UART (3.3 V levels)")
 			)
 			(libsource
 				(lib "demo5v")
-				(part "Conn_01x06")
-				(description "1x6 2.54 mm pin header")
+				(part "Conn_01x07")
+				(description "1x7 2.54 mm pin header")
 			)
 			(property
 				(name "MPN")
@@ -7370,6 +7644,9 @@
 						)
 						(pin
 							(num "6")
+						)
+						(pin
+							(num "7")
 						)
 					)
 				)
@@ -8098,6 +8375,72 @@
 				(tstamps "/57dbefb9-1d74-5ba1-a348-1322673fb29b/")
 			)
 			(tstamps "0ea566ff-d755-5fcf-9489-edc6164e0604")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D14")
+			(value "B5819W")
+			(footprint "Diode_SMD:D_SOD-123")
+			(description "the microcontroller can only pull CLRn low (switch the output off), never hold it high against a trip or SW2")
+			(fields
+				(field
+					(name "MPN") "B5819W SL")
+				(field
+					(name "LCSC") "C8598")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "the microcontroller can only pull CLRn low (switch the output off), never hold it high against a trip or SW2")
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "MPN")
+				(value "B5819W SL")
+			)
+			(property
+				(name "LCSC")
+				(value "C8598")
+			)
+			(property
+				(name "Sheetname")
+				(value "latch")
+			)
+			(property
+				(name "Sheetfile")
+				(value "demo5v_latch.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/latch/")
+				(tstamps "/57dbefb9-1d74-5ba1-a348-1322673fb29b/")
+			)
+			(tstamps "66431d57-8e6a-560a-88db-ba3b3dbc82cc")
 			(units
 				(unit
 					(name "A")
@@ -8854,6 +9197,142 @@
 			)
 		)
 		(comp
+			(ref "R57")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "the microcontroller reads the latch; 10k so a pin set to output cannot fight it")
+			(fields
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "the microcontroller reads the latch; 10k so a pin set to output cannot fight it")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "latch")
+			)
+			(property
+				(name "Sheetfile")
+				(value "demo5v_latch.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/latch/")
+				(tstamps "/57dbefb9-1d74-5ba1-a348-1322673fb29b/")
+			)
+			(tstamps "28c69d3e-7ff3-506a-9520-4af8de3c19b5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R58")
+			(value "470R")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "keeps CLRn from being dragged below ground (0.15 V low level against 0.8 V)")
+			(fields
+				(field
+					(name "MPN")
+				)
+				(field
+					(name "LCSC")
+				)
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "keeps CLRn from being dragged below ground (0.15 V low level against 0.8 V)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "LCSC")
+				(value "")
+			)
+			(property
+				(name "Sheetname")
+				(value "latch")
+			)
+			(property
+				(name "Sheetfile")
+				(value "demo5v_latch.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/latch/")
+				(tstamps "/57dbefb9-1d74-5ba1-a348-1322673fb29b/")
+			)
+			(tstamps "8a88e345-53ef-5193-8f46-5aadd4845c97")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "SW2")
 			(value "OFF")
 			(footprint "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A")
@@ -8979,16 +9458,16 @@
 		)
 		(comp
 			(ref "U8")
-			(value "74LVC1G74")
-			(footprint "Package_SO:TSSOP-8_3x3mm_P0.65mm")
+			(value "SN74LVC1G74")
+			(footprint "Package_SO:VSSOP-8_2.3x2mm_P0.5mm")
 			(description "the output latch: set only by a clock edge from the microcontroller, cleared by anything that pulls CLRn low, and it stays cleared")
 			(fields
 				(field
-					(name "MPN") "74LVC1G74DP-Q100H")
+					(name "MPN") "SN74LVC1G74DCUR")
 				(field
-					(name "LCSC") "C548409")
+					(name "LCSC") "C70285")
 				(field
-					(name "Footprint") "Package_SO:TSSOP-8_3x3mm_P0.65mm")
+					(name "Footprint") "Package_SO:VSSOP-8_2.3x2mm_P0.5mm")
 				(field
 					(name "Datasheet")
 				)
@@ -8998,15 +9477,15 @@
 			(libsource
 				(lib "demo5v")
 				(part "LVC1G74")
-				(description "74LVC1G74DP D flip-flop with set and reset (TSSOP-8: 1 CP, 2 D, 3 Q-bar, 5 Q, 6 RD, 7 SD)")
+				(description "SN74LVC1G74DCUR D flip-flop with preset and clear (DCU VSSOP-8, DS pin table: 1 CLK, 2 D, 3 Q-bar, 4 GND, 5 Q, 6 CLR, 7 PRE, 8 VCC)")
 			)
 			(property
 				(name "MPN")
-				(value "74LVC1G74DP-Q100H")
+				(value "SN74LVC1G74DCUR")
 			)
 			(property
 				(name "LCSC")
-				(value "C548409")
+				(value "C70285")
 			)
 			(property
 				(name "Sheetname")
@@ -10783,20 +11262,20 @@
 		)
 		(libpart
 			(lib "demo5v")
-			(part "Conn_01x06")
-			(description "1x6 2.54 mm pin header")
+			(part "Conn_01x07")
+			(description "1x7 2.54 mm pin header")
 			(fields
 				(field
 					(name "Reference") "J")
 				(field
-					(name "Value") "Conn_01x06")
+					(name "Value") "Conn_01x07")
 				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "1x6 2.54 mm pin header")
+					(name "Description") "1x7 2.54 mm pin header")
 			)
 			(pins
 				(pin
@@ -10827,6 +11306,11 @@
 				(pin
 					(num "6")
 					(name "6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "7")
 					(type "passive")
 				)
 			)
@@ -10939,19 +11423,19 @@
 		(libpart
 			(lib "demo5v")
 			(part "LVC1G74")
-			(description "74LVC1G74DP D flip-flop with set and reset (TSSOP-8: 1 CP, 2 D, 3 Q-bar, 5 Q, 6 RD, 7 SD)")
-			(docs "https://jlcpcb.com/partdetail/C548409")
+			(description "SN74LVC1G74DCUR D flip-flop with preset and clear (DCU VSSOP-8, DS pin table: 1 CLK, 2 D, 3 Q-bar, 4 GND, 5 Q, 6 CLR, 7 PRE, 8 VCC)")
+			(docs "https://jlcpcb.com/partdetail/C70285")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
 					(name "Value") "LVC1G74")
 				(field
-					(name "Footprint") "Package_SO:TSSOP-8_3x3mm_P0.65mm")
+					(name "Footprint") "Package_SO:VSSOP-8_2.3x2mm_P0.5mm")
 				(field
-					(name "Datasheet") "https://jlcpcb.com/partdetail/C548409")
+					(name "Datasheet") "https://jlcpcb.com/partdetail/C70285")
 				(field
-					(name "Description") "74LVC1G74DP D flip-flop with set and reset (TSSOP-8: 1 CP, 2 D, 3 Q-bar, 5 Q, 6 RD, 7 SD)")
+					(name "Description") "SN74LVC1G74DCUR D flip-flop with preset and clear (DCU VSSOP-8, DS pin table: 1 CLK, 2 D, 3 Q-bar, 4 GND, 5 Q, 6 CLR, 7 PRE, 8 VCC)")
 			)
 			(pins
 				(pin
@@ -11807,6 +12291,21 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R54")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R55")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R56")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R6")
 				(pin "1")
 				(pintype "passive")
@@ -12037,8 +12536,8 @@
 			(class "Default")
 			(node
 				(ref "J3")
-				(pin "6")
-				(pinfunction "6_6")
+				(pin "7")
+				(pinfunction "7_7")
 				(pintype "passive")
 			)
 			(node
@@ -12053,8 +12552,8 @@
 			(class "Default")
 			(node
 				(ref "J3")
-				(pin "5")
-				(pinfunction "5_5")
+				(pin "6")
+				(pinfunction "6_6")
 				(pintype "passive")
 			)
 			(node
@@ -12144,6 +12643,22 @@
 		)
 		(net
 			(code "10")
+			(name "/latch/REV_C")
+			(class "Default")
+			(node
+				(ref "Q6")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R58")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
 			(name "/latch/REV_E")
 			(class "Default")
 			(node
@@ -12165,7 +12680,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "12")
 			(name "/latch/REV_K")
 			(class "Default")
 			(node
@@ -12181,7 +12696,55 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "13")
+			(name "/mcu/BL_PA15")
+			(class "Default")
+			(node
+				(ref "R54")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "38")
+				(pinfunction "PA15_38")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/mcu/BL_PB6")
+			(class "Default")
+			(node
+				(ref "R55")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "42")
+				(pinfunction "PB6_42")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/mcu/BL_PB7")
+			(class "Default")
+			(node
+				(ref "R56")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "43")
+				(pinfunction "PB7_43")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
 			(name "/mcu/BOOT0")
 			(class "Default")
 			(node
@@ -12203,7 +12766,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "17")
 			(name "/mcu/CC1_ADC")
 			(class "Default")
 			(node
@@ -12219,7 +12782,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "18")
 			(name "/mcu/CC2_ADC")
 			(class "Default")
 			(node
@@ -12235,7 +12798,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "19")
 			(name "/mcu/DRIVE_MON")
 			(class "Default")
 			(node
@@ -12256,7 +12819,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "20")
 			(name "/mcu/LED_RED")
 			(class "Default")
 			(node
@@ -12272,7 +12835,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "21")
 			(name "/mcu/LED_RED_DRV")
 			(class "Default")
 			(node
@@ -12288,7 +12851,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "22")
 			(name "/mcu/VBUS_ADC")
 			(class "Default")
 			(node
@@ -12309,7 +12872,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "23")
 			(name "/mcu/VOUT_ADC")
 			(class "Default")
 			(node
@@ -12335,7 +12898,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "24")
 			(name "/mcu/VRAIL_ADC")
 			(class "Default")
 			(node
@@ -12356,7 +12919,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "25")
 			(name "/output/CCCL_B")
 			(class "Default")
 			(node
@@ -12372,7 +12935,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "26")
 			(name "/output/CCCL_C")
 			(class "Default")
 			(node
@@ -12389,7 +12952,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "27")
 			(name "/output/CC_F")
 			(class "Default")
 			(node
@@ -12404,7 +12967,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "28")
 			(name "/output/CC_N")
 			(class "Default")
 			(node
@@ -12431,7 +12994,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "29")
 			(name "/output/CC_O")
 			(class "Default")
 			(node
@@ -12460,7 +13023,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "30")
 			(name "/output/CVCL_B")
 			(class "Default")
 			(node
@@ -12476,7 +13039,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "31")
 			(name "/output/CVCL_C")
 			(class "Default")
 			(node
@@ -12493,7 +13056,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "32")
 			(name "/output/CV_F")
 			(class "Default")
 			(node
@@ -12508,7 +13071,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "33")
 			(name "/output/CV_O")
 			(class "Default")
 			(node
@@ -12530,7 +13093,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "34")
 			(name "/output/DRV_B")
 			(class "Default")
 			(node
@@ -12551,7 +13114,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "35")
 			(name "/output/DRV_E")
 			(class "Default")
 			(node
@@ -12567,7 +13130,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "36")
 			(name "/output/PASS_D")
 			(class "Power")
 			(node
@@ -12584,7 +13147,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "37")
 			(name "/output/PASS_G")
 			(class "Default")
 			(node
@@ -12606,7 +13169,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "38")
 			(name "/output/PASS_S")
 			(class "Power")
 			(node
@@ -12633,7 +13196,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "39")
 			(name "/output/SINK_B")
 			(class "Default")
 			(node
@@ -12654,7 +13217,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "40")
 			(name "/output/SINK_C")
 			(class "Default")
 			(node
@@ -12677,7 +13240,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "41")
 			(name "/output/SINK_E")
 			(class "Default")
 			(node
@@ -12693,7 +13256,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "42")
 			(name "/power/+6V_SW")
 			(class "Power")
 			(node
@@ -12724,7 +13287,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "43")
 			(name "/power/BOOST_FB")
 			(class "Default")
 			(node
@@ -12745,7 +13308,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "44")
 			(name "/power/BOOST_SW")
 			(class "SwitchNode")
 			(node
@@ -12768,7 +13331,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "45")
 			(name "/power/LED_PWR")
 			(class "Default")
 			(node
@@ -12784,7 +13347,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "46")
 			(name "CC1")
 			(class "Default")
 			(node
@@ -12803,9 +13366,21 @@
 				(pin "1")
 				(pintype "passive")
 			)
+			(node
+				(ref "U10")
+				(pin "1")
+				(pinfunction "IO1_A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "6")
+				(pinfunction "IO1_B_6")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "43")
+			(code "47")
 			(name "CC2")
 			(class "Default")
 			(node
@@ -12824,9 +13399,38 @@
 				(pin "1")
 				(pintype "passive")
 			)
+			(node
+				(ref "U10")
+				(pin "3")
+				(pinfunction "IO2_A_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "4")
+				(pinfunction "IO2_B_4")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "44")
+			(code "48")
+			(name "CLR_DRV")
+			(class "Default")
+			(node
+				(ref "D14")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "39")
+				(pinfunction "PB3_39")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
 			(name "CLRn")
 			(class "Default")
 			(node
@@ -12841,13 +13445,18 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "Q6")
-				(pin "3")
-				(pinfunction "C_3")
+				(ref "D14")
+				(pin "2")
+				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
 				(ref "R45")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R58")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -12861,12 +13470,6 @@
 				(ref "TP12")
 				(pin "1")
 				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "39")
-				(pinfunction "PB3_39")
 				(pintype "passive")
 			)
 			(node
@@ -12889,7 +13492,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "50")
 			(name "DRIVE")
 			(class "Default")
 			(node
@@ -12947,7 +13550,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "51")
 			(name "FB")
 			(class "Default")
 			(node
@@ -12990,7 +13593,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "52")
 			(name "GND")
 			(class "Power")
 			(node
@@ -13244,8 +13847,8 @@
 			)
 			(node
 				(ref "J3")
-				(pin "4")
-				(pinfunction "4_4")
+				(pin "5")
+				(pinfunction "5_5")
 				(pintype "passive")
 			)
 			(node
@@ -13374,6 +13977,12 @@
 				(pintype "power_in")
 			)
 			(node
+				(ref "U10")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
 				(ref "U2")
 				(pin "2")
 				(pinfunction "GND_2")
@@ -13441,7 +14050,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "53")
 			(name "ISENSE")
 			(class "Default")
 			(node
@@ -13474,7 +14083,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "54")
 			(name "ISET")
 			(class "Default")
 			(node
@@ -13501,7 +14110,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "55")
 			(name "ISET_DAC")
 			(class "Default")
 			(node
@@ -13522,7 +14131,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "56")
 			(name "NRST")
 			(class "Default")
 			(node
@@ -13534,6 +14143,12 @@
 				(ref "D11")
 				(pin "1")
 				(pinfunction "K1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "4")
+				(pinfunction "4_4")
 				(pintype "passive")
 			)
 			(node
@@ -13555,7 +14170,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "57")
 			(name "NTC_V")
 			(class "Default")
 			(node
@@ -13582,7 +14197,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "58")
 			(name "OUT")
 			(class "Power")
 			(node
@@ -13651,7 +14266,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "59")
 			(name "OUT_ARM")
 			(class "Default")
 			(node
@@ -13673,7 +14288,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "60")
 			(name "OUT_EN")
 			(class "Default")
 			(node
@@ -13688,15 +14303,14 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "TP13")
+				(ref "R57")
 				(pin "1")
-				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "U5")
-				(pin "40")
-				(pinfunction "PB4_40")
+				(ref "TP13")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -13707,7 +14321,23 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "61")
+			(name "OUT_EN_SNS")
+			(class "Default")
+			(node
+				(ref "R57")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "40")
+				(pinfunction "PB4_40")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "62")
 			(name "SUP_RSTn")
 			(class "Default")
 			(node
@@ -13730,7 +14360,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "63")
 			(name "SWCLK")
 			(class "Default")
 			(node
@@ -13747,7 +14377,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "64")
 			(name "SWDIO")
 			(class "Default")
 			(node
@@ -13764,7 +14394,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "65")
 			(name "UART_RX")
 			(class "Default")
 			(node
@@ -13785,7 +14415,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "66")
 			(name "UART_TX")
 			(class "Default")
 			(node
@@ -13801,7 +14431,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "67")
 			(name "USB_DM")
 			(class "USB90")
 			(node
@@ -13836,7 +14466,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "68")
 			(name "USB_DP")
 			(class "USB90")
 			(node
@@ -13871,7 +14501,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "69")
 			(name "VBUS")
 			(class "Power")
 			(node
@@ -13905,7 +14535,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "70")
 			(name "VBUS_F")
 			(class "Power")
 			(node
@@ -13966,7 +14596,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "71")
 			(name "VSET")
 			(class "Default")
 			(node
@@ -13993,7 +14623,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "72")
 			(name "VSET_DAC")
 			(class "Default")
 			(node
@@ -14014,7 +14644,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "73")
 			(name "unconnected-(J1-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -14025,7 +14655,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "74")
 			(name "unconnected-(J1-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -14036,7 +14666,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "75")
 			(name "unconnected-(U2-NC-Pad6)")
 			(class "Default")
 			(node
@@ -14047,18 +14677,7 @@
 			)
 		)
 		(net
-			(code "70")
-			(name "unconnected-(U5-PA15-Pad38)")
-			(class "Default")
-			(node
-				(ref "U5")
-				(pin "38")
-				(pinfunction "PA15_38")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "71")
+			(code "76")
 			(name "unconnected-(U5-PB2-Pad20)")
 			(class "Default")
 			(node
@@ -14069,29 +14688,7 @@
 			)
 		)
 		(net
-			(code "72")
-			(name "unconnected-(U5-PB6-Pad42)")
-			(class "Default")
-			(node
-				(ref "U5")
-				(pin "42")
-				(pinfunction "PB6_42")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "73")
-			(name "unconnected-(U5-PB7-Pad43)")
-			(class "Default")
-			(node
-				(ref "U5")
-				(pin "43")
-				(pinfunction "PB7_43")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "74")
+			(code "77")
 			(name "unconnected-(U5-PB8-Pad45)")
 			(class "Default")
 			(node
@@ -14102,7 +14699,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "78")
 			(name "unconnected-(U5-PB9-Pad46)")
 			(class "Default")
 			(node
@@ -14113,7 +14710,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "79")
 			(name "unconnected-(U5-PB10-Pad21)")
 			(class "Default")
 			(node
@@ -14124,7 +14721,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "80")
 			(name "unconnected-(U5-PB11-Pad22)")
 			(class "Default")
 			(node
@@ -14135,7 +14732,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "81")
 			(name "unconnected-(U5-PB12-Pad25)")
 			(class "Default")
 			(node
@@ -14146,7 +14743,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "82")
 			(name "unconnected-(U5-PB13-Pad26)")
 			(class "Default")
 			(node
@@ -14157,7 +14754,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "83")
 			(name "unconnected-(U5-PB14-Pad27)")
 			(class "Default")
 			(node
@@ -14168,7 +14765,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "84")
 			(name "unconnected-(U5-PB15-Pad28)")
 			(class "Default")
 			(node
@@ -14179,7 +14776,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "85")
 			(name "unconnected-(U5-PC13-Pad2)")
 			(class "Default")
 			(node
@@ -14190,7 +14787,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "86")
 			(name "unconnected-(U5-PC14-Pad3)")
 			(class "Default")
 			(node
@@ -14201,7 +14798,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "87")
 			(name "unconnected-(U5-PC15-Pad4)")
 			(class "Default")
 			(node
@@ -14212,7 +14809,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "88")
 			(name "unconnected-(U5-PF0-Pad5)")
 			(class "Default")
 			(node
@@ -14223,7 +14820,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "89")
 			(name "unconnected-(U5-PF1-Pad6)")
 			(class "Default")
 			(node
@@ -14234,7 +14831,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "90")
 			(name "unconnected-(U8-Qn-Pad3)")
 			(class "Default")
 			(node
@@ -14242,6 +14839,17 @@
 				(pin "3")
 				(pinfunction "Qn_3")
 				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "91")
+			(name "unconnected-(U10-VBUS-Pad5)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "5")
+				(pinfunction "VBUS_5")
+				(pintype "power_in+no_connect")
 			)
 		)
 	)

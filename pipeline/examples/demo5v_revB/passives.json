@@ -380,14 +380,14 @@
   "key": "1k|0603"
  },
  "R19": {
-  "lcsc": "C22935",
-  "mfr": "0603WAF1004T5E",
-  "stock": 5128729,
+  "lcsc": "C22976",
+  "mfr": "0603WAF2004T5E",
+  "stock": 650325,
   "basic": true,
   "preferred": false,
-  "desc": "1e+06 ohm 0603 tol 0.01",
+  "desc": "2e+06 ohm 0603 tol 0.01",
   "role": "r_vdac_pd",
-  "key": "1M|0603"
+  "key": "2M|0603"
  },
  "R20": {
   "lcsc": "C25804",
@@ -410,14 +410,14 @@
   "key": "1uF 25V|0603"
  },
  "R21": {
-  "lcsc": "C22935",
-  "mfr": "0603WAF1004T5E",
-  "stock": 5128729,
+  "lcsc": "C22976",
+  "mfr": "0603WAF2004T5E",
+  "stock": 650325,
   "basic": true,
   "preferred": false,
-  "desc": "1e+06 ohm 0603 tol 0.01",
+  "desc": "2e+06 ohm 0603 tol 0.01",
   "role": "r_idac_pd",
-  "key": "1M|0603"
+  "key": "2M|0603"
  },
  "R22": {
   "lcsc": "C25804",
@@ -868,5 +868,55 @@
   "desc": "4700 ohm 0603 tol 0.01",
   "role": "r_rev",
   "key": "4.7k|0603"
+ },
+ "R54": {
+  "lcsc": "C25803",
+  "mfr": "0603WAF1003T5E",
+  "stock": 13300503,
+  "basic": true,
+  "preferred": false,
+  "desc": "100000 ohm 0603 tol 0.01",
+  "role": "r_bl_pa15",
+  "key": "100k|0603"
+ },
+ "R55": {
+  "lcsc": "C25803",
+  "mfr": "0603WAF1003T5E",
+  "stock": 13300503,
+  "basic": true,
+  "preferred": false,
+  "desc": "100000 ohm 0603 tol 0.01",
+  "role": "r_bl_pb6",
+  "key": "100k|0603"
+ },
+ "R56": {
+  "lcsc": "C25803",
+  "mfr": "0603WAF1003T5E",
+  "stock": 13300503,
+  "basic": true,
+  "preferred": false,
+  "desc": "100000 ohm 0603 tol 0.01",
+  "role": "r_bl_pb7",
+  "key": "100k|0603"
+ },
+ "R57": {
+  "lcsc": "C25804",
+  "mfr": "0603WAF1002T5E",
+  "stock": 42177759,
+  "basic": true,
+  "preferred": false,
+  "desc": "10000 ohm 0603 tol 0.01",
+  "role": "r_en_sns",
+  "key": "10k|0603"
+ },
+ "R58": {
+  "lcsc": "C23179",
+  "mfr": "0603WAF4700T5E",
+  "stock": 4147614,
+  "basic": true,
+  "preferred": false,
+  "desc": "470 ohm 0603 tol 0.01",
+  "role": "r_rev_c",
+  "key": "470R|0603"
  }
 }

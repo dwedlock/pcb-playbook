@@ -2470,7 +2470,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:TSSOP-8_3x3mm_P0.65mm"
+		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2479,7 +2479,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://jlcpcb.com/partdetail/C548409"
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C70285"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2488,7 +2488,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "74LVC1G74DP D flip-flop with set and reset (TSSOP-8: 1 CP, 2 D, 3 Q-bar, 5 Q, 6 RD, 7 SD)"
+		(property "Description" "SN74LVC1G74DCUR D flip-flop with preset and clear (DCU VSSOP-8, DS pin table: 1 CLK, 2 D, 3 Q-bar, 4 GND, 5 Q, 6 CLR, 7 PRE, 8 VCC)"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3330,27 +3330,27 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "Conn_01x06"
+	(symbol "Conn_01x07"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "J"
-			(at 0 12.7 0)
+			(at 0 15.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Conn_01x06"
-			(at 0 10.92 0)
+		(property "Value" "Conn_01x07"
+			(at 0 13.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3368,7 +3368,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "1x6 2.54 mm pin header"
+		(property "Description" "1x7 2.54 mm pin header"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3377,9 +3377,9 @@
 				(hide yes)
 			)
 		)
-		(symbol "Conn_01x06_0_1"
+		(symbol "Conn_01x07_0_1"
 			(rectangle
-				(start -7.62 10.16)
+				(start -7.62 12.7)
 				(end 7.62 -7.62)
 				(stroke
 					(width 0.254)
@@ -3390,9 +3390,9 @@
 				)
 			)
 		)
-		(symbol "Conn_01x06_1_1"
+		(symbol "Conn_01x07_1_1"
 			(pin passive line
-				(at -10.16 7.62 0)
+				(at -10.16 10.16 0)
 				(length 2.54)
 				(name "1"
 					(effects
@@ -3410,7 +3410,7 @@
 				)
 			)
 			(pin passive line
-				(at -10.16 5.08 0)
+				(at -10.16 7.62 0)
 				(length 2.54)
 				(name "2"
 					(effects
@@ -3428,7 +3428,7 @@
 				)
 			)
 			(pin passive line
-				(at -10.16 2.54 0)
+				(at -10.16 5.08 0)
 				(length 2.54)
 				(name "3"
 					(effects
@@ -3446,7 +3446,7 @@
 				)
 			)
 			(pin passive line
-				(at -10.16 0 0)
+				(at -10.16 2.54 0)
 				(length 2.54)
 				(name "4"
 					(effects
@@ -3464,7 +3464,7 @@
 				)
 			)
 			(pin passive line
-				(at -10.16 -2.54 0)
+				(at -10.16 0 0)
 				(length 2.54)
 				(name "5"
 					(effects
@@ -3482,7 +3482,7 @@
 				)
 			)
 			(pin passive line
-				(at -10.16 -5.08 0)
+				(at -10.16 -2.54 0)
 				(length 2.54)
 				(name "6"
 					(effects
@@ -3492,6 +3492,24 @@
 					)
 				)
 				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 -5.08 0)
+				(length 2.54)
+				(name "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
 					(effects
 						(font
 							(size 1.27 1.27)

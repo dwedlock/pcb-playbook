@@ -4085,6 +4085,335 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "demo5v:USBLC6")
+		(at 190.5 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1ca82e31-6037-5b59-932c-d73b029d9d39")
+		(property "Reference" "U10"
+			(at 180.34 28.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "USBLC6-2SC6"
+			(at 180.34 31.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 190.5 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "ESD array on CC1 and CC2 (the scope puts the CC pins under ESD too); same part as U1. Its VBUS pin is left open: on VBUS_F its diodes would feed the source's CC current into an unpowered VBUS, and a 3 A charger could hold off"
+			(at 190.5 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "USBLC6-2SC6"
+			(at 190.5 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7519"
+			(at 190.5 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "895ff2ff-2059-5b1f-ad96-302ac6d2b186")
+		)
+		(pin "3"
+			(uuid "da6dee34-dadc-5a6f-806c-9fac14773013")
+		)
+		(pin "5"
+			(uuid "13102d22-fba4-5ccd-a27e-e1f8d36a8921")
+		)
+		(pin "2"
+			(uuid "5b84f78d-3f3c-52a0-a3ed-a0a6866f5b13")
+		)
+		(pin "4"
+			(uuid "85cb7bfe-c7b2-599a-a76c-e5897c6ee554")
+		)
+		(pin "6"
+			(uuid "d279abcb-401f-5c60-a230-80946e8914a2")
+		)
+		(instances
+			(project "demo5v"
+				(path "/03ee82e0-9ef4-5012-9c6f-070e57b4068c/4d0a2c08-8736-510d-9bbb-2abfdb386903"
+					(reference "U10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 200.66 35.56)
+			(xy 203.2 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d67ab009-9f41-58c2-9038-22f31961581e")
+	)
+	(wire
+		(pts
+			(xy 200.66 38.1)
+			(xy 203.2 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "663b584e-e161-57c5-b693-aab072a3749e")
+	)
+	(wire
+		(pts
+			(xy 203.2 38.1)
+			(xy 205.74 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8edef11d-9cf8-57ee-991e-6c22b5105f96")
+	)
+	(wire
+		(pts
+			(xy 200.66 40.64)
+			(xy 203.2 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0f51358-73a3-5c2a-8ec2-04c706eee24d")
+	)
+	(wire
+		(pts
+			(xy 203.2 40.64)
+			(xy 205.74 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f014a1d8-fc84-55a0-97bd-4def52c8158b")
+	)
+	(wire
+		(pts
+			(xy 180.34 35.56)
+			(xy 177.8 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80316559-9750-54b9-815a-55332f90383c")
+	)
+	(wire
+		(pts
+			(xy 177.8 35.56)
+			(xy 175.26 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74371228-8fdf-5835-aef1-095c96e4ac4c")
+	)
+	(wire
+		(pts
+			(xy 180.34 38.1)
+			(xy 177.8 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3c5d0bf-f845-5be8-a15f-5c35bcf588d0")
+	)
+	(wire
+		(pts
+			(xy 177.8 38.1)
+			(xy 175.26 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2de2f6e4-0d0d-5e12-a699-63f6e641d1cd")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 203.2 35.56 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "0a3c8412-2fbe-5259-ac02-50669689f830")
+		(property "Reference" "#PWR0019"
+			(at 203.2 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 208.64 34.56 90)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 203.2 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7917b5f7-1cb9-5638-9a4a-5df151f18334")
+		)
+		(instances
+			(project "demo5v"
+				(path "/03ee82e0-9ef4-5012-9c6f-070e57b4068c/4d0a2c08-8736-510d-9bbb-2abfdb386903"
+					(reference "#PWR0019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "CC2"
+		(shape passive)
+		(at 205.74 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "37c30744-9b1c-5b5f-bc1d-dea38abb7f07")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CC1"
+		(shape passive)
+		(at 205.74 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e87af522-a544-55f4-92b2-701575d92e2b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CC1"
+		(shape passive)
+		(at 175.26 35.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f38990d8-1888-516f-ad74-761d0c44d90d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CC2"
+		(shape passive)
+		(at 175.26 38.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "74c8cdd6-4a27-5c1e-ad04-aad898cc1293")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 180.34 40.64)
+		(uuid "42a9b1b8-719c-562d-9301-70ae1694bf4d")
+	)
 	(text "USB-C in: fuse, clamp, ESD"
 		(exclude_from_sim no)
 		(at 15 20 0)
@@ -4094,7 +4423,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "30f23fb1-a131-5676-b660-b6c5cb0b9123")
+		(uuid "f3a5cd2b-b437-58af-ad48-b5e559d8640a")
 	)
 	(embedded_fonts no)
 )

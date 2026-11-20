@@ -33,8 +33,12 @@ RAILS = {
                 protection="D5 blocks a back-feed; Q6 switches the output off on a reverse voltage; 25 V capacitors"),
 }
 STRAPS = ["U5 BOOT0 (pin 44): R8 10k to GND = start the firmware; SW1 held at plug-in = ROM USB bootloader",
-          "U5 PA4 and PA5 (the two DAC set points): 1M to GND each, so both set points are 0 while the pins float",
+          "U5 PA4 and PA5 (the two DAC set points): R19 and R21 2M to GND, so both set points sit near 0 while the "
+          "pins float (the latch keeps the output off regardless)",
           "U5 PB5 (OUT_ARM, the latch clock): R44 100k to GND, so a floating pin cannot switch the output on",
+          "U5 PB3 drives CLRn only through D14 (it can switch the output off, never hold it on); PB4 reads OUT_EN "
+          "through R57",
+          "U5 PA15, PB6, PB7 (ROM bootloader interfaces USART2 and I2C1): R54 to R56 100k to +3V3",
           "U8 latch: D and set tied high, clear on CLRn. CLRn is low (output off) at power-up through U4, and at "
           "every microcontroller reset through D11",
           "U5 PA10 (UART receive, also a bootloader pin): R43 100k to +3V3 so noise is not read as data"]
@@ -42,7 +46,9 @@ PART_NOTES = {
     "J1": "the scope's fixed USB-C family; the same receptacle rev A used (16 contacts, JLC stocks 100k+)",
     "F1": "resettable, so a beginner's short on the boost side costs nothing; 24 V rated for a wrong charger",
     "D1": "clamps the plug-in ring below every VBUS_F part's rating; 6 V stand-off so 5.5 V USB never leaks through it",
-    "U1": "ST's USB 2.0 ESD array, the usual part for D+ and D-",
+    "U1, U10": "ST's USB 2.0 ESD array: U1 on D+ and D-; U10 on CC1 and CC2 with its VBUS pin open (on VBUS it "
+               "would leak the charger's CC current into VBUS before VBUS is switched on)",
+    "D14": "B5819W Schottky, a Basic part: lets the microcontroller pull CLRn low and nothing else",
     "U2": "the cheapest stocked boost that makes 6 V at 0.6 A from 4.4 V; a true 5.0 V out of a linear stage needs it",
     "L1": "shielded, so the sense amplifier 20 mm away stays quiet; 2.7 A saturation against a 1.2 A peak",
     "D2, D5": "SS14, a JLC Basic part: 40 V 1 A Schottky (boost rectifier; output back-feed block)",
@@ -60,19 +66,22 @@ PART_NOTES = {
     "D7, D9, D13": "1N4148W, a Basic part: one-way diodes in the clamps and the reverse detector",
     "U7": "rail-to-rail in and out at 3.3 V, 1 MHz: the loops were simulated with this amplifier's limits",
     "J2": "screw terminal the scope asks for; this one is 5.0 mm pitch, not 5.08 (item below)",
-    "J3": "not fitted: holes only, for anyone who wants SWD or a UART",
-    "U8": "one flip-flop is the whole 'stays off' promise: set by a clock edge only, cleared by any trip",
+    "J3": "not fitted: holes only, for anyone who wants SWD (with reset) or a UART",
+    "U8": "one flip-flop is the whole 'stays off' promise: set by a clock edge only, cleared by any trip "
+          "(TI SN74LVC1G74DCUR, VSSOP-8; KiCad's stock footprint covers TI's own land pattern)",
     "U9": "open-collector outputs wire straight onto CLRn; powered from +6V so it works before 3.3 V is up",
     "TH1": "0603 thermistor against Q1's tab: read by the firmware and by the hardware trip",
     "H1-H4": "M3 holes for stick-on feet or stand-offs",
-    "FB1": "keeps boost ripple out of the linear stage",
+    "FB1": "keeps boost ripple out of the linear stage; 0.8 A rated, a JLC Basic part",
     "R23": "0.1 ohm 1 %: 50 mV at full current, 25 mW",
 }
 PART_TESTS = {
     "J1": "self-test reads VBUS (4.4 to 5.5 V) and both CC pins; the PC sees the serial port",
     "F1": "VBUS_F within 0.1 V of VBUS at full load (TP3)",
     "D1": "no test on a good board (VBUS_F reads normally); checked by eye at arrival",
-    "U1": "USB enumerates; D+ and D- not shorted (arrival probe sheet)",
+    "U1, U10": "USB enumerates; D+, D-, CC1, CC2 not shorted (arrival probe sheet); self-test reads the CC pins; "
+               "bench: the board powers up from a 1.5 A and a 3 A USB-C charger (the CC check)",
+    "D14": "self-test: 'off' from the firmware clears the latch (OUT_EN reads low)",
     "U2": "self-test reads +6V at 5.8 to 6.2 V (TP4), at no load and at 0.5 A",
     "L1": "as U2",
     "D2, D5": "D2: +6V present. D5: with 5 V fed into J2 and the output off, the board draws under 15 mA from it",
@@ -92,7 +101,8 @@ PART_TESTS = {
     "U7": "as Q1 (voltage loop) and D8 (current loop)",
     "J2": "continuity OUT+ and GND to the test holes; polarity against the silk",
     "J3": "not fitted; no test",
-    "U8": "self-test: arm, read OUT_EN high; pull CLRn low from the firmware, read it low and staying low",
+    "U8": "self-test: arm, read OUT_EN high through R57; pull CLRn low through D14, read OUT_EN low and staying low. "
+          "The firmware sees trips only as OUT_EN falling (it cannot read CLRn)",
     "U9": "bench test, once per board. A: firmware test mode sets the limit DAC above the trip (0.7 A) into a 5 ohm "
           "load at 5 V; the output must switch off by itself near 0.62 A. B: warm Q1's copper with hot air; the "
           "output must switch off at about 88 C on the firmware's temperature read-out",
@@ -119,16 +129,21 @@ SHEET_ITEMS = {"P": [
     "button only switches off (straight into the latch, firmware not needed); on is by typed command only. A press "
     "also tells the firmware to clear a 'tripped' light. Recommended: OK (stricter than the scope)",
     "CHANGE FROM SCOPE, the timed trip. The analogue loop holds the current limit by itself. The 'over the limit "
-    "for longer than a set time' trip is counted by the firmware, which then clears the hardware latch. With the "
-    "firmware stopped, a short is still limited, and the latch still trips by hardware on temperature (about 88 C), "
-    "on more than 0.62 A, on reverse voltage, on reset and on low supply. Recommended: OK",
+    "for longer than a set time' trip is counted by the firmware, which then clears the hardware latch. The fixed "
+    "hardware over-current trip (0.62 A) sits above the highest limit a user can set, so it catches a failed loop, "
+    "not a long overload. If the firmware hangs, the chip's own watchdog (switched on in its option bytes, so it "
+    "cannot be left off by a bug) resets it within about 0.5 s, and a reset clears the latch through D11. Without "
+    "that, a short could sit at up to about 2.9 W in Q1 until the over-temperature trip (about 88 C). "
+    "Recommended: OK",
     "CHANGE FROM SCOPE, J2 pitch. The stocked terminal with a checked KiCad footprint is 5.0 mm pitch (MX126), not "
     "5.08 mm. Same wires, same screwdriver. Recommended: OK",
     "CHANGE FROM SCOPE, test loops. The two meter loops beside J2 are plated holes with no part (clip a probe in, or "
     "solder a wire loop): a fitted loop is an Extended part and adds about USD 1.40 a board. Recommended: OK",
-    "ACCURACY needs a one-time calibration. Out of the box the output is within about 2 % + 15 mV (the 3.3 V "
-    "reference, resistor tolerance, amplifier offset). The scope's 1 % + 10 mV and 2 % + 5 mA are met after the "
-    "firmware's 'cal' step with a multimeter (two voltages, one current), stored in the chip. Recommended: OK",
+    "ACCURACY needs a one-time calibration. Out of the box the output is within about 2 % + 15 mV and the limit "
+    "within about 2 % + 10 mA (the 3.3 V reference, resistor tolerance, amplifier offsets up to 5 mA and 2 mA, "
+    "the standing load, the copper in the sense path). The scope's 1 % + 10 mV and 2 % + 5 mA are met after the "
+    "firmware's 'cal' step with a multimeter (two voltages, two currents), stored in the chip. The DACs run with "
+    "their output buffer off, so both set points reach 0 V. Recommended: OK",
     "KNOWN BEHAVIOUR from the simulation (research/sim/, simple models, not the makers' own): a 0.4 A load step "
     "dips the output about 0.2 V for about 1 ms; a short is limited within about 12 microseconds after a spike of "
     "a few amps; when a short clears at a 500 mA limit the output overshoots about 0.2 V briefly. Voltage loop "
@@ -138,17 +153,41 @@ SHEET_ITEMS = {"P": [
     "passes the sense resistor, so the firmware subtracts it; while the output collapses into a short the limit can "
     "be up to 9 mA off for a moment. From a battery left on J2 it draws up to 11 mA plus 1.3 mA in the dividers. "
     "With the output off but a voltage still set, J2 shows about 0.2 V behind 15k; the firmware sets 0 when off",
-    "KNOWN LIMIT, a 20 V charger. A faulty USB-C charger that puts 20 V on VBUS overheats D1 until F1 opens; D1 "
-    "may be lost (a 4 cent part), everything after it survives. Recommended: OK",
-    "KNOWN LIMIT, USB inrush. 10 uF sits on VBUS at plug-in (USB's own figure); the boost then charges 100 uF "
-    "through its inductor, which a weak port may notice as a brief dip. Recommended: OK, measured at bring-up",
+    "KNOWN LIMIT, a 20 V source. USB-C sources only give 5 V to a board like this (no PD). A faulty charger that "
+    "puts 20 V on VBUS drives D1 far past its 1 W rating before F1 trips. A failed TVS usually shorts, and F1 then "
+    "opens; if D1 fails open instead, the boost passes about 19 V to the 6 V rail and most of the board is lost. "
+    "Adding an over-voltage cut-off switch would close this (about USD 0.50 and one more Extended part). "
+    "Recommended: OK, accept the risk (the scope's own answer was 'a 20 V fault opens the fuse')",
+    "KNOWN LIMIT, USB inrush. At plug-in VBUS charges about 100 uF on the 6 V side straight through L1 and D2 "
+    "(the boost cannot limit that), against USB 2.0's 10 uF figure, and the coil and capacitors ring once. Most "
+    "ports and chargers shrug it off; an old hub port may reset. Recommended: OK, measured at bring-up (VBUS dip "
+    "and ring on a scope); a soft-start switch is the rev C fix if it matters",
     "KNOWN LIMIT, lights. The red light is driven by the firmware: with the firmware stopped a trip shows as the "
     "yellow 'output on' light going out, not as red. An open (broken) thermistor is caught by the firmware "
-    "self-test only. No ESD diode on J2: 88 uF of output capacitors absorbs a hand's discharge. Recommended: OK",
+    "self-test only. No ESD diode or clamp on J2: 88 uF of output capacitors absorbs a hand's discharge, and the "
+    "board survives 12 V either way without one. Recommended: OK",
+    "KNOWN LIMIT, U3 (the 3.3 V regulator). Its datasheet shows a 22 uF tantalum output capacitor; this board uses "
+    "ceramics, as rev A and the house boards do with this part. Recommended: OK, watch the 3.3 V rail for ringing "
+    "at bring-up",
+    "FOR GATE A (layout notes from the review): U6's two inputs run as their own tracks from the inner edges of "
+    "R23's pads (Kelvin), never through shared rail copper; FB1 and the boost loop (U2, L1, D2, C3, C4) stay "
+    "compact and away from U6 and the set-point filters; Q1 sits on the heat copper with TH1 against its tab",
     "TESTS RUN: design lint, ERC, netlist check, value-against-order-code and the JLC stock gate (gateP/); the two "
     "loops simulated (research/sim/RESULTS.md). Not simulated: the boost stage (datasheet circuit), the USB side",
+    "INDEPENDENT REVIEW (gateP/SCHEMATIC_REVIEW.md, 23 findings, no wiring error found, every pin table checked "
+    "against its datasheet). Changed after it: the microcontroller now only pulls CLRn low through D14 and reads "
+    "the latch through R57 (it could have held a trip off); the flip-flop is now TI's SN74LVC1G74DCUR, whose "
+    "stock KiCad footprint fits (the Nexperia part's leads were short of the KiCad pads); a second ESD array (U10) "
+    "on CC1 and CC2 as the scope asks (its VBUS pin left open, from the re-check); FB1 now rated 0.8 A; DAC "
+    "pull-downs 2M; pull-ups on the three floating "
+    "bootloader pins (R54 to R56); R58 in the reverse detector; NRST on J3; the hardware watchdog. Accepted as "
+    "items above: inrush, a 20 V source, U3's capacitor, calibration. New parts take new numbers (R54 to R58, "
+    "D14, U10); no earlier reference changed",
+    "STOCK, U8. The flip-flop (SN74LVC1G74DCUR) has 4,341 in JLC stock today: above the 1,000 rule but thin, and "
+    "Nexperia's same-outline 74LVC1G74DC has none. If it runs out before the order, the fallback is the Nexperia "
+    "74LVC1G74DP (20,000 in stock) on its own drawn footprint, which re-opens this gate. Recommended: OK",
     "DATASHEETS: all fetched from LCSC without a login (research/PARTS.md); none is login-walled. FB1 has no "
-    "datasheet on LCSC; its values are from the JLC listing (600 ohm at 100 MHz, 0.5 A, 0.3 ohm)",
+    "datasheet on LCSC; its values are from the JLC listing (100 ohm at 100 MHz, 0.8 A, 0.15 ohm)",
 ]}
 # FLOORPLAN_TOL = 2.0             # mm a connector may move from its floorplan position at gate A (same side and edge)
 # FLOORPLAN_REFS = r"^(J|P|CN|USB|X|AE|ANT|BT|SW)\d"   # references the floorplan locks (side, edge, position)

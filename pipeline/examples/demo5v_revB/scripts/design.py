@@ -90,8 +90,8 @@ r("r_bfb1", "200k", "+6V_SW", "BOOST_FB", "boost feedback top: 0.6 V x (1 + 200k
 r("r_bfb2", "22k", "BOOST_FB", GND, "boost feedback bottom")
 c("c_boost1", "22uF 25V", "+6V_SW", GND, "boost output", fp=C1206)
 c("c_boost2", "22uF 25V", "+6V_SW", GND, "boost output", fp=C1206)
-FB("fb_6v", "600R 0.5A", "+6V_SW", "+6V", "keeps the 1.2 MHz ripple out of the linear stage", fp="Inductor_SMD:L_0805_2012Metric",
-   mpn="GZ2012D601TF", lcsc="C1017")
+FB("fb_6v", "100R 0.8A", "+6V_SW", "+6V", "keeps the 1.2 MHz ripple out of the linear stage; rated 0.8 A against "
+   "0.62 A at the trip, 0.15 ohm", fp="Inductor_SMD:L_0805_2012Metric", mpn="GZ2012D101TF", lcsc="C1015")
 c("c_6v1", "22uF 25V", "+6V", GND, "+6V bulk after the bead", fp=C1206)
 c("c_6v2", "22uF 25V", "+6V", GND, "+6V bulk after the bead", fp=C1206)
 IC("U", "u_ldo", "demo5v:AMS1117", "AMS1117-3.3", "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
@@ -119,9 +119,10 @@ IC("U", "u_mcu", "demo5v:STM32F072CB", "STM32F072CBT6", "Package_QFP:LQFP-48_7x7
        "PA0": "CC1_ADC", "PA1": "CC2_ADC", "PA2": "VBUS_ADC", "PA3": "VRAIL_ADC", "PA4": "VSET_DAC", "PA5": "ISET_DAC",
        "PA6": "VOUT_ADC", "PA7": "ISENSE", "PB0": "NTC_V", "PB1": "DRIVE_MON", "PA8": "LED_RED_DRV",
        "PA9": "UART_TX", "PA10": "UART_RX", "PA11": "USB_DM", "PA12": "USB_DP", "PA13": "SWDIO", "PA14": "SWCLK",
-       "PB3": "CLRn", "PB4": "OUT_EN", "PB5": "OUT_ARM"},
+       "PB3": "CLR_DRV", "PB4": "OUT_EN_SNS", "PB5": "OUT_ARM",
+       "PA15": "BL_PA15", "PB6": "BL_PB6", "PB7": "BL_PB7"},
        defaults={n: None for n in ("PC13", "PC14", "PC15", "PF0", "PF1", "PB2", "PB10", "PB11", "PB12", "PB13", "PB14",
-                                   "PB15", "PA15", "PB6", "PB7", "PB8", "PB9")}),
+                                   "PB15", "PB8", "PB9")}),
    "microcontroller: USB serial port with no crystal, a USB bootloader in ROM, two DACs for the set points",
    mpn="STM32F072CBT6", lcsc="C81720")
 for i, pin in enumerate(("24", "36", "48"), 1):
@@ -152,10 +153,10 @@ LED("d_red", "red", GND, "LED_RED", desc="limiting (blinks) or tripped (steady),
 
 # ======================================================================================== set points
 group("setpoints")
-r("r_vdac_pd", "1M", "VSET_DAC", GND, "voltage set point 0 V while the pin floats (reset, bootloader); 1M so it barely loads the DAC")
+r("r_vdac_pd", "2M", "VSET_DAC", GND, "voltage set point near 0 V while the pin floats (reset, bootloader); 2M (a Basic part): above the DAC's 1.5M minimum load with its buffer off")
 r("r_vset", "10k", "VSET_DAC", "VSET", "set-point filter, 10 ms: the output ramps, it does not step")
 c("c_vset", "1uF 25V", "VSET", GND, "set-point filter")
-r("r_idac_pd", "1M", "ISET_DAC", GND, "current set point 0 A while the pin floats")
+r("r_idac_pd", "2M", "ISET_DAC", GND, "current set point 0 A while the pin floats")
 r("r_iset", "10k", "ISET_DAC", "ISET", "set-point filter, 1 ms")
 c("c_iset", "100nF 50V", "ISET", GND, "set-point filter")
 
@@ -218,20 +219,20 @@ for role, net in (("tl_out", "OUT"), ("tl_gnd", GND)):
 
 # ======================================================================================== debug header
 group("debug")
-IC("J", "j_dbg", "demo5v:Conn_01x06", "DEBUG", "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
-   named("Conn_01x06", {"1": "+3V3", "2": "SWDIO", "3": "SWCLK", "4": GND, "5": "DBG_TX", "6": "DBG_RX"}),
-   "debug header, not fitted: SWD and a UART (3.3 V levels)", dnp=True)
+IC("J", "j_dbg", "demo5v:Conn_01x07", "DEBUG", "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical",
+   named("Conn_01x07", {"1": "+3V3", "2": "SWDIO", "3": "SWCLK", "4": "NRST", "5": GND, "6": "DBG_TX", "7": "DBG_RX"}),
+   "debug header, not fitted: SWD with reset, and a UART (3.3 V levels)", dnp=True)
 r("r_tx", "1k", "UART_TX", "DBG_TX", "protects the pin from a mis-wired header")
 r("r_rx", "1k", "DBG_RX", "UART_RX", "protects the pin from a mis-wired header")
 r("r_rxpu", "100k", "+3V3", "UART_RX", "keeps the receive pin idle-high with nothing plugged in")
 
 # ======================================================================================== trip latch
 group("latch")
-IC("U", "u_latch", "demo5v:LVC1G74", "74LVC1G74", "Package_SO:TSSOP-8_3x3mm_P0.65mm",
+IC("U", "u_latch", "demo5v:LVC1G74", "SN74LVC1G74", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
    named("LVC1G74", {"CP": "OUT_ARM", "D": "+3V3", "Qn": None, "GND": GND, "Q": "OUT_EN", "RDn": "CLRn",
                      "SDn": "+3V3", "VCC": "+3V3"}),
    "the output latch: set only by a clock edge from the microcontroller, cleared by anything that pulls CLRn low, "
-   "and it stays cleared", mpn="74LVC1G74DP-Q100H", lcsc="C548409")
+   "and it stays cleared", mpn="SN74LVC1G74DCUR", lcsc="C70285")
 c("c_latch", "100nF 50V", "+3V3", GND, "U8 decoupling")
 r("r_arm", "100k", "OUT_ARM", GND, "no clock edge while the microcontroller pin floats")
 r("r_clr", "10k", "+3V3", "CLRn", "CLRn pull-up (every trip source is open-collector or a diode)")
@@ -257,7 +258,7 @@ IC("TH", "th_pass", "Device:Thermistor_NTC", "10k B3950", R0603, {"1": "NTC_V", 
    "temperature of the pass transistor's copper (placed against its tab)", mpn="KNTC0603/10KF3950", lcsc="C2892547")
 r("r_ot1", "100k", "+3V3A", "OT_REF", "over-temperature threshold 0.30 V (the thermistor is 1.0k at about 88 C)")
 r("r_ot2", "10k", "OT_REF", GND, "over-temperature threshold")
-npn("q_rev", GND, "REV_E", "CLRn", "reverse-voltage trip: conducts when J2 is pulled below about -1.2 V and clears the latch")
+npn("q_rev", GND, "REV_E", "REV_C", "reverse-voltage trip: conducts when J2 is pulled below about -1.2 V and clears the latch")
 c("c_rev", "100nF 50V", "REV_E", GND, "0.5 ms filter: a short ring below ground on a long lead does not trip it")
 d4148("d_rev", "REV_K", "REV_E", "blocks the detector while the output is positive (up to 12 V fed back)")
 r("r_rev", "4.7k", "REV_K", "OUT", "limits the detector current (2.3 mA at -12 V)")
@@ -271,6 +272,25 @@ for role, net in (("tp_vbus", "VBUS_F"), ("tp_6v", "+6V"), ("tp_3v3", "+3V3"), (
 for i in range(1, 5):
     add("H", f"h{i}", "Mechanical:MountingHole_Pad", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad", {"1": GND},
         "M3 foot, grounded", no_bom=True)
+
+# ======================================================================================== added after the schematic review
+# (gateP/SCHEMATIC_REVIEW.md): kept last so every earlier part keeps its reference (docs/02 section 78)
+group("usb")
+IC("U", "u_esd_cc", "demo5v:USBLC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6",
+   named("USBLC6", {"IO1_A": "CC1", "IO1_B": "CC1", "IO2_A": "CC2", "IO2_B": "CC2", "GND": GND, "VBUS": None}),
+   "ESD array on CC1 and CC2 (the scope puts the CC pins under ESD too); same part as U1. Its VBUS pin is left open: "
+   "on VBUS_F its diodes would feed the source's CC current into an unpowered VBUS, and a 3 A charger could hold off", mpn="USBLC6-2SC6",
+   lcsc="C7519")
+group("mcu")
+for pin in ("PA15", "PB6", "PB7"):
+    r(f"r_bl_{pin.lower()}", "100k", "+3V3", f"BL_{pin}", f"{pin} idle-high: a ROM bootloader pin (USART2 RX, I2C1), "
+      "so noise cannot pick the wrong bootloader interface (ST AN2606)")
+group("latch")
+D("d_clr_mcu", "B5819W", "CLR_DRV", "CLRn", "Diode_SMD:D_SOD-123",
+  "the microcontroller can only pull CLRn low (switch the output off), never hold it high against a trip or SW2",
+  lib="Device:D_Schottky", mpn="B5819W SL", lcsc="C8598")
+r("r_en_sns", "10k", "OUT_EN", "OUT_EN_SNS", "the microcontroller reads the latch; 10k so a pin set to output cannot fight it")
+r("r_rev_c", "470R", "REV_C", "CLRn", "keeps CLRn from being dragged below ground (0.15 V low level against 0.8 V)")
 
 POWER_NETS = {GND: "power:GND", "VBUS": "power:VBUS", "+6V": "power:+6V", "+3V3": "power:+3V3", "+3V3A": "power:+3.3VA"}
 FLAGGED = [GND, "VBUS", "VBUS_F", "+6V", "+3V3A"]
