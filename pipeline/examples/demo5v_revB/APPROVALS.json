@@ -25,6 +25,18 @@
    "built_on": "15d28461de54bd89ae847029ebc5fdd915af72656658b605d3e576cbf7eeb595",
    "frozen": "pipeline/examples/demo5v_revB/gateP/parts.json",
    "commit": "bf1ef6790b2bf007576d4fb131ea0238733f9640"
+  },
+  {
+   "gate": "F",
+   "board": "demo5v",
+   "outline": "70 x 45",
+   "date": "2026-11-20",
+   "words": "Approve the floorplan",
+   "status": "approved",
+   "approval_sha256": "74551cc3095c0c7d29930a6bd03fafc180a9fa1e3af697be7e2b2ca083981ea1",
+   "built_on": "0b2697b90764016a2649ddd0a90e6a7db7fec28b04001e7e533411e788e7918c",
+   "frozen": "pipeline/examples/demo5v_revB/gateF/floorplan.json",
+   "commit": "c0d8411eddcf20cdc5b0df29d77d33500df58242"
   }
  ]
 }
