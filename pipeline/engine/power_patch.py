@@ -106,6 +106,7 @@ def rules():
     h2h, hcl = mins.get("min_hole_to_hole", 0.0), mins.get("min_hole_clearance", 0.0)
     dru = os.path.join(PRJ, f"{BOARD}.kicad_dru")
     named = False
+    necks = {}               # ref -> clearance (mm) to that part's own pads for copper inside its courtyard (PIN_NECK)
     cross = []               # list 9 item 9: cross-class clearance rules (cs_io's 'Isolation barrier', 0.6 mm)
     if os.path.exists(dru):
         for line in open(dru, encoding="utf-8"):       # one rule per line (gen_pcb.jlc_rules)
@@ -117,6 +118,10 @@ def rules():
             m = re.search(r"\(constraint hole_clearance \(min ([\d.]+)mm\)", line)
             if m:
                 hcl = max(hcl, float(m.group(1)))
+            m = re.search(r'\(rule "pin neck (\S+)"\s*\(condition "[^"]*"\)\s*\(constraint clearance \(min ([\d.]+)mm\)\)', line)
+            if m:                                              # gen_pcb.pin_neck_rules (board placement.PIN_NECK)
+                necks[m.group(1)] = float(m.group(2))
+                continue
             m = re.search(r'\(condition "([^"]*)"\)\s*\(constraint clearance \(min ([\d.]+)mm\)\)', line)
             if m and "memberOfFootprint" not in m.group(1):      # (the per-footprint RF50 rules relax, never widen)
                 ca = re.search(r"A\.NetClass\s*==\s*'([^']+)'", m.group(1))
@@ -133,7 +138,8 @@ def rules():
         classes.update({c: d["rules"]["clearance"] for c, d in PL.NETCLASSES.items() if "clearance" in d["rules"]})
         pats = [(NN.bare(n), c) for c, d in PL.NETCLASSES.items() for n in d["nets"]]
     classes.setdefault("Default", mins.get("min_clearance", 0.13))
-    _RULES.update(hole_to_hole=h2h, hole_clearance=hcl, classes=classes, patterns=pats, cross=cross, widths=widths)
+    _RULES.update(hole_to_hole=h2h, hole_clearance=hcl, classes=classes, patterns=pats, cross=cross, widths=widths,
+                  necks=necks)
     return _RULES
 
 
@@ -218,10 +224,15 @@ def vs_part_gap(b, net, other, pts):
         _PG[id(b)] = VSP.part_gaps(b)
     pk = tuple(sorted((NN.bare(net), NN.bare(other))))
     best = None
+    _PG_REF[:] = []
     for _ref, (_nets, g, box) in _PG[id(b)].items():
         if pk in g and any(box.Contains(pcbnew.VECTOR2I(MM(x), MM(y))) for x, y in pts):
             best = g[pk] if best is None else min(best, g[pk])
+            _PG_REF.append(_ref)
     return best
+
+
+_PG_REF = []          # the parts vs_part_gap's last answer came from (clr_at: a pin-neck part's floor)
 
 
 def part_pin_gap(b, ref, net, other):
@@ -253,7 +264,57 @@ def clr_at(b, net, other, pts, full):
     g = vs_part_gap(b, net, other, pts)
     if g is None:
         return full
-    return min(full, max(CLR, pair_clearance(net, other, vs=False) + MARGIN, g))
+    fl = pair_clearance(net, other, vs=False)
+    nk = [rules().get("necks", {}).get(r) for r in _PG_REF]
+    nk = [v for v in nk if v is not None]
+    if nk:                                     # a pin-neck part: its own pin gap is the floor (voltage_spacing.part_rules)
+        fl = min(fl, min(nk))
+    return min(full, max(CLR, fl + MARGIN, g))
+
+
+_CY = {}
+
+
+def neck_at(b, pad, pts=None, bbox=None):
+    """The pin-neck clearance (mm) to `pad` for copper at `pts` (KiCad mm) or with bounding box `bbox` (a BOX2I) that
+    lies in the pad's footprint's courtyard (its bounding box), where the .kicad_dru has a 'pin neck <ref>' rule
+    (gen_pcb.pin_neck_rules from placement.PIN_NECK: at a fine-pitch part, copper against its own pads keeps the
+    part's own pin gap, not the net class's; cs_satpower 2 oz, 2026-11-09: GND's 0.25 mm class walled in every 0.5 mm
+    pin beside a GND pin); else None. pts None and bbox None: the pad's own footprint (any copper at its pins)."""
+    fp = pad.GetParentFootprint() if pad is not None else None
+    if fp is None:
+        return None
+    ref = fp.GetReference()
+    nk = rules().get("necks", {}).get(ref)
+    if nk is None:
+        return None
+    if pts is None and bbox is None:
+        return nk
+    key = (id(b), ref)
+    if key not in _CY:
+        cy = None
+        for lay in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
+            try:
+                ps = fp.GetCourtyard(lay)
+                if ps.OutlineCount():
+                    bx = ps.BBox()
+                    cy = (TO(bx.GetLeft()), TO(bx.GetTop()), TO(bx.GetRight()), TO(bx.GetBottom()))
+                    break
+            except Exception:
+                pass
+        if cy is None:
+            bx = fp.GetBoundingBox(False)
+            cy = (TO(bx.GetLeft()), TO(bx.GetTop()), TO(bx.GetRight()), TO(bx.GetBottom()))
+        _CY[key] = cy
+    x0, y0, x1, y1 = _CY[key]
+    if bbox is not None:
+        bx0, by0, bx1, by1 = TO(bbox.GetLeft()), TO(bbox.GetTop()), TO(bbox.GetRight()), TO(bbox.GetBottom())
+        if bx0 <= x1 and bx1 >= x0 and by0 <= y1 and by1 >= y0:
+            return nk
+    for x, y in (pts or ()):
+        if x0 <= x <= x1 and y0 <= y <= y1:
+            return nk
+    return None
 
 
 def clr_to(net, other):
@@ -647,6 +708,10 @@ def gap_to(b, it, o, net, n, cl):
     it here (cs_probe 2026-11-15: the arrays step's local check kept the class clearance alone, and laid a 0.8 mm via
     0.219 mm from a pad its net keeps 0.25 mm from)."""
     via = it.GetClass() == "PCB_VIA"
+    if o.GetClass() == "PAD":
+        nk = neck_at(b, o, bbox=it.GetBoundingBox())
+        if nk is not None:                     # copper inside a pin-neck part's courtyard: its own pin gap (PIN_NECK)
+            cl = min(cl, nk + MARGIN)
     if vspace(net, n, "pad") > 0:
         tent = vias_tented(b)
         if o.GetClass() == "PAD" or (not tent and (via or o.GetClass() == "PCB_VIA")):

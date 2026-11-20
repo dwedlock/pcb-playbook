@@ -256,7 +256,7 @@ def main():
                        gnd_joined_on_L1=same_l1("GND", cgnd, g0), cap_gnd_vias_1mm=gnd_near(cgnd)[0],
                        ic_gnd_vias_1mm=gnd_near(g0)[0]))
     pgnd = []
-    for r, n in POWER_GND_PINS:
+    for r, n, *_ in POWER_GND_PINS:   # (role, pad[, vias])
         q = pad_of(fps, r, n)
         if q is None:
             continue

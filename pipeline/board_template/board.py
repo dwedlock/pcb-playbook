@@ -17,6 +17,9 @@ RAILS = {}                        # {net: dict(source="J1 USB-C", v_max="5.5 V (
 STRAPS = []                       # ["U1 GPIO45 (VDD_SPI select): 10k pull-down, 3.3 V flash", ...]: boot and strap pins
 PART_NOTES = {}                   # {ref: why this part}: ICs, connectors, modules (and any passive worth a line)
 PART_TESTS = {}                   # {ref: its bring-up test}: what the board's test code checks for that part
+                                  # (a key of these three may list several: "U1, Q1, Q2", "U15-U24", "OUT1_GND, OUT2_GND")
+SHEET_ITEMS = {}                  # {"P": ["Cost: ... Recommended: ...", ...]}: the board's own items for a gate sheet
+                                  # (cost against the target, the owner's picks, known limits), after the generated ones
 # FLOORPLAN_TOL = 2.0             # mm a connector may move from its floorplan position at gate A (same side and edge)
 # FLOORPLAN_REFS = r"^(J|P|CN|USB|X|AE|ANT|BT|SW)\d"   # references the floorplan locks (side, edge, position)
 # SCHEMATIC_REVIEW_REQUIRED = True  # approve-p needs gateP/SCHEMATIC_REVIEW.md naming the parts hash
@@ -95,6 +98,10 @@ NO_UNDER_BODY = True              # no new signal copper under an IC's body on t
 # SIGNAL_VIA = (0.35, 0.2)        # signal via (pad, hole) mm; default 0.35 / 0.2 (engine/vias.py, docs/02 section 22)
 # FINE_VIA_APPROVED = ""          # the owner's words and date, before SIGNAL_VIA may go down to (0.25, 0.15)
 # POWER_CLASSES = ("Motor",)      # net classes that keep their own via in Freerouting, besides Power and SwitchNode
+# POWER_GND_PINS = [("u_buck", "1"), ("j_out", "2", 2)]  # GND pads (role, pad[, vias]) that keep their own fan-out
+#                                 # via at gate B (the power gate's GND terminals); with STEP_ENV {"power_fanout":
+#                                 # {"GND_FANOUT": "pins"}} only these get one (default "cluster"), inside a pad over
+#                                 # 1 x 1 mm, spread over a multi-square pad ("u_module", "49", 5): its centre + corners
 # KEEP_CLASS_VIAS = False         # True: every net class with a via of its own keeps it in Freerouting
 MAX_AMBIENT_C = 70.0              # power gate: copper temperature rise is checked at this ambient (SCOPE)
 

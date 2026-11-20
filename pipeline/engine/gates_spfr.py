@@ -569,9 +569,26 @@ def _assembly(ref):
     return "JLC"
 
 
+def _by_ref(table):
+    """PART_NOTES / PART_TESTS / RAILS keyed per reference or net: a key may name one, a list ("U1, Q1, Q2") or a
+    range of references ("U15-U24", "D23-D25"); an item's own key wins over a list or range that also names it."""
+    out, own = {}, {}
+    for key, v in (table or {}).items():
+        names = [x.strip() for x in str(key).split(",") if x.strip()]
+        if len(names) == 1 and "-" not in names[0]:
+            own[names[0]] = v
+            continue
+        for x in names:
+            m = re.fullmatch(r"([A-Z]+)(\d+)-(?:[A-Z]+)?(\d+)", x)
+            for r in ([f"{m.group(1)}{i}" for i in range(int(m.group(2)), int(m.group(3)) + 1)] if m else [x]):
+                out.setdefault(r, v)
+    out.update(own)
+    return out
+
+
 def _sheet_p():
     d = json.load(open(frozen("P"), encoding="utf-8"))
-    notes, tests = BC.get("PART_NOTES", {}) or {}, BC.get("PART_TESTS", {}) or {}
+    notes, tests = _by_ref(BC.get("PART_NOTES")), _by_ref(BC.get("PART_TESTS"))
     groups = {}
     for r, c in d["components"].items():
         if re.match(r"^(R|C|FB|TP)\d", r) and r not in notes:
@@ -591,7 +608,7 @@ def _sheet_p():
         out.append(f"Passives: {sum(1 for r in passive if r[0] == 'R')} resistors, "
                    f"{sum(1 for r in passive if r[0] == 'C')} capacitors, {sum(1 for r in passive if r.startswith('FB'))} "
                    f"ferrites: values in gateP/BOM_{ME.name}.csv")
-    rails = BC.get("RAILS", {}) or {}
+    rails = _by_ref(BC.get("RAILS"))                          # a key may list several nets ("OUT1_GND, OUT2_GND")
     power = sorted(n for n, x in d["nets"].items() if x["cls"] in ("Power", "HighCurrent") or NN.bare(n) in rails)
     for n in power:
         r = rails.get(NN.bare(n))
@@ -671,6 +688,7 @@ def write_sheet(g):
     """gate<X>/REVIEW_SHEET.md: numbered items the owner answers OK, change or question, then one typed line."""
     h, built = stamp(g)
     items = SHEETS[g]()
+    items += [str(x) for x in (BC.get("SHEET_ITEMS", {}) or {}).get(g, [])]   # the board's own calls for the owner
     ipc = os.path.join(gdir(g), f"IPC_REVIEW_{g}.json")         # ipc_review.py's items (docs/11-ipc-rules.md)
     if os.path.exists(ipc):
         items += [f"IPC {k}, {v} (gate{g}/IPC_REVIEW_{g}.md)" for k, v in json.load(open(ipc, encoding="utf-8")).items()]

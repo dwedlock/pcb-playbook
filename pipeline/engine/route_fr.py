@@ -1003,7 +1003,8 @@ def main(name):
                     narrow.append(f"{net} {pcbnew.ToMM(w0):.3f} mm at ({pcbnew.ToMM(t.GetStart().x):.2f}, "
                                   f"{pcbnew.ToMM(t.GetStart().y):.2f})")
                     if (t.GetClass(), t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y, t.GetNetname()) not in before:
-                        cut.append(t)
+                        have = {track_key(c) for c in cut}
+                        cut += [w for w in neck_wire(b, t, before) if track_key(w) not in have]
                 else:
                     widened += 1
         for t in cut:
@@ -1040,6 +1041,11 @@ def main(name):
         # list 14: Freerouting keeps no clearance between two vias of one net, so it can put them under the board's
         # hole-to-hole rule; such a new via and the new tracks ending on it come out, and route_finish.py joins what
         # that opens with the A* (which keeps the rule)
+        moved = nudge_bad_vias(b, before)
+        if moved:
+            print(f"{name}: {len(moved)} of {len(bad)} via(s) under the hole-to-hole rule nudged clear with their tracks: "
+                  + ", ".join(f"({x:.2f}, {y:.2f}) by {d:.3f} mm" for x, y, d in moved[:8]))
+            bad = post_check(b, before)
         gone = drop_bad_vias(b, before)
         save_board(PCB, b)
         print(f"{name}: {len(bad)} new via(s) under the hole-to-hole rule taken out with {gone} track(s) ending on "
@@ -1048,6 +1054,158 @@ def main(name):
     if bad:
         raise SystemExit(f"{name}: {len(bad)} new via(s) under the board's {PP.rules()['hole_to_hole']} mm hole-to-hole "
                          f"rule: {bad[:5]}")
+
+
+NUDGE_MM = float(os.environ.get("FR_NUDGE_MM", "0.25"))     # mm: the furthest nudge_bad_vias moves a via
+
+
+def track_key(x):
+    """A track by what it is (KiCad's python wrappers change between GetTracks() calls; docs/02 section 73)."""
+    return (x.GetClass(), x.GetStart().x, x.GetStart().y, x.GetEnd().x, x.GetEnd().y, x.GetNetname(), x.GetLayer())
+
+
+NECK_WIRE_MM = float(os.environ.get("NECK_WIRE_MM", "3.0"))
+
+
+def neck_wire(b, t, before, limit_mm=NECK_WIRE_MM):
+    """The neck t and, when the whole wire it sits in is short, the rest of that wire: this pass's tracks of t's net on
+    t's layer joined end to end, out to a pad, a via, a branch or copper laid before the pass. route_finish then lays the
+    pair afresh under the exact rules. Taking the neck alone left two lead ends whose join could not keep the gap
+    either (cs_ptz 2026-11-18: CPO_PAN's 0.095 mm neck beside C31's CPI pad, 30 V apart, stayed open). A wire longer than
+    limit_mm keeps everything but the neck, as before."""
+    key = track_key
+    net, layer = t.GetNetCode(), t.GetLayer()
+    mine = [x for x in b.GetTracks() if x.GetClass() == "PCB_TRACK" and x.GetNetCode() == net and x.GetLayer() == layer]
+    ends = {}
+    for x in mine:
+        for p in (x.GetStart(), x.GetEnd()):
+            ends.setdefault((p.x, p.y), []).append(x)
+    stops = set()
+    for v in b.GetTracks():
+        if v.GetClass() == "PCB_VIA" and v.GetNetCode() == net:
+            stops.add((v.GetPosition().x, v.GetPosition().y))
+    pads = [q for q in b.GetPads() if q.GetNetCode() == net and q.IsOnLayer(layer)]
+
+    def stop(pt):
+        if pt in stops or len(ends.get(pt, ())) != 2:
+            return True
+        return any(q.HitTest(pcbnew.VECTOR2I(*pt)) for q in pads)
+    wire, todo, length = [t], [(t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)], t.GetLength()
+    while todo:
+        pt = todo.pop()
+        if stop(pt):
+            continue
+        for x in ends[pt]:
+            if any(key(x) == key(w) for w in wire):
+                continue
+            if key(x)[:6] in before:
+                return [t]
+            wire.append(x)
+            length += x.GetLength()
+            if pcbnew.ToMM(length) > limit_mm:
+                return [t]
+            nxt = (x.GetEnd().x, x.GetEnd().y) if (x.GetStart().x, x.GetStart().y) == pt else (x.GetStart().x, x.GetStart().y)
+            todo.append(nxt)
+    return wire
+
+
+def nudge_bad_vias(b, before):
+    """cs_ptz route 2026-10-17: Freerouting left 22 vias 0.002-0.09 mm under the hole-to-hole rule, and taking them out
+    left 11 links the A* could not rejoin. Each new via under the rule is moved instead, with the new same-net track ends
+    on its centre, by the least step (0.01 mm steps up to NUDGE_MM; away from the nearest hole first, then the other 15
+    directions of 22.5 degrees) whose via and tracks pass power_patch's exact check (clearance, hole to hole, hole
+    clearance at KiCad's own rule, via in pad, keep-outs). When the nearest hole is another new via and no move of this
+    one alone clears, the two are moved apart, each by half the step. What nothing clears is left for drop_bad_vias.
+    Returns [(x, y, distance)]."""
+    import math
+    h2h = PP.rules()["hole_to_hole"] - 1e-3
+    key = lambda t: (t.GetClass(), t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y, t.GetNetname())
+    uid = lambda o: o.m_Uuid.AsString()                # SWIG hands out a new wrapper each time: never `is`
+
+    def holes():
+        out = [(t.GetPosition(), t.GetDrillValue(), t) for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
+        return out + [(p.GetPosition(), max(p.GetDrillSize().x, p.GetDrillSize().y), p) for fp in b.GetFootprints()
+                      for p in fp.Pads() if p.GetDrillSize().x > 0]
+
+    def short(v, x, y, hs, skip=()):
+        """(deficit mm, nearest offending hole centre, its item) of a via at (x, y) nm, or None when it keeps the rule;
+        holes of the items in skip (and the via's own) are not counted."""
+        worst, me = None, {uid(v), *skip}
+        for q, d2, o in hs:
+            if uid(o) in me:
+                continue
+            gap = pcbnew.ToMM(int(math.hypot(x - q.x, y - q.y))) - pcbnew.ToMM(v.GetDrillValue() + d2) / 2
+            if gap < h2h and (worst is None or h2h - gap > worst[0]):
+                worst = (h2h - gap, q, o)
+        return worst
+
+    def ends_of(v, c):
+        return [(t, put) for t in b.GetTracks() if t.GetClass() == "PCB_TRACK" and key(t) not in before
+                and t.GetNetname() == v.GetNetname() for get, put in ((t.GetStart, t.SetStart), (t.GetEnd, t.SetEnd))
+                if get() == c]
+
+    def place(group, to):
+        for (v, c, ends), p in zip(group, to):
+            v.SetPosition(p)
+            for t, put in ends:
+                put(p)
+
+    def clean(group):
+        for v, c, ends in group:
+            net = NN.bare(v.GetNetname())
+            # KiCad's own clearance plus 2 um: the check uses KiCad's exact shapes, and power_patch's 0.02 mm margin
+            # (kept for Freerouting's rounding) failed Freerouting's own legal 0.13-0.15 mm spacing on the moved tracks
+            if PP.exact_violations(b, [v] + [t for t, _ in ends], net, clearance=lambda n: PP.pair_clearance(net, n) + 0.002):
+                return False
+        return True
+
+    def at(c, d, a):
+        return pcbnew.VECTOR2I(int(c.x + pcbnew.FromMM(d) * math.cos(a)), int(c.y + pcbnew.FromMM(d) * math.sin(a)))
+
+    moved = []
+    for v in [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA" and key(t) not in before]:
+        hs = holes()
+        c = v.GetPosition()
+        bad = short(v, c.x, c.y, hs)
+        if bad is None:
+            continue
+        group = [(v, c, ends_of(v, c))]
+        away = math.atan2(c.y - bad[1].y, c.x - bad[1].x)
+        dirs = sorted((away + math.radians(22.5 * k) for k in range(16)),
+                      key=lambda a: abs((a - away + math.pi) % (2 * math.pi) - math.pi))
+        done = None
+        step = 0.01
+        while done is None and step <= NUDGE_MM + 1e-9:
+            for a in dirs:
+                p = at(c, step, a)
+                if short(v, p.x, p.y, hs) is not None:
+                    continue
+                place(group, [p])
+                if clean(group):
+                    done = [(pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), step)]
+                    break
+                place(group, [c])
+            step = round(step + 0.01, 3)
+        o = bad[2]
+        if done is None and o.GetClass() == "PCB_VIA" and key(o) not in before:
+            oc = o.GetPosition()
+            pair = group + [(o, oc, ends_of(o, oc))]
+            step = 0.02
+            while done is None and step <= 2 * NUDGE_MM + 1e-9:
+                for a in dirs:
+                    p, q = at(c, step / 2, a), at(oc, step / 2, a + math.pi)
+                    gap = pcbnew.ToMM(int(math.hypot(p.x - q.x, p.y - q.y))) - pcbnew.ToMM(v.GetDrillValue() + o.GetDrillValue()) / 2
+                    if gap < h2h or short(v, p.x, p.y, hs, {uid(o)}) or short(o, q.x, q.y, hs, {uid(v)}):
+                        continue
+                    place(pair, [p, q])
+                    if clean(pair):
+                        done = [(pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), step / 2), (pcbnew.ToMM(q.x), pcbnew.ToMM(q.y), step / 2)]
+                        break
+                    place(pair, [c, oc])
+                step = round(step + 0.02, 3)
+        if done:
+            moved += done
+    return moved
 
 
 def drop_bad_vias(b, before):

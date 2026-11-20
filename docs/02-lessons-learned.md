@@ -2432,7 +2432,11 @@ wets poorly, which makes bridges and cold joints more likely, so it is one more 
   `engine/gen_sch_pages.py`); new boards should. The one-sheet style stays the default so no approved board's
   hashes move.
   - A page per functional group of `design.GROUPS`, split over A3 pages when a group is larger; a contents page
-    lists them.
+    lists them. The split is by size, not by circuit, so give a circuit that must read as one (a power stage, one
+    motor port) its own page with `design.SCH_GROUPS = {page: [roles]}`; placement keeps `design.GROUPS`
+    (cs_satpower, 2026-11-18: the independent review found L1 and its four FETs on two pages, each motor port over
+    two pages, and the cut-out's hysteresis resistor beside the expander). A symbol with names on both sides takes
+    `w=` in its `SYMS` entry when the names meet (U3 LM5176).
   - Each two-pin part is drawn at the IC pin it serves, with real wires: a pull-up goes up to its rail, a
     filter cap down to ground, a series part sits in line and its far net carries on beside it. Supply caps sit
     at the pin `placement.ANCHOR` places them beside on the board; the rest in strips by rail.
@@ -2546,7 +2550,151 @@ lead that starts on a pad's edge, and a joint between two overlapping track ends
   do. A lead of approved copper that runs on inside its own pour stays (the gate B board's links count on it).
   Ground is still `gnd_tidy.py`'s.
 
-## 76. An order-code swap the rules allow, refused by CI's gate A rerun (playbook demo5v, 2026-11-19)
+## 74. A neck the router could not widen, and a gap nothing could close (cs_ptz, 2026-11-18)
+
+**What happened.** cs_ptz's route left both TMC2209 charge-pump links (CPO_PAN, CPO_TILT) open. Freerouting had laid
+each lead from the driver's CPO pin to its pump cap with a 0.095 mm piece beside the cap's CPI pad. The two nets are
+30 V apart (`VSPACE_GROUPS`, the pump cap sits across them), so the exact check would not widen the piece to the
+0.1 mm minimum. `route_fr` took the piece out for `route_finish`, which then had to join two lead ends 0.23 mm apart in
+the same tight spot, and failed in every round.
+
+**Rule.** When a neck cannot widen, take out the whole short wire it sits in (`route_fr.neck_wire`: this pass's tracks
+of the net on that layer, end to end, out to a pad, a via, a branch or older copper; at most `NECK_WIRE_MM`, 3 mm by
+default), so the finish lays the pair from pad to pad under the exact rules. A longer wire keeps everything but the
+neck, as before. Both charge-pump links routed on the next run.
+
+## 75. Gate S frozen three times: the scope grew after the cards (cs_satpower, 2026-11-08)
+
+- **What happened.** cs_satpower (remote power for a Starlink Mini) was the first board taken through gate S from a
+  blank scope. The owner tapped all five scope cards within a minute, each on Claude's pick, and gate S was frozen.
+  Over the next four minutes he added external motor-driver control with outputs sized for it, then wheels on the
+  case and a PTZ camera nearby, then "break out all of the ESPs available pins". Gate S was frozen three times
+  (49887a15, 96b6d6f0, de269a7b) before he approved it. The changes were large: the 12 V outputs went from 3 A to
+  10 A each, the input from 15 A to 30 A, the outer copper from 1 oz to 2 oz, and the outline from 100 x 70 to
+  110 x 75 mm. At scope each one cost a few minutes. After gate A each would have cost a placement round.
+- **Rule now.** At scope, the ask-or-lose-a-round items get a card each, not a default. Spare-pin breakouts were on
+  that list (`skills/pcb-design` scope note); Claude wrote a default for them, and the owner raised them himself. End
+  the card set with one open card, "anything else this board should power, drive or break out?", and freeze gate S
+  only after it is answered. A gate S hash covers the scope file only: board.py keys such as `LAMINATE_TG` can change
+  without a new hash.
+- **While cards are pending,** write each open answer as `___` in the scope, so `scope-check` stops until the tap
+  lands.
+- **Engine.** `scope-check` read a block-diagram line inside a fenced block that ended in ":" as an open must-have.
+  It now skips fenced blocks; a real blank in the text still fails.
+
+## 76. Gate P: late parts renumbered a reviewed schematic, and a sheet full of blanks (cs_satpower, 2026-11-08)
+
+- **What happened.** After the independent review the owner picked two changes the scope reserved for him: a fed stop
+  loop that also gates STEP and DIR (four AND gates), and a higher cut-out return level. The 14 new parts took
+  designators in netlist order and shifted about 70 others (U28 became U30, R73 onward, the GND test pads), all named
+  in the review record, board.py notes and the bring-up firmware. Separately, the gate P sheet read `PART_NOTES`,
+  `PART_TESTS` and `RAILS` by exact key, and board.py used grouped keys ("U1, Q1, Q2", "U15-U24"): the first draft had
+  39 blank notes, 51 blank tests and 23 blank rails.
+- **Rule now.** Parts added after the review take the next free numbers, so every reviewed designator stays: a
+  `renumber_last(prefix, roles)` after the scope's `renumber()` calls in design.py (cs_satpower has it). A key of the
+  three sheet tables may list or range parts or nets; the sheet expands it (a part's own key wins). Cost against the
+  target, the owner's picks and known limits go in board.py `SHEET_ITEMS["P"]`, after the generated items. Build the
+  sheet and count blanks before the owner sees it.
+- **Schematic lessons.** A stop loop wired to GND reads "closed" when its wire shorts to ground: feed one pin (3V3
+  through a Schottky and 1k, so a wire on it cannot reach the rail) and sense the other through a Schmitt buffer with
+  a pull-down; then an open loop, a ground fault on either wire or a dead rail all read stop. The stop must hold every
+  motion signal (STEP and DIR as well as EN). A low-battery reconnect below the battery's resting voltage cycles the
+  load on and off: put it above rest (13.3 V for 12 V LiFePO4, so only a charging battery brings the loads back) and
+  run the bench supply above it.
+- **Datasheets.** Where the maker's site refuses an automated fetch or returns an empty file, LCSC's copy for the
+  exact LCSC part (`wmsc.lcsc.com/ftps/wm/product/detail?productCode=C...`, its `pdfUrl`) is the part as ordered;
+  check `%PDF-` and read the pinout and ratings from it.
+- **Engine.** `toolpaths` defaulted to `kicad-cli.exe` and `python.exe` on Linux: off Windows it now uses
+  `bin/kicad-cli` and `python3` under `KICAD_DIR` (`KICAD_DIR=/usr` in the cloud). `gate-p` refuses until gate S is
+  approved, so a scope re-frozen mid-gate-P means the sheet can only be drafted in a scratch copy; the real `gate-p`
+  after `approve-s` gave the same parts hash.
+
+## 77. Gate P on a two-motor FOC controller: what the independent review caught (a two-motor controller board, 2026-11-08)
+
+The first board taken through gates S and P with the new process (a 6-layer, two-motor FOC drive: two DRV8323 gate
+drivers, 14 power FETs, a brake chopper, 7 cabled 5 V encoders). Gate P approved at the third build, after three
+review rounds.
+- **Stock picks the variant, not just the part.** JLC held 6 DRV8323RS (SPI) but 1837 DRV8323RH (the same die with
+  resistor straps). Search the whole family, every suffix and package, before calling a part out of stock, and give
+  the owner the trade (here: no SPI fault registers) at gate P.
+- **The independent review earns its cost.** Round 1 (only the PDF, BOM and datasheets) found 5 majors the designer
+  had missed: an e-stop that only dropped ENABLE (DRV8323 8.4.1.1: the gates follow the inputs for 50 us, then float),
+  a JTAG reset pull-up (STM32 PB4) that half-enabled a gate driver, a mux threshold overlapping a buck's tolerance,
+  a chopper reference taken from a rail that moves with the power source, and unidirectional TVS parts drawn with the
+  bidirectional symbol. Run the review on every gate P, and re-run it on the fixed build.
+- **A fix can be the bug: re-review the fix.** Redrawing the TVS parts with the Zener symbol put the cathode on GND in
+  all three, because `design_lib.D()` takes the cathode first and the call passed GND first. As drawn they would have
+  shorted VBUS, USB VBUS and the e-stop line. Round 2 caught it. For every diode, read pin 1 back from the netlist
+  (`D1 pin 1 = VBUS`) before gate P.
+- **Every protection reference comes from a rail that is the same in every power mode.** A comparator reference on +5V
+  moved with USB versus buck power and could hold the chopper on at the top of the PSU trim. Take it from the LDO
+  output, gate the driver on that rail, and use 0.1 % parts where the threshold sits between two hard limits (here the
+  28.8 V PSU maximum and the 33.3 V TVS minimum).
+- **Cable logic at 5 V needs its own level plan.** An AS5047P in 5 V mode needs VIH 3.5 V; check every MCU input that
+  sees 5 V for FT against TT pins (STM32G4 PB14 is TT_a). Buffers at 5 V out, a 3.3 V LVC buffer in.
+- **A safety input must not share a node with an MCU pin.** A pin left driving low clamps the e-stop FET gates: feed the
+  MCU taps through a series resistor, and note any reset pull-up on those pins for the firmware.
+- Engine: `gate-p` now creates `gateA/` before make_bom and stock_check write there (it stopped on a new board).
+
+## 78. A gate P sheet with no room for the board's own calls (cs_hive, 2026-11-10)
+
+- **What happened.** cs_hive was the first board run on the six-step gates from the start. Its gate P stage stopped
+  at the BOM: `make_bom.py` writes into `gateA/`, which does not exist before gate A. Once that ran, the sheet listed
+  every part, rail and strap, but nothing else. The calls the owner most needed to see had no item: four parts that
+  differ from the approved scope (a two-way TVS, a buck for a HotRod buck-boost, a current-limited Qwiic switch, no
+  USB over-voltage switch), and a cost about US$90-100 a board at 5 off against the scope's US$45-60. They sat only in
+  the design notes, which an owner answering by number may never open.
+- **Rule now.** `make_bom.py` makes its folder. `board.py` takes `SHEET_ITEMS = {"P": [...]}`: each string becomes a
+  numbered item after the parts, rails and straps of that gate's sheet. At gate P, give it at least:
+  - every change from the approved scope, with why;
+  - the cost per board against the scope's budget at both quantities, with the levers and a recommendation;
+  - the test code results;
+  - datasheets behind a login, and what was taken from elsewhere instead.
+
+
+## 79. A 0.35 mm pitch chip that the house signal via cannot fan out (cs_hive, 2026-11-18)
+
+- **What happened.** cs_hive's floorplan check (`FANOUT_AT_PLACEMENT`) found 21 of the SG2002's pins (0.35 mm pitch
+  QFN) with no way out. At the house 0.35 / 0.2 mm signal via (section 22) the fan-out keeps 0.5 mm between holes, so
+  vias sit 0.7 mm apart, two pitches each, and two staggered rows still leave pins with no site. Same chip on cs_cam:
+  it escaped those pins on top-layer lanes, and its route left 51 links to hand-finish.
+- **The first answer was wrong: the fan-out ignored the hole rule.** A trial on a scratch copy said 0.3 / 0.2 mm vias
+  left only 2 pins, so the owner picked them (and approved their 0.05 mm ring, JLC's minimum, under its preferred
+  0.075 mm). A KiCad DRC of the floorplan board then showed 34 `hole_clearance` errors: `fanout_ic` kept the class
+  copper clearance (0.13 mm) from the via's pad but not JLC's 0.2 mm from its hole to other copper. At 0.35 / 0.2 the
+  first implies the second (0.205 mm); at 0.3 / 0.2 it does not (0.18 mm). With the hole rule kept, a 0.3 / 0.2 via
+  needs the room of a 0.35 / 0.2 one: 21 pins again. Only the hole size helps. Measured with the fix: 0.35 / 0.2 and
+  0.3 / 0.2 leave 21; 0.25 / 0.15 leaves 11 to 13 (its 0.05 mm ring needs 0.15 mm of copper clearance to keep the
+  hole rule); **0.3 / 0.15 leaves 0** (ring 0.075 mm, JLC's preferred, in its 0.15 mm hole tier: about A$26 more an
+  order, section 22's table).
+- **Rule now.** `fanout_ic` keeps the larger of the class clearance and the hole clearance less the ring
+  (`Planner.vclr`), from pads, stubs, lanes and other vias. Any chip under 0.4 mm pitch: run the escape check at the
+  floorplan (it runs there by default), and when pins have no way out, put the via size to the owner on a card with
+  these counts per option before check F, measured with every fab rule on (run a KiCad DRC of the trial board, not
+  only the planner). Each option below 0.35 / 0.2 needs his words in `FINE_VIA_APPROVED`. Never answer it with
+  `FANOUT_REFS_SKIP`: that hides the pins until routing, where they cost the most. Better still, ask the via tier at
+  scope for any such chip.
+- **A ring under 0.075 mm is the owner's call, and only for signal vias.** JLC: "Via diameter should be 0.1mm (0.15mm
+  preferred) larger than Via hole size". The `.kicad_dru` keeps 0.075 mm for every via; with `FINE_VIA_APPROVED` and a
+  signal via whose ring is smaller, `gen_pcb.signal_ring_rule` lets that ring through for vias outside the classes that
+  keep their own via (Power, SwitchNode, HighCurrent, `POWER_CLASSES`). Checked on a two-via KiCad board: the signal
+  via passes at 0.05 mm, the Power one is flagged.
+- **Ask it before gate P, not after.** Gate P freezes the `.kicad_pro` net classes, and each class carries the signal
+  via, so each via pick after gate P re-opened it: cs_hive took three cards and two approval lines for changes that
+  touched no part or pin. The paged schematic also draws each decap at its placement anchor (`gen_sch_pages` reads
+  `placement.ANCHOR`), so floorplan anchor changes re-split cs_hive's SG2002 pages and renamed five page-local nets:
+  settle the IC anchors before gate P, or expect the gate P hash to move with them.
+- **What else the fan-out needed, without an exception.** The SoC's own rails (net class `Rail_SG`) were fanned as
+  signals, because only the Power class counts as a supply: listed in `POWER_NETS_EXTRA` (as cs_cam does), a supply pin
+  with a decap anchored within 2 mm (`supply_near`) links to its cap instead of taking a via. The USB pair: at 0.35 mm
+  pitch with its 0.15 mm clearance, a row-1 via's lead never clears the partner's row-0 via, so the pair takes no vias
+  (`FANOUT_SKIP_NETS`) and leaves on its top-layer lane, which the escape check still judges.
+- **A vendor courtyard round the body, not the pads.** The same DRC found the A7670 4G module (LCSC's EasyEDA footprint)
+  with its courtyard on its 24 mm body while its edge pads run 1 mm past it, so the placer put four not-fitted parts
+  on its pads and the courtyard check passed. A vendor footprint's courtyard is rebuilt round its pads plus 0.25 mm
+  (cs_hive `build_footprints._courtyard_round_pads`); check every EasyEDA copy for it.
+
+## 80. An order-code swap the rules allow, refused by CI's gate A rerun (playbook demo5v, 2026-11-19)
 
 - **What happened.** On order day the demo board's green LED (C72043) had no stock at JLC, so `design.py` took the same
   Everlight LED on another reel (C2986059) and the `part-numbers` stage wrote it: same footprint and pins, so no gate

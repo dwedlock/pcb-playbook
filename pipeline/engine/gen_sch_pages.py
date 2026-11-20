@@ -11,6 +11,7 @@ nets up by their bare name (netnames.bare), and check_netlist.py proves the draw
 
 Drawing rules
 - A root sheet lists the pages; each group of design.GROUPS is one sub-sheet, sized to its content (A4 to A0).
+  design.SCH_GROUPS moves listed parts to pages of their own (the schematic only; placement keeps design.GROUPS).
 - A net that stays on one page carries a local label; a net that leaves the page carries a global label (a flag).
   Supply nets end in power symbols: rails point up, ground points down.
 - Every two-pin part (R, C, L, D ...) is drawn in a "cell" that starts at the IC pin on its net: parts to a rail go
@@ -29,6 +30,27 @@ from gen_sch import lib_symbol, pins_of, sym_bbox, rot_xy, uid, font
 import design
 from design import PARTS, POWER_NETS, FLAGGED, GROUPS, BOARD
 from symdefs import box_symbols
+
+
+def sch_groups(groups):
+    """design.SCH_GROUPS {page: [roles]}: schematic-only pages, so one circuit reads on one page (a power stage, one
+    motor port) while the placement groups stay as they are. A page sits right after the group its first part came
+    from; a group left empty is dropped (cs_satpower gate P review, 2026-11-18: L1 and its FETs on two pages)."""
+    extra = getattr(design, "SCH_GROUPS", {})
+    if not extra:
+        return groups
+    role = design.ROLE
+    page_of = {role[r]: page for page, roles in extra.items() for r in roles}
+    out = {}
+    for gname, refs in groups.items():
+        out[gname] = [r for r in refs if r not in page_of]
+        for page, roles in extra.items():
+            if page not in out and any(page_of.get(r) == page for r in refs):
+                out[page] = [role[r] for r in roles]
+    return {k: v for k, v in out.items() if v}
+
+
+GROUPS = sch_groups(GROUPS)
 
 OUT = os.environ.get("SCH_OUT") or GS.PRJ
 PROJECT = BOARD["name"]

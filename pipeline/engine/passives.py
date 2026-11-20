@@ -49,10 +49,21 @@ STOCK_MIN = 1000          # JLC stock gate (the owner's list 2 item 24)
 
 
 def get(url, cache):
+    """One mirror query, cached. The mirror answers some queries with a passing HTTP 500 (cs_satpower 2026-11-08: the
+    same query read fine a minute later), so a server error or a dropped connection is retried after 2, 4, 8 s."""
     if url in cache:
         return cache[url]
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "pcb-playbook-stock-check/0.1"}), timeout=60) as r:
-        data = json.loads(r.read().decode("utf-8"))
+    import time
+    import urllib.error
+    for wait in (2, 4, 8, None):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "pcb-playbook-stock-check/0.1"}), timeout=60) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            break
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            if wait is None or (isinstance(e, urllib.error.HTTPError) and e.code < 500):
+                raise
+            time.sleep(wait)
     cache[url] = data
     return data
 

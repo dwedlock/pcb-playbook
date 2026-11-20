@@ -58,7 +58,7 @@ gate A.
 | R2 | Coating plan | IPC-CC-830, IPC-HDBK-830, J-STD-001 | S, fab | The parts that stay bare: connectors, test pads, buttons, and sensors that breathe or see |
 | R3 | Moisture-sensitive parts | J-STD-020, J-STD-033 | P | Each hand-fitted or consigned IC or module, with its MSL from `kb/parts` when known. Bake when the bag has been open longer than the floor life |
 | R4 | Polarity and pin-1 marks | IPC-7351, IPC-A-610 | A | Polarised parts with no silkscreen of their own |
-| R5 | Copper balance | IPC-6012 bow and twist (0.75 %) | B, R | Copper area of each layer and each mirrored pair. A pair is flagged when the two differ by 25 points and the lighter carries under half the heavier's copper (a rule of thumb) |
+| R5 | Copper balance | IPC-6012 bow and twist (0.75 %) | B, R | Copper area of each layer and each mirrored pair. A pair is flagged when the two differ by 25 points and the lighter carries under half the heavier's copper (a rule of thumb). The fix for a light inner signal layer: board.py `INNER_GND_FILL = ("In2.Cu",)` pours GND over it once routing is complete (gnd_repair.py, with the stitching; NAV54L's L3, 2026-11-03) |
 | R6 | Bare-board arrival check | IPC-A-600 class 2 | fab (arrival review, docs/10) | Mask, annular rings, plating, edges, bow and twist |
 | R7 | Solder-joint check | IPC-A-610 class 2 | fab (arrival review, after hand fitting) | Chip overhang at most 50 %, end joint at least 50 %, no toe fillet needed on QFN / LGA, no bridges |
 

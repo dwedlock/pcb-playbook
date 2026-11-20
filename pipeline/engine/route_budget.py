@@ -61,14 +61,14 @@ def steiner_q(n):
 
 def layers(b):
     """(H layers, V layers, outer layers) among the signal copper layers, by name (_H / _V); plane layers (GND, power)
-    are left out."""
+    are left out, unless the name also says SIGNAL (a power layer that carries signals, such as L3_Power_Signal)."""
     h, v, o = [], [], []
     for lid in b.GetEnabledLayers().CuStack():
         nm = b.GetLayerName(lid)
         u = nm.upper()
         if lid in (pcbnew.F_Cu, pcbnew.B_Cu):
             o.append(nm)
-        elif "GND" in u or "POWER" in u or "PLANE" in u:
+        elif ("GND" in u or "POWER" in u or "PLANE" in u) and "SIGNAL" not in u:
             continue
         elif u.endswith("_H") or "_H_" in u or "SIGNAL_H" in u:
             h.append(nm)
@@ -117,8 +117,10 @@ def main():
     nx, ny = int(math.ceil(W / C)), int(math.ceil(H / C))
     power = power_nets()
     hl, vl, ol = layers(b)
-    capH = (len(hl) + CFG["outer_weight"] * len(ol) / 2) * CFG["util"] / CFG["pitch"]     # mm of wire per mm2
-    capV = (len(vl) + CFG["outer_weight"] * len(ol) / 2) * CFG["util"] / CFG["pitch"]
+    def n_dir(ls):                                 # a directionless inner layer ("?") counts half each way
+        return sum(0.5 if nm.endswith("?") else 1.0 for nm in ls)
+    capH = (n_dir(hl) + CFG["outer_weight"] * len(ol) / 2) * CFG["util"] / CFG["pitch"]     # mm of wire per mm2
+    capV = (n_dir(vl) + CFG["outer_weight"] * len(ol) / 2) * CFG["util"] / CFG["pitch"]
 
     def pos(p):
         q = p.GetPosition()

@@ -52,6 +52,7 @@ def write(pro=None):
     base = dict(next(c for c in ns["classes"] if c["name"] == "Default"))
     vd, vh = vias.signal_via()                # 0.35/0.2 mm: every class without its own via size routes with it
     base.update(track_width=0.15, clearance=0.13, via_diameter=vd, via_drill=vh)
+    base.update(BC.get("DEFAULT_CLASS", {}) or {})   # board.py: e.g. 0.2 / 0.2 mm for 2 oz outer copper (JLC)
     classes = [dict(base, name="Default", priority=2147483647)]
     for i, (cname, d) in enumerate(PL.NETCLASSES.items()):
         c = dict(base); c.update(name=cname, priority=i, **d["rules"])

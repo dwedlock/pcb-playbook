@@ -17,6 +17,20 @@ import power_patch as PP
 import ve_region_check as VR                 # noqa: E402  cs_io VE side keep-out (list 10 item 10)
 import netnames as NN
 
+
+def _pour_min_w():
+    """The pours' minimum width: 0.2 mm, or 0.05 mm over the board's min_connection where that is 0.2 or more (a 2 oz
+    board's 0.2 mm floor: KiCad's fill left 0.175-0.18 mm necks under a 0.2 mm minimum, cs_satpower gate B run 3)."""
+    try:
+        import necks
+        mc = necks.min_connection(PP.PCB)
+    except Exception:
+        mc = 0.0
+    return 0.2 if mc < 0.2 - 1e-9 else round(mc + 0.05, 3)
+
+
+POUR_MIN_W = _pour_min_w()
+
 TO, MM = pcbnew.ToMM, pcbnew.FromMM
 VIA_D, VIA_DRILL = 0.45, 0.2
 PITCH = float(os.environ.get("STITCH_PITCH", "1.2"))   # mm: stitching grid (cs_io 4-layer gate B: sparse, 4.0)
@@ -170,7 +184,7 @@ def add_pours(b):
                 for h in range(ps.HoleCount(k)):        # list 12 item 15: the holes too (the dead pads' rings were
                     one.AddHole(ps.Hole(k, h))          # dropped with them, leaving the class clearance's 0.2 mm)
                 z = PS.add_zone(b, layer, net, one, 0, f"{name}_{net}_pour", clearance=0.2, full=True)   # solid
-                z.SetMinThickness(MM(0.2))
+                z.SetMinThickness(MM(POUR_MIN_W))
                 # list 11 item 15: through-hole pads on spokes (barrel fill), SMD pads solid; the spokes' width from
                 # placement.POUR_THT_SPOKES (width, gap), e.g. 4 x 0.5 mm carry well over the 0.9 A a cs_io GND pin sees
                 spokes = getattr(PS.PL, "POUR_THT_SPOKES", None)

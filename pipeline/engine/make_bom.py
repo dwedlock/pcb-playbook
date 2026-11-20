@@ -73,6 +73,7 @@ def main():
         row["sides"].add({"F": "top", "B": "bottom"}.get(sides.get(ref, "F")))
     hand = any(r["by"] == "HAND-LOADED" for r in rows.values())     # the column only on boards that have them
     out = os.path.join(PRJ, "gateA", f"BOM_{design.BOARD['name']}.csv")
+    os.makedirs(os.path.dirname(out), exist_ok=True)   # gate P runs before any gate A folder exists (SPFABR boards)
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["Qty", "References", "Value", "Footprint", "LCSC", "MPN", "JLC class", f"Stock {live_date} (JLC live; STOCK_CHECK.csv)",

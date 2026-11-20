@@ -66,7 +66,10 @@ Rules for the gates:
   later"). At gate B the GND pads of one part that sit within 2 mm of each other share one fan-out via, and the pour
   joins the rest (`fanout2` `GND_FANOUT=cluster`, set by `pcb.py` for gate B). A lone GND pad (a capacitor's), the GND
   pads of a power-stage part (one with a pad on a HighCurrent or SwitchNode net) and the board's `POWER_GND_PINS` keep
-  their own via. The routed gate B pours without a stitching grid (`GND_STITCH=0`); the routing stage's `gnd_repair`
+  their own via. A board can go further with `GND_FANOUT=pins` (board.py `STEP_ENV`): only its `POWER_GND_PINS` get a
+  via, `(role, pad, n)` asking for n of them where one via cannot carry a return pin's current (cs_ptz: about 15 vias
+  where "all" laid 174). Either way, the power gate and a DRC show a GND pad or pour piece left without a way down.
+  The routed gate B pours without a stitching grid (`GND_STITCH=0`); the routing stage's `gnd_repair`
   joins pour pieces still apart, and lays the grid only once no other link is open (`GND_STITCH=auto`).
 - **Pour-first GND: the ground is planned at gate B and routing never wires it** (owner, 2026-10-18: "Think hard about
   how we can capture this earlier in the power routing so that we dont end up with the messy GND tracks and vias that

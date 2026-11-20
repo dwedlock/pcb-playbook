@@ -10,6 +10,8 @@ stage there shouldnt be this many vias, all you do is create bottle necks for ro
 within GND_CLUSTER_MM (2.0) of each other share one via, the pour joining the rest; a lone GND pad (a capacitor's) and
 every GND pad of a power-stage part (a pad on a HighCurrent or SwitchNode net: converters, FETs, inductors) keep their
 own. Default "all": a via from every pad, as before (the routing stage, after the signals).
+GND_FANOUT=pins: only board.py POWER_GND_PINS (role, pad) get a fan-out via (the power gate's GND terminals,
+cs_ptz); every other GND pad joins the pours and the stitching after routing ties them down.
 GND_FANOUT=roles (pour-first GND, board.py GND_POUR_FIRST; gnd_roles.py has the table): a via in each pad over 1 x 1 mm,
 a short stub from a fine-pitch IC pin inward to its exposed pad, one via per power-stage or RF pad, one via per
 decoupling cap (shared with a GND via already beside its pad), and nothing for every other GND pad: the L1 / L6 GND
@@ -34,6 +36,7 @@ RF_NETS = {NN.bare(n) for n in PL.NETCLASSES.get("RF50", {}).get("nets", [])}
 EDGE = 0.6
 REGION_MARGIN = 0.3
 GND_FANOUT = os.environ.get("GND_FANOUT", "all")            # "cluster": one via per group of a part's GND pads
+#                                                           "pins": board.py POWER_GND_PINS only
 SHARE = 0.4          # mm: a decap's GND pad uses a GND via whose copper is this close to the pad instead of a new one
 EP_EDGE = 0.1        # mm: an ep_stub ends this far inside the exposed pad
 CLUSTER_MM = float(os.environ.get("GND_CLUSTER_MM", "2.0"))  # pad edge to pad edge within a group
@@ -47,6 +50,21 @@ def pad_key(ref, bx):
     return ref, round((bx.x0 + bx.x1) / 2, 3), round((bx.y0 + bx.y1) / 2, 3)
 
 
+def power_gnd_pins():
+    """GND_FANOUT=pins: {(ref, pad): vias} of board.py POWER_GND_PINS, the GND pads that keep a fan-out via. An entry is
+    (role, pad) or (role, pad, vias): a return pin that carries more than one fan-out via's current (1.0 A for 0.2 mm)
+    asks for more (cs_ptz's camera link GND pins, 2.2 A between two pins: 2 each); None = the default (4 on a big pad).
+    A pad over 1 x 1 mm takes its vias inside it (the owner 2026-10-18: never a stub to a via beside a big pad), and vias
+    already in it (VIPPO) count; a pad number with several squares (a module's centre pad) spreads its vias over them."""
+    import board_cfg as BC
+    try:
+        from design import ROLE
+    except ImportError:
+        return {}
+    return {(ROLE[e[0]], str(e[1])): (e[2] if len(e) > 2 else None) for e in BC.get("POWER_GND_PINS", ())
+            if e[0] in ROLE}
+
+
 def gnd_clusters(b):
     """{pad_key: group id} of GND SMD pads that share one fan-out via: a part's GND pads on one layer chained by
     CLUSTER_MM, groups of two or more only, never on a power-stage part (a pad on a HighCurrent or SwitchNode net) nor
@@ -55,7 +73,7 @@ def gnd_clusters(b):
     power = {NN.bare(n) for c in ("HighCurrent", "SwitchNode") for n in PL.NETCLASSES.get(c, {}).get("nets", [])}
     try:
         from design import ROLE
-        own = {(ROLE[r], str(n)) for r, n in BC.get("POWER_GND_PINS", ()) if r in ROLE}
+        own = {(ROLE[r], str(n)) for r, n, *_ in BC.get("POWER_GND_PINS", ()) if r in ROLE}
     except ImportError:
         own = set()
     out = {}
@@ -118,6 +136,17 @@ def pad_box(p):
 def pad_id(p):
     """A pad's identity: two fp.Pads() calls give different python objects for the same pad, so `is` never matches."""
     return (p.GetParentFootprint().GetReference(), p.GetNumber(), p.GetPosition().x, p.GetPosition().y)
+
+
+def spread(squares, n):
+    """The n squares of a multi-square pad that carry its vias: the one nearest the centre, then each next the farthest
+    from those already chosen (a 3 x 3 centre pad and n = 5: the centre and the four corners). squares: [(x, y, id)]."""
+    cx, cy = sum(q[0] for q in squares) / len(squares), sum(q[1] for q in squares) / len(squares)
+    pick = [min(squares, key=lambda q: (round(math.hypot(q[0] - cx, q[1] - cy), 3), q[0], q[1]))]
+    while len(pick) < min(n, len(squares)):
+        pick.append(max((q for q in squares if q not in pick),
+                        key=lambda q: (round(min(math.hypot(q[0] - c[0], q[1] - c[1]) for c in pick), 3), -q[0], -q[1])))
+    return {q[2] for q in pick}
 
 
 SKIP = set()
@@ -245,6 +274,17 @@ def fanout(b, keepouts=None, regions=None, inside=None, only=None, gnd_roles=Non
     skipped_list = []
     skipped_keys = set()
     cluster = gnd_clusters(b) if GND_FANOUT == "cluster" else {}
+    pins = power_gnd_pins() if GND_FANOUT == "pins" else None
+    poured = in_pads = 0                            # GND_FANOUT=pins: GND pads left to the pours, vias put in pads
+    necked = []                                     # pins: big pads whose via found no room inside (a neck instead)
+    chosen = {}                                     # pins: {(ref, pad): pad ids} of a multi-square pad's squares
+    for (ref, num), n in (pins or {}).items():
+        fp = b.FindFootprintByReference(ref)
+        sq = [(TO(q.GetPosition().x), TO(q.GetPosition().y), pad_id(q)) for q in (fp.Pads() if fp else [])
+              if q.GetNumber() == num]
+        if len(sq) > 1:
+            chosen[(ref, num)] = spread(sq, n or 1)
+
     mode = "roles" if gnd_roles is not None else GND_FANOUT
     if mode == "roles" and gnd_roles is None:
         import gnd_roles as GR
@@ -275,11 +315,11 @@ def fanout(b, keepouts=None, regions=None, inside=None, only=None, gnd_roles=Non
         r = MM(VIA_D / 2 + CLR + 0.05)
         return any(n != net and o.Collide(pcbnew.VECTOR2I(MM(x), MM(y)), r) for n, o in foreign)
 
-    def in_pad(p, own, net, key, layer):
+    def in_pad(p, own, net, key, layer, want=None):
         """Vias inside a pad over 1 x 1 mm: one at the centre, four (2 x 2) in a pad 2 mm or more across. With other
         rails' islands on the board, spots clear of them come first (cs_obd 2026-11-02: the MCP2518FD's exposed-pad
         via sat in the 3V3_MAIN corridor under it and necked it to 0.45 mm); only a pad with no clear spot keeps the
-        old choice, and island_necks.py then judges it."""
+        old choice, and island_necks.py then judges it. want: at most this many (GND_FANOUT=pins), else every spot."""
         px, py = (own.x0 + own.x1) / 2, (own.y0 + own.y1) / 2
         w, h = own.x1 - own.x0, own.y1 - own.y0
         spots = [(px, py)] if min(w, h) < 2.0 else [(px + sx * w / 4, py + sy * h / 4) for sx in (-1, 1) for sy in (-1, 1)]
@@ -303,11 +343,12 @@ def fanout(b, keepouts=None, regions=None, inside=None, only=None, gnd_roles=Non
                     got += 1
             return got
 
+        n = len(spots) if want is None else min(want, len(spots))
         if foreign:
-            got = place(spots, True, len(spots)) or place(grid, True, 1)
+            got = place(spots, True, n) or place(grid, True, 1)
             if got:
                 return got
-        return place(spots, False, len(spots)) or place(grid[1:], False, 1)
+        return place(spots, False, n) or place(grid[1:], False, 1)
 
     def ep_stub(fp, p, own, layer):
         """A stub from a fine-pitch pin straight inward to the part's exposed pad, checked exactly (half the pin's
@@ -400,6 +441,23 @@ def fanout(b, keepouts=None, regions=None, inside=None, only=None, gnd_roles=Non
             if net != "GND" and min(bw, bh) < 0.4:
                 continue                                    # fine-pitch rail pin: its decoupling cap carries the via
             want = 4 if (net == "GND" and bw * bh > 4.0) else 1
+            if net == "GND" and pins is not None:
+                if key not in pins or (key in chosen and pad_id(p) not in chosen[key]):
+                    poured += 1                     # the pour joins it; stitching after routing ties it down
+                    continue
+                want = 1 if key in chosen else (pins[key] or want)
+                have = sum(1 for vx, vy, vn, _ in vias if vn == net and own.x0 < vx < own.x1 and own.y0 < vy < own.y1)
+                if have >= want:                    # its VIPPO array is in already
+                    continue
+                want -= have
+                if min(bw, bh) > 1.0:               # a big pad: its vias go inside it, never on a neck beside it
+                    got = in_pad(p, own, net, key, layer, want)
+                    done += got
+                    in_pads += got
+                    if got >= want:
+                        continue
+                    want -= got
+                    necked.append(f"{key[0]}.{key[1]}")
             if net == "GND" and mode == "none":
                 continue
             if net == "GND" and mode == "roles":
@@ -530,6 +588,8 @@ def fanout(b, keepouts=None, regions=None, inside=None, only=None, gnd_roles=Non
                 skipped_keys.add(f"{fp.GetReference()}.{p.GetNumber()}")
     print(f"fanout: {done} vias, {skipped} pads without room: {skipped_list[:40]}{' ...' if len(skipped_list) > 40 else ''}"
           + (f"; {shared} GND pads share a group's via (GND_FANOUT=cluster)" if cluster else "")
+          + (f"; {poured} GND pads left to the pours, {in_pads} vias in big pads (GND_FANOUT=pins)"
+             + (f"; NO ROOM IN THE PAD, necked instead: {necked}" if necked else "") if pins is not None else "")
           + (f"; GND pads by role (GND_FANOUT=roles): {rc}" if mode == "roles" else "")
           + ("; no GND (GND_FANOUT=none)" if mode == "none" else "")
           + (f"; {moved[0]} via(s) moved out of another rail's island" if moved[0] else "")

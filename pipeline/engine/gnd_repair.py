@@ -7,7 +7,12 @@ recipe runs it after gnd_pour there). Run with KiCad's python (python run.py gnd
 The stitching grid waits until routing fully succeeds (the owner's rule, docs/02 s12; cs_ptz's first routing run put
 701 stitching vias on a board with 34 links still open): GND_STITCH=auto (the default) stitches only when no other net
 has an open connection, so it runs on the route stage that follows the owner's captured hand-finish; =1 always, =0 never.
-Pieces apart are joined either way (connections, not stitching)."""
+Pieces apart are joined either way (connections, not stitching).
+
+board.py INNER_GND_FILL = ("In2.Cu",) also pours GND over those inner signal layers once routing is complete (the same
+moment as the stitching grid): IPC review item R5, copper balance (docs/11; NAV54L 2026-11-03: L2 GND 94 % against L3
+3 % on one core). The fill is drawn after routing, so it never blocks a route, and it flows round every track; it ties
+to GND through the stitching vias and the GND through-hole pads, and a piece with neither is dropped by the fill."""
 import json
 import os
 import re
@@ -39,6 +44,29 @@ def open_links(path, skip):
     return n
 
 
+def inner_fill(b, net="GND"):
+    """board.py INNER_GND_FILL: a GND pour over each listed inner layer (outside its rule areas), lowest priority,
+    islands removed. A layer that already has its fill is left alone, so a rerun adds nothing."""
+    import board_cfg as BC
+    have = {z.GetZoneName() for z in b.Zones()}
+    for lname in BC.get("INNER_GND_FILL", ()) or ():
+        layer = b.GetLayerID(lname)
+        name = f"{lname.split('.')[0]}_{net}_fill"
+        if layer < 0 or name in have:
+            continue
+        ps = PS.board_ps(0.4)
+        cut = PS.keepout_ps(b, layer)
+        if cut.OutlineCount():
+            ps.BooleanSubtract(cut)
+        ps.Simplify()
+        for k in range(ps.OutlineCount()):
+            one = pcbnew.SHAPE_POLY_SET(); one.AddOutline(ps.Outline(k))
+            for h in range(ps.HoleCount(k)):
+                one.AddHole(ps.Hole(k, h))
+            PS.add_zone(b, layer, net, one, 0, name, clearance=0.2, full=True)
+        print(f"gnd repair: GND fill on {lname} (board.py INNER_GND_FILL, IPC review R5 copper balance)")
+
+
 def main():
     path = PS.DST
     GP.refill(path)
@@ -59,6 +87,8 @@ def main():
     pours = {n: [z for z in b.Zones() if not z.GetIsRuleArea() and NN.bare(z.GetNetname()) == n and z.GetLayer() in outer]
              for n in nets}
     made = {n: (GP.stitch(b, zs, n) if grid else 0) for n, zs in pours.items() if zs}
+    if grid:
+        inner_fill(b)
     save_board(path, b)
     GP.refill(path)
     # small-chip pads whose thermal spokes the routing or the grid blocked go solid before the joins (chip_spokes, IPC

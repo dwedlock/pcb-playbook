@@ -63,7 +63,18 @@ def layer_hint(name, a, c, names):
         return hint
     if math.hypot(dx, dy) < 3.0:
         return "L1 (short: stay on the parts layer)"
-    return ("L3 (In2.Cu, horizontal)" if dx >= dy else "L4 (In3.Cu, vertical)") + ": vias at both ends"
+    want = "horizontal" if dx >= dy else "vertical"
+    if hasattr(PL, "stack"):
+        # the board's own stack (cs_ptz, 4 layers: L3 In2.Cu vertical, L4 B.Cu the other way; the fixed text below named
+        # an In3.Cu it doesn't have): a routing layer set to the run's direction, else one with none set (the bottom,
+        # which then runs the other way to the layer above it)
+        st = PL.stack()
+        dirs = st.get("direction", {})
+        inner = [l for l in st.get("route_layers", ()) if l != "F.Cu"]
+        pick = next((l for l in inner if dirs.get(l) == want), None) or next((l for l in inner if l not in dirs), None)
+        if pick:
+            return f"{st['names'].get(st['canon'][pick], pick)} ({pick}, {dirs.get(pick, want)}): vias at both ends"
+    return ("L3 (In2.Cu, horizontal)" if want == "horizontal" else "L4 (In3.Cu, vertical)") + ": vias at both ends"
 
 
 def main(bd, name):

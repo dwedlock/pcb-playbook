@@ -162,6 +162,83 @@ def pad_targets(q, w):
     return [(cx, cy), (bx0 + w / 2, cy), (bx1 - w / 2, cy), (cx, by0 + w / 2), (cx, by1 - w / 2)]
 
 
+def link_pin(b, ic, p, q, net, g, ni, mine, keep, w_min):
+    """One pin's link to cap pad q: (laid (points, escape strips crossed) or None, width)."""
+    pitch, box, u, w0 = g
+    pin = (TO(p.GetPosition().x), TO(p.GetPosition().y))
+    laid, w = None, w0
+    # the pin's own width first, then narrower (0.02 mm steps down to the board's minimum connection width, w_min):
+    # at 0.4 mm pitch the lead passes between the neighbours' gate A fan-out vias, not their pads (Power 0.15 mm to
+    # a 0.35 mm via one pitch away: 0.14 mm); then the lane's own width at LANE_MARGIN (lane_width)
+    tries = [(w, None) for w in [w0] + [round(w0 - 0.02 * k, 3) for k in range(1, 8)] if w >= w_min - 1e-9]
+    lw = max(w_min, round(lane_width(p, pitch, net), 3))
+    tight = lambda n, _net=net: PP.pair_clearance(_net, n) + LANE_MARGIN
+    tries += [(w, tight) for w in sorted({lw, w_min}, reverse=True)]
+    for w, clr in tries:
+        # candidates by the number of neighbours' escape strips they pass too close to, then by length: one that
+        # crosses none first; a cap the placement put beyond a neighbour (the SG2002's C33 past crystal Y1) costs
+        # the fewest signal pins their straight escape, and the report names them
+        scored = []
+        for pts in candidates(pin, u, box, pad_targets(q, w)):
+            segs = list(zip(pts, pts[1:]))
+            hit = sorted({e[4] for a, c in segs[1:] for e in mine
+                          if seg_box_dist(a, c, e[:4]) < w / 2 + PP.pair_clearance(net, e[4]) + PP.MARGIN})
+            scored.append((len(hit), sum(math.dist(a, c) for a, c in segs), hit, segs, pts))
+        for nhit, _ln, hit, segs, pts in sorted(scored, key=lambda c: (c[0], c[1])):
+            items = [track(b, ni, a, c, w) for a, c in segs]
+            if not PP.exact_violations(b, items, net, clearance=clr, keep=keep):
+                for it in items:
+                    it.SetLocked(True)
+                laid = (pts, hit)
+                break
+            for it in items:
+                b.Delete(it)
+        if laid:
+            break
+    return laid, w
+
+
+def same_net_bridges(b, refs, keep, w_min):
+    """Adjacent pins of one IC on one power net (cs_satpower U8's VSYS5 pins 6 and 7) joined by a straight track from
+    pad centre to pad centre, a hair narrower than the pads, laid and locked where the exact check passes: power_join's
+    A* could not leave either pin between its neighbours. Returns report lines."""
+    out = []
+    for ref in refs:
+        ic = b.FindFootprintByReference(ref)
+        if ic is None:
+            continue
+        ground = {"GND"} | set(BC.get("GROUND_NETS", ()))      # ground pins: the GND tools' (pour by role)
+        pads = [p for p in ic.Pads() if p.IsOnLayer(pcbnew.F_Cu) and NN.bare(p.GetNetname()) in PP.POWER
+                and NN.bare(p.GetNetname()) not in ground]
+        for i, p in enumerate(pads):
+            for q in pads[i + 1:]:
+                net = NN.bare(p.GetNetname())
+                if NN.bare(q.GetNetname()) != net or q.GetNumber() == p.GetNumber():
+                    continue
+                a = (TO(p.GetPosition().x), TO(p.GetPosition().y))
+                c = (TO(q.GetPosition().x), TO(q.GetPosition().y))
+                g = PJ.pin_geom(ic, p, net)
+                if g is None or math.dist(a, c) > 1.05 * g[0] or min(abs(a[0] - c[0]), abs(a[1] - c[1])) > 0.01:
+                    continue                  # neighbours in one row only
+                ni = NN.find(b, net)
+                if track_joined(b, ni, p, q):
+                    continue
+                w0 = round(min(TO(p.GetSize().x), TO(p.GetSize().y), TO(q.GetSize().x), TO(q.GetSize().y)) - 0.02, 3)
+                t = None
+                for w in [round(w0 - 0.02 * k, 3) for k in range(8) if w0 - 0.02 * k >= w_min - 1e-9]:
+                    t = track(b, ni, a, c, w)       # the pad's width first, then narrower (its round ends near the
+                    if not PP.exact_violations(b, [t], net, keep=keep):   # next pins)
+                        break
+                    b.Delete(t)
+                    t = None
+                if t is None:
+                    out.append(f"  LEFT bridge {ref}.{p.GetNumber()}-{q.GetNumber()} ({net}): does not fit")
+                    continue
+                t.SetLocked(True)
+                out.append(f"  bridge {ref}.{p.GetNumber()}-{q.GetNumber()} ({net}) at {w:.2f} mm")
+    return out
+
+
 def main():
     roles = BC.get("DECAP_LINKS", ())
     if not roles:
@@ -189,49 +266,34 @@ def main():
             made.append(f"{cap.GetReference()} -> {ic.GetReference()}.{p.GetNumber()} ({net}) already joined by "
                         "copper laid before (a board pre-link): left as it is")
             continue
-        g = PJ.pin_geom(ic, p, net)
-        if g is None:
-            failed.append(f"{cap.GetReference()} -> {ic.GetReference()}.{p.GetNumber()} ({net}): no outward axis or room")
-            continue
-        pitch, box, u, w0 = g
-        pin, capc = (TO(p.GetPosition().x), TO(p.GetPosition().y)), (TO(q.GetPosition().x), TO(q.GetPosition().y))
+        # the anchor pin first, then the IC's other pins on the same net nearest the cap first (cs_satpower U8: the cap
+        # anchored to VSYS5 pin 7 fits only from pin 6, past GND pin 5; same_net_bridges joins 7 to 6)
+        sib = sorted((r for r in ic.Pads() if r.GetNumber() != p.GetNumber() and NN.bare(r.GetNetname()) == net
+                      and r.IsOnLayer(pcbnew.F_Cu)),
+                     key=lambda r: math.dist((TO(r.GetPosition().x), TO(r.GetPosition().y)),
+                                             (TO(q.GetPosition().x), TO(q.GetPosition().y))))
         mine = [e for e in esc if e[4] != net]
         ni = NN.find(b, net)
-        laid = None
-        # the pin's own width first, then narrower (0.02 mm steps down to the board's minimum connection width, w_min):
-        # at 0.4 mm pitch the lead passes between the neighbours' gate A fan-out vias, not their pads (Power 0.15 mm to
-        # a 0.35 mm via one pitch away: 0.14 mm); then the lane's own width at LANE_MARGIN (lane_width)
-        tries = [(w, None) for w in [w0] + [round(w0 - 0.02 * k, 3) for k in range(1, 8)] if w >= w_min - 1e-9]
-        lw = max(w_min, round(lane_width(p, pitch, net), 3))
-        tight = lambda n, _net=net: PP.pair_clearance(_net, n) + LANE_MARGIN
-        tries += [(w, tight) for w in sorted({lw, w_min}, reverse=True)]
-        for w, clr in tries:
-            # candidates by the number of neighbours' escape strips they pass too close to, then by length: one that
-            # crosses none first; a cap the placement put beyond a neighbour (the SG2002's C33 past crystal Y1) costs
-            # the fewest signal pins their straight escape, and the report names them
-            scored = []
-            for pts in candidates(pin, u, box, pad_targets(q, w)):
-                segs = list(zip(pts, pts[1:]))
-                hit = sorted({e[4] for a, c in segs[1:] for e in mine
-                              if seg_box_dist(a, c, e[:4]) < w / 2 + PP.pair_clearance(net, e[4]) + PP.MARGIN})
-                scored.append((len(hit), sum(math.dist(a, c) for a, c in segs), hit, segs, pts))
-            for nhit, _ln, hit, segs, pts in sorted(scored, key=lambda c: (c[0], c[1])):
-                items = [track(b, ni, a, c, w) for a, c in segs]
-                if not PP.exact_violations(b, items, net, clearance=clr, keep=keep):
-                    for it in items:
-                        it.SetLocked(True)
-                    laid = (pts, hit)
-                    break
-                for it in items:
-                    b.Delete(it)
+        laid, geo = None, False
+        for p in [p] + sib:
+            g = PJ.pin_geom(ic, p, net)
+            if g is None:
+                continue
+            geo = True
+            laid, w = link_pin(b, ic, p, q, net, g, ni, mine, keep, w_min)
             if laid:
                 break
+        if not geo:
+            failed.append(f"{cap.GetReference()} -> {ic.GetReference()}.{p.GetNumber()} ({net}): no outward axis or room")
+            continue
         if laid:
             ln = sum(math.dist(a, c) for a, c in zip(laid[0], laid[0][1:]))
             made.append(f"{cap.GetReference()} -> {ic.GetReference()}.{p.GetNumber()} ({net}) {ln:.2f} mm at {w:.2f} mm"
                         + (f", across the escape strips of {', '.join(laid[1])}" if laid[1] else ""))
         else:
             failed.append(f"{cap.GetReference()} -> {ic.GetReference()}.{p.GetNumber()} ({net}): no candidate fits")
+    for line in same_net_bridges(b, sorted({ROLE[r] for r in roles if r in ROLE}), keep, w_min):
+        print(line)
     for m in made:
         print("  link", m)
     for f in failed:

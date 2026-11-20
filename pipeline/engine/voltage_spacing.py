@@ -314,11 +314,24 @@ def part_rules(pcb, net_names, classes):
         return []
     need = Need()
     out = []
+    # a part the gate A rules already relax ('pin neck <ref>', 'pads inside <ref>': its own pin gap, under the class
+    # clearance) takes that floor, not the classes' (cs_satpower U1: TI's land leaves 0.2 mm between VBAT_IN and
+    # IN_GATE, HighCurrent's 0.25 floor failed the part's own pads)
+    relax = {}
+    try:
+        for line in open(os.path.splitext(pcb)[0] + ".kicad_dru", encoding="utf-8"):
+            m = re.match(r'\(rule "(?:pin neck|pads inside) (\S+)".*\(constraint clearance \(min ([\d.]+)mm\)\)', line)
+            if m:
+                relax[m.group(1)] = min(relax.get(m.group(1), 9.0), float(m.group(2)))
+    except OSError:
+        pass
     for ref, (_nets, g, _box) in sorted(part_gaps(load_board(pcb)).items()):
         for (na, nb), d in sorted(g.items()):
             if na.startswith("unconnected-") or nb.startswith("unconnected-"):
                 continue
-            mm = max(math.floor(d * 1000 + 1e-6) / 1000, classes.floor_nets(na, nb))
+            fl = classes.floor_nets(na, nb)
+            fl = min(fl, relax[ref]) if ref in relax else fl
+            mm = max(math.floor(d * 1000 + 1e-6) / 1000, fl)
             if need.pair(na, nb, "pad") <= mm + 1e-6:
                 continue
             ra, rb = (net_names.get(n, n).replace("'", "") for n in (na, nb))

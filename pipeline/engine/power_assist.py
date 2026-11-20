@@ -10,7 +10,10 @@ in each against the 1.5 A via rule, and 107 mV of drop):
   VIA_TWIN = {net: extra}           every via of the net gets up to `extra` vias of its own size beside it, each on one
                                     of the via's tracks (at the hole-to-hole distance) or else beside it, joined to it
                                     by a stub of each layer's track width; a via with no room for any is made
-                                    0.8 / 0.4 mm (2.0 A) where that fits.
+                                    0.8 / 0.4 mm (2.0 A) where that fits. Only a via whose every layer has a track at
+                                    least board.VIA_TWIN_MIN_TRACK (0.45 mm) wide: a via fed by a narrower track
+                                    carries no more than that track (cs_ptz: the lens drivers' 0.3 mm 5 V escapes
+                                    got twins that walled in the lens connector's pins).
 Every change is checked exactly (pre_links' check: class clearances + margin, holes, no via in a pad, rule areas,
 keep-out boxes; and the board-edge clearance) and dropped if it fails. Run with KiCad's python:
     run.py power_assist [board.kicad_pcb]"""
@@ -32,6 +35,7 @@ from neck_fix import SNAP, key, ends, seg_len                # noqa: E402
 TO, MM = pcbnew.ToMM, pcbnew.FromMM
 EDGE = 0.3 + PP.MARGIN        # mm: copper to board edge (JLC 0.3 mm), as the .kicad_dru's edge rule
 UPSIZE = (0.8, 0.4)           # mm: a via with no room for a twin is made this size instead (2.0 A by the via rule)
+TWIN_MIN_TRACK = float(BC.get("VIA_TWIN_MIN_TRACK") or 0.45)   # mm: a via is twinned only if every layer has this wide
 
 
 def edge_ok(b, items):
@@ -206,6 +210,8 @@ def twin(b, nets, boxes):
                         mine[t.GetLayer()].append(t)
             if len(mine) < 2:
                 continue                                  # a via joining one layer's tracks (to a pour or pad): leave it
+            if min(max(TO(t.GetWidth()) for t in ts) for ts in mine.values()) < TWIN_MIN_TRACK - 1e-6:
+                continue                                  # fed by a narrow track on some layer: low current
             dia, drill = TO(v.GetWidth(pcbnew.F_Cu)), TO(v.GetDrillValue())
             s = max(dia + 0.05, drill + h2h)
             cands = []

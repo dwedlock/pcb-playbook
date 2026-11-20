@@ -67,12 +67,15 @@ def _on_board(b, net, layer, segs=(), via=None):
     return all((key(*a), key(*c)) in have for a, c in segs)
 
 
-def _segments(b, net, layer, xy, widths):
+def _segments(b, net, layer, xy, widths, stops=(), tol=0.005):
     """The pre-link's segments [(a, c, width)], KiCad mm. A segment that only passes over a same-net pad gets a vertex
     inside that pad: KiCad joins a track to a pad only where the track ends in it, so the pad stayed unconnected and the
     router patched it again beside the pre-link (cs_rad 2026-11-02: the TPS63020's VOUT lead ran through C13, C10 and
     C11 without ending in them, and the router laid a second 0.4 mm C11-C12 track 0.17 mm beside it). The new vertex is
-    the pad centre's foot on the segment; the width stays the original segment's."""
+    the pad centre's foot on the segment; the width stays the original segment's. A segment is also split where one of
+    its net's pre-vias (stops, any stage) sits on it, not at an end: Freerouting joins wires at their ends only, so a via
+    in the middle of a straight pre-link is open to it (cs_ptz: a second VIN line on L4 between two stepper VS vias that
+    one straight L3 link already joined)."""
     pads = [p for fp in b.GetFootprints() for p in fp.Pads() if NN.bare(p.GetNetname()) == net and p.IsOnLayer(layer)]
     at = lambda q: pcbnew.VECTOR2I(pcbnew.FromMM(q[0]), pcbnew.FromMM(q[1]))
     out = []
@@ -89,9 +92,29 @@ def _segments(b, net, layer, xy, widths):
             q = (round(a[0] + t * dx, 4), round(a[1] + t * dy, 4))
             if 0 < t < 1 and p.HitTest(at(q)):
                 cut.append((t, q))
+        for st in stops:
+            t = ((st[0] - a[0]) * dx + (st[1] - a[1]) * dy) / n2 if n2 else 0.0
+            px, py = a[0] + t * dx, a[1] + t * dy
+            if 0 < t < 1 and (px - st[0]) ** 2 + (py - st[1]) ** 2 <= tol * tol and \
+                    min((st[0] - a[0]) ** 2 + (st[1] - a[1]) ** 2, (st[0] - c[0]) ** 2 + (st[1] - c[1]) ** 2) > tol * tol:
+                cut.append((t, st))
         pts = [a] + [q for _t, q in sorted(cut)] + [c]
         out += [(u, v, w) for u, v in zip(pts, pts[1:])]
     return out
+
+
+def _dropped_before(b, x, y):
+    """True when this board's stage-1 pre-links are all laid already (pre_links 1 ran, then route_scripted lays them
+    again) and no via of any net sits at the FANOUT_DROP point (board frame): that drop was done (cs_satpower gate B
+    run 5, 2026-11-10: route_scripted stopped on the PG via pre_links had dropped)."""
+    BX0, BY0 = 20.0, 20.0
+    kx, ky = BX0 + x, BY0 + PL.H - y
+    if any(t.GetClass() == "PCB_VIA" and abs(pcbnew.ToMM(t.GetPosition().x) - kx) < 0.05 and
+           abs(pcbnew.ToMM(t.GetPosition().y) - ky) < 0.05 for t in b.GetTracks()):
+        return False
+    return bool(getattr(PL, "PRE_LINKS", [])) and all(
+        any(t.GetClass() == "PCB_TRACK" and t.IsLocked() and NN.bare(t.GetNetname()) == NN.bare(net) for t in b.GetTracks())
+        for net, _pts, _w, _side, *st in PL.PRE_LINKS if (st[0] if st else 1) == 1)
 
 
 def lay(b, boxes, stage=1):
@@ -101,6 +124,9 @@ def lay(b, boxes, stage=1):
     BX0, BY0 = 20.0, 20.0                     # board frame -> KiCad page (gen_pcb.K)
     out, fails = [], []
     fps = {fp.GetReference(): fp for fp in b.GetFootprints()}
+    stops = {}                                # every pre-via, any stage: a link passing over one gets a vertex there
+    for net, (x, y), *st in getattr(PL, 'PRE_VIAS', []):
+        stops.setdefault(net, []).append((BX0 + x, BY0 + PL.H - y))
     if stage == 1:
         # placement.FANOUT_DROP: [(net, (x, y))] board frame: gate A fan-out vias (routing reservations) that gate B
         # drops on purpose, each with its stubs; a same-net pre-link never clashes with one, so it never gives way by
@@ -110,6 +136,8 @@ def lay(b, boxes, stage=1):
             sets = [(g, s) for g, s in fanout_ic.lift_near(b, BX0 + x, BY0 + PL.H - y, 0.05)]
             if not any(NN.bare(s[0].GetNetname()) == net for _g, s in sets):
                 fanout_ic.put_back(b, sets)
+                if _dropped_before(b, x, y):
+                    continue                  # pre_links 1 dropped it; route_scripted lays the pre-links again
                 raise SystemExit(f"pre_links: FANOUT_DROP lists a {net} fan-out via at ({x}, {y}) that is not there")
             out.append(f"{net} fan-out via at ({x}, {y}) dropped (placement.FANOUT_DROP)")
     for net, (x, y), *st in getattr(PL, 'PRE_VIAS', []):
@@ -137,7 +165,7 @@ def lay(b, boxes, stage=1):
                 xy.append((BX0 + q[0], BY0 + PL.H - q[1]))
         layer = {"F": pcbnew.F_Cu, "B": pcbnew.B_Cu, "In1": pcbnew.In1_Cu, "In2": pcbnew.In2_Cu,      # list 15: inner too;
                  "In3": pcbnew.In3_Cu}[side]        # In3: a 6-layer board's L4 (V) signal layer (cs_probe)
-        segs = _segments(b, net, layer, xy, widths)
+        segs = _segments(b, net, layer, xy, widths, stops.get(net, []))
         if _on_board(b, net, layer, [(a, c) for a, c, _w in segs]):
             continue
         items = [_track(b, net, a, c, w, layer) for a, c, w in segs]

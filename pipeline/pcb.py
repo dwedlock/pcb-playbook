@@ -292,7 +292,13 @@ def scope_check(B):
     if not m:
         raise SystemExit(f"{os.path.basename(path)}: no '## Must-haves' section")
     blocks, item = collections.OrderedDict(), None
+    fence = False
     for ln in m.group(1).splitlines():
+        if ln.strip().startswith("```"):                       # a block diagram is not an answer to check (docs/02 s75)
+            fence = not fence
+            continue
+        if fence:
+            continue
         im = re.match(r"\s*(\d+)\.\s", ln)
         if im:
             item = im.group(1)
@@ -372,6 +378,7 @@ def gate_p(B, args):
         B.head("lock: gate S (scope) approved and current")
         B.script("gates_spfr", "check", "S", tail=1)
     os.makedirs(os.path.join(B.bd, "gateP"), exist_ok=True)
+    os.makedirs(os.path.join(B.bd, "gateA"), exist_ok=True)       # make_bom and stock_check write gateA/ first
     _schematic(B, args)
     B.head("BOM, live stock gate, schematic PDF")
     B.script("make_bom", tail=1)
@@ -892,7 +899,8 @@ def gate_b_routed(B):
     fr = {"FR_THREADS": "1"}           # one optimizer thread: every pass, and the frozen hash, repeat on a rerun (list 10)
     steps = [
             ("pre_links_1", "pre_links", ["1"], True, fr), ("pre_links_2", "pre_links", ["2"], True, fr),
-            ("usbc_cross", "usbc_cross", [], True, fr), ("route_scripted", "route_scripted", [], True, {}),
+            ("usbc_cross", "usbc_cross", [], True, fr), ("vippo", "vippo", [], True, {}),   # board.VIPPO_ARRAY (cs_ptz)
+            ("route_scripted", "route_scripted", [], True, {}),
             # fine-pitch pins to their decaps (board.DECAP_LINKS), before the short links take their room
             # (cs_probe 2026-11-05), then the short signal pairs at their parts (board.LOCAL_LINKS), then the wide
             # trunks with via arrays (board.POWER_LINK_ARRAYS / POWER_TRUNKS), before any router (cs_cam: the SG2002)

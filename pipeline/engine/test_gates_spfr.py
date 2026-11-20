@@ -171,6 +171,11 @@ def inner(repo):
     check(refused(G.current, "P", has="not approved"), "gate P is no longer current")
     rows = open(os.path.join(repo, "docs", "DECISIONS.md")).read().count("| Gate ")
     check(rows == 4, f"one decisions row per approval ({rows})")
+
+    # ---- the sheet reads a listed or ranged key per part (cs_satpower 2026-11-08: 39 blank notes before)
+    by = G._by_ref({"U1, Q1, Q2": "a", "U15-U17, D3": "b", "U16": "own", "OUT1_GND, OUT2_GND": "g"})
+    check(by == {"U1": "a", "Q1": "a", "Q2": "a", "U15": "b", "U16": "own", "U17": "b", "D3": "b",
+                 "OUT1_GND": "g", "OUT2_GND": "g"}, f"_by_ref expands lists and ranges, own keys win ({by})")
     print(f"test_gates_spfr: {'PASS' if not fails else str(len(fails)) + ' FAIL'}")
     return 1 if fails else 0
 

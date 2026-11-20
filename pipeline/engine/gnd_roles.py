@@ -128,7 +128,7 @@ def power_pins():
         from design import ROLE
     except ImportError:
         return set()
-    return {(ROLE[r], str(n)) for r, n in BC.get("POWER_GND_PINS", ()) if r in ROLE}
+    return {(ROLE[r], str(n)) for r, n, *_ in BC.get("POWER_GND_PINS", ()) if r in ROLE}
 
 
 def classify(b):

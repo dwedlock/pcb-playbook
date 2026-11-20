@@ -49,8 +49,15 @@ CFG = dict(min_pads=5, max_pitch=0.65, row_step=0.6, hole_gap=0.5, big_pad=1.5, 
            # own via into the plane (coarser ICs leave their supply pins to gate B's power fan-out)
            supply_vias=True, supply_min_pads=20, supply_max_pitch=0.45, supply_near=2.0,
            # gate A's escape check judges lanes on ICs this fine (coarser pins turn round a part; routability.py judges)
-           escape_max_pitch=0.45)
+           escape_max_pitch=0.45,
+           # pins finer than this get their vias in alternate rows (a staggered pair); a 0.65 mm row cannot hold
+           # side-by-side vias when hole_gap + drill is 0.7 mm (cs_satpower, 0.2 mm Default gaps): set 0.66 there
+           stagger_below=0.65)
 CFG.update(BC.get("FANOUT", {}) or {})
+_DC = BC.get("DEFAULT_CLASS", {}) or {}          # board.py DEFAULT_CLASS: the Default class's track and gap
+DEFAULT_W = float(_DC.get("track_width", 0.15))
+if "clearance" in _DC:
+    CFG["clearance"] = max(CFG["clearance"], float(_DC["clearance"]))
 SKIP_CLASSES = ("HighCurrent", "Power", "SwitchNode", "RF50", "USB90", "MeterHV")
 GROUP = "FANOUT"
 
@@ -74,7 +81,7 @@ def net_rules():
     for cname, c in _classes().items():
         r = c.get("rules", {})
         for n in c.get("nets", []):
-            out[NN.bare(n)] = (cname, r.get("track_width", 0.15), r.get("clearance", CFG["clearance"]))
+            out[NN.bare(n)] = (cname, r.get("track_width", DEFAULT_W), r.get("clearance", CFG["clearance"]))
     return out
 
 
@@ -163,6 +170,11 @@ class Planner:
     def __init__(self, b, edge=None):
         self.b = b
         self.vd, self.vdrill = signal_via()
+        # JLC's via hole to track / inner copper is 0.2 mm (vias.HOLE_CLEARANCE): at a 0.35 / 0.2 mm via a 0.13 mm
+        # copper clearance already keeps it (0.205 mm), at an approved 0.3 / 0.2 mm via it does not (0.18 mm; cs_hive's
+        # floorplan DRC 2026-11-18: 34 hole_clearance errors), so a via keeps the larger of the two from other copper
+        import vias as _V
+        self.hole_extra = max(0.0, _V.HOLE_CLEARANCE - (self.vd - self.vdrill) / 2)
         self.rules = net_rules()
         self.skip = skip_nets()
         self.pats = list(BC.get("FANOUT_SKIP_NETS", ()))
@@ -204,8 +216,12 @@ class Planner:
         return max(self.rules.get(a, ("", 0, CFG["clearance"]))[2], self.rules.get(c, ("", 0, CFG["clearance"]))[2],
                    CFG["clearance"])
 
+    def vclr(self, a, c):
+        """A via's pad edge to another net's copper: the class clearance, or more where the hole clearance needs it."""
+        return max(self.clr(a, c), self.hole_extra)
+
     def width(self, net, pad_w):
-        w = self.rules.get(net, ("", 0.15, 0))[1] if net in self.rules else 0.15
+        w = self.rules.get(net, ("", DEFAULT_W, 0))[1] if net in self.rules else DEFAULT_W
         return max(STUB_MIN, min(w, pad_w))
 
     def wants(self, fp, p):
@@ -264,6 +280,7 @@ class Planner:
         of another net?"""
         vx, vy = path[-1]
         vr = self.vd / 2
+        vr_lane = vr + max(0.0, self.hole_extra - CFG["clearance"])   # a lane box carries CFG clearance already
         x0, y0, x1, y1 = self.edge
         if not (x0 + CFG["edge"] + vr <= vx <= x1 - CFG["edge"] - vr and y0 + CFG["edge"] + vr <= vy <= y1 - CFG["edge"] - vr):
             return False
@@ -275,7 +292,7 @@ class Planner:
             lx0, ly0, lx1, ly1 = ln[:4]
             if len(ln) > 4 and ln[4] == net:
                 continue
-            if lx0 - vr < vx < lx1 + vr and ly0 - vr < vy < ly1 + vr:
+            if lx0 - vr_lane < vx < lx1 + vr_lane and ly0 - vr_lane < vy < ly1 + vr_lane:
                 return False
             for (ax, ay), (bx, by) in zip(path, path[1:]):
                 for k in range(11):
@@ -301,7 +318,7 @@ class Planner:
                     return False
                 continue
             c = MM(self.clr(net, pn))
-            if sh.Collide(circ, c):
+            if sh.Collide(circ, MM(self.vclr(net, pn))):
                 return False
             if p.IsOnLayer(pcbnew.F_Cu if own.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu) and \
                     any(sh.Collide(sg, c + MM(w / 2)) for sg in segs):
@@ -322,10 +339,10 @@ class Planner:
                 continue
             s2 = pcbnew.SEG(pcbnew.VECTOR2I(MM(sx0), MM(sy0)), pcbnew.VECTOR2I(MM(sx1), MM(sy1)))
             c = MM(self.clr(net, sn))
-            if s2.Distance(v) < MM(vr + sw / 2) + c or any(s2.Distance(sg) < MM(w / 2 + sw / 2) + c for sg in segs):
+            if s2.Distance(v) < MM(vr + sw / 2 + self.vclr(net, sn)) or any(s2.Distance(sg) < MM(w / 2 + sw / 2) + c for sg in segs):
                 return False
         for (ox, oy, on) in self.vias:
-            if on != net and any(sg.Distance(pcbnew.VECTOR2I(MM(ox), MM(oy))) < MM(vr + w / 2) + MM(self.clr(net, on))
+            if on != net and any(sg.Distance(pcbnew.VECTOR2I(MM(ox), MM(oy))) < MM(vr + w / 2) + MM(self.vclr(net, on))
                                  for sg in segs):
                 return False
         return True
@@ -364,7 +381,7 @@ class Planner:
             key = (round(t[4], 2), round(t[5], 2))
             sides.setdefault(key, []).append(t)
         pt = pitch(fp)
-        stagger = pt < 0.65
+        stagger = pt < CFG["stagger_below"]
         rows = []
         for key, lst in sides.items():
             dx, dy = key

@@ -110,7 +110,10 @@ def pin_geom(fp, p, net):
             continue
         qb = q.GetBoundingBox()
         half = min(TO(qb.GetWidth()), TO(qb.GetHeight())) / 2
-        w = min(w, round(2 * (d - half - PP.pair_clearance(net, q.GetNetname()) - PP.MARGIN) - 0.01, 3))
+        cq = PP.pair_clearance(net, q.GetNetname())
+        nk = PP.neck_at(fp.GetBoard(), q) if PP.vspace(net, NN.bare(q.GetNetname()), "pad") <= 0 else None
+        cq = min(cq, nk) if nk is not None else cq     # a pin-neck part: its own pin gap
+        w = min(w, round(2 * (d - half - cq - PP.MARGIN) - 0.01, 3))
     if w < 0.1:
         return None
     if (x1 - x0) >= (y1 - y0):
@@ -327,6 +330,9 @@ def _masks(b, net, ax, ay, cx, cy, keep, _try=0, pad=None):
     for q, box, n, lay in pads:
         if n != net or not n:
             c = cl_at(n, [((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)], exposed=True)
+            nk = PP.neck_at(b, q) if q is not None and PP.vspace(net, n, "pad") <= 0 else None
+            if nk is not None:                    # a pin-neck part: its own pin gap at its pads (exact check after)
+                c = min(c, max(NEAR.get(n, 0), nk + PP.MARGIN))
             for l in LAYERS:
                 if l in lay or (q is not None and q.HasHole()):      # a through-hole pad is on the inner layers too
                     obst[l].append(("rect", *box, W / 2 + c + gm))

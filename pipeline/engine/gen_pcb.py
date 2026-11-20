@@ -81,7 +81,8 @@ def write_rules():
     # JLC's floor lives here (board setup), NOT as an unconditional .kicad_dru rule: in DRC the last matching custom
     # rule wins, so a blanket 0.09 mm rule would override every net-class clearance (list 4 item 7)
     vd, vh = vias.floor()                     # 0.35/0.2 mm, or 0.25/0.15 with FINE_VIA_APPROVED (vias.py)
-    # the board-setup ring floor follows the via (0.075 mm at 0.35 / 0.2); the .kicad_dru keeps JLC's 0.075 mm
+    # the board-setup ring floor follows the via (0.075 mm at 0.35 / 0.2); the .kicad_dru keeps JLC's 0.075 mm (an
+    # approved smaller signal via gets its own ring there: signal_ring_rule)
     r["min_via_annular_width"] = min(r.get("min_via_annular_width", 0.1), round((vd - vh) / 2, 4))
     r.update(min_track_width=0.1, min_clearance=0.1, min_via_diameter=vd, min_through_hole_diameter=vh,
              min_copper_edge_clearance=0.3, min_hole_clearance=vias.HOLE_CLEARANCE, min_hole_to_hole=0.25,
@@ -691,10 +692,33 @@ def ROLE_REF(role):
     return ROLE[role]
 
 
+def signal_ring_rule():
+    """JLC's via note: "Via diameter should be 0.1mm (0.15mm preferred) larger than Via hole size", so a 0.05 mm ring is
+    its minimum and 0.075 mm its preferred value, which the .kicad_dru keeps for every via. A board whose owner approved
+    a smaller signal via (FINE_VIA_APPROVED, vias.py) whose ring is under 0.075 mm (cs_hive's 0.3 / 0.2 mm, the owner
+    2026-11-18: "Allow it (JLC minimum)") gets that ring for its signal vias only: every via of a class that keeps its
+    own via in Freerouting (Power, SwitchNode, HighCurrent, the board's POWER_CLASSES) keeps 0.075 mm. The last
+    matching rule wins in KiCad's DRC, so this rule follows the general one."""
+    if not vias.fine_approved():
+        return ""
+    vd, vh = vias.signal_via()
+    ring = round((vd - vh) / 2, 4)
+    if ring >= 0.075 - 1e-9:
+        return ""
+    if ring < 0.05 - 1e-9:
+        raise SystemExit(f"SIGNAL_VIA {(vd, vh)}: a {ring} mm ring is under JLC's 0.05 mm minimum (via diameter 0.1 mm "
+                         "larger than its hole)")
+    keep = sorted({"Power", "SwitchNode", "HighCurrent"} | set(BC.get("POWER_CLASSES", ())))
+    cond = " && ".join(["A.Type == 'Via'"] + [f"!A.hasNetclass('{c}')" for c in keep])
+    return (f"(rule \"JLC via annular ring, the approved signal via\" (condition \"{cond}\") "
+            f"(constraint annular_width (min {ring:g}mm)))\n")
+
+
 def jlc_rules():
     """JLCPCB limits as a .kicad_dru (written before any copper is filled; the owner's list 2 item 25). Sources: JLCPCB
     PCB capabilities (6-layer): min track/space 0.09 mm, via hole 0.2 mm (0.15 with FINE_VIA_APPROVED, vias.py), annular
-    ring 0.075 mm, hole to hole 0.5 mm,
+    ring 0.075 mm (JLC's preferred; 0.05 mm, its minimum, for an approved smaller signal via: signal_ring_rule), hole
+    to hole 0.5 mm,
     THT hole to inner copper 0.3 mm (a lesson from the first boards), copper to edge 0.3 mm, silkscreen line 0.153 mm, text height
     1.0 mm, silk to pad 0.15 mm."""
     cls = ", ".join(f"{n} {c['rules']['clearance']:g}" for n, c in PL.NETCLASSES.items() if "clearance" in c["rules"])
@@ -704,7 +728,7 @@ def jlc_rules():
 # clearance rule would override this board's net-class clearances ({cls})
 """ + f"""(rule "JLC via hole" (condition "A.Type == 'Via'") (constraint hole_size (min {vias.floor()[1]:g}mm)))
 """ + """(rule "JLC via annular ring" (condition "A.Type == 'Via'") (constraint annular_width (min 0.075mm)))
-(rule "JLC PTH annular ring" (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'") (constraint annular_width (min 0.15mm)))
+""" + signal_ring_rule() + """(rule "JLC PTH annular ring" (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'") (constraint annular_width (min 0.15mm)))
 (rule "JLC hole to hole" (constraint hole_to_hole (min 0.5mm)))
 (rule "JLC THT hole to copper" (condition "A.Pad_Type == 'Through-hole'") (constraint hole_clearance (min 0.3mm)))
 (rule "JLC copper to edge" (constraint edge_clearance (min 0.3mm)))
@@ -716,8 +740,26 @@ def jlc_rules():
         f"(constraint clearance (min 0.15mm)))" + chr(10)
         for r, p_ in sorted(PARTS.items())
         if r[0] in "CLR" and any(NN.bare(n) in RF_NETS for n in p_["pins"].values())) + "".join(
-        r + chr(10) for r in getattr(PL, "DRU_EXTRA", []))           # board-specific rules (cs_io: isolation barrier)
+        r + chr(10) for r in getattr(PL, "DRU_EXTRA", [])) + pin_neck_rules()   # board-specific rules (cs_io: barrier)
     open(os.path.join(PRJ, f"{NAME}.kicad_dru"), "w", encoding="utf-8", newline="\n").write(dru)
+
+
+def pin_neck_rules():
+    """placement.PIN_NECK = dict(roles=(...), clearance=mm): at each named fine-pitch part, copper inside its courtyard
+    keeps `clearance` from that part's own pads (its pin gap) instead of the net classes' (a neck-down into the pin row;
+    cs_satpower 2 oz, 2026-11-09: GND's 0.25 mm class walled in every 0.5 mm-pitch pin beside a GND pin). One line per
+    part, named 'pin neck <ref>': power_patch.rules() reads them back for the gate B tools. The voltage spacing rules
+    gate B writes come later in the file and still win where they ask more."""
+    pn = getattr(PL, "PIN_NECK", None)
+    if not pn:
+        return ""
+    c = float(pn.get("clearance", 0.2))
+    out = "# pin necks: copper inside a fine-pitch part's courtyard keeps the part's own pin gap to its pads" + chr(10)
+    for role in pn.get("roles", ()):
+        r = ROLE[role]
+        out += (f"(rule \"pin neck {r}\" (condition \"A.intersectsCourtyard('{r}') && B.memberOfFootprint('{r}')\") "
+                f"(constraint clearance (min {c:g}mm)))" + chr(10))
+    return out
 
 
 SILK_MIN_W = 0.153         # JLCPCB minimum silkscreen line width (KiCad's library draws 0.12 mm)

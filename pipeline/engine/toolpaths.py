@@ -22,12 +22,15 @@ def kicad_dir():
     return need("KICAD_DIR", "the KiCad 10 install folder")
 
 
+EXE = ".exe" if os.name == "nt" else ""        # Linux (the cloud: KICAD_DIR=/usr) has no .exe and no bundled python
+
+
 def kicad_cli():
-    return os.environ.get("KICAD_CLI") or os.path.join(kicad_dir(), "bin", "kicad-cli.exe")
+    return os.environ.get("KICAD_CLI") or os.path.join(kicad_dir(), "bin", "kicad-cli" + EXE)
 
 
 def kicad_py():
-    return os.environ.get("KICAD_PY") or os.path.join(kicad_dir(), "bin", "python.exe")
+    return os.environ.get("KICAD_PY") or os.path.join(kicad_dir(), "bin", "python" + EXE if EXE else "python3")
 
 
 def kicad_share():
