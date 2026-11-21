@@ -115,16 +115,85 @@ PRE_LINKS = [
     ("+3V3", [(17.75, 24.25), (19.0, 24.25)], (0.3,), "In2"),
     ("+3V3", [(24.75, 21.4), ("c_vdd2", "1")], (0.3,), "F"),
     ("+3V3", [("c_vdd2", "1"), (26.04, 20.41), ("c_vdd3", "1")], (0.3,), "F"),
+    # the regulator's trunk into U5's corner, laid fixed so the router adds no loops round C13 and C15 (the owner's
+    # screenshot 2026-11-21, "this power can be made neater"): U3's tab up the router's own 45-degree line, straight up
+    # x 29.22 (clear of R8.2 and C14.2) into the bulk cap C14; C14 on to C15 (U5.1's cap), and off it under R7.2 (NRST)
+    # to R7.1
+    ("+3V3", [(24.05, 13.15), (29.22, 18.32), (29.22, 22.08), (28.72, 22.58)], (0.5,), "F"),
+    ("+3V3", [(28.72, 22.58), (28.72, 23.55), (28.72, 24.03), (29.17, 24.48)], (0.3,), "F"),
+    ("+3V3", [(28.72, 23.55), (31.41, 23.55), (32.6, 24.74)], (0.3,), "F"),
+    # the output cap C8 on to the supervisor U4 at one width: 45 degrees out of C8 past C1.2's corner, between C1.2
+    # and C1.1, down into U4.3; U4's cap C10 straight off U4.3 at 45 degrees (the router looped U4.3 twice)
+    ("+3V3", [(21.11, 4.28), (19.4, 5.99), (16.06, 5.99), (16.06, 4.47)], (0.4,), "F"),
+    ("+3V3", [(16.06, 4.47), (17.45, 3.08), (17.45, 2.77)], (0.3,), "F"),
+    # ...and the regulator's output pin to R6, R5 (the 2.2 ohm into +3V3A) and C8 at one 0.4 mm width: the router's
+    # joins here stepped 0.5 / 0.375 / 0.3 with small jogs. 0.4 because the channel between R6.2 and C7.1 is 0.92 mm.
+    ("+3V3", [(24.58, 6.85), (24.58, 3.09), (23.44, 1.95)], (0.4,), "F"),
+    ("+3V3", [(24.58, 3.09), (24.78, 2.89), (27.2, 2.89), (28.6, 4.29), (28.6, 6.02)], (0.4,), "F"),
+    ("+3V3", [(21.11, 4.28), (21.11, 2.7), (22.69, 2.7), (23.44, 1.95)], (0.4,), "F"),
+    # the output stage's gate resistor R24 from R23's PASS_S end, round Q1's gate pad at one width (the router's run
+    # stepped 0.5 / 0.38 mm and jogged four times); R23 to Q1's source as one 45-degree step. The R24 run starts off
+    # the pad's centre, a run of its own: sharing the 0.5 mm link's node, the width-step fixer widened its first half
+    # and left a step mid-run
+    ("PASS_S", [(38.19, 13.62), (40.09, 11.72), (40.96, 11.72)], (0.5,), "F"),
+    ("PASS_S", [(38.8, 13.62), (41.55, 13.62), (42.95, 15.02), (42.95, 17.0), (42.25, 17.7), (41.45, 17.7),
+                (40.75, 18.4), (40.75, 19.4), (40.11, 20.04), (39.57, 20.04)], (0.3,), "F"),
+    # +6V, FB1 to the sense resistor R23 (0.6 A): one fixed 0.5 mm trunk. The router's join wandered round the board
+    # (down past TP4 and back up the middle, 105 mm), and the power gate could not follow it. FB1.2 and C5 to a via, L4
+    # down and along y 10.55 under the regulator U3 (its own via) to a via right of R23, then into R23.1 from the right.
+    # U6's two Kelvin taps keep the other sides: +6V from below at R23.1, PASS_S up the left side to R23.2.
+    ("+6V", [("c_6v1", "1"), (16.68, 23.08), ("fb_6v", "2"), (18.9, 22.21)], (0.5,), "F"),
+    ("+6V", [(18.9, 22.21), (18.9, 14.9), (23.25, 10.55), (26.35, 10.55), (40.6, 10.55)], (0.5,), "B"),
+    ("+6V", [("c_ldo_in", "1"), ("u_ldo", "3"), (26.35, 10.55)], (0.5,), "F"),
+    ("+6V", [(40.6, 10.55), (38.19, 10.55)], (0.5,), "F"),
+    # +6V branch to the trip comparator U9, its cap C33 and TP4: up L3 from the via right of R23 (L3 runs up and down),
+    # to a via between U9's rows, then along L1 (the router had joined them by a run snaking up the middle of the board)
+    ("+6V", [(40.6, 10.55), (40.6, 28.33), (41.9, 29.63)], (0.5,), "In2"),
+    ("+6V", [("u_trip", "8"), (43.45, 29.63), (41.9, 29.63)], (0.5,), "F"),
+    ("+6V", [("u_trip", "8"), (45.73, 28.7), ("c_trip", "1")], (0.5,), "F"),
+    ("+6V", [(41.9, 29.63), (39.03, 29.63), (37.66, 31.0), (37.66, 32.6), (35.36, 34.9), (34.8, 34.9), (33.61, 34.9)], (0.5,), "F"),
+    # ...and on from TP4 to the read-back divider R13.1 along L3 (the L1 row between R10, R12, R13 and R19 is too
+    # narrow for a 0.5 mm run, and L4 carries OUT there)
+    ("+6V", [(34.8, 34.9), (28.46, 34.9)], (0.5,), "In2"),
+    ("+6V", [(28.46, 34.9), (27.06, 34.9), ("r_vr1", "1")], (0.5,), "F"),
+    # TP3 (VBUS_F test pad) at full width: y 39.25 keeps clear of C21.2 (at 39.02 the router necked it to 0.3 mm)
+    ("VBUS_F", [(35.03, 38.16), (33.94, 39.25), (28.4, 39.25)], (0.5,), "F"),
+    # ...and on to R11.1 (the VBUS read-back divider) on L4 then a short L1 hop, the router's own path laid as fixed 0.5 mm copper
+    ("VBUS_F", [(28.4, 39.25), (24.2, 35.05), (23.62, 35.05)], (0.5,), "B"),
+    ("VBUS_F", [(23.62, 35.05), ("r_vbus1", "1")], (0.5,), "F"),
+    # +3V3A at U5.9 (VDDA): one straight link to C16, C16 to C17, and TP6's trunk between C16.2 and C17.2 (the router
+    # laid three overlapping links and a loop). 0.21 mm: at 0.25 the link passes 0.2 mm under U5.10's gate A fan-out
+    # via (CC1_ADC, at (28.175, 28.75)), which then gave way and left CC1 open in the trial route
+    ("+3V3A", [(27.16, 28.25), (29.6, 28.25)], (0.21,), "F"),    # ends inside C16.1, off the 0.3 mm link's node
+    ("+3V3A", [(29.89, 28.25), (29.89, 29.35), (29.89, 29.98), (29.42, 30.45)], (0.3,), "F"),
+    ("+3V3A", [(33.39, 30.16), (32.58, 29.35), (29.89, 29.35)], (0.5,), "F"),
     # +3V3A: U6.5 (INA180 supply) and R34's side were two islands, and the L1 join ran under U7's body: an L3 run from
     # a via above U6.5 to a via above R34.1 joins them
     ("+3V3A", [("u_isense", "5"), (35.56, 9.85)], (0.3,), "F"),
-    ("+3V3A", [(35.56, 9.85), (35.56, 10.35), (43.74, 10.35)], (0.3,), "In2"),
+    # (the L3 run passes below the +6V via right of R23: y 8.85, not 10.35)
+    ("+3V3A", [(35.56, 9.85), (36.56, 8.85), (42.24, 8.85), (43.74, 10.35)], (0.3,), "In2"),
     ("+3V3A", [(43.74, 10.35), ("r_fb_bias", "1")], (0.3,), "F"),
+    # U7.8 (the loop op-amp's supply) by its own via to R34's L3 via and on down L3 to a via beside its cap C28 (the
+    # router dropped to L4 and back up beside R34, two vias close enough to neck the L4 GND pour to 0.11 mm, and once
+    # left C28 open). F stays free for R34.2's FB link, and U7.5 to U7.7 keep their way out to the right: an L1 run
+    # from U7.8 down x 48.6 to C28 boxed them in and left CC_O open in the trial route.
+    ("+3V3A", [(47.16, 8.55), (47.16, 7.61)], (0.3,), "F"),
+    ("+3V3A", [(43.74, 10.35), (45.54, 8.55), (47.16, 8.55), (48.6, 7.11), (48.6, 3.16)], (0.3,), "In2"),
+    ("+3V3A", [(48.6, 3.16), ("c_loop", "1")], (0.3,), "F"),
+    # ...and the two +3V3A groups (U5's VDDA side and the analogue parts by U6/U7) by one L3 run up from R34's via to
+    # a via by R30.1 (the router's L4 join ran beside the heat copper and could not get past the +6V trunk)
+    ("+3V3A", [(43.74, 10.35), (43.74, 21.42)], (0.3,), "In2"),
+    ("+3V3A", [(43.74, 21.42), (42.71, 22.45)], (0.3,), "F"),
 ]
 PRE_VIAS = [("+3V3", (40.3, 33.0), (0.35, 0.2)), ("VBUS_F", (11.8, 18.66), (0.35, 0.2)),
             ("+3V3", (46.6, 33.5), (0.35, 0.2)), ("+3V3A", (35.56, 9.85), (0.35, 0.2)),
             ("+3V3A", (43.74, 10.35), (0.35, 0.2)), ("+3V3", (34.3, 31.3), (0.35, 0.2)),
-            ("+3V3", (19.0, 32.2), (0.35, 0.2)), ("+3V3", (17.75, 24.25), (0.35, 0.2)), ("+3V3", (24.75, 21.4), (0.35, 0.2))]
+            ("+3V3", (19.0, 32.2), (0.35, 0.2)), ("+3V3", (17.75, 24.25), (0.35, 0.2)), ("+3V3", (24.75, 21.4), (0.35, 0.2)),
+            ("VBUS_F", (28.4, 39.25), (0.6, 0.3)), ("VBUS_F", (23.62, 35.05), (0.6, 0.3)),
+            ("+3V3A", (47.16, 8.55), (0.35, 0.2)), ("+6V", (18.9, 22.21), (0.6, 0.3)),
+            ("+6V", (26.35, 10.55), (0.6, 0.3)), ("+6V", (40.6, 10.55), (0.6, 0.3)),
+            ("+6V", (41.9, 29.63), (0.6, 0.3)), ("+6V", (34.8, 34.9), (0.6, 0.3)), ("+6V", (28.46, 34.9), (0.6, 0.3)),
+            ("+3V3A", (43.74, 21.42), (0.35, 0.2)), ("+3V3A", (48.6, 3.16), (0.35, 0.2))]
 # heat copper for Q1's tab (PASS_D, the DPAK drain; engine heat_copper.py at gate B): gate P's heat note says a DPAK
 # manages 1.0 to 1.5 W "and the layout decides which", and the tab had only its own pad. L1 copper round the tab down to
 # D5's anode pad and L4 copper under the tab, kept off R34 and U7 (one rectangle boxed R34.2, FB, in), joined by

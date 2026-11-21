@@ -11,22 +11,22 @@ C6     R23.1    +6V          5.05  L1                          1    0.33
 C7     U3.3     +6V          0.70  L1                          1    0.33
 C8     U3.2     +3V3         1.63  L1                          1    0.32
 C10    U4.3     +3V3         0.95  L1                          1    0.37
-C11    U5.24    +3V3         0.82  L1                          1    0.32
+C11    U5.24    +3V3         0.82  L1                          1    0.33
 C12    U5.36    +3V3         5.71  through vias                1    0.32
 C13    U5.48    +3V3         0.82  L1                          1    0.33
-C14    U5.48    +3V3         2.37  L1                          1    0.33
+C14    U5.48    +3V3         2.37  L1                          1    0.32
 C15    U5.1     +3V3         0.80  L1                          1    0.33
 C16    U5.9     +3V3A        1.54  L1                          1    0.32
-C17    U5.9     +3V3A        1.91  L1                          1    0.35
+C17    U5.9     +3V3A        1.91  L1                          1    0.33
 C18    U5.7     NRST         2.47  through vias                1    0.33
 C9     R5.2     +3V3A        0.71  L1                          1    0.33
 C23    U6.5     +3V3A        3.10  L1                          1    0.33
-C28    U7.8     +3V3A        3.82  L1                          2    0.33
-C31    U8.8     +3V3         0.74  L1                          1    0.33
+C28    U7.8     +3V3A        3.82  through vias                2    0.33
+C31    U8.8     +3V3         0.74  L1                          1    0.43
 C33    U9.8     +6V          0.70  L1                          1    0.33
 C26    D5.1     OUT          0.75  L1                          1    0.33
 C27    D5.1     OUT          1.31  L1                          1    0.33
-  21 of 24 caps joined to their pin on their own side's outer layer; 0 with no GND via within 1 mm of their GND pad
+  20 of 24 caps joined to their pin on their own side's outer layer; 0 with no GND via within 1 mm of their GND pad
 
 switcher hot loops (pads in loop order): pad-centre polygon area, cap GND and IC power GND joined on L1, GND vias within 1 mm
 
@@ -44,13 +44,13 @@ THT pads in pours (list 11 item 15): per layer solid or spokes (count x width, t
   H1.1     GND             - A  L2_GND solid
 
 layer direction (tracks; power copper is not allowed on these layers, check_layer_rules)
-  L3_Power_Signal      vertical   along   10.10 mm, against  44.19 mm (81 %): +3V3 36.01, +3V3A 8.18
+  L3_Power_Signal      vertical   along   44.95 mm, against  57.06 mm (56 %): +3V3 36.01, +3V3A 12.87, +6V 8.18
 
 locked (locked / not locked)
-  track L1_Top_Signal_Parts          399 / 0
-  track L3_Power_Signal               17 / 0
-  track L4_Bottom_Signal              30 / 0
-  via                                111 / 0
+  track L1_Top_Signal_Parts          357 / 0
+  track L3_Power_Signal               26 / 0
+  track L4_Bottom_Signal              26 / 0
+  via                                115 / 0
   zone L1_Top_Signal_Parts             3 / 0
   zone L2_GND                          1 / 0
   zone L4_Bottom_Signal                2 / 0

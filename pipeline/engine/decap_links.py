@@ -123,6 +123,9 @@ def track_joined(b, ni, p, q):
     """True when tracks and vias of net code ni already run from pad p to pad q (a board pre-link, placement.PRE_LINKS,
     laid by route_scripted): zone fills are not counted, a plane joins every pin and cap and is no decap link."""
     P = lambda v: (TO(v.x), TO(v.y))
+    # both callers pass the NETINFO_ITEM (netnames.find); compared with a net code it never matched, so no pre-link was
+    # ever seen and every pre-linked cap got a second link beside it (demo5v rev B 2026-11-21: U5.9 to C16 and C17)
+    ni = ni.GetNetCode() if hasattr(ni, "GetNetCode") else ni
     segs, vias = [], []
     for t in b.GetTracks():
         if t.GetNetCode() != ni:

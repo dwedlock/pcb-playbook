@@ -1,7 +1,7 @@
 {
  "board": "demo5v",
  "board_file": "demo5v.kicad_pcb",
- "approval_sha256": "b195cd2e2c9d94f369745d168cf07cf51abafa01d62eddba2146e50972664dca",
+ "approval_sha256": "646ba9a51e055873df94ffcae027b7ff4551952d52f0839ba94d9a99c40b26d6",
  "temperature_c": 70.0,
  "rho_ohm_mm": 2.062766e-05,
  "via_amps_per_0_3mm": 1.5,
@@ -35,7 +35,7 @@
  "paths_sha256": "b18991447d56953e2ad964d24d4c12f80c3727247b9bd117e0b9d6a629dc6d2d",
  "script_sha256": "7b94bc94c3c7555464cb4fbfae7f19121ac748d29c9ad556cd892b4255975ca8",
  "geometry_file": "power_geom.json",
- "geometry_sha256": "b1a420e757459f6ce12982bdec75c99dda8d3031c80e522fb6a09e89658497ad",
+ "geometry_sha256": "dd113392c014fbc3844c3c8cd1317c26e41f40394eacafbf6e0a1ce261cf89b1",
  "unfilled": [],
  "ok": true,
  "paths": [
@@ -47,7 +47,7 @@
    "amps": 0.9,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "90982a644e31cb0648258e7acf317fd1a9caae18e850ec02a067963fbd892b0c",
+   "net_geometry_sha256": "71d2daee659622d365aa5d36b49b284bd3fa16d766ad8dd34c46a770659f7f46",
    "crop_holds_net": true,
    "whole_net": null,
    "sinks": [
@@ -57,19 +57,10 @@
       "F1.1"
      ],
      "amps": 0.9,
-     "drop_mv": 1.322
+     "drop_mv": 1.142
     }
    ],
    "vias": [
-    {
-     "amps": 0.062,
-     "limit": 1.5,
-     "x_kicad": 29.651,
-     "y_kicad": 40.142,
-     "x": 9.65,
-     "y": 24.86,
-     "drill": 0.3
-    },
     {
      "amps": 0.062,
      "limit": 1.5,
@@ -78,15 +69,24 @@
      "x": 9.63,
      "y": 20.1,
      "drill": 0.3
+    },
+    {
+     "amps": 0.062,
+     "limit": 1.5,
+     "x_kicad": 29.651,
+     "y_kicad": 40.142,
+     "x": 9.65,
+     "y": 24.86,
+     "drill": 0.3
     }
    ],
    "heating": [],
-   "cg_iterations": 486,
+   "cg_iterations": 469,
    "converged": true,
    "i_src": 0.9,
    "i_snk": 0.9,
-   "kcl_rel": 1.9026370602483036e-09,
-   "loss_mw": 1.19,
+   "kcl_rel": 2.450722341112371e-10,
+   "loss_mw": 1.03,
    "src_terminals": [
     "J1.A4",
     "J1.A9",
@@ -102,7 +102,7 @@
     ],
     "raster_mm": 0.0469,
     "narrowest_track_mm": 0.375,
-    "copper_cells": 5457,
+    "copper_cells": 5470,
     "vias": 2,
     "whole_net": false,
     "grid_offset_cells": 0.0
@@ -117,7 +117,7 @@
    "amps": 0.9,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "fde2659c8980232f4c919ffd8e49f2afeffbc1486a2533a172d1a6413cb0a446",
+   "net_geometry_sha256": "d295e011d994b11479573bc654f5c77d42cd3d74c531af5e7522ee1f34f27ad9",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -140,7 +140,7 @@
      ],
      "raster_mm": 0.0949,
      "narrowest_track_mm": 0.2,
-     "copper_cells": 6319,
+     "copper_cells": 6409,
      "vias": 5,
      "whole_net": true,
      "grid_offset_cells": 0.0,
@@ -150,7 +150,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 2214,
+    "cg_iterations": 2240,
     "accepted_vias": []
    },
    "sinks": [
@@ -165,11 +165,11 @@
    ],
    "vias": [],
    "heating": [],
-   "cg_iterations": 6564,
+   "cg_iterations": 6700,
    "converged": true,
    "i_src": 0.9,
    "i_snk": 0.9,
-   "kcl_rel": 1.432137556693173e-08,
+   "kcl_rel": 1.2850423194679352e-09,
    "loss_mw": 17.73,
    "src_terminals": [
     "F1.2"
@@ -183,7 +183,7 @@
     ],
     "raster_mm": 0.025,
     "narrowest_track_mm": 0.2,
-    "copper_cells": 61977,
+    "copper_cells": 61190,
     "vias": 3,
     "whole_net": false,
     "grid_offset_cells": 0.0
@@ -198,7 +198,7 @@
    "amps": 0.6,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "5140acab43676f509ceb0850160bb40d370bc028a1605220725af3dd81b85cc0",
+   "net_geometry_sha256": "3df431c7778ea84d07a95c90e6336e2d5ffc03f04e18c99aacfc66a654c18bf8",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -221,13 +221,13 @@
      ],
      "raster_mm": 0.05,
      "narrowest_track_mm": 0.5,
-     "copper_cells": 9068,
+     "copper_cells": 9490,
      "vias": 2,
      "whole_net": true,
      "grid_offset_cells": 0.0
     },
     "error": null,
-    "cg_iterations": 975,
+    "cg_iterations": 1032,
     "accepted_vias": []
    },
    "sinks": [
@@ -242,11 +242,11 @@
    ],
    "vias": [],
    "heating": [],
-   "cg_iterations": 573,
+   "cg_iterations": 404,
    "converged": true,
    "i_src": 0.6,
    "i_snk": 0.6,
-   "kcl_rel": 1.7085447871304875e-09,
+   "kcl_rel": 1.9540833765911243e-09,
    "loss_mw": 0.41,
    "src_terminals": [
     "D2.1"
@@ -260,8 +260,8 @@
     ],
     "raster_mm": 0.05,
     "narrowest_track_mm": 0.5,
-    "copper_cells": 6635,
-    "vias": 1,
+    "copper_cells": 6071,
+    "vias": 0,
     "whole_net": false,
     "grid_offset_cells": 0.0
    },
@@ -275,7 +275,7 @@
    "amps": 0.6,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "eb5a4aead9a4fa475df8af5c54ed85c409103721ff759f2813fe0e770c98bb7f",
+   "net_geometry_sha256": "66b3df853a54f50ec82ca59442ef9f53a7bf0fcd6c82bddcfe62eb3553c9bb89",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -285,40 +285,40 @@
        "R23.1"
       ],
       "amps": 0.6,
-      "drop_mv": 29.138
+      "drop_mv": 24.714
      }
     ],
     "vias": [
      {
       "amps": 0.6,
       "limit": 1.5,
-      "x_kicad": 37.905,
-      "y_kicad": 41.764,
-      "x": 17.91,
-      "y": 23.24,
+      "x_kicad": 60.6,
+      "y_kicad": 54.45,
+      "x": 40.6,
+      "y": 10.55,
       "drill": 0.3
      },
      {
       "amps": 0.6,
       "limit": 1.5,
-      "x_kicad": 63.483,
-      "y_kicad": 50.564,
-      "x": 43.48,
-      "y": 14.44,
+      "x_kicad": 38.9,
+      "y_kicad": 42.79,
+      "x": 18.9,
+      "y": 22.21,
       "drill": 0.3
      }
     ],
     "geometry": {
      "crop_kicad_mm": [
-      30.95,
-      27.53,
+      30.89,
+      27.57,
       67.95,
       62.72
      ],
-     "raster_mm": 0.1005,
-     "narrowest_track_mm": 0.375,
-     "copper_cells": 7814,
-     "vias": 5,
+     "raster_mm": 0.0974,
+     "narrowest_track_mm": 0.5,
+     "copper_cells": 7807,
+     "vias": 6,
      "whole_net": true,
      "grid_offset_cells": 0.0,
      "grid_offsets_cells": [
@@ -327,7 +327,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 3080,
+    "cg_iterations": 3077,
     "accepted_vias": []
    },
    "sinks": [
@@ -337,36 +337,36 @@
       "R23.1"
      ],
      "amps": 0.6,
-     "drop_mv": 28.68
+     "drop_mv": 24.648
     }
    ],
    "vias": [
     {
      "amps": 0.6,
      "limit": 1.5,
-     "x_kicad": 37.905,
-     "y_kicad": 41.764,
-     "x": 17.91,
-     "y": 23.24,
+     "x_kicad": 60.6,
+     "y_kicad": 54.45,
+     "x": 40.6,
+     "y": 10.55,
      "drill": 0.3
     },
     {
      "amps": 0.6,
      "limit": 1.5,
-     "x_kicad": 63.483,
-     "y_kicad": 50.564,
-     "x": 43.48,
-     "y": 14.44,
+     "x_kicad": 38.9,
+     "y_kicad": 42.79,
+     "x": 18.9,
+     "y": 22.21,
      "drill": 0.3
     }
    ],
    "heating": [],
-   "cg_iterations": 4084,
+   "cg_iterations": 3498,
    "converged": true,
    "i_src": 0.6,
    "i_snk": 0.6,
-   "kcl_rel": 2.334007061695805e-09,
-   "loss_mw": 17.21,
+   "kcl_rel": 2.6279369421307783e-09,
+   "loss_mw": 14.79,
    "src_terminals": [
     "FB1.2"
    ],
@@ -379,7 +379,7 @@
     ],
     "raster_mm": 0.05,
     "narrowest_track_mm": 0.5,
-    "copper_cells": 19936,
+    "copper_cells": 18095,
     "vias": 3,
     "whole_net": false,
     "grid_offset_cells": 0.0
@@ -394,7 +394,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "d7a6a1b90f0ca33fea7201ad6156c0fb862d8553ae077c47ba88bbe03421b846",
+   "net_geometry_sha256": "510d15d08c602470d6feefb5bac38a2375d34f82b5c9742b89ed9b9aec4623be",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -404,26 +404,26 @@
        "Q1.3"
       ],
       "amps": 0.55,
-      "drop_mv": 1.012
+      "drop_mv": 0.999
      }
     ],
     "vias": [],
     "geometry": {
      "crop_kicad_mm": [
-      51.28,
-      43.55,
+      51.32,
+      43.51,
       68.06,
       59.88
      ],
-     "raster_mm": 0.0469,
-     "narrowest_track_mm": 0.375,
-     "copper_cells": 6901,
+     "raster_mm": 0.0454,
+     "narrowest_track_mm": 0.3,
+     "copper_cells": 6604,
      "vias": 0,
      "whole_net": true,
      "grid_offset_cells": 0.0
     },
     "error": null,
-    "cg_iterations": 683,
+    "cg_iterations": 795,
     "accepted_vias": []
    },
    "sinks": [
@@ -433,30 +433,30 @@
       "Q1.3"
      ],
      "amps": 0.55,
-     "drop_mv": 1.012
+     "drop_mv": 0.998
     }
    ],
    "vias": [],
    "heating": [],
-   "cg_iterations": 683,
+   "cg_iterations": 959,
    "converged": true,
    "i_src": 0.55,
    "i_snk": 0.55,
-   "kcl_rel": 7.959035450901616e-10,
-   "loss_mw": 0.56,
+   "kcl_rel": 3.404270804646165e-10,
+   "loss_mw": 0.55,
    "src_terminals": [
     "R23.2"
    ],
    "geometry": {
     "crop_kicad_mm": [
-     51.28,
+     51.3,
      44.81,
      68.06,
      59.88
     ],
-    "raster_mm": 0.0469,
-    "narrowest_track_mm": 0.375,
-    "copper_cells": 6785,
+    "raster_mm": 0.0375,
+    "narrowest_track_mm": 0.3,
+    "copper_cells": 9353,
     "vias": 0,
     "whole_net": false,
     "grid_offset_cells": 0.0
@@ -471,7 +471,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "933603b944f539df3c14630ebbc210c5b0b51dfc9b19c6115e84c439f3575ba2",
+   "net_geometry_sha256": "e8a58640e7bda50a57a3e6a7eece46afdb50e101187cd52af1c57924fe9a9068",
    "crop_holds_net": true,
    "whole_net": null,
    "sinks": [
@@ -481,16 +481,16 @@
       "D5.2"
      ],
      "amps": 0.55,
-     "drop_mv": 0.206
+     "drop_mv": 0.199
     }
    ],
    "vias": [],
    "heating": [],
-   "cg_iterations": 2322,
+   "cg_iterations": 2325,
    "converged": true,
    "i_src": 0.55,
    "i_snk": 0.55,
-   "kcl_rel": 8.291751124095919e-11,
+   "kcl_rel": 2.2394894020036105e-10,
    "loss_mw": 0.11,
    "src_terminals": [
     "Q1.2"
@@ -504,7 +504,7 @@
     ],
     "raster_mm": 0.05,
     "narrowest_track_mm": 0.5,
-    "copper_cells": 58104,
+    "copper_cells": 58193,
     "vias": 15,
     "whole_net": false,
     "grid_offset_cells": 0.0
@@ -519,7 +519,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "7934a88cabd8a48f70b8a5205b98396e661b2c3f18b3c7ddde50afe34c2a7e7c",
+   "net_geometry_sha256": "4eb768a932e4cee72261335ad5dacdd1867753fa267241c76cf799fe77516dbc",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -529,21 +529,21 @@
        "J2.1"
       ],
       "amps": 0.55,
-      "drop_mv": 13.887
+      "drop_mv": 13.194
      }
     ],
     "vias": [],
     "geometry": {
      "crop_kicad_mm": [
-      39.45,
-      19.66,
+      39.42,
+      20.36,
       93.1,
       63.47
      ],
-     "raster_mm": 0.1337,
-     "narrowest_track_mm": 0.375,
-     "copper_cells": 8136,
-     "vias": 3,
+     "raster_mm": 0.1297,
+     "narrowest_track_mm": 0.5,
+     "copper_cells": 7662,
+     "vias": 4,
      "whole_net": true,
      "grid_offset_cells": 0.0,
      "grid_offsets_cells": [
@@ -552,7 +552,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 2525,
+    "cg_iterations": 2581,
     "accepted_vias": []
    },
    "sinks": [
@@ -562,17 +562,17 @@
       "J2.1"
      ],
      "amps": 0.55,
-     "drop_mv": 13.102
+     "drop_mv": 12.618
     }
    ],
    "vias": [],
    "heating": [],
-   "cg_iterations": 4966,
+   "cg_iterations": 4318,
    "converged": true,
    "i_src": 0.55,
    "i_snk": 0.55,
-   "kcl_rel": 2.3630664697743047e-08,
-   "loss_mw": 7.21,
+   "kcl_rel": 2.8588698075537874e-08,
+   "loss_mw": 6.94,
    "src_terminals": [
     "D5.1"
    ],
@@ -585,7 +585,7 @@
     ],
     "raster_mm": 0.05,
     "narrowest_track_mm": 0.5,
-    "copper_cells": 35460,
+    "copper_cells": 32814,
     "vias": 1,
     "whole_net": false,
     "grid_offset_cells": 0.0
@@ -600,7 +600,7 @@
    "amps": 0.1,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "c16825db0a3b55bdc24dadd26f7a99b524b0a5b3a419c70edd63da0e648a3b98",
+   "net_geometry_sha256": "91fbc04efc36c344da9bb6d96cc4a6cfa8d4f390f2363a29609679161667057d",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -613,7 +613,7 @@
        "U5.48"
       ],
       "amps": 0.1,
-      "drop_mv": 1.317
+      "drop_mv": 1.407
      }
     ],
     "vias": [],
@@ -626,7 +626,7 @@
      ],
      "raster_mm": 0.139,
      "narrowest_track_mm": 0.2,
-     "copper_cells": 6958,
+     "copper_cells": 6698,
      "vias": 7,
      "whole_net": true,
      "grid_offset_cells": 0.0,
@@ -636,7 +636,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 4178,
+    "cg_iterations": 4452,
     "accepted_vias": []
    },
    "sinks": [
@@ -649,17 +649,17 @@
       "U5.48"
      ],
      "amps": 0.1,
-     "drop_mv": 1.599
+     "drop_mv": 1.39
     }
    ],
    "vias": [],
    "heating": [],
-   "cg_iterations": 8386,
+   "cg_iterations": 8814,
    "converged": true,
    "i_src": 0.1,
    "i_snk": 0.1,
-   "kcl_rel": 3.311832336150289e-09,
-   "loss_mw": 0.16,
+   "kcl_rel": 1.720437958763199e-09,
+   "loss_mw": 0.14,
    "src_terminals": [
     "U3.2"
    ],
@@ -672,7 +672,7 @@
     ],
     "raster_mm": 0.0275,
     "narrowest_track_mm": 0.2,
-    "copper_cells": 85634,
+    "copper_cells": 81135,
     "vias": 3,
     "whole_net": false,
     "grid_offset_cells": 0.0
@@ -687,7 +687,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "3a08f3ca283f0ec8063e9b5f71896714493f5a25edbad75d5cf970498da38eac",
+   "net_geometry_sha256": "a6b730db19be9c1516277a3ac26b508c7cc0c56b50fc74d9a47436fa98c16fbd",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -697,17 +697,17 @@
        "J2.2"
       ],
       "amps": 0.55,
-      "drop_mv": 0.489
+      "drop_mv": 0.437
      }
     ],
     "vias": [
      {
-      "amps": 0.021,
+      "amps": 0.024,
       "limit": 1.0,
-      "x_kicad": 43.423,
-      "y_kicad": 26.893,
-      "x": 23.42,
-      "y": 38.11,
+      "x_kicad": 35.3,
+      "y_kicad": 38.068,
+      "x": 15.3,
+      "y": 26.93,
       "drill": 0.2
      }
     ],
@@ -720,7 +720,7 @@
      ],
      "raster_mm": 0.1611,
      "narrowest_track_mm": 0.25,
-     "copper_cells": 312143,
+     "copper_cells": 315636,
      "vias": 39,
      "whole_net": true,
      "grid_offset_cells": 0.0,
@@ -730,7 +730,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 6907,
+    "cg_iterations": 6758,
     "accepted_vias": []
    },
    "sinks": [
@@ -740,57 +740,12 @@
       "J2.2"
      ],
      "amps": 0.55,
-     "drop_mv": 0.945
+     "drop_mv": 0.702
     }
    ],
    "vias": [
     {
-     "amps": 0.047,
-     "limit": 1.0,
-     "x_kicad": 68.054,
-     "y_kicad": 36.323,
-     "x": 48.05,
-     "y": 28.68,
-     "drill": 0.2
-    },
-    {
-     "amps": 0.044,
-     "limit": 1.0,
-     "x_kicad": 50.266,
-     "y_kicad": 43.224,
-     "x": 30.27,
-     "y": 21.78,
-     "drill": 0.2
-    },
-    {
-     "amps": 0.035,
-     "limit": 1.0,
-     "x_kicad": 59.431,
-     "y_kicad": 31.819,
-     "x": 39.43,
-     "y": 33.18,
-     "drill": 0.2
-    },
-    {
-     "amps": 0.026,
-     "limit": 1.0,
-     "x_kicad": 47.994,
-     "y_kicad": 44.985,
-     "x": 27.99,
-     "y": 20.01,
-     "drill": 0.2
-    },
-    {
-     "amps": 0.024,
-     "limit": 1.0,
-     "x_kicad": 48.373,
-     "y_kicad": 38.965,
-     "x": 28.37,
-     "y": 26.03,
-     "drill": 0.2
-    },
-    {
-     "amps": 0.024,
+     "amps": 0.042,
      "limit": 1.0,
      "x_kicad": 35.3,
      "y_kicad": 38.068,
@@ -799,25 +754,7 @@
      "drill": 0.2
     },
     {
-     "amps": 0.023,
-     "limit": 1.0,
-     "x_kicad": 53.144,
-     "y_kicad": 38.531,
-     "x": 33.14,
-     "y": 26.47,
-     "drill": 0.2
-    },
-    {
-     "amps": 0.023,
-     "limit": 1.0,
-     "x_kicad": 29.641,
-     "y_kicad": 38.129,
-     "x": 9.64,
-     "y": 26.87,
-     "drill": 0.2
-    },
-    {
-     "amps": 0.022,
+     "amps": 0.031,
      "limit": 1.0,
      "x_kicad": 36.518,
      "y_kicad": 44.369,
@@ -826,22 +763,49 @@
      "drill": 0.2
     },
     {
-     "amps": 0.021,
+     "amps": 0.028,
      "limit": 1.0,
-     "x_kicad": 80.375,
-     "y_kicad": 45.5,
-     "x": 60.37,
-     "y": 19.5,
+     "x_kicad": 29.641,
+     "y_kicad": 38.129,
+     "x": 9.64,
+     "y": 26.87,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.026,
+     "limit": 1.0,
+     "x_kicad": 67.703,
+     "y_kicad": 31.377,
+     "x": 47.7,
+     "y": 33.62,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.023,
+     "limit": 1.0,
+     "x_kicad": 47.994,
+     "y_kicad": 44.985,
+     "x": 27.99,
+     "y": 20.01,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.02,
+     "limit": 1.0,
+     "x_kicad": 29.395,
+     "y_kicad": 45.75,
+     "x": 9.39,
+     "y": 19.25,
      "drill": 0.2
     }
    ],
    "heating": [],
-   "cg_iterations": 6288,
+   "cg_iterations": 6639,
    "converged": true,
    "i_src": 0.55,
    "i_snk": 0.55,
-   "kcl_rel": 1.297079413572791e-09,
-   "loss_mw": 0.52,
+   "kcl_rel": 1.314407370823677e-09,
+   "loss_mw": 0.39,
    "src_terminals": [
     "J1.A1",
     "J1.A12",
@@ -858,7 +822,7 @@
     ],
     "raster_mm": 0.1,
     "narrowest_track_mm": 0.25,
-    "copper_cells": 456769,
+    "copper_cells": 463924,
     "vias": 23,
     "whole_net": false,
     "grid_offset_cells": 0.0,
@@ -877,7 +841,7 @@
    "amps": 0.9,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "3a08f3ca283f0ec8063e9b5f71896714493f5a25edbad75d5cf970498da38eac",
+   "net_geometry_sha256": "a6b730db19be9c1516277a3ac26b508c7cc0c56b50fc74d9a47436fa98c16fbd",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -887,12 +851,12 @@
        "U2.2"
       ],
       "amps": 0.9,
-      "drop_mv": 0.97
+      "drop_mv": 0.973
      }
     ],
     "vias": [
      {
-      "amps": 0.578,
+      "amps": 0.581,
       "limit": 1.0,
       "x_kicad": 35.85,
       "y_kicad": 55.0,
@@ -901,16 +865,7 @@
       "drill": 0.2
      },
      {
-      "amps": 0.049,
-      "limit": 1.0,
-      "x_kicad": 42.825,
-      "y_kicad": 58.15,
-      "x": 22.83,
-      "y": 6.85,
-      "drill": 0.2
-     },
-     {
-      "amps": 0.035,
+      "amps": 0.033,
       "limit": 1.0,
       "x_kicad": 38.55,
       "y_kicad": 61.383,
@@ -919,12 +874,21 @@
       "drill": 0.2
      },
      {
-      "amps": 0.03,
+      "amps": 0.031,
       "limit": 1.0,
       "x_kicad": 42.336,
       "y_kicad": 63.67,
       "x": 22.34,
       "y": 1.33,
+      "drill": 0.2
+     },
+     {
+      "amps": 0.028,
+      "limit": 1.0,
+      "x_kicad": 40.787,
+      "y_kicad": 59.469,
+      "x": 20.79,
+      "y": 5.53,
       "drill": 0.2
      },
      {
@@ -937,16 +901,7 @@
       "drill": 0.2
      },
      {
-      "amps": 0.02,
-      "limit": 1.0,
-      "x_kicad": 29.017,
-      "y_kicad": 46.37,
-      "x": 9.02,
-      "y": 18.63,
-      "drill": 0.2
-     },
-     {
-      "amps": 0.02,
+      "amps": 0.022,
       "limit": 1.0,
       "x_kicad": 42.475,
       "y_kicad": 60.748,
@@ -964,7 +919,7 @@
      ],
      "raster_mm": 0.1611,
      "narrowest_track_mm": 0.25,
-     "copper_cells": 312143,
+     "copper_cells": 315636,
      "vias": 39,
      "whole_net": true,
      "grid_offset_cells": 0.0,
@@ -974,7 +929,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 7112,
+    "cg_iterations": 6895,
     "accepted_vias": []
    },
    "sinks": [
@@ -984,12 +939,12 @@
       "U2.2"
      ],
      "amps": 0.9,
-     "drop_mv": 1.037
+     "drop_mv": 0.995
     }
    ],
    "vias": [
     {
-     "amps": 0.649,
+     "amps": 0.612,
      "limit": 1.0,
      "x_kicad": 35.85,
      "y_kicad": 55.0,
@@ -998,7 +953,16 @@
      "drill": 0.2
     },
     {
-     "amps": 0.054,
+     "amps": 0.058,
+     "limit": 1.0,
+     "x_kicad": 40.787,
+     "y_kicad": 59.469,
+     "x": 20.79,
+     "y": 5.53,
+     "drill": 0.2
+    },
+    {
+     "amps": 0.038,
      "limit": 1.0,
      "x_kicad": 38.55,
      "y_kicad": 61.383,
@@ -1016,7 +980,7 @@
      "drill": 0.2
     },
     {
-     "amps": 0.024,
+     "amps": 0.023,
      "limit": 1.0,
      "x_kicad": 29.017,
      "y_kicad": 46.37,
@@ -1026,12 +990,12 @@
     }
    ],
    "heating": [],
-   "cg_iterations": 4384,
+   "cg_iterations": 4376,
    "converged": true,
    "i_src": 0.9,
    "i_snk": 0.9,
-   "kcl_rel": 1.2648991730578194e-09,
-   "loss_mw": 0.93,
+   "kcl_rel": 3.045843453995821e-09,
+   "loss_mw": 0.9,
    "src_terminals": [
     "J1.A1",
     "J1.A12",
@@ -1048,8 +1012,8 @@
     ],
     "raster_mm": 0.1,
     "narrowest_track_mm": 0.25,
-    "copper_cells": 165414,
-    "vias": 11,
+    "copper_cells": 165653,
+    "vias": 12,
     "whole_net": false,
     "grid_offset_cells": 0.0,
     "grid_offsets_cells": [

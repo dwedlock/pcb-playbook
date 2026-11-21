@@ -20,16 +20,16 @@
  "far": [],
  "tight": [],
  "congestion": {
-  "p95": 2.179,
-  "max": 3.516,
+  "p95": 2.052,
+  "max": 3.102,
   "hot_spots": [
    {
     "at": [
-     36.5,
-     23.66
+     36.71,
+     24.04
     ],
-    "area_mm2": 856.0,
-    "max_ratio": 3.52,
+    "area_mm2": 846.8,
+    "max_ratio": 3.1,
     "dir": "H",
     "nets": 61,
     "some": [
@@ -56,29 +56,15 @@
      "CC1",
      "CC2"
     ]
-   },
-   {
-    "at": [
-     58.25,
-     40.64
-    ],
-    "area_mm2": 6.5,
-    "max_ratio": 1.2,
-    "dir": "H",
-    "nets": 2,
-    "some": [
-     "CLRn",
-     "NRST"
-    ]
    }
   ],
   "dense": [
    {
     "at": [
-     14.79,
-     7.88
+     14.75,
+     7.89
     ],
-    "area_mm2": 9.0,
+    "area_mm2": 8.8,
     "max_ratio": 0.66,
     "dir": "H",
     "nets": 3,
@@ -166,7 +152,7 @@
   "routability_U5.png",
   "routability_U8.png"
  ],
- "runtime_s": 5.4,
+ "runtime_s": 6.5,
  "pins": {
   "C18.1": "escape",
   "C19.1": "escape",

@@ -1,6 +1,6 @@
 {
  "board": "demo5v.kicad_pcb",
- "approval_sha256": "b195cd2e2c9d94f369745d168cf07cf51abafa01d62eddba2146e50972664dca",
+ "approval_sha256": "646ba9a51e055873df94ffcae027b7ff4551952d52f0839ba94d9a99c40b26d6",
  "decoupling": [
   {
    "cap": "C1",
@@ -100,7 +100,7 @@
    "gap_mm": 0.82,
    "path": "L1",
    "gnd_vias_1mm": 1,
-   "nearest_gnd_via_mm": 0.32
+   "nearest_gnd_via_mm": 0.33
   },
   {
    "cap": "C12",
@@ -130,7 +130,7 @@
    "gap_mm": 2.37,
    "path": "L1",
    "gnd_vias_1mm": 1,
-   "nearest_gnd_via_mm": 0.33
+   "nearest_gnd_via_mm": 0.32
   },
   {
    "cap": "C15",
@@ -160,7 +160,7 @@
    "gap_mm": 1.91,
    "path": "L1",
    "gnd_vias_1mm": 1,
-   "nearest_gnd_via_mm": 0.35
+   "nearest_gnd_via_mm": 0.33
   },
   {
    "cap": "C18",
@@ -198,7 +198,7 @@
    "pin": "U7.8",
    "net": "+3V3A",
    "gap_mm": 3.82,
-   "path": "L1",
+   "path": "through vias",
    "gnd_vias_1mm": 2,
    "nearest_gnd_via_mm": 0.33
   },
@@ -210,7 +210,7 @@
    "gap_mm": 0.74,
    "path": "L1",
    "gnd_vias_1mm": 1,
-   "nearest_gnd_via_mm": 0.33
+   "nearest_gnd_via_mm": 0.43
   },
   {
    "cap": "C33",
@@ -539,29 +539,30 @@
   {
    "layer": "L3_Power_Signal",
    "direction": "vertical",
-   "along_mm": 10.1,
-   "against_mm": 44.19,
+   "along_mm": 44.95,
+   "against_mm": 57.06,
    "against_by_net": {
     "+3V3": 36.01,
-    "+3V3A": 8.18
+    "+3V3A": 12.87,
+    "+6V": 8.18
    }
   }
  ],
  "locked": {
   "track L1_Top_Signal_Parts": {
-   "locked": 399,
+   "locked": 357,
    "unlocked": 0
   },
   "track L3_Power_Signal": {
-   "locked": 17,
+   "locked": 26,
    "unlocked": 0
   },
   "track L4_Bottom_Signal": {
-   "locked": 30,
+   "locked": 26,
    "unlocked": 0
   },
   "via": {
-   "locked": 111,
+   "locked": 115,
    "unlocked": 0
   },
   "zone L1_Top_Signal_Parts": {

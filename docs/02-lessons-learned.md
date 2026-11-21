@@ -2743,3 +2743,26 @@ review rounds.
   (every later SWIG call returned a bare `SwigPyObject`): `destair.py` now keeps removed tracks in a module list and
   restores ends from saved points. A pre-link via 0.53 mm from a pad corner let the L1 GND pour run a 0.01 mm sliver
   between them (a connection-width warning): 0.39 mm, under two pour clearances, keeps the pour out.
+
+## 83. Gate B copper the owner called messy: width steps, loops and doubled cap links (playbook demo5v rev B, 2026-11-21)
+
+- **What happened.** Gate B passed every check, and the owner still sent back five screenshots: "big to small to big
+  is messy" (a 0.5 mm VBUS run necked to 0.3 mm past a GND pad), a pass-transistor source track jogging round the gate
+  resistor, +3V3 runs looping between the LDO, its caps and the MCU corner, and the analogue supply pin with two links
+  side by side to the same caps. The doubled links were a pipeline bug: `decap_links.track_joined` compared a net object
+  with a net code, so it never saw a pre-link and every pre-linked cap got a second link beside it.
+- **Rule now.** The checks measure resistance and clearance, not neatness, so look at each rail's copper at gate B as
+  the owner will. Where the router wanders, lay the run as fixed copper in `placement.PRE_LINKS`: one width from end to
+  end, straight runs with 45 degree corners, a vertex at every tee. Design it against the real pad outlines (rotated
+  pads: read each pad's bounding box from the board, not its unrotated size) with 0.22 mm to other nets, and keep clear
+  of gate A's fan-out vias: a 0.25 mm link that pushed a fan-out via aside left that signal open in the trial route,
+  where 0.21 mm let the via stay. Once a run is fixed, the router no longer makes the joins it used to make nearby:
+  fix those as well (here VBUS on to the read-back divider, and the loop op-amp's supply to its cap), or gate B stops on
+  new power opens.
+- **Also met.** With the old joins blocked, the router took the 0.6 A rail from the bead to the sense resistor 105 mm
+  round the board, and the power gate failed it as an open (its solve crops the board round the path's two ends, so a
+  join that leaves the crop does not count). A rail's main path gets a fixed trunk of its own: here one L4 run with a via
+  at each end, entering the sense resistor's pad from the side its Kelvin taps leave free.
+  Fixed copper can also box in signal pins: an L1 run down the side of an op-amp's pad row (its supply pin to its cap)
+  left one of the next pins open in the trial route, so that join went to L3 with a via at each end. Run the trial
+  route after every tidy, before the package goes to the owner.

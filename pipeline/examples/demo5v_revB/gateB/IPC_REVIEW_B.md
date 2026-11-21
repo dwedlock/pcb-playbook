@@ -6,8 +6,8 @@ Each item needs a person's eye; the board's own figures are filled in. Tick each
 
 | Layer | Copper | Mirrored with | Copper | Note |
 |---|---|---|---|---|
-| L1_Top_Signal_Parts | 81% | L4_Bottom_Signal | 91% | balanced enough |
-| L2_GND | 95% | L3_Power_Signal | 6% | **lopsided: pour the lighter layer (GND fill) or thin the heavier** |
+| L1_Top_Signal_Parts | 82% | L4_Bottom_Signal | 91% | balanced enough |
+| L2_GND | 95% | L3_Power_Signal | 7% | **lopsided: pour the lighter layer (GND fill) or thin the heavier** |
 
 - House rule of thumb (not an IPC number): a mirrored pair is lopsided when the two differ by 25 points or more and the lighter carries under half the heavier's copper. 1 pair(s) flagged.
 - [ ] Reviewed
