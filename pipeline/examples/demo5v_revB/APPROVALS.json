@@ -82,7 +82,7 @@
    "outline": "70 x 45",
    "date": "2026-11-21",
    "words": "demo5v gate B approved 646ba9a5, items 1 to 16 OK",
-   "status": "approved",
+   "status": "superseded (re-approved 2026-11-22)",
    "approval_sha256": "646ba9a51e055873df94ffcae027b7ff4551952d52f0839ba94d9a99c40b26d6",
    "power_sha256": "026fdb6faaac629ecd7e4309206ce6058cd3639d9e92f06643ac43c4eedb2ba2",
    "gate_a_sha256": "1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93",
@@ -90,6 +90,39 @@
    "dru_sha256": "37a261e327117e71c7b02874346dafd4a4f1c8e3d51f46c2c444ffd2f5656304",
    "frozen": "pipeline/examples/demo5v_revB/gateB/demo5v_power.kicad_pcb",
    "commit": "d6b692b31ecb8659f9f0d1c67d403e8bfb7acc19",
+   "checks": {
+    "summary": true,
+    "power_gate": true,
+    "dangling": true,
+    "keepout_boxes": true,
+    "report": true,
+    "copper_style": true,
+    "gnd_reach": true
+   },
+   "check_details": {
+    "summary": "0 DRC errors, 0 power/ground, scripted or gate-B signal opens, 0 dangling, 0 gate B copper warnings (0 accepted with their reasons)",
+    "power_gate": "10 paths ok; 0 vias ACCEPTED over its rule",
+    "dangling": "0 removed, 0 left",
+    "keepout_boxes": "no copper in a keep-out box but an allowed pad's net (0 boxes, 0 rule areas), none under a screw head (4 holes), no fill in a no-pour area, dead pads clear",
+    "report": "gate_b_report.json and routing_room.json carry this board's hash",
+    "copper_style": "tidy: no off-angle, stair, width-step, zone-edge or duplicate items",
+    "gnd_reach": "every GND pad reaches a tied pour piece (39 GND vias, 40 tracks)"
+   }
+  },
+  {
+   "gate": "B",
+   "board": "demo5v",
+   "outline": "70 x 45",
+   "date": "2026-11-22",
+   "words": "demo5v gate B approved d046f8e3, items 1 to 17 OK",
+   "status": "approved",
+   "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
+   "power_sha256": "3466b0602bd5a046ab4f4d5c4d9e1cbf62e2e8e8d3ec34de28b147f5b41cf744",
+   "gate_a_sha256": "1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93",
+   "pro_sha256": "ac11798b25d93ae8e2f0d606abe247eb4cb74a2c7ee256fb73d6037eef1cfc34",
+   "dru_sha256": "37a261e327117e71c7b02874346dafd4a4f1c8e3d51f46c2c444ffd2f5656304",
+   "frozen": "pipeline/examples/demo5v_revB/gateB/demo5v_power.kicad_pcb",
+   "commit": "dde432ca49af34b96b92fb06eeb4da165ef5e704",
    "checks": {
     "summary": true,
     "power_gate": true,
