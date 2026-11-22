@@ -1,7 +1,7 @@
 {
  "board": "demo5v",
  "board_file": "demo5v.kicad_pcb",
- "approval_sha256": "646ba9a51e055873df94ffcae027b7ff4551952d52f0839ba94d9a99c40b26d6",
+ "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
  "temperature_c": 70.0,
  "rho_ohm_mm": 2.062766e-05,
  "via_amps_per_0_3mm": 1.5,
@@ -35,7 +35,7 @@
  "paths_sha256": "b18991447d56953e2ad964d24d4c12f80c3727247b9bd117e0b9d6a629dc6d2d",
  "script_sha256": "7b94bc94c3c7555464cb4fbfae7f19121ac748d29c9ad556cd892b4255975ca8",
  "geometry_file": "power_geom.json",
- "geometry_sha256": "dd113392c014fbc3844c3c8cd1317c26e41f40394eacafbf6e0a1ce261cf89b1",
+ "geometry_sha256": "fddc591f322af1e9456402263b8ad79b0f16f23af453545ffedac2d97d718261",
  "unfilled": [],
  "ok": true,
  "paths": [
@@ -47,7 +47,7 @@
    "amps": 0.9,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "71d2daee659622d365aa5d36b49b284bd3fa16d766ad8dd34c46a770659f7f46",
+   "net_geometry_sha256": "e6c35cfe6c2d56d3e797b69ed2181dd6310470e52f8b84468be4590e71f7a0dc",
    "crop_holds_net": true,
    "whole_net": null,
    "sinks": [
@@ -117,7 +117,7 @@
    "amps": 0.9,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "d295e011d994b11479573bc654f5c77d42cd3d74c531af5e7522ee1f34f27ad9",
+   "net_geometry_sha256": "3417aec9d9b372ff42d2d8f644f56426fabb0bc3941b47fedea5589bcdb62aca",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -150,7 +150,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 2240,
+    "cg_iterations": 2222,
     "accepted_vias": []
    },
    "sinks": [
@@ -165,11 +165,11 @@
    ],
    "vias": [],
    "heating": [],
-   "cg_iterations": 6700,
+   "cg_iterations": 6698,
    "converged": true,
    "i_src": 0.9,
    "i_snk": 0.9,
-   "kcl_rel": 1.2850423194679352e-09,
+   "kcl_rel": 6.495680536665481e-09,
    "loss_mw": 17.73,
    "src_terminals": [
     "F1.2"
@@ -198,7 +198,7 @@
    "amps": 0.6,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "3df431c7778ea84d07a95c90e6336e2d5ffc03f04e18c99aacfc66a654c18bf8",
+   "net_geometry_sha256": "25c9ad1a4ac388004109f214829d82903fc031a949cd8ad5b6f8efdcf11a08c5",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -275,7 +275,7 @@
    "amps": 0.6,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "66b3df853a54f50ec82ca59442ef9f53a7bf0fcd6c82bddcfe62eb3553c9bb89",
+   "net_geometry_sha256": "a17de90b476c223daefdf39f7bfc897c29fac41ba2804cc98a39aaf853fbbd3c",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -292,19 +292,19 @@
      {
       "amps": 0.6,
       "limit": 1.5,
-      "x_kicad": 60.6,
-      "y_kicad": 54.45,
-      "x": 40.6,
-      "y": 10.55,
+      "x_kicad": 38.9,
+      "y_kicad": 42.79,
+      "x": 18.9,
+      "y": 22.21,
       "drill": 0.3
      },
      {
       "amps": 0.6,
       "limit": 1.5,
-      "x_kicad": 38.9,
-      "y_kicad": 42.79,
-      "x": 18.9,
-      "y": 22.21,
+      "x_kicad": 60.6,
+      "y_kicad": 54.45,
+      "x": 40.6,
+      "y": 10.55,
       "drill": 0.3
      }
     ],
@@ -327,7 +327,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 3077,
+    "cg_iterations": 3071,
     "accepted_vias": []
    },
    "sinks": [
@@ -344,28 +344,28 @@
     {
      "amps": 0.6,
      "limit": 1.5,
-     "x_kicad": 60.6,
-     "y_kicad": 54.45,
-     "x": 40.6,
-     "y": 10.55,
-     "drill": 0.3
-    },
-    {
-     "amps": 0.6,
-     "limit": 1.5,
      "x_kicad": 38.9,
      "y_kicad": 42.79,
      "x": 18.9,
      "y": 22.21,
      "drill": 0.3
+    },
+    {
+     "amps": 0.6,
+     "limit": 1.5,
+     "x_kicad": 60.6,
+     "y_kicad": 54.45,
+     "x": 40.6,
+     "y": 10.55,
+     "drill": 0.3
     }
    ],
    "heating": [],
-   "cg_iterations": 3498,
+   "cg_iterations": 3311,
    "converged": true,
    "i_src": 0.6,
    "i_snk": 0.6,
-   "kcl_rel": 2.6279369421307783e-09,
+   "kcl_rel": 7.455190168907204e-10,
    "loss_mw": 14.79,
    "src_terminals": [
     "FB1.2"
@@ -394,7 +394,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "510d15d08c602470d6feefb5bac38a2375d34f82b5c9742b89ed9b9aec4623be",
+   "net_geometry_sha256": "52f311fe01362544fb908bed1a527694332ea4d68bfdc3b3beb6d2eaa3c7cbb2",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -471,7 +471,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "e8a58640e7bda50a57a3e6a7eece46afdb50e101187cd52af1c57924fe9a9068",
+   "net_geometry_sha256": "744b3b559e9af1919416067541e015689147d3d3f9121739a31236aa30fcb056",
    "crop_holds_net": true,
    "whole_net": null,
    "sinks": [
@@ -490,7 +490,7 @@
    "converged": true,
    "i_src": 0.55,
    "i_snk": 0.55,
-   "kcl_rel": 2.2394894020036105e-10,
+   "kcl_rel": 4.5496939549138915e-12,
    "loss_mw": 0.11,
    "src_terminals": [
     "Q1.2"
@@ -519,7 +519,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "4eb768a932e4cee72261335ad5dacdd1867753fa267241c76cf799fe77516dbc",
+   "net_geometry_sha256": "b50281a79dbef3a023469cd83cb176b0beded8501ba4463fd2979664ff9b9bba",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -600,7 +600,7 @@
    "amps": 0.1,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "91fbc04efc36c344da9bb6d96cc4a6cfa8d4f390f2363a29609679161667057d",
+   "net_geometry_sha256": "fc6e0b581a489035ec897607ac45b5dc4431fa2ee0e7df3a7fba3330ed7a6e8c",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -636,7 +636,7 @@
      ]
     },
     "error": null,
-    "cg_iterations": 4452,
+    "cg_iterations": 4399,
     "accepted_vias": []
    },
    "sinks": [
@@ -654,11 +654,11 @@
    ],
    "vias": [],
    "heating": [],
-   "cg_iterations": 8814,
+   "cg_iterations": 8813,
    "converged": true,
    "i_src": 0.1,
    "i_snk": 0.1,
-   "kcl_rel": 1.720437958763199e-09,
+   "kcl_rel": 1.5664559926964472e-09,
    "loss_mw": 0.14,
    "src_terminals": [
     "U3.2"
@@ -687,7 +687,7 @@
    "amps": 0.55,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "a6b730db19be9c1516277a3ac26b508c7cc0c56b50fc74d9a47436fa98c16fbd",
+   "net_geometry_sha256": "591092f6b638f1f1af41ce6b91145a7126e1aae45dcc81dc261152c5276f69be",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -804,7 +804,7 @@
    "converged": true,
    "i_src": 0.55,
    "i_snk": 0.55,
-   "kcl_rel": 1.314407370823677e-09,
+   "kcl_rel": 1.3147143979546688e-09,
    "loss_mw": 0.39,
    "src_terminals": [
     "J1.A1",
@@ -841,7 +841,7 @@
    "amps": 0.9,
    "ok": true,
    "reasons": [],
-   "net_geometry_sha256": "a6b730db19be9c1516277a3ac26b508c7cc0c56b50fc74d9a47436fa98c16fbd",
+   "net_geometry_sha256": "591092f6b638f1f1af41ce6b91145a7126e1aae45dcc81dc261152c5276f69be",
    "crop_holds_net": false,
    "whole_net": {
     "sinks": [
@@ -994,7 +994,7 @@
    "converged": true,
    "i_src": 0.9,
    "i_snk": 0.9,
-   "kcl_rel": 3.045843453995821e-09,
+   "kcl_rel": 3.052315067364475e-09,
    "loss_mw": 0.9,
    "src_terminals": [
     "J1.A1",

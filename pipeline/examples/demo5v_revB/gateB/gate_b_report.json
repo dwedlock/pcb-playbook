@@ -1,6 +1,6 @@
 {
  "board": "demo5v.kicad_pcb",
- "approval_sha256": "646ba9a51e055873df94ffcae027b7ff4551952d52f0839ba94d9a99c40b26d6",
+ "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
  "decoupling": [
   {
    "cap": "C1",

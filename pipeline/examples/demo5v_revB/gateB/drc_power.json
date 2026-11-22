@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-21T10:27:43",
+    "date": "2026-11-22T04:16:12",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -1490,12 +1490,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Via [BOOT0] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "description": "Track [BOOT0] on L1_Top_Signal_Parts, length 1.0125 mm",
                     "pos": {
                         "x": 43.75,
-                        "y": 43.175
+                        "y": 42.1625
                     },
-                    "uuid": "5baef414-d17e-4ca9-8efc-b12416522dc9"
+                    "uuid": "bd7a5a18-e327-4d4e-8d9a-47d2c67d6fc3"
                 },
                 {
                     "description": "Pad 1 [BOOT0] of R8 on L1_Top_Signal_Parts",
@@ -1521,12 +1521,12 @@
                     "uuid": "e266cf7a-e310-4fb8-bb0e-8988398add7b"
                 },
                 {
-                    "description": "Track [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "description": "Via [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
                         "x": 42.75,
-                        "y": 33.8375
+                        "y": 32.825
                     },
-                    "uuid": "a138a24c-0de8-42d7-aba4-429e1ced0e54"
+                    "uuid": "a138be05-2999-4b89-96c8-0fe1269db9ae"
                 }
             ],
             "severity": "error",
@@ -1582,12 +1582,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [CC1] on L1_Top_Signal_Parts, length 1.0000 mm",
+                    "description": "Via [CC1] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
-                        "x": 28.245,
+                        "x": 29.245,
                         "y": 41.25
                     },
-                    "uuid": "1f389fb2-bff3-4b30-af93-074de55b900a"
+                    "uuid": "b5f2026e-4412-4b45-9df6-6db85ccbc2fd"
                 },
                 {
                     "description": "Pad 6 [CC1] of U10 on L1_Top_Signal_Parts",
@@ -1605,12 +1605,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [CC1] on L1_Top_Signal_Parts, length 1.0000 mm",
+                    "description": "Via [CC1] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
-                        "x": 28.245,
+                        "x": 29.245,
                         "y": 41.25
                     },
-                    "uuid": "1f389fb2-bff3-4b30-af93-074de55b900a"
+                    "uuid": "b5f2026e-4412-4b45-9df6-6db85ccbc2fd"
                 },
                 {
                     "description": "Pad 1 [CC1] of R9 on L1_Top_Signal_Parts",
@@ -2042,12 +2042,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 30 [UART_TX] of U5 on L1_Top_Signal_Parts",
+                    "description": "Track [UART_TX] on L1_Top_Signal_Parts, length 1.0125 mm",
                     "pos": {
                         "x": 38.8375,
                         "y": 37.75
                     },
-                    "uuid": "55efe80f-aad0-48ca-ba83-0b1916e4f381"
+                    "uuid": "3108a5d6-8b3e-466a-8c24-6d62e05ce677"
                 },
                 {
                     "description": "Pad 1 [UART_TX] of R41 on L1_Top_Signal_Parts",
@@ -2157,12 +2157,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 18 [NTC_V] of U5 on L1_Top_Signal_Parts",
+                    "description": "Track [NTC_V] on L1_Top_Signal_Parts, length 1.6125 mm",
                     "pos": {
                         "x": 43.25,
                         "y": 33.8375
                     },
-                    "uuid": "d24a2820-2e0f-4430-84fd-c4bf5099f5e7"
+                    "uuid": "6dcb872c-08da-42c2-9881-3498f5bfa807"
                 },
                 {
                     "description": "Pad 5 [NTC_V] of U9 on L1_Top_Signal_Parts",
@@ -2272,12 +2272,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VSET_DAC] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "description": "Via [VSET_DAC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
                         "x": 45.25,
-                        "y": 33.8375
+                        "y": 32.225
                     },
-                    "uuid": "0153a688-3098-407d-965a-1079380bb872"
+                    "uuid": "ab45f3da-126a-4721-81da-3c44895ad47a"
                 },
                 {
                     "description": "Pad 1 [VSET_DAC] of R19 on L1_Top_Signal_Parts",
@@ -2349,12 +2349,12 @@
                     "uuid": "d3f62149-aff2-4126-a3eb-0d7555cb7577"
                 },
                 {
-                    "description": "Pad 31 [UART_RX] of U5 on L1_Top_Signal_Parts",
+                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 1.6125 mm",
                     "pos": {
                         "x": 38.8375,
                         "y": 38.25
                     },
-                    "uuid": "8e9ad65a-460e-444f-b665-88fd79db2f27"
+                    "uuid": "a7433795-aa4a-427f-8fe7-2defe6882ce4"
                 }
             ],
             "severity": "error",
@@ -2387,12 +2387,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [/mcu_1/BL_PA15] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "description": "Pad 38 [/mcu_1/BL_PA15] of U5 on L1_Top_Signal_Parts",
                     "pos": {
                         "x": 40.75,
                         "y": 42.1625
                     },
-                    "uuid": "1e1249c3-f3b0-4209-870d-ff5ee7ac161a"
+                    "uuid": "d51ccd69-781e-45ae-8000-ca396e426340"
                 },
                 {
                     "description": "Pad 2 [/mcu_1/BL_PA15] of R54 on L1_Top_Signal_Parts",
@@ -2464,12 +2464,12 @@
                     "uuid": "62f845f6-6b04-4fa1-a041-015974545734"
                 },
                 {
-                    "description": "Track [CLR_DRV] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "description": "Pad 39 [CLR_DRV] of U5 on L1_Top_Signal_Parts",
                     "pos": {
                         "x": 41.25,
                         "y": 42.1625
                     },
-                    "uuid": "ebca11c1-2b17-4e7a-beac-f4b3b6579dcd"
+                    "uuid": "dcb05f6b-7667-470e-9dc1-f8497ac0d41e"
                 }
             ],
             "severity": "error",
@@ -2479,12 +2479,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [/mcu_1/BL_PB6] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "description": "Pad 42 [/mcu_1/BL_PB6] of U5 on L1_Top_Signal_Parts",
                     "pos": {
                         "x": 42.75,
                         "y": 42.1625
                     },
-                    "uuid": "4f04bcc1-5524-498e-98bb-161d43cde2a0"
+                    "uuid": "ddd04a53-10af-4f00-852f-81bdf94f8044"
                 },
                 {
                     "description": "Pad 2 [/mcu_1/BL_PB6] of R55 on L1_Top_Signal_Parts",
@@ -2755,12 +2755,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Via [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "description": "Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 1.0125 mm",
                     "pos": {
                         "x": 45.75,
-                        "y": 32.825
+                        "y": 33.8375
                     },
-                    "uuid": "97a22d65-958d-4b99-b5ae-6ce205ed4d3b"
+                    "uuid": "60260767-e8ef-4e6f-96a3-9110e4cc1649"
                 },
                 {
                     "description": "Pad 1 [/mcu_1/VRAIL_ADC] of R14 on L1_Top_Signal_Parts",
@@ -2786,12 +2786,12 @@
                     "uuid": "c02795d0-cafa-4aa9-83ce-34b579a042f8"
                 },
                 {
-                    "description": "Via [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "description": "Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 1.0125 mm",
                     "pos": {
                         "x": 45.75,
-                        "y": 32.825
+                        "y": 33.8375
                     },
-                    "uuid": "97a22d65-958d-4b99-b5ae-6ce205ed4d3b"
+                    "uuid": "60260767-e8ef-4e6f-96a3-9110e4cc1649"
                 }
             ],
             "severity": "error",
@@ -3054,12 +3054,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Via [OUT_EN] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 1.3000 mm",
                     "pos": {
-                        "x": 65.849999,
+                        "x": 64.55,
                         "y": 32.75
                     },
-                    "uuid": "9b2aed72-c7e9-4974-8c0a-24a453916b91"
+                    "uuid": "601433c8-ce24-4624-94ce-9156944b6d38"
                 },
                 {
                     "description": "Pad 1 [OUT_EN] of R57 on L1_Top_Signal_Parts",
@@ -3085,12 +3085,12 @@
                     "uuid": "e85a4b62-25ff-4a14-aaf6-33cb25f922bf"
                 },
                 {
-                    "description": "Via [OUT_EN] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 1.3000 mm",
                     "pos": {
-                        "x": 65.849999,
+                        "x": 64.55,
                         "y": 32.75
                     },
-                    "uuid": "9b2aed72-c7e9-4974-8c0a-24a453916b91"
+                    "uuid": "601433c8-ce24-4624-94ce-9156944b6d38"
                 }
             ],
             "severity": "error",

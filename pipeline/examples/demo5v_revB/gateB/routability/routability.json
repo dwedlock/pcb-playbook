@@ -45,10 +45,10 @@
    },
    {
     "at": [
-     10.46,
-     17.62
+     10.42,
+     17.67
     ],
-    "area_mm2": 7.2,
+    "area_mm2": 7.5,
     "max_ratio": 1.24,
     "dir": "H",
     "nets": 2,
@@ -152,7 +152,7 @@
   "routability_U5.png",
   "routability_U8.png"
  ],
- "runtime_s": 6.5,
+ "runtime_s": 6.0,
  "pins": {
   "C18.1": "escape",
   "C19.1": "escape",
