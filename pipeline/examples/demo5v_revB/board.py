@@ -227,6 +227,8 @@ GND_POUR_FIRST = True             # pour-first GND (engine/gnd_roles.py; the own
                                   # its role (via in pads over 1 x 1 mm, stubs to exposed pads, power / RF / decap vias,
                                   # the pour for the rest), draws the L1 / L6 GND pours and proves their reach (ground
                                   # map); routing never wires GND; "pcb.py <board> tidy" cleans up after hand finishing
+INNER_GND_FILL = ("In2.Cu",)       # GND fill over L3 after routing (gnd_repair): gate B item 13, IPC R5 copper balance
+                                  # (L2 95 % against L3 6 %); the owner approved it with gate B (2026-11-21, again 11-22)
 # POWER_GND_PINS = [("u_buck", "4")]   # GND pads that keep their own via whatever their role (a power path's return)
 NO_UNDER_BODY = True              # no new signal copper under an IC's body on the outer layers, for every router
                                   # (the owner 2026-11-04: "please dont route underbody where possible"; bodies.py):

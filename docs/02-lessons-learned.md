@@ -2783,4 +2783,7 @@ review rounds.
 - **Rule now.** A fan-out stub is H, V or 45 degrees (`stub_from`), and a spot with no such stub is skipped. Fix router
   leftovers by redrawing them as hand routes and capturing them, never by editing the generated copper without a
   capture. Refill the zones (`kicad-cli pcb drc --refill-zones --save-board`) after adding copper, or finish's DRC
-  counts the stale pour against the new tracks.
+  counts the stale pour against the new tracks. Capture before the tidy, or only after a fresh route: `capture`
+  compares the board with the route's snapshot, so a capture after `tidy` also keeps the tidy's own edits as hand
+  routes. Here three of them (short pieces of a signal's reshaped jog) came back as islands on the next route and left
+  three opens, until they were taken out of `hand_routes.json`.

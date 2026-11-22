@@ -146,28 +146,6 @@
  },
  {
   "kind": "track",
-  "net": "CLRn",
-  "layer": "L1_Top_Signal_Parts",
-  "canon": "F.Cu",
-  "x0": 76.434,
-  "y0": 26.19,
-  "x1": 76.434,
-  "y1": 26.713,
-  "w": 0.127
- },
- {
-  "kind": "track",
-  "net": "CLRn",
-  "layer": "L1_Top_Signal_Parts",
-  "canon": "F.Cu",
-  "x0": 76.434,
-  "y0": 26.19,
-  "x1": 77.908,
-  "y1": 24.716,
-  "w": 0.127
- },
- {
-  "kind": "track",
   "net": "FB",
   "layer": "L1_Top_Signal_Parts",
   "canon": "F.Cu",
@@ -253,50 +231,6 @@
   "x1": 26.643,
   "y1": 44.25,
   "w": 0.127
- },
- {
-  "kind": "track",
-  "net": "CLR_DRV",
-  "layer": "L4_Bottom_Signal",
-  "canon": "B.Cu",
-  "x0": 43.397,
-  "y0": 43.422,
-  "x1": 43.462,
-  "y1": 43.422,
-  "w": 0.1
- },
- {
-  "kind": "track",
-  "net": "CLR_DRV",
-  "layer": "L4_Bottom_Signal",
-  "canon": "B.Cu",
-  "x0": 41.897,
-  "y0": 43.528,
-  "x1": 41.962,
-  "y1": 43.528,
-  "w": 0.1
- },
- {
-  "kind": "track",
-  "net": "CLR_DRV",
-  "layer": "L4_Bottom_Signal",
-  "canon": "B.Cu",
-  "x0": 42.375,
-  "y0": 43.422,
-  "x1": 42.462,
-  "y1": 43.422,
-  "w": 0.1
- },
- {
-  "kind": "track",
-  "net": "CLR_DRV",
-  "layer": "L4_Bottom_Signal",
-  "canon": "B.Cu",
-  "x0": 42.897,
-  "y0": 43.528,
-  "x1": 42.962,
-  "y1": 43.528,
-  "w": 0.1
  },
  {
   "kind": "track",
@@ -399,17 +333,6 @@
  },
  {
   "kind": "track",
-  "net": "/mcu_1/CC1_ADC",
-  "layer": "L4_Bottom_Signal",
-  "canon": "B.Cu",
-  "x0": 48.422,
-  "y0": 35.538,
-  "x1": 48.422,
-  "y1": 35.602,
-  "w": 0.1
- },
- {
-  "kind": "track",
   "net": "OUT_ARM",
   "layer": "L1_Top_Signal_Parts",
   "canon": "F.Cu",
@@ -472,6 +395,72 @@
   "y0": 37.891,
   "x1": 69.667,
   "y1": 39.0,
+  "w": 0.127
+ },
+ {
+  "kind": "track",
+  "net": "UART_RX",
+  "layer": "L3_Power_Signal",
+  "canon": "In2.Cu",
+  "x0": 37.225,
+  "y0": 37.786,
+  "x1": 37.648,
+  "y1": 37.363,
+  "w": 0.127
+ },
+ {
+  "kind": "track",
+  "net": "UART_RX",
+  "layer": "L3_Power_Signal",
+  "canon": "In2.Cu",
+  "x0": 37.648,
+  "y0": 37.327,
+  "x1": 37.648,
+  "y1": 37.363,
+  "w": 0.127
+ },
+ {
+  "kind": "track",
+  "net": "/mcu_1/CC2_ADC",
+  "layer": "L1_Top_Signal_Parts",
+  "canon": "F.Cu",
+  "x0": 51.014,
+  "y0": 32.076,
+  "x1": 51.59,
+  "y1": 32.076,
+  "w": 0.127
+ },
+ {
+  "kind": "track",
+  "net": "/mcu_1/CC2_ADC",
+  "layer": "L1_Top_Signal_Parts",
+  "canon": "F.Cu",
+  "x0": 50.088,
+  "y0": 31.149,
+  "x1": 51.014,
+  "y1": 32.076,
+  "w": 0.127
+ },
+ {
+  "kind": "track",
+  "net": "SWDIO",
+  "layer": "L3_Power_Signal",
+  "canon": "In2.Cu",
+  "x0": 37.825,
+  "y0": 39.078,
+  "x1": 38.508,
+  "y1": 38.395,
+  "w": 0.127
+ },
+ {
+  "kind": "track",
+  "net": "SWDIO",
+  "layer": "L3_Power_Signal",
+  "canon": "In2.Cu",
+  "x0": 38.508,
+  "y0": 32.593,
+  "x1": 38.508,
+  "y1": 38.395,
   "w": 0.127
  }
 ]

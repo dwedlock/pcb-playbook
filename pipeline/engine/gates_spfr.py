@@ -674,7 +674,7 @@ def _sheet_r():
     hr = os.path.join(ME.prj, "hand_routes.json")
     if os.path.exists(hr):
         j = json.load(open(hr, encoding="utf-8"))
-        n = len(j.get("routes", j)) if isinstance(j, (dict, list)) else 0
+        n = len(j.get("routes", j)) if isinstance(j, dict) else len(j) if isinstance(j, list) else 0  # list since capture
         out.append(f"{OWNER}'s hand-routed copper kept: {n} item(s) in hand_routes.json (keep, revert or fix each)")
     g = json.load(open(os.path.join(ME.prj, "route", "gates.json"), encoding="utf-8"))
     for k, v in g["gates"].items():

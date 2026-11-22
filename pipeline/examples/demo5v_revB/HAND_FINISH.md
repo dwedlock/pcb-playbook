@@ -10,9 +10,5 @@ Before routing, set KiCad's grid to 0.1 mm with fast grids of 0.05 and 0.025 mm 
 ## DRC errors still on the board: 0
 
 
-## Other finish gates that fail
-
-- every track H/V/45 (copper_style.py --layers all --nets .)
-
 ## By net
 
