@@ -141,6 +141,18 @@
     "copper_style": "tidy: no off-angle, stair, width-step, zone-edge or duplicate items",
     "gnd_reach": "every GND pad reaches a tied pour piece (39 GND vias, 40 tracks)"
    }
+  },
+  {
+   "gate": "R",
+   "board": "demo5v",
+   "outline": "70 x 45",
+   "date": "2026-11-22",
+   "words": "demo5v gate R approved 97ef76e8, items 1 to 21 OK",
+   "status": "approved",
+   "approval_sha256": "97ef76e89867581b193954ccfbbad3ff392b8cf789802c4dfc8b02cede906e0e",
+   "built_on": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
+   "frozen": "pipeline/examples/demo5v_revB/gateR/demo5v_final.kicad_pcb",
+   "commit": "c42513f768d6fded6ab2aef82fa0cde99c80a6cd"
   }
  ]
 }
