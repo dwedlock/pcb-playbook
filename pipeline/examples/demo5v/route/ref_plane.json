@@ -1,10 +1,40 @@
 {
  "board": "demo5v.kicad_pcb",
- "check": "IPC check 6: impedance lines",
+ "check": "IPC check 6: impedance lines (width, reference plane, vias)",
  "mode": "enforce",
- "nets": {},
+ "nets": {
+  "USB_DM": {
+   "cls": "USB90",
+   "kind": "pair",
+   "segments": 21,
+   "vias": 2,
+   "reference": [
+    "GND on L2_GND"
+   ],
+   "band_gap_segments": 8,
+   "width_fails": [],
+   "plane_gaps": []
+  },
+  "USB_DP": {
+   "cls": "USB90",
+   "kind": "pair",
+   "segments": 24,
+   "vias": 3,
+   "reference": [
+    "GND on L2_GND",
+    "GND on L4_Bottom_Signal"
+   ],
+   "band_gap_segments": 6,
+   "width_fails": [],
+   "plane_gaps": []
+  }
+ },
  "fails": [],
- "warnings": [],
+ "warnings": [
+  "USB_DM: 8 segment(s) with a gap in the plane beside the line",
+  "USB_DM / USB_DP: 2 and 3 vias (a pair's lines should match)",
+  "USB_DP: 6 segment(s) with a gap in the plane beside the line"
+ ],
  "accepted": {},
  "ok": true
 }

@@ -1,6 +1,6 @@
 {
  "board": "demo5v",
- "rev": "A",
+ "rev": "B",
  "fab_bom": "fab/jlc/bom.csv",
  "not_fitted": {}
 }

@@ -1,3 +1,4 @@
 routing room after gate B (copper grown by 0.15 mm, track keep-outs counted as used; 0.1 mm raster)
-L1_Top_Signal_Parts           86.6 % free
-L2_Bottom_GND_Jumpers         94.9 % free
+L1_Top_Signal_Parts           73.8 % free
+L3_Power_Signal               92.1 % free
+L4_Bottom_Signal              89.0 % free

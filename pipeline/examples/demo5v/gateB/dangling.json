@@ -1,11 +1,11 @@
 {
  "board": "demo5v",
- "approval_sha256": "577ff87a5590db482920d237175590e5136941fbed44a7d3a8ee1685b5c274e6",
+ "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
  "cli_ok": true,
  "removed": [],
  "kept": [],
  "trimmed": [],
- "fanout_kept": 0,
+ "fanout_kept": 28,
  "open_net_kept": [],
  "approved_kept": [],
  "left": []

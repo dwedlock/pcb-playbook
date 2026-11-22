@@ -3,7 +3,7 @@
 Each item needs a person's eye; the board's own figures are filled in. Tick each box in the review reply. Source: playbook docs/11-ipc-rules.md.
 
 **R2. Coating plan** (IPC-CC-830, IPC-HDBK-830; J-STD-001 for cleaning). Every board is coated after testing; mask these before coating, and clean flux off first.
-- Keep bare: J1 (USB-C 5V), J2 (OUT), TP1 (VBUS), TP2 (+3V3), TP3 (GND)
+- Keep bare: J1 (USB-C), J2 (OUT 0-5V), J3 (DEBUG), SW1 (BOOT), SW2 (OFF), TP1 (OUT), TP2 (GND), TP3 (VBUS_F), TP4 (+6V), TP5 (+3V3), TP6 (+3V3A), TP7 (VSET), TP8 (ISET), TP9 (ISENSE), TP10 (DRIVE), TP11 (FB), TP12 (CLRn), TP13 (OUT_EN), TP14 (NRST), TP15 (GND)
 - Sensors that breathe or see (gas, humidity, pressure, light, microphones, cameras) stay bare or get their maker's cover; buttons and connectors stay bare.
 - Spacing: the voltage-spacing check judges bare pads at the uncoated column; a coated pad may use IPC-2221B's coated column (A7) only after the board is coated.
 - [ ] Reviewed

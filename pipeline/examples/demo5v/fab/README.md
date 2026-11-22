@@ -1,17 +1,17 @@
-# demo5v rev A fab package
+# demo5v rev B fab package
 
 Only the owner orders. Nothing here has been uploaded or ordered.
 
 ## Made from
 
-- Board: `demo5v.kicad_pcb` (routed), gate A `7c78047974bf90c8308e7ba75f3593255a2d75ee520615a1f4de98dabfe9566b` (approved)
-- Gate B copy: `577ff87a5590db482920d237175590e5136941fbed44a7d3a8ee1685b5c274e6` (approved)
+- Board: `demo5v.kicad_pcb` (routed), gate A `1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93` (approved)
+- Gate B copy: `d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91` (approved)
 
 ## Final DRC (full, schematic parity)
 
 - errors: 0
 - unconnected items: 0
-- schematic parity: 0 error(s), 16 warning(s) (footprint fields such as MPN not copied from the symbols, fiducials not in the schematic)
+- schematic parity: 0 error(s), 154 warning(s) (footprint fields such as MPN not copied from the symbols, fiducials not in the schematic)
 
 ## Finish gates (gates.json)
 
@@ -27,18 +27,16 @@ Only the owner orders. Nothing here has been uploaded or ordered.
 - copper style (copper_style.py): PASS
 - every track H/V/45 (copper_style.py --layers all --nets .): PASS
 - no stub, overshoot or doubled track in the routed copper (track_tidy.py --check): PASS
-- board SHA-256 ed1c376fd3e23751383dbeb95d613e9bc853b6383216d8393bf0a398c91a7434
+- board SHA-256 a53ff6e0d9fd2f35f1c33a93d81665eb92a01ba2168ca4fe8965930dd3f959e0
 
-Built with KiCad 10.0.8, Freerouting 2.5.0, Java 25.0.5.0.3, playbook c49cc64.
+Built with KiCad 10.0.8, Freerouting 2.5.0, Java 25.0.5.0.3, playbook 0fcaf06+changes.
 
 ## Order-day settings (JLCPCB)
 
-- 30 x 22 mm, 2 layers, 1.6 mm, JLC standard stack (engine/stackup2.py)
-- assembly: Economic PCBA, top side only, one reflow (smallest part 0402, finest pitch 0.5 mm on J1)
-- J2 (1x4 2.54 mm header, C124378) is through-hole: JLC hand-solders it (4 joints a board, THT fee)
-- PCBA remark: "Please solder the 4 USB-C shell legs on J1 (plated holes with no paste opening)."
-- nothing overhangs the outline (J1's mouth is flush with the left edge); nothing to source first
-- surface finish: HAL lead-free (the board's stack-up)
+- 70 x 45 mm, 4 layers, 1.6 mm, JLC standard stack (engine/stackup4.py), HASL lead-free
+- assembly: Economic PCBA, top side only, one reflow (smallest part 0603, finest pitch 0.5 mm)
+- J2 (2-way screw terminal) is through-hole: JLC hand-solders it; J3 is not fitted
+- surface finish: as the settings above say, on the order form; the KiCad stack-up field still says HAL lead-free (the stack-up module's default), which no fab file carries
 - CPL: Fabrication Toolkit output with "Apply automatic translations" ticked (the footprints' FT fields from jlc_cpl.py; `cpl_check.csv` checks every row against the part's EasyEDA pads)
 - run the full DRC and the stock check (stock_check.py) again on order day
 
@@ -48,7 +46,7 @@ Built with KiCad 10.0.8, Freerouting 2.5.0, Java 25.0.5.0.3, playbook c49cc64.
 
 What the owner buys (consigned, hand-fit, not stocked at the fab): `SHOPPING_LIST.md`, with BOM upload files for DigiKey, Mouser and LCSC.
 
-## BOM: 9 lines (jlc/bom.csv)
+## BOM: 56 lines (jlc/bom.csv)
 
 ## Files
 

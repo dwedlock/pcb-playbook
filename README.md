@@ -48,7 +48,7 @@ another AI is not an approval.
 
 ```
 python pipeline/setup_check.py                              # what is installed, what is missing, what to set
-python pipeline/pcb.py pipeline/examples/demo5v status      # the worked example: a 30 x 22 mm USB-C 3.3 V supply
+python pipeline/pcb.py pipeline/examples/demo5v status      # the worked example: a 70 x 45 mm USB bench supply, every gate S to R
 python pipeline/pcb.py pipeline/examples/demo5v test        # the engine's tests (about a minute)
 python pipeline/new_board.py <your repo>/hardware/<board> --outline "W x H"
 python pipeline/pcb.py <board dir> next                     # the one next action for that board, and what to read first

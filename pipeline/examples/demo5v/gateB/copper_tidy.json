@@ -7,7 +7,20 @@
  "island_zones_deleted": [],
  "narrow_joints_fixed": [],
  "narrow_joints_left": [],
- "width_steps_widened": [],
+ "width_steps_widened": [
+  {
+   "net": "OUT",
+   "layer": "L1",
+   "at": [
+    57.05,
+    13.73
+   ],
+   "width_mm": [
+    0.375,
+    0.5
+   ]
+  }
+ ],
  "stairs_straightened": [],
  "style_left": [],
  "every_net_octilinear_fixed": [],

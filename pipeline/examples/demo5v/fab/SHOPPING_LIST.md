@@ -1,4 +1,4 @@
-# demo5v rev A: shopping list (5 boards + spares)
+# demo5v rev B: shopping list (5 boards + spares)
 
 The parts this package leaves to the owner: consigned parts (sent to the fab, which fits them), hand-fit parts, and parts the fab cannot source. Nothing has been looked up online, put in a cart or ordered.
 

@@ -1,20 +1,24 @@
 {
  "board": [
-  30.1,
-  22.1
+  70.1,
+  45.1
  ],
  "scale": 1.0,
  "layers": {
-  "h": [],
-  "v": [],
+  "h": [
+   "L3_Power_Signal?"
+  ],
+  "v": [
+   "L3_Power_Signal?"
+  ],
   "outer": [
    "L1_Top_Signal_Parts",
-   "L2_Bottom_GND_Jumpers"
+   "L4_Bottom_Signal"
   ]
  },
  "capacity_mm_per_mm2": {
-  "h": 0.54,
-  "v": 0.54
+  "h": 1.43,
+  "v": 1.43
  },
  "config": {
   "util": 0.5,
@@ -27,16 +31,16 @@
   "cell": 0.25,
   "smooth_mm": 3.0
  },
- "signal_nets": 3,
- "signal_wire_mm": 7,
- "via_sites": 1332,
- "ic_signal_pads": 2,
- "global_ratio": 0.01,
- "ratio_mean": 0.022,
- "ratio_p95": 0.192,
- "ratio_p99": 0.513,
- "ratio_max": 0.684,
- "area_over_limit": 0.0,
+ "signal_nets": 62,
+ "signal_wire_mm": 1600,
+ "via_sites": 4854,
+ "ic_signal_pads": 58,
+ "global_ratio": 0.177,
+ "ratio_mean": 0.207,
+ "ratio_p95": 0.612,
+ "ratio_p99": 0.819,
+ "ratio_max": 1.192,
+ "area_over_limit": 0.002,
  "scale_needed": 1.0,
  "opens": 0,
  "open_ratio_median": null,
@@ -44,15 +48,123 @@
  "fanout_short": [],
  "fanout": [
   {
+   "ref": "U1",
+   "side": "F",
+   "pads": 6,
+   "signal_pads": 4,
+   "via_sites": 28,
+   "budget": 7.0,
+   "at": [
+    11.6,
+    21.0
+   ]
+  },
+  {
+   "ref": "U5",
+   "side": "F",
+   "pads": 48,
+   "signal_pads": 25,
+   "via_sites": 246,
+   "budget": 9.84,
+   "at": [
+    23.0,
+    27.0
+   ]
+  },
+  {
+   "ref": "U9",
+   "side": "F",
+   "pads": 8,
+   "signal_pads": 6,
+   "via_sites": 81,
+   "budget": 13.5,
+   "at": [
+    42.0,
+    26.8
+   ]
+  },
+  {
+   "ref": "U7",
+   "side": "F",
+   "pads": 8,
+   "signal_pads": 6,
+   "via_sites": 87,
+   "budget": 14.5,
+   "at": [
+    44.7,
+    5.8
+   ]
+  },
+  {
+   "ref": "U10",
+   "side": "F",
+   "pads": 6,
+   "signal_pads": 4,
+   "via_sites": 63,
+   "budget": 15.75,
+   "at": [
+    12.0,
+    17.0
+   ]
+  },
+  {
+   "ref": "U8",
+   "side": "F",
+   "pads": 8,
+   "signal_pads": 3,
+   "via_sites": 58,
+   "budget": 19.33,
+   "at": [
+    43.0,
+    33.0
+   ]
+  },
+  {
+   "ref": "U2",
+   "side": "F",
+   "pads": 6,
+   "signal_pads": 2,
+   "via_sites": 52,
+   "budget": 26.0,
+   "at": [
+    16.0,
+    10.0
+   ]
+  },
+  {
    "ref": "J1",
    "side": "F",
    "pads": 22,
-   "signal_pads": 2,
-   "via_sites": 254,
-   "budget": 127.0,
+   "signal_pads": 6,
+   "via_sites": 219,
+   "budget": 36.5,
    "at": [
     5.7,
-    11.0
+    22.5
+   ]
+  },
+  {
+   "ref": "U6",
+   "side": "F",
+   "pads": 5,
+   "signal_pads": 1,
+   "via_sites": 57,
+   "budget": 57.0,
+   "at": [
+    36.6,
+    7.7
+   ]
+  },
+  {
+   "ref": "Q1",
+   "side": "F",
+   "pads": 7,
+   "signal_pads": 1,
+   "via_sites": 136,
+   "budget": 136.0,
+   "at": [
+    45.0,
+    14.0
    ]
   }
  ]

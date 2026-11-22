@@ -7,15 +7,23 @@
   "mm": 0.12
  },
  "area_ratio_min": 0.66,
- "openings": 34,
+ "openings": 373,
  "openings_under_ratio": {},
  "all_pass_at_0_10_mm": true,
- "exposed_pads": [],
+ "exposed_pads": [
+  {
+   "pad": "Q1.2",
+   "area_mm2": 37.06,
+   "paste_coverage": 0.899
+  }
+ ],
  "exposed_pad_range": [
   0.5,
   0.8
  ],
  "fails": [],
- "accepted": {},
+ "accepted": {
+  "Q1.2": "the owner 2026-11-20, card \"Accept it for Q1's tab\": AOD409 DPAK tab, a leaded power part, not bottom-terminated; KiCad's stock TO-252-2 four-window paste (90 %) stays"
+ },
  "ok": true
 }

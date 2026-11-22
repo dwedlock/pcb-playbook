@@ -1,6 +1,6 @@
 {
  "board": "demo5v",
- "approval_sha256": "577ff87a5590db482920d237175590e5136941fbed44a7d3a8ee1685b5c274e6",
+ "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
  "checks": {
   "summary": {
    "ok": true,
@@ -8,7 +8,7 @@
   },
   "power_gate": {
    "ok": true,
-   "detail": "4 paths ok; 0 vias ACCEPTED over its rule"
+   "detail": "10 paths ok; 0 vias ACCEPTED over its rule"
   },
   "dangling": {
    "ok": true,
@@ -16,7 +16,7 @@
   },
   "keepout_boxes": {
    "ok": true,
-   "detail": "no copper in a keep-out box but an allowed pad's net (0 boxes, 0 rule areas), none under a screw head (0 holes), no fill in a no-pour area, dead pads clear"
+   "detail": "no copper in a keep-out box but an allowed pad's net (0 boxes, 0 rule areas), none under a screw head (4 holes), no fill in a no-pour area, dead pads clear"
   },
   "report": {
    "ok": true,
@@ -25,10 +25,14 @@
   "copper_style": {
    "ok": true,
    "detail": "tidy: no off-angle, stair, width-step, zone-edge or duplicate items"
+  },
+  "gnd_reach": {
+   "ok": true,
+   "detail": "every GND pad reaches a tied pour piece (39 GND vias, 40 tracks)"
   }
  },
  "ok": true,
- "gate_a_sha256": "7c78047974bf90c8308e7ba75f3593255a2d75ee520615a1f4de98dabfe9566b",
+ "gate_a_sha256": "1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93",
  "gate_a_pending": false,
- "written": "2026-11-19T22:54Z"
+ "written": "2026-11-22T04:22Z"
 }

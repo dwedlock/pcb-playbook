@@ -1,6 +1,3 @@
 {
- "R1": "laminate temperature: 70.0 degC ambient + 20 degC copper rise + 25 degC margin needs a Tg of 115 degC or more; laminate not recorded (LAMINATE_TG): confirm on the order page",
- "R2": "coating plan: keep 5 part(s) bare (list in the IPC review file), clean flux first",
- "R3": "moisture-sensitive parts: none hand-fitted or consigned",
- "R4": "polarity marks: 2 polarised part(s), 0 with no silkscreen of their own; check the renders for a visible pin-1 or cathode mark beside each"
+ "R4": "polarity marks: 30 polarised part(s), 0 with no silkscreen of their own; check the renders for a visible pin-1 or cathode mark beside each"
 }

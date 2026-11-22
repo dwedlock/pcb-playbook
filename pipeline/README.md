@@ -95,8 +95,8 @@ copy, `placement.py` loads it as `PINNED` and pops the parts it re-lays; after t
 **A worked example: the owner re-opens the scope.** The demo board `examples/demo5v` rev A (a fixed 3.3 V regulator)
 had passed its gates and had a fab package. Before ordering, the owner had a think and asked for more: a USB bench
 supply, 0 to 5 V, with a current limit and a safe trip (2026-11-20). That is a scope change, so nothing later carries
-over. Rev B is built in `examples/demo5v_revB` and takes rev A's place when its last gate passes, so the finished
-example stays whole until then. What happened, in order: the order was put on hold; four choices went to the owner as tap cards (how it is set,
+over. Rev B was built in `examples/demo5v_revB` and took rev A's place in `examples/demo5v` when its fab package was made
+(2026-11-22), so the finished example stayed whole until then. What happened, in order: the order was put on hold; four choices went to the owner as tap cards (how it is set,
 voltage range, most current, how heat is handled); the scope was rewritten as rev B with the owner's words at
 the top; `scope-check` and `gate-s` froze it under a new hash; and the board waits for the owner's typed approval
 before any schematic work. Rev A never held a gate S (it was a two-gate board), so no switch was needed here; had the

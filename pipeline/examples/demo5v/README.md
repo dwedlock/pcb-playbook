@@ -1,39 +1,50 @@
-# demo5v: the pipeline's worked example
+# demo5v: the pipeline's worked example (rev B)
 
-A tiny 2-layer board (30 x 22 mm): USB-C 5 V in (two 5.1k CC pull-downs), an AMS1117-3.3 LDO, a green power LED and a 4-pin
-2.54 mm header (5V, 3V3, GND, GND); JLC Basic parts except the USB-C receptacle and the header (no Basic USB-C exists).
-Built 2026-10-15 from `python pipeline/new_board.py` through every stage of `python pipeline/pcb.py` to the fab package in
-`fab/`, and rebuilt 2026-11-13 on that day's engine (KiCad 10.0.8, Freerouting 2.5.0): gate A, gate B with its trial
-route, route, finish, fab (DRC 0 errors, 0 unconnected; every finish gate passes; 0 connections left to hand-finish).
-It is not a product. Its first five boards are being ordered in November 2026 to prove the pipeline on real copper;
-their bring-up log will be added here (`fab/arrival/` holds the arrival checks).
+A small USB bench supply, 70 x 45 mm on 4 layers, about 130 parts. A PC sets an output voltage (0 to 5.0 V) and a
+current limit (5 to 500 mA) by typed commands over USB-C and reads back volts, amps and the state. A boost stage makes
+about 6 V, a linear stage holds the voltage and the current limit, and a hardware latch switches the output off and
+keeps it off when the load stays over the limit too long or the board gets too hot. `SCOPE_demo5v.md` has the
+must-haves and the block sketch.
 
-On 2026-11-20 gate A was re-opened to blank the title block's company field, the only change. Because the order package for the
-first boards was already with the owner, the owner released the approved copper onto the new placement instead of routing again
-(`pipeline/README.md`, "Carrying approved copper"): every footprint, track, via and zone is the one from the 2026-11-19
-build, every gate was run again, and the 13 Gerber and drill files, the BOM and the CPL in `fab/jlc/` equal the ones in that
-package. The router's own files for that build (`route/*.dsn`, `*.ses`, logs) are not kept.
+It went through every gate a board begun today holds: scope (S), parts and schematic (P), floorplan (F), placement
+(A), power copper (B, with a trial route) and final copper (R), then the route, finish and fab stages. **The approvals
+in `APPROVALS.json` are the owner's own typed words** (2026-11-20 to 11-22), so this is a real record, not a demo one.
+It also shows the parts of the process that are easy to skip:
 
-The approvals in `APPROVALS.json` say **DEMO ONLY**: no owner approved anything. They name the commits of this repo that
-hold the frozen gate A and gate B copies. After an engine change that moves the placement, the rules file or the project
-settings, `gate-a --rerun` refuses on the stale hash. On a real board that refusal means stop and ask the owner
-(`pipeline/README.md`, "Re-opening a gate"). This demo has no owner, so its maintainer rebuilds with `REOPEN_GATE_A=1`,
-commits the frozen copy, and records new demo approvals with `approve` / `approve-b` and the same DEMO ONLY words. If you
-are trying the pipeline out, do that on a copy of this folder, never here. It holds gates A and B only (`GATES` "AB");
-a board begun today holds S, P, F, A, B and R (`pipeline/README.md`).
+- **Re-opening the scope.** Rev A (USB-C in, a fixed 3.3 V regulator, 13 parts) had passed its gates and had a fab
+  package when the owner asked for more. Nothing of it was ordered; rev B was built from a new scope in its own folder
+  and took rev A's place here when its fab package was made (rev A stays in this repository's history).
+- **Re-opening gate P** for one footprint at gate A, and **gate B twice**: once after the owner's five screenshots of
+  untidy power copper (`docs/02` section 83), once to straighten four ground via stubs the finish check failed in
+  approved copper (section 84). Each re-open was the owner's call and got a new hash and a new typed approval.
+- **Finishing the last links.** The route left two connections open; the owner asked for them to be routed by the
+  thread rather than by hand in KiCad, and they are kept in `hand_routes.json` like any hand routes (section 84).
 
+The recorded paths in `APPROVALS.json` name the folder the gates were built in (`demo5v_revB`); each record's commit
+holds the frozen copy there. Nothing has been ordered or built yet: every value is a design value (`KNOWN_ISSUES.md`).
 `DISCLAIMER.md` at the top of the repository applies to this board as to everything here: it is not certified, and
-building it is your own responsibility under your local rules.
+building it is your own responsibility under your local rules. If you are trying the pipeline out, do that on a copy of
+this folder (`pipeline/new_board.py` for a board of your own), never here.
 
-`KNOWN_ISSUES.md` lists what is already known to be imperfect on this revision.
+## The folder
+
+Board folder for the playbook's pipeline (`pipeline/README.md` in pcb-ai-playbook). Everything here is either a
+source file (edit it) or generated by `python pipeline/pcb.py <this folder> <stage>` (never edit it by hand: fix the
+source or the engine and rerun).
 
 | Source (edit) | What |
 | --- | --- |
-| `SCOPE_demo5v.md` | the must-haves (answered for the demo) and a placeholder market review row |
-| `board.py` | settings; `COPPER_STYLE` allows a 1.5 mm neck for the USB-C VBUS pads |
-| `scripts/design.py` | parts by pin name, LCSC numbers |
-| `scripts/placement.py` | outline, J1 and J2 fixed at the edges, the rest auto-placed from anchors |
-| `scripts/symbols_demo5v.py` | three symbols kept by hand |
-| `scripts/power_paths.py` | four 0.5 A paths for the power gate |
+| `SCOPE_demo5v.md` | the ten must-haves and the market review; no schematic until `scope-check` passes |
+| `board.py` | name, outline, gate recipes, the board's own tables, fab notes |
+| `scripts/design.py` | every part and its nets (by pin name), LCSC numbers |
+| `scripts/placement.py` | outline, fixed parts, groups, anchors, net classes |
+| `scripts/symbols_demo5v.py` | the board's own symbols from the datasheets' pin tables |
 
-Everything else is generated: never edit it, rerun the stage.
+| Stage | Writes | Then |
+| --- | --- | --- |
+| `scope-check` | nothing | fill the open must-haves |
+| `gate-a` | `demo5v.kicad_sch/.kicad_pcb/.kicad_pro/.kicad_dru`, `gateA/` (renders, BOM, frozen copy + hash) | owner approves gate A |
+| `gate-b` | power copper, `gateB/` (report, renders, frozen copy + hash) | owner approves gate B |
+| `route` | the routed board, `route/` | `capture` the owner's hand routes if any |
+| `finish` | `route/gates.json`, `HAND_FINISH.md` | every gate passes |
+| `fab` | `fab/` (JLC zip, BOM, CPL, STEP, PDFs, renders, README, hashes) | the owner orders |

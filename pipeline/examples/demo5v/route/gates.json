@@ -1,5 +1,5 @@
 {
- "time": "2026-11-19T22:55:09",
+ "time": "2026-11-22T05:29:30",
  "board": "demo5v",
  "all_pass": true,
  "gates": {
@@ -16,18 +16,27 @@
   "every track H/V/45 (copper_style.py --layers all --nets .)": true,
   "no stub, overshoot or doubled track in the routed copper (track_tidy.py --check)": true
  },
- "gate_a_approval": "7c78047974bf90c8308e7ba75f3593255a2d75ee520615a1f4de98dabfe9566b",
- "gate_b_approval": "577ff87a5590db482920d237175590e5136941fbed44a7d3a8ee1685b5c274e6",
+ "gate_a_approval": "1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93",
+ "gate_b_approval": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
  "pending": null,
  "escape_record": null,
  "sha256": {
-  "demo5v.kicad_pcb": "ed1c376fd3e23751383dbeb95d613e9bc853b6383216d8393bf0a398c91a7434",
-  "demo5v.kicad_sch": "2bc8be90fdcc7783b54f6553b2aeb687ae0f579db540c89111012204ffd028e2",
-  "demo5v.kicad_pro": "bf12440ae6919973c51de7190c589d75cbb315681d7412fd47d1a49fa55fc8d8",
-  "demo5v.kicad_dru": "e5df673522ca280e331348b1ddb3b2203d5284777c4f93818ac512e6dd046e47"
+  "demo5v.kicad_pcb": "a53ff6e0d9fd2f35f1c33a93d81665eb92a01ba2168ca4fe8965930dd3f959e0",
+  "demo5v.kicad_sch": "f72c1e93322e5d4d3b307ed68d35f04dbb8c6ba23dc7f681fa7477f05b4a0935",
+  "demo5v.kicad_pro": "ac11798b25d93ae8e2f0d606abe247eb4cb74a2c7ee256fb73d6037eef1cfc34",
+  "demo5v.kicad_dru": "37a261e327117e71c7b02874346dafd4a4f1c8e3d51f46c2c444ffd2f5656304",
+  "demo5v_usb.kicad_sch": "4f8a59f302746285168660b589627c58a57d255f0069a4fba3f64022db26eb67",
+  "demo5v_power.kicad_sch": "d2a605e6b97b4b30055409946c322ca6229b3265dad817f706c968b649fee85a",
+  "demo5v_mcu_1.kicad_sch": "2345ba71d49e7bc9b0c035e8e908dcde9d5b0e27e0dbc9709689e50822cd963c",
+  "demo5v_mcu_2.kicad_sch": "b7d84bcc366e26dec0420d0fc71c076ee87ed9fd888f4221eb01c859ed8634a2",
+  "demo5v_setpoints.kicad_sch": "084e395bc8c6d718b72d336ae6ae290a6c546df87824607062e39a2033d7ba4c",
+  "demo5v_output.kicad_sch": "28263a015ed812b24a0211f6021afb64e916f3030b7586f496fabed41000ba37",
+  "demo5v_debug.kicad_sch": "27dbf56e946e141805440e1ef13b80d1434261a58879e92a83129737d755e984",
+  "demo5v_latch.kicad_sch": "c84f5b036f55766eedc301541af6f3983ebfa14b910b9572ea288a7073364a64",
+  "demo5v_test.kicad_sch": "5f2fba5655b0465d8d50e4175c2ac22d6a05c8423b96e1e5452ec13825bf0c19"
  },
  "tools": {
-  "playbook": "c49cc644d6a00839304516ed2200fa116593dd6e",
+  "playbook": "0fcaf066eb375cbdf37afe3d9eec11b8b571d45d+changes",
   "kicad": "10.0.8",
   "kicad_python": "10.0.8",
   "freerouting": "2.5.0",

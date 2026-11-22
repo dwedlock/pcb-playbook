@@ -1,6 +1,5 @@
-placement diff (demo5v): approved copy (on disk) -> demo5v.kicad_pcb
-reference: approval hash 42a0df6d647f35ffb35705686ff649644d9f940002dc879e236f8d71bf6bf285 (computed with today's canon.py), file sha256 b6e5279ec9e1fba9d9d62e7ee544e5e41b1c168c8fd6b94d45567a50521d876b
-new board: approval hash 7c78047974bf90c8308e7ba75f3593255a2d75ee520615a1f4de98dabfe9566b, file sha256 5d3ca648dc9edd7975791e705de0ab6d71deb1b1edc65c52db874d4ca403aea4
+placement diff (demo5v): board file (no frozen copy at that commit) pipeline/examples/demo5v_revB/demo5v.kicad_pcb at HEAD -> demo5v.kicad_pcb
+reference: approval hash 4c81c22130cb2b5394c492e800dc3a5fd1f13aaf1336733d1cb7db84db35a091 (computed with today's canon.py), file sha256 b252f9073c4f8bdd5c599240a075b59f68efcc890a42c47e5ddd52cb46d20441
+new board: approval hash 1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93, file sha256 fa86efc9f26b94bd106e53703db545f7ff665eb35832390f3bc0acc03023ed0e
 matched by role
 0 difference(s); 0 part(s) moved more than 1 mm
-order codes as design.py names them now (part-numbers stage; they re-open no gate): D1 lcsc C72043 -> C2986059; D1 mpn 19-217/GHC-YR1S2/3T -> 19-217/GHC-YR1S2/6T; J2 mpn 2.54mm 1x4P male header -> B-2100S04P-A110

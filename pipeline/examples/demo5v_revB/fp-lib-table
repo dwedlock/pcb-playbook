@@ -1,4 +1,0 @@
-(fp_lib_table
-	(version 7)
-	(lib (name "demo5v") (type "KiCad") (uri "${KIPRJMOD}/demo5v.pretty") (options "") (descr "this board's footprints"))
-)

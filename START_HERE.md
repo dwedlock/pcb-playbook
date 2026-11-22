@@ -29,15 +29,17 @@ It prints the environment variables to set (for example where KiCad lives). Noth
 
 ## 2. Look at the worked example (5 minutes)
 
-`pipeline/examples/demo5v/` is a complete small board: USB-C in, 3.3 V out, one LED, 13 parts, 30 x 22 mm.
+`pipeline/examples/demo5v/` is a complete board, taken through every gate to a fab package: a USB bench supply (0 to 5 V, a current
+limit and a latched trip), 4 layers, about 130 parts, 70 x 45 mm. Its approvals are the owner's own typed words, and
+its `README.md` tells how the scope and two gates were re-opened on the way.
 
 ```
 python pipeline/pcb.py pipeline/examples/demo5v status      # which gates it has passed
 python pipeline/pcb.py pipeline/examples/demo5v test        # the engine's tests, about a minute
 ```
 
-Open `pipeline/examples/demo5v/demo5v.kicad_pcb` in KiCad, then read its two source files:
-`scripts/design.py` (60 lines: every part and net) and `scripts/placement.py`. Everything else in that folder was generated
+Open `pipeline/examples/demo5v/demo5v.kicad_pcb` in KiCad, then read its two main source files:
+`scripts/design.py` (every part and net, by pin name) and `scripts/placement.py`. Everything else in that folder was generated
 from those. Its `README.md` says which file is which.
 
 ## 3. Start a board of your own

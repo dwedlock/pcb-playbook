@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-19T22:54:46",
+    "date": "2026-11-22T05:21:48",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -41,10 +41,10 @@
                 {
                     "description": "Footprint C1",
                     "pos": {
-                        "x": 37.78022,
-                        "y": 36.595369
+                        "x": 38.550007,
+                        "y": 59.008406
                     },
-                    "uuid": "7531d8b0-6ac3-4885-8457-e24ad65aadb0"
+                    "uuid": "2e6a5f7f-e0f7-402f-87e4-940d09ceb359"
                 }
             ],
             "severity": "warning",
@@ -56,10 +56,115 @@
                 {
                     "description": "Footprint C2",
                     "pos": {
-                        "x": 33.944552,
-                        "y": 36.667466
+                        "x": 34.9683,
+                        "y": 44.369194
                     },
-                    "uuid": "2d9800ef-593a-44f4-af27-b536e7ced72c"
+                    "uuid": "700029ae-13ad-4907-a4ee-a80c69b6f925"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'VBUS clamp: stands off 6 V, clamps a hot-plug ring to 10.3 V (every part on VBUS_F is rated 15 V or more)')",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 34.201506,
+                        "y": 34.474775
+                    },
+                    "uuid": "fbd56d9b-4544-4d4d-86a6-8ae59ff12749"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'resettable fuse: holds 1.5 A, trips at 3 A, 24 V (a shorted boost stage or a faulty 20 V charger)')",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 31.768847,
+                        "y": 38.767424
+                    },
+                    "uuid": "1adfdb4d-0a1e-4bad-807e-d30f615ca10a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'USB-C receptacle: 5 V in and USB 2.0 data')",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 24.2,
+                        "y": 42.5
+                    },
+                    "uuid": "33dbf8c2-9d0c-47a4-8134-425f87d789fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 26.200856,
+                        "y": 36.143976
+                    },
+                    "uuid": "593a8720-5228-47f0-8681-88b58f87b42f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 26.948325,
+                        "y": 49.594963
+                    },
+                    "uuid": "429568f0-0504-4bf6-9e41-be56cc0f5dea"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'ESD array on D+ and D- (8 kV contact), 3.5 pF a line')",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 31.556053,
+                        "y": 44.010518
+                    },
+                    "uuid": "3cc43ca9-d6c8-4317-ad03-f9ff9db19356"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'ESD array on CC1 and CC2 (the scope puts the CC pins under ESD too); same part as U1. Its VBUS pin is left open: on VBUS_F its diodes would feed the source's CC current into an unpowered VBUS, and a 3 A charger could hold off')",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 31.910743,
+                        "y": 48.0083
+                    },
+                    "uuid": "ed67d9fc-9e92-4cba-a410-0049e22d4e64"
                 }
             ],
             "severity": "warning",
@@ -71,100 +176,1360 @@
                 {
                     "description": "Footprint C3",
                     "pos": {
-                        "x": 33.350508,
-                        "y": 38.304056
+                        "x": 40.051743,
+                        "y": 46.704496
                     },
-                    "uuid": "64a7562f-ccd5-46be-877d-8021929192a4"
+                    "uuid": "7df3a8d6-9e7d-43e2-8881-f7db284233b7"
                 }
             ],
             "severity": "warning",
             "type": "footprint_symbol_field_mismatch"
         },
         {
-            "description": "Field 'Description' differs (PCB: '', Schematic: '3.3 V power LED')",
+            "description": "Missing symbol field 'MPN' in footprint",
             "items": [
                 {
-                    "description": "Footprint D1",
+                    "description": "Footprint C4",
                     "pos": {
-                        "x": 41.0,
-                        "y": 38.0
+                        "x": 42.604754,
+                        "y": 47.157424
                     },
-                    "uuid": "a1120717-a8f2-45d1-a7b3-63ea23d9d241"
+                    "uuid": "34cd1dbb-c0e2-4510-8081-e1fa05deb0ce"
                 }
             ],
             "severity": "warning",
             "type": "footprint_symbol_field_mismatch"
         },
         {
-            "description": "Field 'Description' differs (PCB: '', Schematic: 'USB-C receptacle, power only (default USB power, 500 mA)')",
+            "description": "Missing symbol field 'MPN' in footprint",
             "items": [
                 {
-                    "description": "Footprint J1",
+                    "description": "Footprint C5",
                     "pos": {
-                        "x": 24.2,
-                        "y": 31.0
+                        "x": 35.300388,
+                        "y": 40.44296
                     },
-                    "uuid": "c8da7edb-b8cc-466c-a9c2-f423e60f8381"
+                    "uuid": "60213317-c12f-4d65-9441-6d90bf046211"
                 }
             ],
             "severity": "warning",
             "type": "footprint_symbol_field_mismatch"
         },
         {
-            "description": "Field 'Description' differs (PCB: '', Schematic: '5 V, 3.3 V, GND, GND')",
+            "description": "Missing symbol field 'MPN' in footprint",
             "items": [
                 {
-                    "description": "Footprint J2",
+                    "description": "Footprint C6",
                     "pos": {
-                        "x": 46.5,
-                        "y": 27.189999
+                        "x": 55.637084,
+                        "y": 60.820599
                     },
-                    "uuid": "dc14171c-bdf8-4da3-aea7-a94267e92b96"
+                    "uuid": "33985d4f-0947-4b44-9f15-dbeabcc955ff"
                 }
             ],
             "severity": "warning",
             "type": "footprint_symbol_field_mismatch"
         },
         {
-            "description": "Field 'Description' differs (PCB: '', Schematic: 'Rd: sink on CC1 (USB-C spec 5.1k 1%)')",
+            "description": "Missing symbol field 'MPN' in footprint",
             "items": [
                 {
-                    "description": "Footprint R1",
+                    "description": "Footprint C7",
                     "pos": {
-                        "x": 30.690369,
-                        "y": 29.23022
+                        "x": 44.85,
+                        "y": 60.748076
                     },
-                    "uuid": "79742605-345b-4396-9474-f06b9c22e9e2"
+                    "uuid": "b1776819-eba9-4823-a921-debec553c247"
                 }
             ],
             "severity": "warning",
             "type": "footprint_symbol_field_mismatch"
         },
         {
-            "description": "Field 'Description' differs (PCB: '', Schematic: 'Rd: sink on CC2')",
+            "description": "Missing symbol field 'MPN' in footprint",
             "items": [
                 {
-                    "description": "Footprint R2",
+                    "description": "Footprint C8",
                     "pos": {
-                        "x": 30.690369,
-                        "y": 32.23022
+                        "x": 41.111073,
+                        "y": 62.195084
                     },
-                    "uuid": "3b9bf8bc-ff83-45ae-a609-0e57a9860f61"
+                    "uuid": "d92dcae5-9759-4091-b1ea-673d9d0bc5a4"
                 }
             ],
             "severity": "warning",
             "type": "footprint_symbol_field_mismatch"
         },
         {
-            "description": "Field 'Description' differs (PCB: '', Schematic: 'LED current ~1.3 mA')",
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C9",
+                    "pos": {
+                        "x": 49.817521,
+                        "y": 55.738293
+                    },
+                    "uuid": "bf2da916-bc5b-4626-9961-4cf3457f9288"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C10",
+                    "pos": {
+                        "x": 38.223112,
+                        "y": 62.230991
+                    },
+                    "uuid": "84692393-d76a-48f2-8adf-091875d39f99"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'boost rectifier, 40 V 1 A')",
+            "items": [
+                {
+                    "description": "Footprint D2",
+                    "pos": {
+                        "x": 36.896183,
+                        "y": 49.482272
+                    },
+                    "uuid": "40eaeb7c-f745-47ed-be5e-2156769e3a72"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'power (3.3 V present)')",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 34.0,
+                        "y": 23.5
+                    },
+                    "uuid": "08a9c8ea-4fc1-4dc0-98b6-907e3ba15354"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'keeps the 1.2 MHz ripple out of the linear stage; rated 0.8 A against 0.62 A at the trip, 0.15 ohm')",
+            "items": [
+                {
+                    "description": "Footprint FB1",
+                    "pos": {
+                        "x": 37.551743,
+                        "y": 43.849368
+                    },
+                    "uuid": "b32dd1a6-7e4c-4819-af11-6e11275d9173"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'boost inductor, shielded, saturates at 2.7 A (peak here about 1.2 A)')",
+            "items": [
+                {
+                    "description": "Footprint L1",
+                    "pos": {
+                        "x": 30.939358,
+                        "y": 53.269638
+                    },
+                    "uuid": "470f7c5a-6e63-4b79-9c0c-05b858adc87f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
             "items": [
                 {
                     "description": "Footprint R3",
                     "pos": {
-                        "x": 42.091107,
-                        "y": 35.844294
+                        "x": 32.549052,
+                        "y": 57.436762
                     },
-                    "uuid": "7be3ade0-8374-4bcf-8d4d-aa1c6c88e32c"
+                    "uuid": "cb90d8bd-ce7a-4c69-b52b-7d149e32e55a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 32.264496,
+                        "y": 59.92654
+                    },
+                    "uuid": "bc4cdb3d-376a-479e-a926-ec544a640d1b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 48.599999,
+                        "y": 58.15
+                    },
+                    "uuid": "cfd2e912-b845-4570-9e47-5488bbb0e7de"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R6",
+                    "pos": {
+                        "x": 44.269837,
+                        "y": 63.045066
+                    },
+                    "uuid": "43bf7ff8-e96f-41df-a8cc-ee993e82a8e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'step-up converter, 1.2 MHz, 4 A switch: lifts USB 5 V to 6.0 V so the linear stage can reach a true 5.0 V')",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 55.0
+                    },
+                    "uuid": "12f09020-bd00-4216-b4bc-ba6aa35bd8f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '3.3 V regulator, fed from +6V (it needs 1.3 V of headroom, which USB at 4.4 V cannot give)')",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 44.05,
+                        "y": 55.0
+                    },
+                    "uuid": "325c6de4-3d31-4793-adca-9381d4d759e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'supply supervisor: holds the output stage off until 3.3 V is above 2.93 V, with no firmware involved')",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 35.123966,
+                        "y": 60.531054
+                    },
+                    "uuid": "7aa277cf-622b-49b2-b7c1-8a416bb6023c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C11",
+                    "pos": {
+                        "x": 38.780536,
+                        "y": 31.814957
+                    },
+                    "uuid": "03755af9-39f9-4441-9bf9-d90adbb0e727"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C12",
+                    "pos": {
+                        "x": 44.74758,
+                        "y": 45.367461
+                    },
+                    "uuid": "b8c14e34-eb12-4197-9576-684ae04f81ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C13",
+                    "pos": {
+                        "x": 47.219463,
+                        "y": 44.185042
+                    },
+                    "uuid": "81719b25-e4fd-4183-bf41-827b5966b2dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C14",
+                    "pos": {
+                        "x": 49.490865,
+                        "y": 42.424086
+                    },
+                    "uuid": "7770f728-cdb9-4dd3-bc8a-a35f60d28f76"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C15",
+                    "pos": {
+                        "x": 49.173173,
+                        "y": 39.740201
+                    },
+                    "uuid": "cda65562-c53a-4d29-8eef-f4cb51e3dfea"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C16",
+                    "pos": {
+                        "x": 50.6625,
+                        "y": 36.75
+                    },
+                    "uuid": "68bb1336-52f0-4032-883f-717517a645e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C17",
+                    "pos": {
+                        "x": 50.196313,
+                        "y": 34.545805
+                    },
+                    "uuid": "18cb7a5f-b280-49a0-af6a-7caf8e02e1e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C18",
+                    "pos": {
+                        "x": 51.594134,
+                        "y": 38.531416
+                    },
+                    "uuid": "99480691-95ad-4fe3-b2d6-8e1711b886b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C19",
+                    "pos": {
+                        "x": 46.826871,
+                        "y": 27.329064
+                    },
+                    "uuid": "c9a89182-d0c8-4499-966a-0172acb8d16a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C20",
+                    "pos": {
+                        "x": 41.872667,
+                        "y": 26.892697
+                    },
+                    "uuid": "2da7e617-5ef3-4a0f-96f7-f2ba7c11d55b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'limiting (blinks) or tripped (steady), by firmware')",
+            "items": [
+                {
+                    "description": "Footprint D4",
+                    "pos": {
+                        "x": 70.0,
+                        "y": 23.5
+                    },
+                    "uuid": "453bf291-039e-4012-b30b-080a3b0214ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R7",
+                    "pos": {
+                        "x": 51.773163,
+                        "y": 40.260833
+                    },
+                    "uuid": "e8183dd4-6e27-4a5a-b9a9-4d20fcfe53c2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R8",
+                    "pos": {
+                        "x": 47.415743,
+                        "y": 45.9208
+                    },
+                    "uuid": "2b035b39-0ab6-4fbf-a22e-c29b3f8a0819"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R9",
+                    "pos": {
+                        "x": 48.761847,
+                        "y": 32.747916
+                    },
+                    "uuid": "d9dc3e74-000c-4dac-9c63-b048b2c76eef"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 48.676683,
+                        "y": 31.089823
+                    },
+                    "uuid": "fa429bbd-dae6-47c8-b25b-542d9e037e7e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R11",
+                    "pos": {
+                        "x": 45.236677,
+                        "y": 30.744312999999998
+                    },
+                    "uuid": "08e80f94-9671-4c7b-9b3e-d03569e45cf8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R12",
+                    "pos": {
+                        "x": 51.27689,
+                        "y": 31.988974
+                    },
+                    "uuid": "e994a4ef-a9f7-4158-b76a-f0beb24085e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R13",
+                    "pos": {
+                        "x": 46.840352,
+                        "y": 29.060353
+                    },
+                    "uuid": "a9bedb4e-9fd2-48b7-85de-e6c013383980"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R14",
+                    "pos": {
+                        "x": 42.694899,
+                        "y": 30.006525
+                    },
+                    "uuid": "af223116-d29d-43b0-9b15-3de2b6c90d41"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R15",
+                    "pos": {
+                        "x": 40.958402,
+                        "y": 29.307004
+                    },
+                    "uuid": "f42ab2ee-5b0e-4ba9-a5a4-aa29306882a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R16",
+                    "pos": {
+                        "x": 44.359949,
+                        "y": 27.888515
+                    },
+                    "uuid": "1262d7b9-de1e-4420-839d-b1d64b9f8cd2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R17",
+                    "pos": {
+                        "x": 39.164323,
+                        "y": 29.089297
+                    },
+                    "uuid": "460b649b-5fe7-490d-8372-8bc162a1a212"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R18",
+                    "pos": {
+                        "x": 70.398088,
+                        "y": 21.793876
+                    },
+                    "uuid": "da6e2689-e792-4039-90c9-48561f464996"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R54",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 33.5
+                    },
+                    "uuid": "698d6561-93ae-413d-8dac-c302ddf291be"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R55",
+                    "pos": {
+                        "x": 26.505181,
+                        "y": 33.728826
+                    },
+                    "uuid": "7585ebf7-51cd-4505-86c7-63d2b25b797f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R56",
+                    "pos": {
+                        "x": 24.75266,
+                        "y": 33.414127
+                    },
+                    "uuid": "ffbbaade-4292-48a9-92b6-af2f76a1b93d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'microcontroller: USB serial port with no crystal, a USB bootloader in ROM, two DACs for the set points')",
+            "items": [
+                {
+                    "description": "Footprint U5",
+                    "pos": {
+                        "x": 43.0,
+                        "y": 38.0
+                    },
+                    "uuid": "7e74ae3e-ddbb-4173-8554-73e63461a0cd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'hold while plugging in: the chip starts its USB bootloader')",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 32.0,
+                        "y": 29.0
+                    },
+                    "uuid": "836ed100-8d27-4f9c-a9bf-c7cadc617ebd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C21",
+                    "pos": {
+                        "x": 53.016362,
+                        "y": 27.596432
+                    },
+                    "uuid": "086b3164-9134-40e3-bb6a-ffe03949cd11"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C22",
+                    "pos": {
+                        "x": 66.833032,
+                        "y": 62.920584
+                    },
+                    "uuid": "bd8eb838-5033-40e0-b287-c3db28e078c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R19",
+                    "pos": {
+                        "x": 50.216362,
+                        "y": 29.415086
+                    },
+                    "uuid": "f7e53611-59cd-4688-95d8-650cd00667f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R20",
+                    "pos": {
+                        "x": 50.441362,
+                        "y": 27.596432
+                    },
+                    "uuid": "555272af-c3c0-44a9-b45f-973af6d8f333"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R21",
+                    "pos": {
+                        "x": 76.404839,
+                        "y": 60.042536
+                    },
+                    "uuid": "01d84e25-6890-4b06-a27b-5ae9e3a3822c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R22",
+                    "pos": {
+                        "x": 71.308032,
+                        "y": 62.920584
+                    },
+                    "uuid": "1107423a-b653-414e-b755-3c19a2c20150"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C23",
+                    "pos": {
+                        "x": 51.518638,
+                        "y": 59.200675
+                    },
+                    "uuid": "2bef520c-8fd7-4810-b106-3e6e11ccaab7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C24",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 43.0
+                    },
+                    "uuid": "8ffaf0cb-1212-4789-a688-8fe0e2dffbad"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C25",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 45.5
+                    },
+                    "uuid": "a3f6d28f-0dda-4167-876b-b7ae9628aff8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C26",
+                    "pos": {
+                        "x": 77.176256,
+                        "y": 55.797128
+                    },
+                    "uuid": "da5bb699-6055-4626-8a26-fce874f2b595"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C27",
+                    "pos": {
+                        "x": 72.181505,
+                        "y": 59.682476
+                    },
+                    "uuid": "00a6b21a-2e17-4922-a64f-e856679d339b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C28",
+                    "pos": {
+                        "x": 69.571214,
+                        "y": 62.612034
+                    },
+                    "uuid": "fef6f94c-1ede-4954-978d-1301bd4b7f89"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C29",
+                    "pos": {
+                        "x": 57.723727,
+                        "y": 42.433199
+                    },
+                    "uuid": "700226e1-03ea-45eb-b4b2-a830c1141311"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C30",
+                    "pos": {
+                        "x": 79.27563,
+                        "y": 61.971943
+                    },
+                    "uuid": "ad1ffbbd-0dca-4db7-8653-b51e6d5d91dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'blocks a voltage fed back into J2 (a battery, a charged load); inside the loop, so its drop is corrected')",
+            "items": [
+                {
+                    "description": "Footprint D5",
+                    "pos": {
+                        "x": 72.278479,
+                        "y": 56.573586
+                    },
+                    "uuid": "c1e1a1e8-cbcd-4f9a-9825-c97ec2ab3a59"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'stops the sink transistor's base feeding the output')",
+            "items": [
+                {
+                    "description": "Footprint D6",
+                    "pos": {
+                        "x": 70.510041,
+                        "y": 43.908929
+                    },
+                    "uuid": "e1ab435c-a96e-43eb-b4fd-8f16826fcf3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'anti-wind-up: one way only')",
+            "items": [
+                {
+                    "description": "Footprint D7",
+                    "pos": {
+                        "x": 78.065141,
+                        "y": 50.227457
+                    },
+                    "uuid": "d429a343-ca6f-454d-8d9f-9b7d684454be"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'amplifier B can only pull DRIVE down')",
+            "items": [
+                {
+                    "description": "Footprint D8",
+                    "pos": {
+                        "x": 74.48813,
+                        "y": 62.796943
+                    },
+                    "uuid": "280a5206-04ea-4a7c-bfc9-4aaed7aa39b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'anti-wind-up: one way only')",
+            "items": [
+                {
+                    "description": "Footprint D9",
+                    "pos": {
+                        "x": 79.83689,
+                        "y": 57.791706
+                    },
+                    "uuid": "1c273ea2-d231-4a80-a76f-b9f8165d9ffb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'DRIVE is held low, so the output is off, unless the latch is set and 3.3 V is good')",
+            "items": [
+                {
+                    "description": "Footprint D10",
+                    "pos": {
+                        "x": 81.775695,
+                        "y": 54.302042
+                    },
+                    "uuid": "ccfadff0-1a67-468f-a096-2077a057f4aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'output screw terminal: 1 OUT+, 2 GND')",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 85.7,
+                        "y": 40.0
+                    },
+                    "uuid": "0467af04-66c4-4374-ba55-b90fa45afbbd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'pass transistor, P-channel -60 V, logic-level gate; its tab is the heat path (copper on four layers)')",
+            "items": [
+                {
+                    "description": "Footprint Q1",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 51.0
+                    },
+                    "uuid": "27eac259-75a4-4ed3-af57-958bf7a90460"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'gate driver: turns the 0 to 3.3 V DRIVE signal into gate current')",
+            "items": [
+                {
+                    "description": "Footprint Q2",
+                    "pos": {
+                        "x": 57.469786,
+                        "y": 48.458444
+                    },
+                    "uuid": "79bd2995-6b42-44b3-89f0-f0df329ebc80"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'standing load, about 9 mA: lets the output move down and keeps the loop steady with nothing connected')",
+            "items": [
+                {
+                    "description": "Footprint Q3",
+                    "pos": {
+                        "x": 67.307294,
+                        "y": 45.554728
+                    },
+                    "uuid": "38542c2f-4254-479b-b04e-08f08867ed79"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'anti-wind-up: stops amplifier A running to the rail while B is in control (no overshoot when a short clears)')",
+            "items": [
+                {
+                    "description": "Footprint Q4",
+                    "pos": {
+                        "x": 74.75,
+                        "y": 51.0
+                    },
+                    "uuid": "a672571d-12fe-4683-9ab3-3055c5131389"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'anti-wind-up for amplifier B, so the limit acts within microseconds')",
+            "items": [
+                {
+                    "description": "Footprint Q5",
+                    "pos": {
+                        "x": 63.238261,
+                        "y": 45.337597
+                    },
+                    "uuid": "22e2ee05-2c6d-4b7f-abb3-1a2bc547a150"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'current sense, 0.1 ohm 1 % 0.25 W: 50 mV and 25 mW at 0.5 A (Kelvin tracks to U6)')",
+            "items": [
+                {
+                    "description": "Footprint R23",
+                    "pos": {
+                        "x": 58.194472,
+                        "y": 52.841983
+                    },
+                    "uuid": "0645adb4-fd47-43e1-9de1-88103b26d0bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R24",
+                    "pos": {
+                        "x": 59.566749,
+                        "y": 45.783786
+                    },
+                    "uuid": "cd44f9e2-4512-421b-8cfb-19346583fa5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R25",
+                    "pos": {
+                        "x": 56.642169,
+                        "y": 45.761897
+                    },
+                    "uuid": "c61fb8ef-d85b-4b38-9f0c-4f964f664e58"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R26",
+                    "pos": {
+                        "x": 54.61384,
+                        "y": 48.36259
+                    },
+                    "uuid": "4cbe21b2-a8b5-46e5-94ff-76cbecf92364"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R27",
+                    "pos": {
+                        "x": 54.839182,
+                        "y": 51.179291
+                    },
+                    "uuid": "d5c90f1c-7754-4c59-a56d-b650ff9838fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R28",
+                    "pos": {
+                        "x": 74.278479,
+                        "y": 53.773585
+                    },
+                    "uuid": "ba82b360-99e1-4c3a-8b48-e8e2918351d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R29",
+                    "pos": {
+                        "x": 66.699257,
+                        "y": 42.66885
+                    },
+                    "uuid": "fe2e349c-deb2-48e1-b308-07b306777f95"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R30",
+                    "pos": {
+                        "x": 63.538234,
+                        "y": 42.547479
+                    },
+                    "uuid": "5b24e94b-6b0f-4110-983a-64929f3eb5c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R31",
+                    "pos": {
+                        "x": 67.559509,
+                        "y": 40.94316
+                    },
+                    "uuid": "f3add5c9-86cc-4dc4-92d1-74c3a52e7a34"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R32",
+                    "pos": {
+                        "x": 60.003576,
+                        "y": 57.598566
+                    },
+                    "uuid": "13679ddd-f1c6-4142-a048-17f6a0322f78"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R33",
+                    "pos": {
+                        "x": 59.945029,
+                        "y": 60.849755
+                    },
+                    "uuid": "1b51581b-b20a-4443-9449-5dee90878f37"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R34",
+                    "pos": {
+                        "x": 64.561944,
+                        "y": 55.612758
+                    },
+                    "uuid": "5f6703a8-71da-4fdb-a611-e881bf2a7a52"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R35",
+                    "pos": {
+                        "x": 71.894054,
+                        "y": 51.095853
+                    },
+                    "uuid": "0846ba3c-5a13-448f-ac13-73eca4f6a5b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R36",
+                    "pos": {
+                        "x": 56.357948,
+                        "y": 44.097548
+                    },
+                    "uuid": "3f98eae6-3f94-4e61-b999-2fc06f99abaf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R37",
+                    "pos": {
+                        "x": 73.922383,
+                        "y": 48.303453
+                    },
+                    "uuid": "79c10011-bde8-4c6b-81c9-994c7eee2df1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R38",
+                    "pos": {
+                        "x": 63.470899,
+                        "y": 63.155481
+                    },
+                    "uuid": "46cecee3-bc2e-4c2a-a5bc-2cb383303ef6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R39",
+                    "pos": {
+                        "x": 77.52563,
+                        "y": 62.796943
+                    },
+                    "uuid": "b97b5b56-bedb-457d-af90-b439a268e3aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R40",
+                    "pos": {
+                        "x": 57.19798,
+                        "y": 39.595767
+                    },
+                    "uuid": "b4bf8cd0-0216-49db-a1d8-14b7510f4bdf"
                 }
             ],
             "severity": "warning",
@@ -176,10 +1541,10 @@
                 {
                     "description": "Footprint TP1",
                     "pos": {
-                        "x": 32.0,
-                        "y": 23.5
+                        "x": 77.0,
+                        "y": 34.0
                     },
-                    "uuid": "13635c51-7261-408b-8065-1ad0612452f8"
+                    "uuid": "31d0f01d-cba6-49ed-b25c-40e3b3ca20ed"
                 }
             ],
             "severity": "warning",
@@ -191,10 +1556,550 @@
                 {
                     "description": "Footprint TP2",
                     "pos": {
-                        "x": 36.0,
+                        "x": 73.609958,
+                        "y": 29.129585
+                    },
+                    "uuid": "8f02d311-f30d-4441-9ebd-189ac12c135e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'current-sense amplifier, gain 20: ISENSE = 2.0 V per amp')",
+            "items": [
+                {
+                    "description": "Footprint U6",
+                    "pos": {
+                        "x": 56.513723,
+                        "y": 57.399249
+                    },
+                    "uuid": "81f8d4c3-f32e-4f57-94e1-3b83a9b51772"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'the two loop amplifiers: A holds the voltage, B takes over at the current limit')",
+            "items": [
+                {
+                    "description": "Footprint U7",
+                    "pos": {
+                        "x": 64.68595,
+                        "y": 59.296582
+                    },
+                    "uuid": "f1dc6dbf-2da9-422c-82c6-f8bcfff5c2d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 45.0,
+                        "y": 22.5
+                    },
+                    "uuid": "b9c4529e-865b-425d-b3a6-26ce88ae3c1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R41",
+                    "pos": {
+                        "x": 57.7,
+                        "y": 25.299999
+                    },
+                    "uuid": "38f2043e-3b75-4ac6-9ff6-2f39916c4d0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R42",
+                    "pos": {
+                        "x": 63.39,
+                        "y": 22.5
+                    },
+                    "uuid": "5b79c2d8-3d1a-40d7-bcd9-fa6fc65a1f95"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R43",
+                    "pos": {
+                        "x": 65.08502,
+                        "y": 22.110207
+                    },
+                    "uuid": "f978dd24-95f7-4550-9b81-3467fc6897b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C31",
+                    "pos": {
+                        "x": 66.927641,
+                        "y": 30.477457
+                    },
+                    "uuid": "a9f8c797-2247-4179-a615-d67d39ebe8ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C32",
+                    "pos": {
+                        "x": 74.451596,
+                        "y": 25.273476
+                    },
+                    "uuid": "9d6194d5-2e2e-413d-94f0-0b10f3edf546"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C33",
+                    "pos": {
+                        "x": 67.278793,
+                        "y": 35.52283
+                    },
+                    "uuid": "f19c7b5d-7d70-45bf-8ec2-69d9d65574b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C34",
+                    "pos": {
+                        "x": 59.431016,
+                        "y": 33.369287
+                    },
+                    "uuid": "69dbdcbd-2223-43ba-8eeb-bd53b488f888"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C35",
+                    "pos": {
+                        "x": 60.913075,
+                        "y": 26.924505
+                    },
+                    "uuid": "8d8c01bf-47bd-4ab7-b12a-b9b999d5bae0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'a microcontroller reset or a low 3.3 V clears the latch')",
+            "items": [
+                {
+                    "description": "Footprint D11",
+                    "pos": {
+                        "x": 79.819894,
+                        "y": 23.171855
+                    },
+                    "uuid": "e39e96f9-b4b7-483a-ad6f-7e8c7df0f6fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'output on')",
+            "items": [
+                {
+                    "description": "Footprint D12",
+                    "pos": {
+                        "x": 74.216311,
+                        "y": 22.83426
+                    },
+                    "uuid": "4123a4ed-27fd-4b46-b353-3c1c6889fe2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'blocks the detector while the output is positive (up to 12 V fed back)')",
+            "items": [
+                {
+                    "description": "Footprint D13",
+                    "pos": {
+                        "x": 64.961167,
+                        "y": 25.449897
+                    },
+                    "uuid": "2ae32c5a-8541-42b8-a579-695b0fbd8acf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'the microcontroller can only pull CLRn low (switch the output off), never hold it high against a trip or SW2')",
+            "items": [
+                {
+                    "description": "Footprint D14",
+                    "pos": {
+                        "x": 68.671636,
+                        "y": 33.286633
+                    },
+                    "uuid": "7290cfa4-77d0-46c9-89ba-8911191e41c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'reverse-voltage trip: conducts when J2 is pulled below about -1.2 V and clears the latch')",
+            "items": [
+                {
+                    "description": "Footprint Q6",
+                    "pos": {
+                        "x": 64.081559,
+                        "y": 28.671302
+                    },
+                    "uuid": "1e7bd184-fe20-4a27-8ac6-b0a292bd9702"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R44",
+                    "pos": {
+                        "x": 60.4,
+                        "y": 29.431346
+                    },
+                    "uuid": "f5d5ce97-bca7-4907-b989-73678fdc7640"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R45",
+                    "pos": {
+                        "x": 77.082623,
+                        "y": 24.716331
+                    },
+                    "uuid": "aa01337e-501f-4eed-807f-f8bd2206ca85"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R46",
+                    "pos": {
+                        "x": 63.804886,
+                        "y": 34.333447
+                    },
+                    "uuid": "e2ed7990-223c-4469-a8d2-ad9c94fc2a49"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R47",
+                    "pos": {
+                        "x": 57.165768,
+                        "y": 35.923488999999996
+                    },
+                    "uuid": "737e9454-42fb-4d76-8f93-79a214457a98"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R48",
+                    "pos": {
+                        "x": 60.195589,
+                        "y": 42.612605
+                    },
+                    "uuid": "be1083ac-cfbe-4c0b-8506-ca8bd0bbd44b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R49",
+                    "pos": {
+                        "x": 55.436578,
+                        "y": 37.541416
+                    },
+                    "uuid": "d0949d34-635b-41a9-bb5a-94e821e9e3d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R50",
+                    "pos": {
+                        "x": 66.646263,
+                        "y": 38.463489
+                    },
+                    "uuid": "58ded0b7-dc15-4877-b93a-bc581a0a2cac"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R51",
+                    "pos": {
+                        "x": 68.558007,
+                        "y": 38.400268
+                    },
+                    "uuid": "919362ca-38da-4f62-b5ff-4d0ec1315fe5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R52",
+                    "pos": {
+                        "x": 70.331016,
+                        "y": 38.839288
+                    },
+                    "uuid": "ca84d7d4-b23c-4460-b159-6bf6eb2cc3ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R53",
+                    "pos": {
+                        "x": 66.858685,
+                        "y": 22.600754
+                    },
+                    "uuid": "3ef48333-5ea7-411d-80b7-e22d0652387e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R57",
+                    "pos": {
+                        "x": 67.724145,
+                        "y": 28.568217
+                    },
+                    "uuid": "beb6e975-1c50-46c1-aed9-59d62c269647"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R58",
+                    "pos": {
+                        "x": 69.047883,
+                        "y": 26.556811
+                    },
+                    "uuid": "100f3e61-2803-4b5d-b173-86d85fe95064"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'output off, straight into the latch (works with the firmware stopped)')",
+            "items": [
+                {
+                    "description": "Footprint SW2",
+                    "pos": {
+                        "x": 79.433688,
+                        "y": 28.58855
+                    },
+                    "uuid": "a6ab9506-9cdf-44b2-8088-ac5697662308"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'temperature of the pass transistor's copper (placed against its tab)')",
+            "items": [
+                {
+                    "description": "Footprint TH1",
+                    "pos": {
+                        "x": 72.781818,
+                        "y": 46.557193
+                    },
+                    "uuid": "4a23c2c5-c384-40bc-9e7b-86fc910c28df"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: 'https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf', Schematic: '')",
+            "items": [
+                {
+                    "description": "Footprint U8",
+                    "pos": {
+                        "x": 63.0,
+                        "y": 32.0
+                    },
+                    "uuid": "fe8bb111-523b-47c1-ae1f-a17cc61ba302"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'the two hardware trips: A over-current (0.62 A, 1 ms), B over-temperature (about 88 C at the pass transistor)')",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 61.906016,
+                        "y": 38.204288
+                    },
+                    "uuid": "bd9b8e39-5bdc-4ac5-b5c9-2832b4b90fe6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 23.5,
+                        "y": 61.5
+                    },
+                    "uuid": "f3842580-78af-4d7b-ab55-4c410b1d1d33"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 86.5,
+                        "y": 61.5
+                    },
+                    "uuid": "7ec42d79-95b7-4d09-8cb4-355011dacca5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 23.5,
                         "y": 23.5
                     },
-                    "uuid": "0917a7b0-4eb7-415c-8983-e221d31cfe48"
+                    "uuid": "084d619c-6b10-4398-86fd-f4666a76b56e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 86.5,
+                        "y": 23.5
+                    },
+                    "uuid": "2ba3663e-5db0-4158-b3b2-8b1768eacb16"
                 }
             ],
             "severity": "warning",
@@ -206,25 +2111,190 @@
                 {
                     "description": "Footprint TP3",
                     "pos": {
-                        "x": 40.0,
-                        "y": 23.5
+                        "x": 55.033536,
+                        "y": 26.843068
                     },
-                    "uuid": "9440b6e3-65d2-4765-ba08-1466f1378184"
+                    "uuid": "d99cde8d-90b9-494d-9188-94cdaecfdd5e"
                 }
             ],
             "severity": "warning",
             "type": "footprint_symbol_field_mismatch"
         },
         {
-            "description": "Field 'Description' differs (PCB: '', Schematic: '3.3 V LDO, 1 A')",
+            "description": "Missing symbol field 'MPN' in footprint",
             "items": [
                 {
-                    "description": "Footprint U1",
+                    "description": "Footprint TP4",
                     "pos": {
-                        "x": 36.0,
-                        "y": 31.0
+                        "x": 53.609883,
+                        "y": 30.346546
                     },
-                    "uuid": "7dabda56-7f44-4391-b0ee-8a0e811b527f"
+                    "uuid": "da9fe98b-1be5-42dc-a1ba-55a095808d73"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP5",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 32.6
+                    },
+                    "uuid": "80fd6542-fdab-46f5-8f45-1c96b0950fd2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP6",
+                    "pos": {
+                        "x": 53.390245,
+                        "y": 34.844247
+                    },
+                    "uuid": "d1f84430-907b-4b94-84bd-708cc9f46aa5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP7",
+                    "pos": {
+                        "x": 55.850994,
+                        "y": 33.351176
+                    },
+                    "uuid": "33595c66-6332-4ea6-acab-39cbea86340e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP8",
+                    "pos": {
+                        "x": 54.55,
+                        "y": 40.818653
+                    },
+                    "uuid": "e44ec3d8-8d3c-4ba0-ac06-71a48e88656f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP9",
+                    "pos": {
+                        "x": 52.367376,
+                        "y": 42.422899
+                    },
+                    "uuid": "19247caa-fd60-487d-bed0-2c821b673155"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP10",
+                    "pos": {
+                        "x": 53.608154999999996,
+                        "y": 44.532869
+                    },
+                    "uuid": "aeca09fc-a5ab-449f-b555-4ef9fe513e18"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP11",
+                    "pos": {
+                        "x": 52.472945,
+                        "y": 47.018307
+                    },
+                    "uuid": "51e73353-9fd6-4b82-84a7-08c579e51cf7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP12",
+                    "pos": {
+                        "x": 52.1,
+                        "y": 49.4
+                    },
+                    "uuid": "5461f106-ebe6-4060-9431-db05a47832dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP13",
+                    "pos": {
+                        "x": 52.1,
+                        "y": 52.0
+                    },
+                    "uuid": "9f207a9d-3a20-4f9a-a3db-0749c91012a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP14",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 54.6
+                    },
+                    "uuid": "9a7b8ba3-ef1d-455f-aadb-bfebbad92847"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'MPN' in footprint",
+            "items": [
+                {
+                    "description": "Footprint TP15",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 57.2
+                    },
+                    "uuid": "93223c19-c7e6-4d54-a836-95dd3586d4c8"
                 }
             ],
             "severity": "warning",
@@ -234,12 +2304,12 @@
             "description": "Extra footprint",
             "items": [
                 {
-                    "description": "Footprint FID2",
+                    "description": "Footprint FID1",
                     "pos": {
-                        "x": 48.5,
-                        "y": 21.5
+                        "x": 28.0,
+                        "y": 63.5
                     },
-                    "uuid": "3de26ed1-9d4a-4460-bdcd-a79b42032f89"
+                    "uuid": "1d6789c5-0438-452d-abdb-eb7c74fc40b1"
                 }
             ],
             "severity": "warning",
@@ -249,12 +2319,12 @@
             "description": "Extra footprint",
             "items": [
                 {
-                    "description": "Footprint FID1",
+                    "description": "Footprint FID2",
                     "pos": {
-                        "x": 21.5,
-                        "y": 40.5
+                        "x": 88.5,
+                        "y": 28.5
                     },
-                    "uuid": "8c716588-2c49-4ffd-a96d-bfcb4d90ccfe"
+                    "uuid": "60480b9a-2411-4853-b18c-b57d3e75018a"
                 }
             ],
             "severity": "warning",
@@ -266,10 +2336,10 @@
                 {
                     "description": "Footprint FID3",
                     "pos": {
-                        "x": 48.5,
-                        "y": 40.5
+                        "x": 82.0,
+                        "y": 63.5
                     },
-                    "uuid": "f81cc530-36cb-4d48-aea2-70d951b74d90"
+                    "uuid": "90b851de-65f6-4c53-8b5b-9e40c4421d76"
                 }
             ],
             "severity": "warning",
@@ -278,5 +2348,2282 @@
     ],
     "source": "demo5v.kicad_pcb",
     "unconnected_items": [],
-    "violations": []
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 64.0
+                    },
+                    "uuid": "34f5bc74-8d3e-46e8-a7d9-3e0a7347cf61"
+                },
+                {
+                    "description": "Polygon of J2 on F.Silkscreen",
+                    "pos": {
+                        "x": 89.62,
+                        "y": 40.0
+                    },
+                    "uuid": "56c62aa1-f15f-4446-927d-be7e3c7d7032"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 28.5665 mm",
+                    "pos": {
+                        "x": 65.0031,
+                        "y": 20.5091
+                    },
+                    "uuid": "f4f98c2e-b6ab-4bd1-bceb-8c396f660736"
+                },
+                {
+                    "description": "Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 0.2427 mm",
+                    "pos": {
+                        "x": 65.1747,
+                        "y": 20.6807
+                    },
+                    "uuid": "1df89050-f5d7-4d9b-83b0-db3c9e257829"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 1.5438 mm",
+                    "pos": {
+                        "x": 66.7185,
+                        "y": 20.6807
+                    },
+                    "uuid": "d83afdf3-a14b-4951-b835-7d1858ef075e"
+                },
+                {
+                    "description": "Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 0.4057 mm",
+                    "pos": {
+                        "x": 67.0054,
+                        "y": 21.1013
+                    },
+                    "uuid": "b11613f2-1bd5-48cc-9874-b0faf177ce95"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 1.5438 mm",
+                    "pos": {
+                        "x": 66.7185,
+                        "y": 20.6807
+                    },
+                    "uuid": "d83afdf3-a14b-4951-b835-7d1858ef075e"
+                },
+                {
+                    "description": "Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 0.1337 mm",
+                    "pos": {
+                        "x": 66.7185,
+                        "y": 20.8144
+                    },
+                    "uuid": "1803f96f-41b9-47c0-8dae-eeca98f9b5f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 1.0367 mm",
+                    "pos": {
+                        "x": 68.0421,
+                        "y": 21.1013
+                    },
+                    "uuid": "fdb44c26-ced1-4a97-9126-d650d238709b"
+                },
+                {
+                    "description": "Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 0.9795 mm",
+                    "pos": {
+                        "x": 68.7347,
+                        "y": 21.7939
+                    },
+                    "uuid": "68b216b5-e67c-4a8c-8de7-d6197aa969a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 1.1659 mm",
+                    "pos": {
+                        "x": 37.6711,
+                        "y": 42.4006
+                    },
+                    "uuid": "0fb2e038-3451-4e7f-8342-935219849ce0"
+                },
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 1.4491 mm",
+                    "pos": {
+                        "x": 37.6711,
+                        "y": 42.4006
+                    },
+                    "uuid": "100c5887-aa91-4021-bea3-0cf7c760bd79"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1026 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [ISET_DAC] on L4_Bottom_Signal, length 2.9940 mm",
+                    "pos": {
+                        "x": 48.253,
+                        "y": 36.6744
+                    },
+                    "uuid": "f8d9e935-1c32-4396-8e33-3d278ba53564"
+                },
+                {
+                    "description": "Track [ISET_DAC] on L4_Bottom_Signal, length 0.1436 mm",
+                    "pos": {
+                        "x": 48.253,
+                        "y": 36.6744
+                    },
+                    "uuid": "b6207b1c-a296-4f1e-a226-d28fc6411c6f"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [UART_RX] on L3_Power_Signal, length 8.3785 mm",
+                    "pos": {
+                        "x": 37.8114,
+                        "y": 31.8514
+                    },
+                    "uuid": "7a2306b0-5a67-49fc-9721-4b90d7b6c5e1"
+                },
+                {
+                    "description": "Track [UART_RX] on L3_Power_Signal, length 0.2028 mm",
+                    "pos": {
+                        "x": 37.7492,
+                        "y": 32.1164
+                    },
+                    "uuid": "e68ec1d7-d82b-4c86-ac17-c7ee2f7331df"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [UART_RX] on L3_Power_Signal, length 5.1094 mm",
+                    "pos": {
+                        "x": 37.6483,
+                        "y": 37.3267
+                    },
+                    "uuid": "575eab18-0b69-4252-9594-8bf7609e9858"
+                },
+                {
+                    "description": "Track [UART_RX] on L3_Power_Signal, length 0.2028 mm",
+                    "pos": {
+                        "x": 37.7492,
+                        "y": 32.1164
+                    },
+                    "uuid": "e68ec1d7-d82b-4c86-ac17-c7ee2f7331df"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [SUP_RSTn] on L3_Power_Signal, length 3.7072 mm",
+                    "pos": {
+                        "x": 80.5531,
+                        "y": 32.2483
+                    },
+                    "uuid": "05408f72-30b5-466f-95b7-9d593f8f949b"
+                },
+                {
+                    "description": "Track [SUP_RSTn] on L3_Power_Signal, length 2.5348 mm",
+                    "pos": {
+                        "x": 80.5531,
+                        "y": 32.2483
+                    },
+                    "uuid": "9442af63-956c-4863-8a09-994bffecbdf8"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.1817 mm",
+                    "pos": {
+                        "x": 38.4955,
+                        "y": 43.2635
+                    },
+                    "uuid": "e7e17c38-c93d-4712-9335-d58ab8f0bb96"
+                },
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 1.7930 mm",
+                    "pos": {
+                        "x": 38.624,
+                        "y": 43.392
+                    },
+                    "uuid": "bb904ff6-3f1c-4ebc-bce8-d888a940487d"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [SUP_RSTn] on L3_Power_Signal, length 4.2426 mm",
+                    "pos": {
+                        "x": 77.9317,
+                        "y": 35.2737
+                    },
+                    "uuid": "90a73ff9-90c5-4c39-9218-6ef8764a7d0e"
+                },
+                {
+                    "description": "Track [SUP_RSTn] on L3_Power_Signal, length 0.4040 mm",
+                    "pos": {
+                        "x": 77.9317,
+                        "y": 34.8697
+                    },
+                    "uuid": "6df714bf-96f0-4e9e-94f8-9117eea9236f"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/latch/LED_ON] on L3_Power_Signal, length 5.0916 mm",
+                    "pos": {
+                        "x": 72.2609,
+                        "y": 24.0479
+                    },
+                    "uuid": "6ad1e746-decc-4f0c-89eb-6d7344d99593"
+                },
+                {
+                    "description": "Track [/latch/LED_ON] on L3_Power_Signal, length 0.1891 mm",
+                    "pos": {
+                        "x": 72.2609,
+                        "y": 29.1395
+                    },
+                    "uuid": "eb10d0f3-23ec-487f-8500-b6257a8541e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/latch/LED_ON] on L3_Power_Signal, length 0.1891 mm",
+                    "pos": {
+                        "x": 72.2609,
+                        "y": 29.1395
+                    },
+                    "uuid": "eb10d0f3-23ec-487f-8500-b6257a8541e8"
+                },
+                {
+                    "description": "Track [/latch/LED_ON] on L3_Power_Signal, length 4.9576 mm",
+                    "pos": {
+                        "x": 72.1508,
+                        "y": 29.4387
+                    },
+                    "uuid": "d9724245-3cb1-4a2b-8807-7e59fd3a6162"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/output/CVCL_C] on L1_Top_Signal_Parts, length 1.4026 mm",
+                    "pos": {
+                        "x": 78.0651,
+                        "y": 51.8775
+                    },
+                    "uuid": "ac1f48fd-aadb-4b11-9910-4e0616f20019"
+                },
+                {
+                    "description": "Track [/output/CVCL_C] on L1_Top_Signal_Parts, length 0.0777 mm",
+                    "pos": {
+                        "x": 77.0733,
+                        "y": 52.8693
+                    },
+                    "uuid": "373ca5e0-c0ff-4ef1-a864-195ad1871e3c"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.2572 mm",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 54.4505
+                    },
+                    "uuid": "e7c2b59f-c2a1-4180-900e-b226c7dcea5f"
+                },
+                {
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 1.4651 mm",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 54.4505
+                    },
+                    "uuid": "9fa2f6bb-3c27-4217-8050-64104ac8f5fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/output/CVCL_C] on L1_Top_Signal_Parts, length 0.4566 mm",
+                    "pos": {
+                        "x": 76.6703,
+                        "y": 52.9247
+                    },
+                    "uuid": "a23f0902-5d25-467d-abe7-89dd62179470"
+                },
+                {
+                    "description": "Track [/output/CVCL_C] on L1_Top_Signal_Parts, length 0.2699 mm",
+                    "pos": {
+                        "x": 76.9402,
+                        "y": 52.9247
+                    },
+                    "uuid": "24f5782b-5e68-4873-bb0a-b7d1d5d91860"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.2572 mm",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 54.4505
+                    },
+                    "uuid": "e7c2b59f-c2a1-4180-900e-b226c7dcea5f"
+                },
+                {
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.2154 mm",
+                    "pos": {
+                        "x": 67.6,
+                        "y": 54.7077
+                    },
+                    "uuid": "851a4be8-fdcb-47f6-9ae8-63c41af2d7d4"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.0500 mm",
+                    "pos": {
+                        "x": 40.718,
+                        "y": 43.693
+                    },
+                    "uuid": "ca54a17f-4eb9-41d5-92a1-bce3f36bba27"
+                },
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.4257 mm",
+                    "pos": {
+                        "x": 40.417,
+                        "y": 43.392
+                    },
+                    "uuid": "74687ae4-7746-4d7b-ac53-5bc5e9f5e014"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [VSET] on L3_Power_Signal, length 12.4356 mm",
+                    "pos": {
+                        "x": 54.8371,
+                        "y": 56.4954
+                    },
+                    "uuid": "6d90b0a9-6c7e-4362-a336-6a28423f02b6"
+                },
+                {
+                    "description": "Track [VSET] on L3_Power_Signal, length 0.1107 mm",
+                    "pos": {
+                        "x": 54.9154,
+                        "y": 56.5737
+                    },
+                    "uuid": "0ec1b702-0bc6-43e7-8a3d-fe4f8d8fae90"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [VSET] on L3_Power_Signal, length 3.0769 mm",
+                    "pos": {
+                        "x": 58.1345,
+                        "y": 56.5737
+                    },
+                    "uuid": "eed706fd-459c-4756-8c57-9223494469ae"
+                },
+                {
+                    "description": "Track [VSET] on L3_Power_Signal, length 0.7296 mm",
+                    "pos": {
+                        "x": 60.3102,
+                        "y": 58.7494
+                    },
+                    "uuid": "c5f015b9-5a4b-4167-aa33-e2834e2a0b92"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.0650 mm",
+                    "pos": {
+                        "x": 41.203,
+                        "y": 43.257
+                    },
+                    "uuid": "e0ef6f14-6851-4658-ae4e-27cfcc11ce33"
+                },
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.6159 mm",
+                    "pos": {
+                        "x": 40.768,
+                        "y": 43.693
+                    },
+                    "uuid": "282250ac-867d-483f-bb4a-aa84a17aed81"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_N] on L3_Power_Signal, length 0.0783 mm",
+                    "pos": {
+                        "x": 68.768,
+                        "y": 63.3475
+                    },
+                    "uuid": "93a5b42b-e554-4229-9237-428fb246468f"
+                },
+                {
+                    "description": "Track [/output/CC_N] on L3_Power_Signal, length 0.2910 mm",
+                    "pos": {
+                        "x": 68.6897,
+                        "y": 63.3475
+                    },
+                    "uuid": "1686598a-368f-4c8c-ac82-0114a75ebfa5"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_N] on L3_Power_Signal, length 0.2910 mm",
+                    "pos": {
+                        "x": 68.6897,
+                        "y": 63.3475
+                    },
+                    "uuid": "1686598a-368f-4c8c-ac82-0114a75ebfa5"
+                },
+                {
+                    "description": "Track [/output/CC_N] on L3_Power_Signal, length 0.7009 mm",
+                    "pos": {
+                        "x": 68.4839,
+                        "y": 63.5533
+                    },
+                    "uuid": "3ddca54a-7864-4f9b-8e03-cef6b0355f2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.7319 mm",
+                    "pos": {
+                        "x": 41.768,
+                        "y": 43.693
+                    },
+                    "uuid": "0be23dce-a039-4d08-bca6-ba7aa58bb630"
+                },
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.0650 mm",
+                    "pos": {
+                        "x": 41.703,
+                        "y": 43.693
+                    },
+                    "uuid": "867bdfdf-38b0-4a31-885c-e6c5eaa20d91"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.7319 mm",
+                    "pos": {
+                        "x": 41.768,
+                        "y": 43.693
+                    },
+                    "uuid": "0be23dce-a039-4d08-bca6-ba7aa58bb630"
+                },
+                {
+                    "description": "Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.4650 mm",
+                    "pos": {
+                        "x": 42.285,
+                        "y": 43.175
+                    },
+                    "uuid": "260cb26c-5b74-4f1e-83e1-3b79ef44ef2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/output/SINK_B] on L3_Power_Signal, length 1.6481 mm",
+                    "pos": {
+                        "x": 64.2641,
+                        "y": 43.6122
+                    },
+                    "uuid": "41bca572-d429-401f-ab64-3cb8fe77c11a"
+                },
+                {
+                    "description": "Track [/output/SINK_B] on L3_Power_Signal, length 0.1891 mm",
+                    "pos": {
+                        "x": 64.2641,
+                        "y": 43.6122
+                    },
+                    "uuid": "41267745-4858-4fe4-9b0d-3a4f619d5e77"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/output/SINK_B] on L3_Power_Signal, length 0.4503 mm",
+                    "pos": {
+                        "x": 64.6127,
+                        "y": 44.1499
+                    },
+                    "uuid": "8c7af28d-b67f-4186-a79b-cc469b89f597"
+                },
+                {
+                    "description": "Track [/output/SINK_B] on L3_Power_Signal, length 0.4930 mm",
+                    "pos": {
+                        "x": 64.2641,
+                        "y": 43.8013
+                    },
+                    "uuid": "8157c1dd-21fe-49be-b803-932e3a3b66ad"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/latch/OC_REF] on L1_Top_Signal_Parts, length 0.5966 mm",
+                    "pos": {
+                        "x": 58.1587,
+                        "y": 39.515
+                    },
+                    "uuid": "2a150683-7d0f-43ad-8cd3-4c4ac7154abd"
+                },
+                {
+                    "description": "Track [/latch/OC_REF] on L1_Top_Signal_Parts, length 0.9556 mm",
+                    "pos": {
+                        "x": 58.7553,
+                        "y": 39.515
+                    },
+                    "uuid": "19da9aea-2438-4d77-b415-dc467cb35f82"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 0.9151 mm",
+                    "pos": {
+                        "x": 45.9713,
+                        "y": 32.0558
+                    },
+                    "uuid": "1fe6420a-1c0c-40b0-ae1d-cf06eceaa74f"
+                },
+                {
+                    "description": "Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 0.4332 mm",
+                    "pos": {
+                        "x": 45.9713,
+                        "y": 32.489
+                    },
+                    "uuid": "fe806ced-b3ee-47db-9e01-3014417ca47f"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 0.0783 mm",
+                    "pos": {
+                        "x": 45.9159,
+                        "y": 32.5444
+                    },
+                    "uuid": "de94c71d-6203-4193-9c08-0676a3225458"
+                },
+                {
+                    "description": "Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 0.2346 mm",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 32.7103
+                    },
+                    "uuid": "baa014ee-0bdc-45b3-bfc8-8aec8cdd9e68"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [OUT_EN_SNS] on L4_Bottom_Signal, length 0.2499 mm",
+                    "pos": {
+                        "x": 41.1733,
+                        "y": 43.3517
+                    },
+                    "uuid": "1a16e806-9808-43b7-80c6-6088c3ff8abe"
+                },
+                {
+                    "description": "Track [OUT_EN_SNS] on L4_Bottom_Signal, length 0.1001 mm",
+                    "pos": {
+                        "x": 41.1025,
+                        "y": 43.4225
+                    },
+                    "uuid": "ad7df74c-3aa7-4bb7-9889-757a71ecbb26"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [ISET] on L3_Power_Signal, length 2.3729 mm",
+                    "pos": {
+                        "x": 56.1991,
+                        "y": 59.9922
+                    },
+                    "uuid": "b2d83a83-2550-43a4-97b1-452eea149e52"
+                },
+                {
+                    "description": "Track [ISET] on L3_Power_Signal, length 1.7341 mm",
+                    "pos": {
+                        "x": 56.1991,
+                        "y": 59.9922
+                    },
+                    "uuid": "052174bb-b64b-435e-a875-9b50b8e3fdc2"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [ISET] on L3_Power_Signal, length 3.0461 mm",
+                    "pos": {
+                        "x": 58.572,
+                        "y": 59.9922
+                    },
+                    "uuid": "1725fa3b-2ecf-44f7-a67b-646beece00ee"
+                },
+                {
+                    "description": "Via [ISET] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 60.7259,
+                        "y": 62.1461
+                    },
+                    "uuid": "d7389024-a562-49ff-9bf7-7cc4970ae859"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 7.6266 mm",
+                    "pos": {
+                        "x": 55.0879,
+                        "y": 20.9995
+                    },
+                    "uuid": "d00911ce-3e87-4309-b98f-88457d5935c8"
+                },
+                {
+                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 0.5046 mm",
+                    "pos": {
+                        "x": 54.7311,
+                        "y": 21.3563
+                    },
+                    "uuid": "ae84ce75-92e9-4e42-a18b-766ce1dfcac2"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/BL_PA15] on L1_Top_Signal_Parts, length 3.8637 mm",
+                    "pos": {
+                        "x": 29.7647,
+                        "y": 37.424
+                    },
+                    "uuid": "285e840d-f056-4c1c-8504-c23b9d90cfc2"
+                },
+                {
+                    "description": "Track [/mcu_1/BL_PA15] on L1_Top_Signal_Parts, length 0.2937 mm",
+                    "pos": {
+                        "x": 30.0584,
+                        "y": 37.424
+                    },
+                    "uuid": "41496316-31da-4317-9b40-750a9fb5ce00"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/BL_PA15] on L1_Top_Signal_Parts, length 0.5033 mm",
+                    "pos": {
+                        "x": 30.2444,
+                        "y": 37.61
+                    },
+                    "uuid": "26f34419-8b92-4ae8-bf8c-6b19300fe661"
+                },
+                {
+                    "description": "Track [/mcu_1/BL_PA15] on L1_Top_Signal_Parts, length 0.2630 mm",
+                    "pos": {
+                        "x": 30.2444,
+                        "y": 37.61
+                    },
+                    "uuid": "1d43a331-2c2c-480a-bfe5-539a1642b022"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 0.2174 mm",
+                    "pos": {
+                        "x": 40.9797,
+                        "y": 21.51
+                    },
+                    "uuid": "5714ad1f-a881-4952-86b8-8c1f8ff53e23"
+                },
+                {
+                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 13.5977 mm",
+                    "pos": {
+                        "x": 41.1334,
+                        "y": 21.3563
+                    },
+                    "uuid": "524913e3-d571-4b2f-baeb-ddeee63c9abc"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.2052 mm",
+                    "pos": {
+                        "x": 49.5786,
+                        "y": 33.6259
+                    },
+                    "uuid": "98c56a79-b0d4-4231-8b01-07075493db85"
+                },
+                {
+                    "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.2807 mm",
+                    "pos": {
+                        "x": 49.7771,
+                        "y": 33.4274
+                    },
+                    "uuid": "c588bec6-7170-4f67-bab7-696ec521ffea"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [UART_TX] on L3_Power_Signal, length 0.3786 mm",
+                    "pos": {
+                        "x": 38.0927,
+                        "y": 37.3103
+                    },
+                    "uuid": "cebb3d64-832d-4212-8e2b-4c9215429e79"
+                },
+                {
+                    "description": "Track [UART_TX] on L3_Power_Signal, length 11.1025 mm",
+                    "pos": {
+                        "x": 38.0927,
+                        "y": 37.3103
+                    },
+                    "uuid": "65780c6f-ebb4-416d-a4f9-ae943c270af4"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.4496 mm",
+                    "pos": {
+                        "x": 50.2267,
+                        "y": 33.4274
+                    },
+                    "uuid": "08d005e5-08ce-46b4-b5dd-0f5d74020197"
+                },
+                {
+                    "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.3610 mm",
+                    "pos": {
+                        "x": 50.482,
+                        "y": 33.1721
+                    },
+                    "uuid": "4e2e26c9-d1af-4975-9e88-6917cbe8cc63"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 1.3151 mm",
+                    "pos": {
+                        "x": 57.8453,
+                        "y": 36.1897
+                    },
+                    "uuid": "4bdd12ce-e4e1-4cbd-a06c-2acda2440cd8"
+                },
+                {
+                    "description": "Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 0.4117 mm",
+                    "pos": {
+                        "x": 57.8453,
+                        "y": 35.778
+                    },
+                    "uuid": "23eeff91-8150-4b9a-8652-c1bd4746df80"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 0.2525 mm",
+                    "pos": {
+                        "x": 59.431,
+                        "y": 37.1196
+                    },
+                    "uuid": "e3ad77ed-455e-4f0e-abb5-e4886fbc2c32"
+                },
+                {
+                    "description": "Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 0.4497 mm",
+                    "pos": {
+                        "x": 59.431,
+                        "y": 37.1196
+                    },
+                    "uuid": "c614d828-2d58-435c-b9d0-7876b55e5b95"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CC1] on L1_Top_Signal_Parts, length 1.0846 mm",
+                    "pos": {
+                        "x": 25.6032,
+                        "y": 42.1429
+                    },
+                    "uuid": "e2e0cc04-bc4b-4ed9-a99e-9e4d4be268c6"
+                },
+                {
+                    "description": "Track [CC1] on L1_Top_Signal_Parts, length 1.7489 mm",
+                    "pos": {
+                        "x": 26.3701,
+                        "y": 41.376
+                    },
+                    "uuid": "06f6d364-533f-4ff9-b5ec-132e86639031"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [NRST] on L3_Power_Signal, length 6.5307 mm",
+                    "pos": {
+                        "x": 52.62,
+                        "y": 25.0221
+                    },
+                    "uuid": "9643ad5c-dc79-4535-ac75-1b7edcb6c046"
+                },
+                {
+                    "description": "Track [NRST] on L3_Power_Signal, length 0.1891 mm",
+                    "pos": {
+                        "x": 48.0021,
+                        "y": 29.64
+                    },
+                    "uuid": "4f0af751-f533-4621-9519-27b85266486f"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [NRST] on L3_Power_Signal, length 2.7898 mm",
+                    "pos": {
+                        "x": 47.7576,
+                        "y": 29.7737
+                    },
+                    "uuid": "cd172054-c00e-42da-9d5e-cce019a5e70a"
+                },
+                {
+                    "description": "Track [NRST] on L3_Power_Signal, length 0.1891 mm",
+                    "pos": {
+                        "x": 48.0021,
+                        "y": 29.64
+                    },
+                    "uuid": "4f0af751-f533-4621-9519-27b85266486f"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [NTC_V] on L1_Top_Signal_Parts, length 0.0915 mm",
+                    "pos": {
+                        "x": 65.5855,
+                        "y": 39.3436
+                    },
+                    "uuid": "738b80ed-de5f-4e54-a01e-64937f058af6"
+                },
+                {
+                    "description": "Track [NTC_V] on L1_Top_Signal_Parts, length 0.5303 mm",
+                    "pos": {
+                        "x": 65.5855,
+                        "y": 39.4351
+                    },
+                    "uuid": "c1d49db3-feb7-4b6c-993b-f4cab6e7a007"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [NTC_V] on L1_Top_Signal_Parts, length 0.5303 mm",
+                    "pos": {
+                        "x": 65.5855,
+                        "y": 39.4351
+                    },
+                    "uuid": "c1d49db3-feb7-4b6c-993b-f4cab6e7a007"
+                },
+                {
+                    "description": "Track [NTC_V] on L1_Top_Signal_Parts, length 0.0915 mm",
+                    "pos": {
+                        "x": 65.5855,
+                        "y": 39.3436
+                    },
+                    "uuid": "738b80ed-de5f-4e54-a01e-64937f058af6"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0885 mm",
+                    "pos": {
+                        "x": 72.8112,
+                        "y": 61.2864
+                    },
+                    "uuid": "cbd04a88-d81d-4c7f-ac51-b33d59148048"
+                },
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.3247 mm",
+                    "pos": {
+                        "x": 72.8112,
+                        "y": 61.2864
+                    },
+                    "uuid": "4ba82b6f-44d2-443a-ae42-4635d06f6ff9"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [DRIVE] on L1_Top_Signal_Parts, length 1.2352 mm",
+                    "pos": {
+                        "x": 78.596,
+                        "y": 59.8507
+                    },
+                    "uuid": "27415439-0285-4ffd-b96e-c7c7718d6ab1"
+                },
+                {
+                    "description": "Track [DRIVE] on L1_Top_Signal_Parts, length 1.2333 mm",
+                    "pos": {
+                        "x": 78.596,
+                        "y": 58.6174
+                    },
+                    "uuid": "02f124ec-abc8-41c2-aaf9-6bfe6ce76d44"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.2884 mm",
+                    "pos": {
+                        "x": 73.52,
+                        "y": 61.0568
+                    },
+                    "uuid": "33b4ea92-4b04-4294-b8e3-0cf82731ca0b"
+                },
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.4792 mm",
+                    "pos": {
+                        "x": 73.0408,
+                        "y": 61.0568
+                    },
+                    "uuid": "1f609c87-6e01-49d3-bcc9-f92af4f13596"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [DRIVE] on L1_Top_Signal_Parts, length 0.1323 mm",
+                    "pos": {
+                        "x": 77.7226,
+                        "y": 60.8215
+                    },
+                    "uuid": "ef3085b3-8125-445d-b9d6-1815a4b733a7"
+                },
+                {
+                    "description": "Track [DRIVE] on L1_Top_Signal_Parts, length 1.2352 mm",
+                    "pos": {
+                        "x": 78.596,
+                        "y": 59.8507
+                    },
+                    "uuid": "27415439-0285-4ffd-b96e-c7c7718d6ab1"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.2884 mm",
+                    "pos": {
+                        "x": 73.52,
+                        "y": 61.0568
+                    },
+                    "uuid": "33b4ea92-4b04-4294-b8e3-0cf82731ca0b"
+                },
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.5664 mm",
+                    "pos": {
+                        "x": 73.9991,
+                        "y": 61.0568
+                    },
+                    "uuid": "3f04eb45-0a47-4f89-a866-81b538ce825c"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [UART_TX] on L1_Top_Signal_Parts, length 1.0902 mm",
+                    "pos": {
+                        "x": 49.835,
+                        "y": 23.5537
+                    },
+                    "uuid": "f21d4fff-45b6-4179-acb8-16d58e80485c"
+                },
+                {
+                    "description": "Track [UART_TX] on L1_Top_Signal_Parts, length 0.0783 mm",
+                    "pos": {
+                        "x": 49.8904,
+                        "y": 23.6091
+                    },
+                    "uuid": "d71889f7-0292-4cec-97b6-01cf162b74a7"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [UART_TX] on L1_Top_Signal_Parts, length 3.5938 mm",
+                    "pos": {
+                        "x": 48.7448,
+                        "y": 23.5537
+                    },
+                    "uuid": "507c59d5-cac0-469e-a964-dd10c489f207"
+                },
+                {
+                    "description": "Track [UART_TX] on L1_Top_Signal_Parts, length 1.0902 mm",
+                    "pos": {
+                        "x": 49.835,
+                        "y": 23.5537
+                    },
+                    "uuid": "f21d4fff-45b6-4179-acb8-16d58e80485c"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.8727 mm",
+                    "pos": {
+                        "x": 72.2682,
+                        "y": 61.349
+                    },
+                    "uuid": "72c136c9-e2c1-4765-97ce-4359ffff3864"
+                },
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.4804 mm",
+                    "pos": {
+                        "x": 72.2682,
+                        "y": 61.8294
+                    },
+                    "uuid": "a88d6961-04ee-4e8b-a496-865159262167"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.8947 mm",
+                    "pos": {
+                        "x": 72.2036,
+                        "y": 62.85
+                    },
+                    "uuid": "0908e349-c231-4375-8780-7014cd1140c1"
+                },
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0914 mm",
+                    "pos": {
+                        "x": 72.2036,
+                        "y": 61.9553
+                    },
+                    "uuid": "990e32f8-14f1-4e01-8311-661e076f930b"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [DRIVE] on L4_Bottom_Signal, length 4.8525 mm",
+                    "pos": {
+                        "x": 63.1015,
+                        "y": 48.1937
+                    },
+                    "uuid": "d5cabc06-d18b-4467-b6bd-fd9f4b74f9a6"
+                },
+                {
+                    "description": "Track [DRIVE] on L4_Bottom_Signal, length 2.9122 mm",
+                    "pos": {
+                        "x": 63.1015,
+                        "y": 48.1937
+                    },
+                    "uuid": "583dc759-b872-4ccd-bba6-99b2d3613e5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [DRIVE] on L4_Bottom_Signal, length 1.0665 mm",
+                    "pos": {
+                        "x": 67.08,
+                        "y": 49.26
+                    },
+                    "uuid": "9cb93daa-f762-433b-be09-c8c16e9fded2"
+                },
+                {
+                    "description": "Track [DRIVE] on L4_Bottom_Signal, length 1.5080 mm",
+                    "pos": {
+                        "x": 66.0137,
+                        "y": 48.1937
+                    },
+                    "uuid": "91d76d75-1c9c-4ca1-ba7f-fac59c18d544"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [OUT_ARM] on L3_Power_Signal, length 0.4545 mm",
+                    "pos": {
+                        "x": 58.9577,
+                        "y": 41.2093
+                    },
+                    "uuid": "567fd29c-21d4-4a76-8fbc-991bde590c2a"
+                },
+                {
+                    "description": "Track [OUT_ARM] on L3_Power_Signal, length 1.9366 mm",
+                    "pos": {
+                        "x": 58.6363,
+                        "y": 41.5307
+                    },
+                    "uuid": "3a3c8437-42f2-42ec-88ff-a639b829cba0"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [OUT_ARM] on L3_Power_Signal, length 0.0783 mm",
+                    "pos": {
+                        "x": 58.5269,
+                        "y": 43.5767
+                    },
+                    "uuid": "982613b2-42f1-402e-90aa-11f0acae9673"
+                },
+                {
+                    "description": "Track [OUT_ARM] on L3_Power_Signal, length 1.9366 mm",
+                    "pos": {
+                        "x": 58.6363,
+                        "y": 41.5307
+                    },
+                    "uuid": "3a3c8437-42f2-42ec-88ff-a639b829cba0"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [OUT_ARM] on L3_Power_Signal, length 0.0783 mm",
+                    "pos": {
+                        "x": 58.5269,
+                        "y": 43.5767
+                    },
+                    "uuid": "982613b2-42f1-402e-90aa-11f0acae9673"
+                },
+                {
+                    "description": "Track [OUT_ARM] on L3_Power_Signal, length 0.1547 mm",
+                    "pos": {
+                        "x": 58.6363,
+                        "y": 43.4673
+                    },
+                    "uuid": "055ab410-cde2-4246-8ec1-3f14c04ac3d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [OUT_ARM] on L3_Power_Signal, length 0.3499 mm",
+                    "pos": {
+                        "x": 58.4715,
+                        "y": 43.7104
+                    },
+                    "uuid": "fd4ffdb3-c3f1-4210-9e79-16e2f5d30868"
+                },
+                {
+                    "description": "Track [OUT_ARM] on L3_Power_Signal, length 0.1344 mm",
+                    "pos": {
+                        "x": 58.7189,
+                        "y": 43.9578
+                    },
+                    "uuid": "87049636-331c-4321-876b-12158e04f7d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.8070 mm",
+                    "pos": {
+                        "x": 73.0878,
+                        "y": 27.5847
+                    },
+                    "uuid": "aaae1705-2fe7-4597-bae3-0b8896843ecf"
+                },
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 2.2479 mm",
+                    "pos": {
+                        "x": 73.8948,
+                        "y": 27.5847
+                    },
+                    "uuid": "3a8890fb-0469-4d00-960c-6ed58515b1b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISET] on L1_Top_Signal_Parts, length 0.1891 mm",
+                    "pos": {
+                        "x": 64.1445,
+                        "y": 62.1461
+                    },
+                    "uuid": "c3aee383-0275-4f2b-8fa0-9718e304e079"
+                },
+                {
+                    "description": "Track [ISET] on L1_Top_Signal_Parts, length 0.9499 mm",
+                    "pos": {
+                        "x": 64.4119,
+                        "y": 62.2244
+                    },
+                    "uuid": "d57a9a4b-5219-4476-935a-b8c68b2f8750"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISET] on L1_Top_Signal_Parts, length 3.4186 mm",
+                    "pos": {
+                        "x": 64.1445,
+                        "y": 62.1461
+                    },
+                    "uuid": "4f8e52a9-e634-4bcd-8f8a-19036d6f34fa"
+                },
+                {
+                    "description": "Track [ISET] on L1_Top_Signal_Parts, length 0.1891 mm",
+                    "pos": {
+                        "x": 64.1445,
+                        "y": 62.1461
+                    },
+                    "uuid": "c3aee383-0275-4f2b-8fa0-9718e304e079"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.5039 mm",
+                    "pos": {
+                        "x": 64.1262,
+                        "y": 56.3696
+                    },
+                    "uuid": "1b283a8c-613f-4d4f-81a8-facc6a77e5a9"
+                },
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.0894 mm",
+                    "pos": {
+                        "x": 64.063,
+                        "y": 56.4328
+                    },
+                    "uuid": "8fa73d3f-8386-47fc-b74b-59f69f7a2c0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.5443 mm",
+                    "pos": {
+                        "x": 72.7029,
+                        "y": 27.9696
+                    },
+                    "uuid": "e78aecd7-b539-4f15-95f1-e74f54a951f3"
+                },
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 1.3476 mm",
+                    "pos": {
+                        "x": 71.75,
+                        "y": 28.9225
+                    },
+                    "uuid": "723eec06-0ec1-4d87-acb4-f6dce9ff4dc1"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.8901 mm",
+                    "pos": {
+                        "x": 65.9668,
+                        "y": 36.8736
+                    },
+                    "uuid": "92c53320-d28d-443a-b475-7f63d64fa465"
+                },
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.3973 mm",
+                    "pos": {
+                        "x": 66.3641,
+                        "y": 36.8736
+                    },
+                    "uuid": "1122d4db-479d-4ce9-8785-989764986d0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 1.2751 mm",
+                    "pos": {
+                        "x": 76.314,
+                        "y": 23.5138
+                    },
+                    "uuid": "ccae7096-cfe5-4ebe-85ac-2cc7ba21669b"
+                },
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.3911 mm",
+                    "pos": {
+                        "x": 76.7051,
+                        "y": 23.5138
+                    },
+                    "uuid": "0cc8b911-e1f0-452d-adc9-0767aba9fa1a"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 3.5291 mm",
+                    "pos": {
+                        "x": 60.3448,
+                        "y": 56.4328
+                    },
+                    "uuid": "b3182557-007c-4622-a69f-90cd3653bbc2"
+                },
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.0894 mm",
+                    "pos": {
+                        "x": 64.063,
+                        "y": 56.4328
+                    },
+                    "uuid": "8fa73d3f-8386-47fc-b74b-59f69f7a2c0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISENSE] on L1_Top_Signal_Parts, length 0.4108 mm",
+                    "pos": {
+                        "x": 54.7597,
+                        "y": 37.8956
+                    },
+                    "uuid": "0284cb6e-3e39-4c1b-8613-0fd9db4fd5d4"
+                },
+                {
+                    "description": "Track [ISENSE] on L1_Top_Signal_Parts, length 0.1411 mm",
+                    "pos": {
+                        "x": 54.6599,
+                        "y": 38.096
+                    },
+                    "uuid": "5c6392f8-c8e5-4079-9c27-f7acf42fffdb"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISENSE] on L1_Top_Signal_Parts, length 0.4108 mm",
+                    "pos": {
+                        "x": 54.7597,
+                        "y": 37.8956
+                    },
+                    "uuid": "0284cb6e-3e39-4c1b-8613-0fd9db4fd5d4"
+                },
+                {
+                    "description": "Track [ISENSE] on L1_Top_Signal_Parts, length 1.1074 mm",
+                    "pos": {
+                        "x": 54.7404,
+                        "y": 39.2839
+                    },
+                    "uuid": "fa0aef45-924a-414c-a048-014cd728f48f"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/output/CCCL_C] on L1_Top_Signal_Parts, length 0.5630 mm",
+                    "pos": {
+                        "x": 75.2478,
+                        "y": 55.1509
+                    },
+                    "uuid": "6383cfc0-af34-4a08-b3fa-f3f73f96309a"
+                },
+                {
+                    "description": "Track [/output/CCCL_C] on L1_Top_Signal_Parts, length 0.6549 mm",
+                    "pos": {
+                        "x": 74.5929,
+                        "y": 55.1509
+                    },
+                    "uuid": "aad5a5e1-0dc1-41c1-a2e1-13eb04eeea74"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/output/CCCL_C] on L1_Top_Signal_Parts, length 3.5199 mm",
+                    "pos": {
+                        "x": 75.7243,
+                        "y": 55.549
+                    },
+                    "uuid": "18fd9e7d-377b-4d7e-9921-21daa2b74d6b"
+                },
+                {
+                    "description": "Track [/output/CCCL_C] on L1_Top_Signal_Parts, length 0.5630 mm",
+                    "pos": {
+                        "x": 75.2478,
+                        "y": 55.1509
+                    },
+                    "uuid": "6383cfc0-af34-4a08-b3fa-f3f73f96309a"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.6873 mm",
+                    "pos": {
+                        "x": 76.4374,
+                        "y": 56.4224
+                    },
+                    "uuid": "968b4be4-7d30-440b-a34b-2049acb40e04"
+                },
+                {
+                    "description": "Via [/output/CC_O] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 75.9514,
+                        "y": 55.9364
+                    },
+                    "uuid": "68121236-de4c-495b-b87b-a3b504d4186c"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.4876 mm",
+                    "pos": {
+                        "x": 74.88,
+                        "y": 23.6727
+                    },
+                    "uuid": "36f16c49-f9d5-48a5-bbb6-99fdee23444f"
+                },
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.2247 mm",
+                    "pos": {
+                        "x": 75.0389,
+                        "y": 23.5138
+                    },
+                    "uuid": "416300e5-55a5-486a-8500-46c8dd8f1427"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_O] on L1_Top_Signal_Parts, length 1.3961 mm",
+                    "pos": {
+                        "x": 78.3976,
+                        "y": 57.8185
+                    },
+                    "uuid": "8da033e5-78e1-45c6-9f78-036abe30e21a"
+                },
+                {
+                    "description": "Track [/output/CC_O] on L1_Top_Signal_Parts, length 1.9602 mm",
+                    "pos": {
+                        "x": 78.3976,
+                        "y": 56.4224
+                    },
+                    "uuid": "fb14f4a1-2efd-4d84-a250-129010a17548"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.4049 mm",
+                    "pos": {
+                        "x": 68.4103,
+                        "y": 57.0974
+                    },
+                    "uuid": "028c0cab-0d64-4c6c-a367-25f7e45e00be"
+                },
+                {
+                    "description": "Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.3793 mm",
+                    "pos": {
+                        "x": 68.4103,
+                        "y": 56.6157
+                    },
+                    "uuid": "0707f6ca-a974-4888-af57-f3da3a4f36b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.4049 mm",
+                    "pos": {
+                        "x": 68.4103,
+                        "y": 57.0974
+                    },
+                    "uuid": "028c0cab-0d64-4c6c-a367-25f7e45e00be"
+                },
+                {
+                    "description": "Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.4635 mm",
+                    "pos": {
+                        "x": 68.6966,
+                        "y": 57.3837
+                    },
+                    "uuid": "8f13c653-1fef-46ba-bb9f-c0a0469629c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.7212 mm",
+                    "pos": {
+                        "x": 68.5779,
+                        "y": 57.9659
+                    },
+                    "uuid": "6dd700f4-2ca1-4f25-a7af-45a01bf38173"
+                },
+                {
+                    "description": "Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.1679 mm",
+                    "pos": {
+                        "x": 68.6966,
+                        "y": 57.8472
+                    },
+                    "uuid": "2be85f79-24db-4f5f-a02f-d4106c2a8c0e"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [NTC_V] on L4_Bottom_Signal, length 0.0998 mm",
+                    "pos": {
+                        "x": 43.8974,
+                        "y": 32.4724
+                    },
+                    "uuid": "efd2bdfb-f6e1-47e1-bfdc-e39cad9c8ee6"
+                },
+                {
+                    "description": "Track [NTC_V] on L4_Bottom_Signal, length 0.0501 mm",
+                    "pos": {
+                        "x": 43.9475,
+                        "y": 32.4724
+                    },
+                    "uuid": "28ed85cb-602d-4d68-b9f1-57f7390bca63"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [NTC_V] on L4_Bottom_Signal, length 0.0998 mm",
+                    "pos": {
+                        "x": 43.8974,
+                        "y": 32.4724
+                    },
+                    "uuid": "efd2bdfb-f6e1-47e1-bfdc-e39cad9c8ee6"
+                },
+                {
+                    "description": "Track [NTC_V] on L4_Bottom_Signal, length 0.0501 mm",
+                    "pos": {
+                        "x": 43.9475,
+                        "y": 32.4724
+                    },
+                    "uuid": "28ed85cb-602d-4d68-b9f1-57f7390bca63"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [NTC_V] on L4_Bottom_Signal, length 0.3799 mm",
+                    "pos": {
+                        "x": 44.3713,
+                        "y": 33.023
+                    },
+                    "uuid": "7553f064-8f89-4ea3-9694-420df51726fb"
+                },
+                {
+                    "description": "Track [NTC_V] on L4_Bottom_Signal, length 0.1268 mm",
+                    "pos": {
+                        "x": 44.3713,
+                        "y": 33.023
+                    },
+                    "uuid": "c4f719ed-79c0-4f3b-8c68-b91a6eff5626"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.3963 mm",
+                    "pos": {
+                        "x": 74.23,
+                        "y": 23.5103
+                    },
+                    "uuid": "5ef18622-1eb0-4080-bdef-8a1a0658e052"
+                },
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.2297 mm",
+                    "pos": {
+                        "x": 74.3924,
+                        "y": 23.6727
+                    },
+                    "uuid": "61f6a1bd-570e-4ca8-86b6-fa22b6973dd6"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.2341 mm",
+                    "pos": {
+                        "x": 73.8117,
+                        "y": 23.7905
+                    },
+                    "uuid": "200c452a-c5ef-4e9a-9f83-38ea8f42eb70"
+                },
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.1381 mm",
+                    "pos": {
+                        "x": 73.9498,
+                        "y": 23.7905
+                    },
+                    "uuid": "5c75b247-004b-4004-88f0-1451fad68c2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Via [CLRn] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 58.3559,
+                        "y": 35.6288
+                    },
+                    "uuid": "fd145d47-aa33-4d52-85c4-e495757644b0"
+                },
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.2649 mm",
+                    "pos": {
+                        "x": 58.3559,
+                        "y": 35.8937
+                    },
+                    "uuid": "d7c6ad61-cdfc-4e87-ae9d-06e5c4a75f0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_N] on L4_Bottom_Signal, length 1.4234 mm",
+                    "pos": {
+                        "x": 71.4462,
+                        "y": 58.977
+                    },
+                    "uuid": "32aa6bb0-552a-4418-a206-e41bdabf2cb8"
+                },
+                {
+                    "description": "Track [/output/CC_N] on L4_Bottom_Signal, length 0.1891 mm",
+                    "pos": {
+                        "x": 72.4527,
+                        "y": 59.9835
+                    },
+                    "uuid": "1e1f1421-c585-4880-82ed-b96e6fb3e6a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L4_Bottom_Signal, length 0.1891 mm",
+                    "pos": {
+                        "x": 41.9987,
+                        "y": 30.5291
+                    },
+                    "uuid": "a91619f2-e16e-48f8-81c3-a79d5acbab7c"
+                },
+                {
+                    "description": "Track [CC2] on L4_Bottom_Signal, length 0.3370 mm",
+                    "pos": {
+                        "x": 42.237,
+                        "y": 30.7674
+                    },
+                    "uuid": "633fea6b-6b35-42d9-87c2-558cd27859bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L4_Bottom_Signal, length 0.1138 mm",
+                    "pos": {
+                        "x": 41.5466,
+                        "y": 30.7921
+                    },
+                    "uuid": "7dc821fe-ad5e-437b-ab0e-d19fa20bcf32"
+                },
+                {
+                    "description": "Track [CC2] on L4_Bottom_Signal, length 1.9478 mm",
+                    "pos": {
+                        "x": 41.4328,
+                        "y": 30.7921
+                    },
+                    "uuid": "12ab7741-ae22-4ef4-8101-8ebc184113c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 0.2250 mm",
+                    "pos": {
+                        "x": 40.7547,
+                        "y": 21.51
+                    },
+                    "uuid": "babbdabd-c03c-490d-84fd-855da708e168"
+                },
+                {
+                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 2.7760 mm",
+                    "pos": {
+                        "x": 40.7547,
+                        "y": 21.51
+                    },
+                    "uuid": "132266ff-77f0-46e2-8f02-6f1dbeb5288e"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 0.9804 mm",
+                    "pos": {
+                        "x": 38.7918,
+                        "y": 23.4729
+                    },
+                    "uuid": "9b8d0fa0-54cf-4ffa-944d-fd66f2b81cb6"
+                },
+                {
+                    "description": "Via [UART_RX] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 37.8114,
+                        "y": 23.4729
+                    },
+                    "uuid": "c10c0c5a-9a2a-47d1-99b5-f306f1af330e"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 1.7638 mm",
+                    "pos": {
+                        "x": 25.926,
+                        "y": 44.967
+                    },
+                    "uuid": "67878b4a-5ad4-40cf-afcc-06749ee4a1af"
+                },
+                {
+                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 0.0783 mm",
+                    "pos": {
+                        "x": 25.9309,
+                        "y": 46.7357
+                    },
+                    "uuid": "9c480393-370d-4e64-aaa0-d337eedeeed3"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 0.3619 mm",
+                    "pos": {
+                        "x": 25.9863,
+                        "y": 46.7911
+                    },
+                    "uuid": "25b0188a-b01b-4fea-8624-e915130fba3a"
+                },
+                {
+                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 0.4624 mm",
+                    "pos": {
+                        "x": 25.9863,
+                        "y": 47.153
+                    },
+                    "uuid": "1e1b55c2-6b90-4f8f-a83d-d89081ed3e66"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 0.6350 mm",
+                    "pos": {
+                        "x": 26.3133,
+                        "y": 47.6137
+                    },
+                    "uuid": "cc38f1d9-8521-439a-a3ef-544c172493c6"
+                },
+                {
+                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 0.1337 mm",
+                    "pos": {
+                        "x": 26.3133,
+                        "y": 47.48
+                    },
+                    "uuid": "7db07261-b2d5-4115-ade1-88f9411884ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 2.9581 mm",
+                    "pos": {
+                        "x": 26.9483,
+                        "y": 47.6137
+                    },
+                    "uuid": "fc0a8194-163c-4879-80dd-b4d62a1617b7"
+                },
+                {
+                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 0.7855 mm",
+                    "pos": {
+                        "x": 30.4618,
+                        "y": 47.0583
+                    },
+                    "uuid": "c59df04c-220c-43cd-ae20-403d0a8129c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 1.1563 mm",
+                    "pos": {
+                        "x": 26.9483,
+                        "y": 47.6137
+                    },
+                    "uuid": "91df2785-b494-4ebe-8fe1-818d47008869"
+                },
+                {
+                    "description": "Pad 1 [CC2] of R2 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 26.948325,
+                        "y": 48.769963
+                    },
+                    "uuid": "0807c87d-4174-47c6-b40f-cf7ff499d0ad"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 32.825
+                    },
+                    "uuid": "a138be05-2999-4b89-96c8-0fe1269db9ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [CC2] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 29.245,
+                        "y": 44.25
+                    },
+                    "uuid": "1e3b6baa-8af0-4545-891f-712b84af418d"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 32.825
+                    },
+                    "uuid": "97a22d65-958d-4b99-b5ae-6ce205ed4d3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        }
+    ]
 }

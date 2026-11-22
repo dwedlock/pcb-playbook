@@ -1,12 +1,24 @@
-POWER GATE demo5v (demo5v.kicad_pcb, approval hash 85ea8671ede574761620d27a60267074db61f342b0a0c6336ffbee50edd8e02d)
-copper at 70 degC (rho 1.724e-05 ohm*mm x 1.196); stack L1_Top_Signal_Parts 35.0 um, L2_Bottom_GND_Jumpers 35.0 um; vias at most 1.5 A per 0.3 mm of drill (18 um plating); each path also solved on its net's whole copper; currents and limits: docs/POWER_BUDGET_revA.md section 8
+POWER GATE demo5v (demo5v.kicad_pcb, approval hash 97ef76e89867581b193954ccfbbad3ff392b8cf789802c4dfc8b02cede906e0e)
+copper at 70 degC (rho 1.724e-05 ohm*mm x 1.196); stack L1_Top_Signal_Parts 35.0 um, L2_GND 15.2 um, L3_Power_Signal 15.2 um, L4_Bottom_Signal 35.0 um; vias at most 1.5 A per 0.3 mm of drill (18 um plating); each path also solved on its net's whole copper; currents and limits: docs/POWER_BUDGET_revA.md section 8
 path                                                      A  drop mV  limit  R mOhm  loss mW  worst via A/lim   iter  result
-VBUS: USB-C J1 -> LDO U1 VIN                           0.50     16.1   50.0   32.11      8.0        0.34/1.00   2061  ok
+VBUS: USB-C J1 -> fuse F1                              0.90      1.1   50.0    1.27      1.0        0.06/1.50    469  ok
     whole net: the crop already holds all of the net's copper (no second solve)
-VBUS: USB-C J1 -> header J2.1                          0.50     10.5   50.0   20.91      5.2        0.34/1.00   1994  ok
+VBUS_F: fuse F1 -> boost inductor L1                   0.90     19.7  100.0   21.88     17.7                -   6698  ok
+    whole net (0.095 mm raster): drop 20.4 mV, worst via -
++6V_SW: boost diode D2 -> bead FB1                     0.60      0.7   50.0    1.15      0.4                -    404  ok
+    whole net (0.050 mm raster): drop 0.7 mV, worst via -
++6V: bead FB1 -> sense resistor R23                    0.60     24.6   50.0   41.08     14.8        0.60/1.50   3311  ok
+    whole net (0.097 mm raster): drop 24.7 mV, worst via 0.60/1.50 A
+PASS_S: R23 -> Q1 source                               0.55      1.0   30.0    1.81      0.6                -    959  ok
+    whole net (0.045 mm raster): drop 1.0 mV, worst via -
+PASS_D: Q1 drain -> blocking diode D5                  0.55      0.2   30.0    0.36      0.1                -   2959  ok
     whole net: the crop already holds all of the net's copper (no second solve)
-+3V3: LDO U1 VOUT -> header J2.2                       0.50     10.8   30.0   21.52      5.4                -   1360  ok
-    whole net: the crop already holds all of the net's copper (no second solve)
-GND: USB-C J1 -> header J2.3-4                         0.50      0.3   30.0    0.58      0.1                -   2674  ok
-    whole net: the crop already holds all of the net's copper (no second solve)
-POWER GATE: PASS (4 paths)
+OUT: D5 -> output terminal J2.1                        0.55     12.6   50.0   22.94      6.9                -   4318  ok
+    whole net (0.130 mm raster): drop 13.2 mV, worst via -
++3V3: regulator U3 -> MCU U5                           0.10      1.4  100.0   13.90      0.1                -   8813  ok
+    whole net (0.139 mm raster): drop 1.4 mV, worst via -
+GND: USB-C J1 -> output terminal J2.2                  0.55      1.1   30.0    1.99      0.6        0.10/1.00   7611  ok
+    whole net (0.161 mm raster): drop 0.5 mV, worst via 0.04/1.00 A
+GND: USB-C J1 -> boost U2                              0.90      0.9   30.0    1.03      0.8        0.55/1.00   4852  ok
+    whole net (0.161 mm raster): drop 0.9 mV, worst via 0.55/1.00 A
+POWER GATE: PASS (10 paths)
