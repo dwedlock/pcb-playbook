@@ -454,7 +454,7 @@ def match_parts(d_live):
     # A net the schematic only re-paged is the same approved net: same pins, same class and the same name after its
     # sheet path (/mcu/X -> /mcu_1/X, or /mcu/X -> X when it now crosses pages). The owner's pick 2026-11-20 (demo5v:
     # placement anchors grew the MCU page past A3, it split, 12 names moved, all 91 nets kept their pins).
-    base = lambda n: n.rsplit("/", 1)[-1]
+    base = NN.bare
     key = lambda n, x: (base(n), tuple(sorted(x["pins"])), x["cls"])
     gone = {key(n, x): n for n, x in a["nets"].items() if n not in b["nets"]}
     moved = {n for n, y in b["nets"].items() if n not in a["nets"] and key(n, y) in gone}
