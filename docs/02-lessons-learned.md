@@ -2766,3 +2766,21 @@ review rounds.
   Fixed copper can also box in signal pins: an L1 run down the side of an op-amp's pad row (its supply pin to its cap)
   left one of the next pins open in the trial route, so that join went to L3 with a via at each end. Run the trial
   route after every tidy, before the package goes to the owner.
+
+## 84. Closing the last opens without the owner, and a fan-out stub drawn from a pad's corner (playbook demo5v rev B, 2026-11-22)
+
+- **What happened.** The route stage left two opens (a USB-C CC line and a comparator reference). The owner asked the
+  thread to route them rather than finish them in KiCad. A grid A* over the routed board (every other net's pads,
+  tracks and vias grown by clearance plus half the new track's width; vias blocked on every copper layer) found a path
+  for each with one or two vias; each new item was checked with `power_patch.exact_violations` before it was added, the
+  router stubs that ended in the gap were deleted, and `capture` kept the result as hand routes. The finish gates then
+  failed seven router runs (off-45 jogs, small staircases, a USB line necked to 0.15 mm beside a via): each was redrawn
+  the same way and captured. One fail was left in the approved gate B copper: two GND via stubs at the USB-C socket
+  ran from the pad's corner at 51 and 82 degrees.
+- **Cause.** `fanout2.first_spot` tries a ray from the pad's centre towards the ground mass at any angle and drew the
+  stub from the pad-edge point nearest the via, so a corner via got a stub at whatever angle the ray had. Gate B's
+  copper-style check covers the rails, not these stubs, so it passed; finish's every-track check caught it.
+- **Rule now.** A fan-out stub is H, V or 45 degrees (`stub_from`), and a spot with no such stub is skipped. Fix router
+  leftovers by redrawing them as hand routes and capturing them, never by editing the generated copper without a
+  capture. Refill the zones (`kicad-cli pcb drc --refill-zones --save-board`) after adding copper, or finish's DRC
+  counts the stale pour against the new tracks.

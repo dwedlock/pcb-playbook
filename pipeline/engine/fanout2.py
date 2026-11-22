@@ -506,9 +506,13 @@ def fanout(b, keepouts=None, regions=None, inside=None, only=None, gnd_roles=Non
                     if max_d is not None and d > max_d + 1e-9:
                         return None
                     vx, vy = px + dx * d, py + dy * d
-                    # stub from the pad edge point nearest the via (keeps big pads' stubs short)
-                    sx = min(max(vx, own.x0), own.x1)
-                    sy = min(max(vy, own.y0), own.y1)
+                    # stub from where an H, V or 45 degree line from the via meets the pad's box (keeps big pads'
+                    # stubs short); a spot with no such stub is skipped (demo5v rev B: J1's GND stubs ran from the
+                    # pad's corner at 51 and 82 degrees, failing finish's every-track H/V/45 check after gate B)
+                    st = stub_from(vx, vy)
+                    if st is None:
+                        continue
+                    sx, sy = st
                     if spot_ok(vx, vy, net, p, key) and stub_ok(sx, sy, vx, vy, net, p, layer, key):
                         return d, vx, vy, sx, sy
                 return None
