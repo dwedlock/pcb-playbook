@@ -119,6 +119,11 @@ def test_groups():
     assert i2c["flags"] == ["SENS_SCL has 2 pull-up resistors (R3, R4)"], i2c["flags"]
     assert {n for it in items for n in it["nets"]} == set(C.nets), "every net is in an item"
     print("ok   two pull-ups on one I2C line are flagged, and every net is in an item")
+    for c in C.comps.values():
+        c["page"] = "board"                 # a one-page schematic: KiCad names the root sheet after the project
+    items, flags = T.build_items(C, [("", set(C.nets))])
+    assert {n for it in items for n in it["nets"]} == set(C.nets), "one page: every net is in an item"
+    print("ok   on a one-page schematic every net is still in an item")
 
 
 def test_checks():

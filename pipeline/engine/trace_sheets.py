@@ -657,13 +657,16 @@ def build_items(C, page_nets):
                           ask="the board is meant to have none of these (a bus under another name would be listed with the signals of its page)",
                           nets=[], colours={}, rows=[], flags=[], facts=[]))
     # the remaining signals, page by page
-    home = {}
+    home, order = {}, [x for x, _ in page_nets]
     for n, d in C.nets.items():
         count = {}
         for p in d["pins"]:
             pg = C.comps.get(p["ref"], {}).get("page", "")
+            pg = pg if pg in order else ""          # a one-page schematic: KiCad names the root after the project
             count[pg] = count.get(pg, 0) + 1
-        home[n] = max(count, key=lambda pg: (count[pg], -[x for x, _ in page_nets].index(pg) if pg in dict(page_nets) else 0)) if count else ""
+        home[n] = max(count, key=lambda pg: (count[pg], -order.index(pg) if pg in order else 0)) if count else ""
+        if not any(n in here and pg == home[n] for pg, here in page_nets):        # drawn only on another page
+            home[n] = next((pg for pg, here in page_nets if n in here), home[n])
     for page, here in page_nets:
         rest = sorted((n for n in here if home[n] == page and n not in grouped and n not in C.rails and n not in C.gnd
                        and not n.startswith("unconnected-")), key=_nat)
@@ -740,7 +743,7 @@ def markdown(doc):
          "Open TRACE_SHEETS.html, click an item and follow the lit wires with this list beside them.", ""]
     for it in doc["items"]:
         L.append(f"## {it['id']} {it['title']}")
-        L.append(f"Check: {it['ask']}." + (f" Pages: {', '.join(it['pages'])}." if it.get("pages") else ""))
+        L.append(f"Check: {it['ask']}." + (f" Pages: {', '.join(x or 'root' for x in it['pages'])}." if it.get("pages") else ""))
         for f in it.get("facts", []):
             L.append(f"- {f}")
         for a, b in it.get("rows", []):
