@@ -1,0 +1,5504 @@
+{
+ "board": "demo5v",
+ "flags": [
+  "supply pin U10.5 VBUS is on unconnected-(U10-VBUS-Pad5), which is not a supply rail (it is not connected). Designer's note: left open on purpose: on VBUS_F its diodes would feed the source's CC current into an unpowered VBUS (the note on U10 in scripts/design.py)"
+ ],
+ "ics": {
+  "ics": [
+   {
+    "desc": "step-up converter, 1.2 MHz, 4 A switch: lifts USB 5 V to 6.0 V so the linear stage can reach a true 5.0 V",
+    "doc": "MT3608 datasheet, Aerosemi rev 1.1",
+    "figures": [
+     {
+      "img": "figs/U2_1.png",
+      "miss": "",
+      "name": "Figure 1, basic application circuit",
+      "page": 1
+     }
+    ],
+    "flags": [],
+    "id": "A1",
+    "io": [],
+    "nets": [
+     "/power/+6V_SW",
+     "/power/BOOST_FB",
+     "/power/BOOST_SW",
+     "GND",
+     "VBUS_F",
+     "unconnected-(U2-NC-Pad6)"
+    ],
+    "notes": [
+     "L1 is 10 uH where the figure shows 4.7 uH: inside the 4.7 to 22 uH the datasheet recommends (page 6).",
+     "The output is 6.05 V, not the figure's 5 V: the linear stage after it needs the headroom."
+    ],
+    "ref": "U2",
+    "rows": [
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "L1 on the net",
+        "want": "part:L"
+       },
+       {
+        "ok": true,
+        "text": "D2 on the net",
+        "want": "part:D"
+       }
+      ],
+      "full": "/power/BOOST_SW",
+      "name": "SW",
+      "net": "BOOST_SW",
+      "note": "",
+      "on": "D2 SS14 to +6V_SW, L1 10uH 2.35A to VBUS_F",
+      "pin": "1",
+      "says": "the inductor from VIN and the Schottky diode's anode (pin table, page 2)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on ground",
+        "want": "gnd"
+       }
+      ],
+      "full": "GND",
+      "name": "GND",
+      "net": "GND",
+      "note": "",
+      "on": "ground",
+      "pin": "2",
+      "says": "ground",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "R4 22k to GND",
+        "want": "r:gnd"
+       },
+       {
+        "ok": true,
+        "text": "R3 200k to +6V_SW",
+        "want": "r:+6V_SW"
+       }
+      ],
+      "full": "/power/BOOST_FB",
+      "name": "FB",
+      "net": "BOOST_FB",
+      "note": "R3 200k and R4 22k give 0.6 x (1 + 200/22) = 6.05 V; the figure's 110k and 15k give 5 V",
+      "on": "R3 200k to +6V_SW (divider), R4 22k to GND (divider)",
+      "pin": "3",
+      "says": "the divider tap: R1 from VOUT, R2 to ground; VOUT = 0.6 V x (1 + R1/R2) (page 6)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on VBUS_F",
+        "want": "net:VBUS_F"
+       }
+      ],
+      "full": "VBUS_F",
+      "name": "EN",
+      "net": "VBUS_F",
+      "note": "",
+      "on": "rail, 10 pins; 2 capacitors to ground, 10.1 uF",
+      "pin": "4",
+      "says": "high to run; tie to the input supply for automatic start-up when not used (page 2)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on a supply rail (VBUS_F)",
+        "want": "rail"
+       },
+       {
+        "ok": false,
+        "text": "10.1 uF to ground (at least 22 uF wanted)",
+        "want": "cap>=22u"
+       }
+      ],
+      "full": "VBUS_F",
+      "name": "IN",
+      "net": "VBUS_F",
+      "note": "",
+      "on": "rail, 10 pins; 2 capacitors to ground, 10.1 uF",
+      "pin": "5",
+      "says": "the input supply, bypassed at the pin; CIN 22 uF ceramic (figure 1, page 6)",
+      "status": "differs",
+      "why": "10 uF, not 22 uF: USB allows about 10 uF on VBUS at plug-in (the note on C1 in design.py)"
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "left open",
+        "want": "open"
+       }
+      ],
+      "full": "unconnected-(U2-NC-Pad6)",
+      "name": "NC",
+      "net": "(open)",
+      "note": "",
+      "on": "nothing (left open)",
+      "pin": "6",
+      "says": "no connect",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "44 uF to ground (at least 22 uF wanted)",
+        "want": "cap>=22u"
+       }
+      ],
+      "full": "/power/+6V_SW",
+      "name": "node",
+      "net": "+6V_SW",
+      "note": "two 22 uF here, then FB1 and three more capacitors on +6V",
+      "on": "C3 22uF 25V to GND, C4 22uF 25V to GND, D2 SS14 to BOOST_SW, FB1 100R 0.8A to +6V, R3 200k to BOOST_FB",
+      "pin": "",
+      "says": "COUT 22 uF ceramic from the diode's cathode to ground",
+      "status": "same",
+      "why": ""
+     }
+    ],
+    "url": "https://jlcpcb.com/partdetail/C84817",
+    "value": "MT3608",
+    "views": [
+     [
+      "power",
+      [
+       9.84,
+       24.02,
+       207.58,
+       77.58
+      ]
+     ]
+    ]
+   },
+   {
+    "desc": "3.3 V regulator, fed from +6V (it needs 1.3 V of headroom, which USB at 4.4 V cannot give)",
+    "doc": "AMS1117 datasheet, Advanced Monolithic Systems",
+    "figures": [
+     {
+      "img": "figs/U3_1.png",
+      "miss": "",
+      "name": "Figure 1 (adjustable part; the fixed 3.3 V part has no R1, R2 or CADJ)",
+      "page": 4
+     }
+    ],
+    "flags": [],
+    "id": "A2",
+    "io": [],
+    "nets": [
+     "+3V3",
+     "+6V",
+     "GND"
+    ],
+    "notes": [
+     "The figure's D1 (output to input) is for a crowbar on the input; the datasheet says it is not usually needed, and none is fitted."
+    ],
+    "ref": "U3",
+    "rows": [
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on ground",
+        "want": "gnd"
+       }
+      ],
+      "full": "GND",
+      "name": "GND",
+      "net": "GND",
+      "note": "",
+      "on": "ground",
+      "pin": "1",
+      "says": "ground on a fixed-voltage part (pin 1 is GND/ADJ, page 1)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "27.3 uF to ground (at least 22 uF wanted)",
+        "want": "cap>=22u"
+       }
+      ],
+      "full": "+3V3",
+      "name": "VO",
+      "net": "+3V3",
+      "note": "",
+      "on": "rail, 28 pins; 8 capacitors to ground, 27.3 uF",
+      "pin": "2",
+      "says": "the output and the tab; 22 uF solid tantalum to ground ensures stability (page 4)",
+      "status": "differs",
+      "why": "C8 is a 22 uF ceramic, not a tantalum: recorded at gate P as a known limit (review finding 7, the owner's sheet item), to be watched for ringing at bring-up"
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on +6V",
+        "want": "net:+6V"
+       }
+      ],
+      "full": "+6V",
+      "name": "VI",
+      "net": "+6V",
+      "note": "6 V in for 3.3 V out; the figure shows no input capacitor, C7 10 uF is fitted",
+      "on": "rail, 11 pins; 4 capacitors to ground, 54.1 uF",
+      "pin": "3",
+      "says": "the input, 15 V at most, 1.3 V or more above the output at full load (pages 2 and 3)",
+      "status": "same",
+      "why": ""
+     }
+    ],
+    "url": "https://jlcpcb.com/partdetail/C6186",
+    "value": "AMS1117-3.3",
+    "views": [
+     [
+      "power",
+      [
+       8.83,
+       112.92,
+       120.71,
+       146.16
+      ]
+     ]
+    ]
+   },
+   {
+    "desc": "microcontroller: USB serial port with no crystal, a USB bootloader in ROM, two DACs for the set points",
+    "doc": "STM32F072x8/xB datasheet, DocID025004 rev 5",
+    "figures": [
+     {
+      "img": "figs/U5_1.png",
+      "miss": "",
+      "name": "Figure 13, power supply scheme",
+      "page": 49
+     },
+     {
+      "img": "figs/U5_2.png",
+      "miss": "",
+      "name": "Figure 25, recommended NRST pin protection",
+      "page": 84
+     }
+    ],
+    "flags": [
+     "U5.9 VDDA: no 10 nF capacitor to ground (the datasheet: 10 nF and 1 uF to VSSA at the pin (figure 13)); no reason recorded"
+    ],
+    "id": "A3",
+    "io": [
+     {
+      "full": "unconnected-(U5-PC13-Pad2)",
+      "name": "PC13",
+      "net": "(open)",
+      "on": "nothing (left open)",
+      "pin": "2"
+     },
+     {
+      "full": "/mcu_1/CC1_ADC",
+      "name": "PA0",
+      "net": "CC1_ADC",
+      "on": "R9 10k to CC1",
+      "pin": "10"
+     },
+     {
+      "full": "/mcu_1/CC2_ADC",
+      "name": "PA1",
+      "net": "CC2_ADC",
+      "on": "R10 10k to CC2",
+      "pin": "11"
+     },
+     {
+      "full": "/mcu_1/VBUS_ADC",
+      "name": "PA2",
+      "net": "VBUS_ADC",
+      "on": "R11 10k to VBUS_F (divider), R12 10k to GND (divider)",
+      "pin": "12"
+     },
+     {
+      "full": "/mcu_1/VRAIL_ADC",
+      "name": "PA3",
+      "net": "VRAIL_ADC",
+      "on": "R13 22k to +6V (divider), R14 10k to GND (divider)",
+      "pin": "13"
+     },
+     {
+      "full": "VSET_DAC",
+      "name": "PA4",
+      "net": "VSET_DAC",
+      "on": "R19 2M to GND (pull-down), R20 10k to VSET",
+      "pin": "14"
+     },
+     {
+      "full": "ISET_DAC",
+      "name": "PA5",
+      "net": "ISET_DAC",
+      "on": "R21 2M to GND (pull-down), R22 10k to ISET",
+      "pin": "15"
+     },
+     {
+      "full": "/mcu_1/VOUT_ADC",
+      "name": "PA6",
+      "net": "VOUT_ADC",
+      "on": "C19 100nF 50V to GND, R15 100k to OUT (divider), R16 47k to GND (divider)",
+      "pin": "16"
+     },
+     {
+      "full": "ISENSE",
+      "name": "PA7",
+      "net": "ISENSE",
+      "on": "U6.1 OUT (INA180A1); R38 4.7k to CC_N, R47 10k to ISENSE_F; test point TP9",
+      "pin": "17"
+     },
+     {
+      "full": "NTC_V",
+      "name": "PB0",
+      "net": "NTC_V",
+      "on": "U9.5 INB+ (LM393); R50 10k to +3V3A (pull-up), TH1 10k B3950 to GND",
+      "pin": "18"
+     },
+     {
+      "full": "/mcu_1/DRIVE_MON",
+      "name": "PB1",
+      "net": "DRIVE_MON",
+      "on": "C20 10nF 50V to GND, R17 100k to DRIVE",
+      "pin": "19"
+     },
+     {
+      "full": "unconnected-(U5-PB2-Pad20)",
+      "name": "PB2",
+      "net": "(open)",
+      "on": "nothing (left open)",
+      "pin": "20"
+     },
+     {
+      "full": "unconnected-(U5-PB10-Pad21)",
+      "name": "PB10",
+      "net": "(open)",
+      "on": "nothing (left open)",
+      "pin": "21"
+     },
+     {
+      "full": "unconnected-(U5-PB11-Pad22)",
+      "name": "PB11",
+      "net": "(open)",
+      "on": "nothing (left open)",
+      "pin": "22"
+     },
+     {
+      "full": "unconnected-(U5-PB12-Pad25)",
+      "name": "PB12",
+      "net": "(open)",
+      "on": "nothing (left open)",
+      "pin": "25"
+     },
+     {
+      "full": "unconnected-(U5-PB13-Pad26)",
+      "name": "PB13",
+      "net": "(open)",
+      "on": "nothing (left open)",
+      "pin": "26"
+     },
+     {
+      "full": "unconnected-(U5-PB14-Pad27)",
+      "name": "PB14",
+      "net": "(open)",
+      "on": "nothing (left open)",
+      "pin": "27"
+     },
+     {
+      "full": "unconnected-(U5-PB15-Pad28)",
+      "name": "PB15",
+      "net": "(open)",
+      "on": "nothing (left open)",
+      "pin": "28"
+     },
+     {
+      "full": "/mcu_1/LED_RED_DRV",
+      "name": "PA8",
+      "net": "LED_RED_DRV",
+      "on": "R18 1k to LED_RED",
+      "pin": "29"
+     },
+     {
+      "full": "UART_TX",
+      "name": "PA9",
+      "net": "UART_TX",
+      "on": "R41 1k to DBG_TX",
+      "pin": "30"
+     },
+     {
+      "full": "UART_RX",
+      "name": "PA10",
+      "net": "UART_RX",
+      "on": "R42 1k to DBG_RX, R43 100k to +3V3 (pull-up)",
+      "pin": "31"
+     },
+     {
+      "full": "/mcu_1/BL_PA15",
+      "name": "PA15",
+      "net": "BL_PA15",
+      "on": "R54 100k to +3V3 (pull-up)",
+      "pin": "38"
+     },
+     {
+      "full": "CLR_DRV",
+      "name": "PB3",
+      "net": "CLR_DRV",
+      "on": "D14 B5819W to CLRn",
+      "pin": "39"
+     },
+     {
+      "full": "OUT_EN_SNS",
+      "name": "PB4",
+      "net": "OUT_EN_SNS",
+      "on": "R57 10k to OUT_EN",
+      "pin": "40"
+     },
+     {
+      "full": "OUT_ARM",
+      "name": "PB5",
+      "net": "OUT_ARM",
+      "on": "U8.1 CP (SN74LVC1G74); R44 100k to GND (pull-down)",
+      "pin": "41"
+     },
+     {
+      "full": "/mcu_1/BL_PB6",
+      "name": "PB6",
+      "net": "BL_PB6",
+      "on": "R55 100k to +3V3 (pull-up)",
+      "pin": "42"
+     },
+     {
+      "full": "/mcu_1/BL_PB7",
+      "name": "PB7",
+      "net": "BL_PB7",
+      "on": "R56 100k to +3V3 (pull-up)",
+      "pin": "43"
+     },
+     {
+      "full": "unconnected-(U5-PB8-Pad45)",
+      "name": "PB8",
+      "net": "(open)",
+      "on": "nothing (left open)",
+      "pin": "45"
+     },
+     {
+      "full": "unconnected-(U5-PB9-Pad46)",
+      "name": "PB9",
+      "net": "(open)",
+      "on": "nothing (left open)",
+      "pin": "46"
+     }
+    ],
+    "nets": [
+     "+3V3",
+     "+3V3A",
+     "/mcu_1/BL_PA15",
+     "/mcu_1/BL_PB6",
+     "/mcu_1/BL_PB7",
+     "/mcu_1/CC1_ADC",
+     "/mcu_1/CC2_ADC",
+     "/mcu_1/DRIVE_MON",
+     "/mcu_1/LED_RED_DRV",
+     "/mcu_1/VBUS_ADC",
+     "/mcu_1/VOUT_ADC",
+     "/mcu_1/VRAIL_ADC",
+     "BOOT0",
+     "CLR_DRV",
+     "GND",
+     "ISENSE",
+     "ISET_DAC",
+     "NRST",
+     "NTC_V",
+     "OUT_ARM",
+     "OUT_EN_SNS",
+     "SWCLK",
+     "SWDIO",
+     "UART_RX",
+     "UART_TX",
+     "USB_DM",
+     "USB_DP",
+     "VSET_DAC",
+     "unconnected-(U5-PB10-Pad21)",
+     "unconnected-(U5-PB11-Pad22)",
+     "unconnected-(U5-PB12-Pad25)",
+     "unconnected-(U5-PB13-Pad26)",
+     "unconnected-(U5-PB14-Pad27)",
+     "unconnected-(U5-PB15-Pad28)",
+     "unconnected-(U5-PB2-Pad20)",
+     "unconnected-(U5-PB8-Pad45)",
+     "unconnected-(U5-PB9-Pad46)",
+     "unconnected-(U5-PC13-Pad2)",
+     "unconnected-(U5-PC14-Pad3)",
+     "unconnected-(U5-PC15-Pad4)",
+     "unconnected-(U5-PF0-Pad5)",
+     "unconnected-(U5-PF1-Pad6)"
+    ],
+    "notes": [
+     "Each pair of supply pins must have its ceramic capacitors as close as possible to the pins, or under them on the far side (the caution under figure 13): a placement check, made at gate A."
+    ],
+    "ref": "U5",
+    "rows": [
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on a supply rail (+3V3)",
+        "want": "rail"
+       }
+      ],
+      "full": "+3V3",
+      "name": "VBAT",
+      "net": "+3V3",
+      "note": "",
+      "on": "rail, 28 pins; 8 capacitors to ground, 27.3 uF",
+      "pin": "1",
+      "says": "a backup supply of 1.65 to 3.6 V (figure 13)",
+      "status": "differs",
+      "why": "no backup battery on this board: the pin is tied to +3V3 with its own 100 nF (C15)"
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "left open",
+        "want": "open"
+       }
+      ],
+      "full": "unconnected-(U5-PC14-Pad3)",
+      "name": "PC14",
+      "net": "(open)",
+      "note": "",
+      "on": "nothing (left open)",
+      "pin": "3",
+      "says": "the 32.768 kHz crystal, if one is used (figure 18)",
+      "status": "differs",
+      "why": "no clock crystal: nothing on this board keeps time"
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "left open",
+        "want": "open"
+       }
+      ],
+      "full": "unconnected-(U5-PC15-Pad4)",
+      "name": "PC15",
+      "net": "(open)",
+      "note": "",
+      "on": "nothing (left open)",
+      "pin": "4",
+      "says": "the 32.768 kHz crystal, if one is used (figure 18)",
+      "status": "differs",
+      "why": "no clock crystal: nothing on this board keeps time"
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "left open",
+        "want": "open"
+       }
+      ],
+      "full": "unconnected-(U5-PF0-Pad5)",
+      "name": "PF0",
+      "net": "(open)",
+      "note": "",
+      "on": "nothing (left open)",
+      "pin": "5",
+      "says": "the 4 to 32 MHz crystal, if one is used (figure 17)",
+      "status": "differs",
+      "why": "no crystal: USB runs from the internal 48 MHz oscillator trimmed from the USB data stream (section 3.21, page 27)"
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "left open",
+        "want": "open"
+       }
+      ],
+      "full": "unconnected-(U5-PF1-Pad6)",
+      "name": "PF1",
+      "net": "(open)",
+      "note": "",
+      "on": "nothing (left open)",
+      "pin": "6",
+      "says": "the 4 to 32 MHz crystal, if one is used (figure 17)",
+      "status": "differs",
+      "why": "no crystal: USB runs from the internal 48 MHz oscillator trimmed from the USB data stream (section 3.21, page 27)"
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "1 x 100 nF to ground (C18)",
+        "want": "cap:100n"
+       }
+      ],
+      "full": "NRST",
+      "name": "NRST",
+      "net": "NRST",
+      "note": "",
+      "on": "J3.4 (DEBUG), D11.1 K1 (BAT54A); C18 100nF 50V to GND, R7 10k to +3V3 (pull-up); test point TP14",
+      "pin": "7",
+      "says": "0.1 uF to ground at the pin; the pull-up is inside the chip, about 40k (figure 25)",
+      "status": "differs",
+      "why": "R7 10k to +3V3 as well: leakage through D11 while CLRn is low must not reset the chip (the note on R7); the supervisor's diode D11, the debug header and TP14 are on the net too"
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on ground",
+        "want": "gnd"
+       }
+      ],
+      "full": "GND",
+      "name": "VSSA",
+      "net": "GND",
+      "note": "",
+      "on": "ground",
+      "pin": "8",
+      "says": "ground, each VSS pin (figure 13)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": false,
+        "text": "no 10 nF capacitor to ground",
+        "want": "cap:10n"
+       },
+       {
+        "ok": true,
+        "text": "6 uF to ground (at least 1 uF wanted)",
+        "want": "cap>=1u"
+       }
+      ],
+      "full": "+3V3A",
+      "name": "VDDA",
+      "net": "+3V3A",
+      "note": "",
+      "on": "rail, 15 pins; 5 capacitors to ground, 6 uF",
+      "pin": "9",
+      "says": "10 nF and 1 uF to VSSA at the pin (figure 13)",
+      "status": "look",
+      "why": ""
+     },
+     {
+      "checks": [],
+      "full": "+3V3A",
+      "name": "VDDA",
+      "net": "+3V3A",
+      "note": "",
+      "on": "rail, 15 pins; 5 capacitors to ground, 6 uF",
+      "pin": "9",
+      "says": "equal to or higher than VDD (table 24); VDD above VDDA by 0.4 V at most (table 21)",
+      "status": "differs",
+      "why": "fed from +3V3 through R5 2.2 ohm, so it sits 5 to 10 mV below VDD and rises a few microseconds after it: inside the 0.4 V of table 21 (gate P review finding 20, accepted)"
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on ground",
+        "want": "gnd"
+       }
+      ],
+      "full": "GND",
+      "name": "VSS_23",
+      "net": "GND",
+      "note": "",
+      "on": "ground",
+      "pin": "23",
+      "says": "ground, each VSS pin (figure 13)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on +3V3",
+        "want": "net:+3V3"
+       },
+       {
+        "ok": true,
+        "text": "6 x 100 nF to ground (C10, C11, C12, C13, C15, C31)",
+        "want": "ncap:100n>=2"
+       },
+       {
+        "ok": true,
+        "text": "27.3 uF to ground (at least 4.7 uF wanted)",
+        "want": "cap>=4.7u"
+       }
+      ],
+      "full": "+3V3",
+      "name": "VDD_24",
+      "net": "+3V3",
+      "note": "",
+      "on": "rail, 28 pins; 8 capacitors to ground, 27.3 uF",
+      "pin": "24",
+      "says": "100 nF at each VDD pin and one 4.7 uF for them all, ceramic, at the pins (figure 13)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on USB_DM",
+        "want": "net:USB_DM"
+       }
+      ],
+      "full": "USB_DM",
+      "name": "PA11",
+      "net": "USB_DM",
+      "note": "",
+      "on": "J1.A7 DN1 (USB-C), J1.B7 DN2 (USB-C), U1.1 IO1_A (USBLC6-2SC6), U1.6 IO1_B (USBLC6-2SC6)",
+      "pin": "32",
+      "says": "USB_DM, no series resistor needed (table 70 note 3, page 99)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on USB_DP",
+        "want": "net:USB_DP"
+       }
+      ],
+      "full": "USB_DP",
+      "name": "PA12",
+      "net": "USB_DP",
+      "note": "",
+      "on": "J1.A6 DP1 (USB-C), J1.B6 DP2 (USB-C), U1.3 IO2_A (USBLC6-2SC6), U1.4 IO2_B (USBLC6-2SC6)",
+      "pin": "33",
+      "says": "USB_DP, no series resistor needed; the pull-up is inside the chip (page 99)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on SWDIO",
+        "want": "net:SWDIO"
+       }
+      ],
+      "full": "SWDIO",
+      "name": "PA13",
+      "net": "SWDIO",
+      "note": "",
+      "on": "J3.2 (DEBUG)",
+      "pin": "34",
+      "says": "SWDIO after reset, pulled up inside (table 13 note 4, page 40)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on ground",
+        "want": "gnd"
+       }
+      ],
+      "full": "GND",
+      "name": "VSS_35",
+      "net": "GND",
+      "note": "",
+      "on": "ground",
+      "pin": "35",
+      "says": "ground, each VSS pin (figure 13)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on a supply rail (+3V3)",
+        "want": "rail"
+       },
+       {
+        "ok": true,
+        "text": "6 x 100 nF to ground (C10, C11, C12, C13, C15, C31)",
+        "want": "cap:100n"
+       },
+       {
+        "ok": true,
+        "text": "27.3 uF to ground (at least 4.7 uF wanted)",
+        "want": "cap>=4.7u"
+       }
+      ],
+      "full": "+3V3",
+      "name": "VDDIO2",
+      "net": "+3V3",
+      "note": "",
+      "on": "rail, 28 pins; 8 capacitors to ground, 27.3 uF",
+      "pin": "36",
+      "says": "its own supply of 1.65 to 3.6 V with 100 nF and 4.7 uF; never present without VDD (figure 13, table 24)",
+      "status": "differs",
+      "why": "tied to VDD (+3V3), so both arrive together and share the one 4.7 uF (C14) and the regulator's 22 uF (C8); its own 100 nF is fitted"
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on SWCLK",
+        "want": "net:SWCLK"
+       }
+      ],
+      "full": "SWCLK",
+      "name": "PA14",
+      "net": "SWCLK",
+      "note": "",
+      "on": "J3.3 (DEBUG)",
+      "pin": "37",
+      "says": "SWCLK after reset, pulled down inside (table 13 note 4, page 40)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "R8 10k to GND",
+        "want": "r:gnd"
+       }
+      ],
+      "full": "BOOT0",
+      "name": "BOOT0",
+      "net": "BOOT0",
+      "note": "R8 10k holds it low; SW1 pulls it to +3V3 while held",
+      "on": "SW1.2 B (BOOT); R8 10k to GND (pull-down)",
+      "pin": "44",
+      "says": "the boot pin: low starts the user program, high the ROM loader (section 3.3, page 13); no circuit is drawn",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on ground",
+        "want": "gnd"
+       }
+      ],
+      "full": "GND",
+      "name": "VSS_47",
+      "net": "GND",
+      "note": "",
+      "on": "ground",
+      "pin": "47",
+      "says": "ground, each VSS pin (figure 13)",
+      "status": "same",
+      "why": ""
+     },
+     {
+      "checks": [
+       {
+        "ok": true,
+        "text": "on +3V3",
+        "want": "net:+3V3"
+       },
+       {
+        "ok": true,
+        "text": "6 x 100 nF to ground (C10, C11, C12, C13, C15, C31)",
+        "want": "ncap:100n>=2"
+       },
+       {
+        "ok": true,
+        "text": "27.3 uF to ground (at least 4.7 uF wanted)",
+        "want": "cap>=4.7u"
+       }
+      ],
+      "full": "+3V3",
+      "name": "VDD_48",
+      "net": "+3V3",
+      "note": "",
+      "on": "rail, 28 pins; 8 capacitors to ground, 27.3 uF",
+      "pin": "48",
+      "says": "100 nF at each VDD pin and one 4.7 uF for them all, ceramic, at the pins (figure 13)",
+      "status": "same",
+      "why": ""
+     }
+    ],
+    "url": "https://jlcpcb.com/partdetail/C81720",
+    "value": "STM32F072CBT6",
+    "views": [
+     [
+      "mcu_1",
+      [
+       18.48,
+       29.1,
+       245.43,
+       392.54
+      ]
+     ]
+    ]
+   }
+  ],
+  "others": [
+   [
+    "U1",
+    "USBLC6-2SC6"
+   ],
+   [
+    "U4",
+    "MAX809S"
+   ],
+   [
+    "U6",
+    "INA180A1"
+   ],
+   [
+    "U7",
+    "MCP6002"
+   ],
+   [
+    "U8",
+    "SN74LVC1G74"
+   ],
+   [
+    "U9",
+    "LM393"
+   ],
+   [
+    "U10",
+    "USBLC6-2SC6"
+   ]
+  ],
+  "skipped": [
+   [
+    "U4",
+    "MAX809S supervisor: three pins (supply, ground, reset output), no application circuit beyond them"
+   ]
+  ],
+  "todo": []
+ },
+ "items": [
+  {
+   "ask": "from its source to every pin it feeds: each supply pin listed is on the right rail, with its capacitor",
+   "colours": {
+    "VBUS": "#e03131"
+   },
+   "depth": 0,
+   "facts": [
+    "source: J1 USB-C",
+    "v max: 5.5 V (rings to about 9 V at plug-in; 20 V from a faulty PD charger)",
+    "i max: 0.9 A (5.0 V 0.5 A out); firmware holds it to 0.5 A on a port that does not offer more",
+    "protection: F1 resettable fuse (1.5 A hold), then D1 clamp on VBUS_F"
+   ],
+   "flags": [],
+   "id": "T1",
+   "key": "rail:VBUS",
+   "kind": "rail",
+   "nets": [
+    "VBUS"
+   ],
+   "pages": [
+    "usb"
+   ],
+   "rows": [
+    [
+     "Comes in at",
+     [
+      "J1.A4 VBUS",
+      "J1.A9 VBUS",
+      "J1.B4 VBUS",
+      "J1.B9 VBUS"
+     ]
+    ],
+    [
+     "Goes on through",
+     [
+      "F1 (PTC 1.5A 24V) to VBUS_F"
+     ]
+    ]
+   ],
+   "title": "Rail VBUS"
+  },
+  {
+   "ask": "from its source to every pin it feeds: each supply pin listed is on the right rail, with its capacitor",
+   "colours": {
+    "VBUS_F": "#9c36b5"
+   },
+   "depth": 1,
+   "facts": [
+    "source: VBUS through F1",
+    "v max: 10.3 V while D1 clamps a ring (U2 26 V, U1 and the capacitors 25 V)",
+    "i max: 0.9 A",
+    "protection: D1 SMF6.0A; a steady 20 V overheats D1 until F1 opens (D1 may not survive)"
+   ],
+   "flags": [],
+   "id": "T2",
+   "key": "rail:VBUS_F",
+   "kind": "rail",
+   "nets": [
+    "VBUS_F"
+   ],
+   "pages": [
+    "usb",
+    "power",
+    "mcu_1",
+    "test"
+   ],
+   "rows": [
+    [
+     "Comes from",
+     [
+      "VBUS through F1 (PTC 1.5A 24V)"
+     ]
+    ],
+    [
+     "Feeds these supply pins",
+     [
+      "U1.5 VBUS (USBLC6-2SC6)",
+      "U2.5 IN (MT3608)"
+     ]
+    ],
+    [
+     "Other IC pins on it",
+     [
+      "U2.4 EN (MT3608)"
+     ]
+    ],
+    [
+     "Goes on through",
+     [
+      "L1 (10uH 2.35A) to BOOST_SW"
+     ]
+    ],
+    [
+     "Capacitors to ground (2, 10.1 uF in all)",
+     [
+      "C1 10uF 25V",
+      "C2 100nF 50V"
+     ]
+    ],
+    [
+     "Resistors",
+     [
+      "R11 10k to VBUS_ADC"
+     ]
+    ],
+    [
+     "Other parts",
+     [
+      "D1 SMF6.0A to GND"
+     ]
+    ],
+    [
+     "Test points",
+     [
+      "TP3"
+     ]
+    ]
+   ],
+   "title": "Rail VBUS_F"
+  },
+  {
+   "ask": "from its source to every pin it feeds: each supply pin listed is on the right rail, with its capacitor",
+   "colours": {
+    "/power/BOOST_SW": "#f76707"
+   },
+   "depth": 2,
+   "facts": [],
+   "flags": [],
+   "id": "T3",
+   "key": "rail:/power/BOOST_SW",
+   "kind": "rail",
+   "nets": [
+    "/power/BOOST_SW"
+   ],
+   "pages": [
+    "power"
+   ],
+   "rows": [
+    [
+     "Comes from",
+     [
+      "VBUS_F through L1 (10uH 2.35A)"
+     ]
+    ],
+    [
+     "Other IC pins on it",
+     [
+      "U2.1 SW (MT3608)"
+     ]
+    ],
+    [
+     "Goes on through",
+     [
+      "D2 (SS14) to +6V_SW"
+     ]
+    ]
+   ],
+   "title": "Rail BOOST_SW"
+  },
+  {
+   "ask": "from its source to every pin it feeds: each supply pin listed is on the right rail, with its capacitor",
+   "colours": {
+    "/power/+6V_SW": "#8d5a2b"
+   },
+   "depth": 3,
+   "facts": [
+    "source: U2 boost through D2",
+    "v max: 6.2 V (6.05 V set by R3 and R4 at 1 %, U2 reference 2 %; 25 V capacitors)",
+    "i max: 0.6 A",
+    "protection: F1; U2's 4 A switch limit"
+   ],
+   "flags": [],
+   "id": "T4",
+   "key": "rail:/power/+6V_SW",
+   "kind": "rail",
+   "nets": [
+    "/power/+6V_SW"
+   ],
+   "pages": [
+    "power"
+   ],
+   "rows": [
+    [
+     "Comes from",
+     [
+      "BOOST_SW through D2 (SS14)"
+     ]
+    ],
+    [
+     "Goes on through",
+     [
+      "FB1 (100R 0.8A) to +6V"
+     ]
+    ],
+    [
+     "Capacitors to ground (2, 44 uF in all)",
+     [
+      "C3 22uF 25V",
+      "C4 22uF 25V"
+     ]
+    ],
+    [
+     "Resistors",
+     [
+      "R3 200k to BOOST_FB"
+     ]
+    ]
+   ],
+   "title": "Rail +6V_SW"
+  },
+  {
+   "ask": "from its source to every pin it feeds: each supply pin listed is on the right rail, with its capacitor",
+   "colours": {
+    "+6V": "#f06595"
+   },
+   "depth": 4,
+   "facts": [
+    "source: +6V_SW through FB1",
+    "v max: 6.2 V",
+    "i max: 0.6 A",
+    "protection: as +6V_SW"
+   ],
+   "flags": [],
+   "id": "T5",
+   "key": "rail:+6V",
+   "kind": "rail",
+   "nets": [
+    "+6V"
+   ],
+   "pages": [
+    "power",
+    "mcu_1",
+    "output",
+    "latch",
+    "test"
+   ],
+   "rows": [
+    [
+     "Comes from",
+     [
+      "+6V_SW through FB1 (100R 0.8A)"
+     ]
+    ],
+    [
+     "Feeds these supply pins",
+     [
+      "U3.3 VI (AMS1117-3.3)",
+      "U9.8 VCC (LM393)"
+     ]
+    ],
+    [
+     "Other IC pins on it",
+     [
+      "U6.3 IN+ (INA180A1)"
+     ]
+    ],
+    [
+     "Goes on through",
+     [
+      "R23 (0.1R 1%) to PASS_S",
+      "U3 (AMS1117-3.3) to +3V3"
+     ]
+    ],
+    [
+     "Capacitors to ground (4, 54.1 uF in all)",
+     [
+      "C5 22uF 25V",
+      "C6 22uF 25V",
+      "C7 10uF 25V",
+      "C33 100nF 50V"
+     ]
+    ],
+    [
+     "Resistors",
+     [
+      "R13 22k to VRAIL_ADC"
+     ]
+    ],
+    [
+     "Test points",
+     [
+      "TP4"
+     ]
+    ]
+   ],
+   "title": "Rail +6V"
+  },
+  {
+   "ask": "from its source to every pin it feeds: each supply pin listed is on the right rail, with its capacitor",
+   "colours": {
+    "/output/PASS_S": "#862e2e"
+   },
+   "depth": 5,
+   "facts": [
+    "source: +6V through R23 0.1 ohm",
+    "v max: 6.2 V",
+    "i max: 0.52 A, a few amps for microseconds into a short",
+    "protection: the current loop (U7B), the 0.62 A trip (U9A)"
+   ],
+   "flags": [],
+   "id": "T6",
+   "key": "rail:/output/PASS_S",
+   "kind": "rail",
+   "nets": [
+    "/output/PASS_S"
+   ],
+   "pages": [
+    "output"
+   ],
+   "rows": [
+    [
+     "Comes from",
+     [
+      "+6V through R23 (0.1R 1%)"
+     ]
+    ],
+    [
+     "Other IC pins on it",
+     [
+      "U6.4 IN- (INA180A1)"
+     ]
+    ],
+    [
+     "Goes on through",
+     [
+      "Q1 (AOD409) to PASS_D"
+     ]
+    ],
+    [
+     "Resistors",
+     [
+      "R24 1k to PASS_G"
+     ]
+    ]
+   ],
+   "title": "Rail PASS_S"
+  },
+  {
+   "ask": "from its source to every pin it feeds: each supply pin listed is on the right rail, with its capacitor",
+   "colours": {
+    "+3V3": "#be4bdb"
+   },
+   "depth": 5,
+   "facts": [
+    "source: U3 AMS1117-3.3 from +6V",
+    "v max: 3.37 V",
+    "i max: 0.05 A (0.14 W in U3)",
+    "protection: U3 current limit and thermal shutdown; U4 holds the output stage off below 2.93 V"
+   ],
+   "flags": [],
+   "id": "T7",
+   "key": "rail:+3V3",
+   "kind": "rail",
+   "nets": [
+    "+3V3"
+   ],
+   "pages": [
+    "power",
+    "mcu_1",
+    "mcu_2",
+    "debug",
+    "latch",
+    "test"
+   ],
+   "rows": [
+    [
+     "Comes from",
+     [
+      "+6V through U3 (AMS1117-3.3)"
+     ]
+    ],
+    [
+     "Connector pins",
+     [
+      "J3.1"
+     ]
+    ],
+    [
+     "Feeds these supply pins",
+     [
+      "U4.3 VCC (MAX809S)",
+      "U5.1 VBAT (STM32F072CBT6)",
+      "U5.24 VDD_24 (STM32F072CBT6)",
+      "U5.36 VDDIO2 (STM32F072CBT6)",
+      "U5.48 VDD_48 (STM32F072CBT6)",
+      "U8.8 VCC (SN74LVC1G74)"
+     ]
+    ],
+    [
+     "Other IC pins on it",
+     [
+      "U8.2 D (SN74LVC1G74)",
+      "U8.7 SDn (SN74LVC1G74)"
+     ]
+    ],
+    [
+     "Goes on through",
+     [
+      "R5 (2.2R) to +3V3A"
+     ]
+    ],
+    [
+     "Capacitors to ground (8, 27.3 uF in all)",
+     [
+      "C8 22uF 25V",
+      "C10 100nF 50V",
+      "C11 100nF 50V",
+      "C12 100nF 50V",
+      "C13 100nF 50V",
+      "C14 4.7uF 16V",
+      "C15 100nF 50V",
+      "C31 100nF 50V"
+     ]
+    ],
+    [
+     "Resistors",
+     [
+      "R6 1k to LED_PWR",
+      "R7 10k to NRST",
+      "R43 100k to UART_RX",
+      "R45 10k to CLRn",
+      "R54 100k to BL_PA15",
+      "R55 100k to BL_PB6",
+      "R56 100k to BL_PB7"
+     ]
+    ],
+    [
+     "Other parts",
+     [
+      "SW1 BOOT to BOOT0"
+     ]
+    ],
+    [
+     "Test points",
+     [
+      "TP5"
+     ]
+    ]
+   ],
+   "title": "Rail +3V3"
+  },
+  {
+   "ask": "from its source to every pin it feeds: each supply pin listed is on the right rail, with its capacitor",
+   "colours": {
+    "/output/PASS_D": "#c99700"
+   },
+   "depth": 6,
+   "facts": [
+    "source: Q1 drain",
+    "v max: 6.2 V",
+    "i max: 0.52 A",
+    "protection: D5 blocks anything fed back from J2"
+   ],
+   "flags": [],
+   "id": "T8",
+   "key": "rail:/output/PASS_D",
+   "kind": "rail",
+   "nets": [
+    "/output/PASS_D"
+   ],
+   "pages": [
+    "output"
+   ],
+   "rows": [
+    [
+     "Comes from",
+     [
+      "PASS_S through Q1 (AOD409)"
+     ]
+    ],
+    [
+     "Goes on through",
+     [
+      "D5 (SS14) to OUT"
+     ]
+    ]
+   ],
+   "title": "Rail PASS_D"
+  },
+  {
+   "ask": "from its source to every pin it feeds: each supply pin listed is on the right rail, with its capacitor",
+   "colours": {
+    "+3V3A": "#ff8787"
+   },
+   "depth": 6,
+   "facts": [
+    "source: +3V3 through R5 2.2 ohm",
+    "v max: 3.37 V",
+    "i max: 0.01 A",
+    "protection: as +3V3"
+   ],
+   "flags": [],
+   "id": "T9",
+   "key": "rail:+3V3A",
+   "kind": "rail",
+   "nets": [
+    "+3V3A"
+   ],
+   "pages": [
+    "power",
+    "mcu_1",
+    "output",
+    "latch",
+    "test"
+   ],
+   "rows": [
+    [
+     "Comes from",
+     [
+      "+3V3 through R5 (2.2R)"
+     ]
+    ],
+    [
+     "Feeds these supply pins",
+     [
+      "U5.9 VDDA (STM32F072CBT6)",
+      "U6.5 VS (INA180A1)",
+      "U7.8 VDD (MCP6002)"
+     ]
+    ],
+    [
+     "Capacitors to ground (5, 6 uF in all)",
+     [
+      "C9 4.7uF 16V",
+      "C16 100nF 50V",
+      "C17 1uF 25V",
+      "C23 100nF 50V",
+      "C28 100nF 50V"
+     ]
+    ],
+    [
+     "Resistors",
+     [
+      "R30 2.2k to SINK_B",
+      "R34 1M to FB",
+      "R48 33k to OC_REF",
+      "R50 10k to NTC_V",
+      "R51 100k to OT_REF"
+     ]
+    ],
+    [
+     "Test points",
+     [
+      "TP6"
+     ]
+    ]
+   ],
+   "title": "Rail +3V3A"
+  },
+  {
+   "ask": "from its source to every pin it feeds: each supply pin listed is on the right rail, with its capacitor",
+   "colours": {
+    "OUT": "#c2255c"
+   },
+   "depth": 7,
+   "facts": [
+    "source: Q1 through D5; or the user's load",
+    "v max: 5.0 V set; 12 V either way from a battery on J2",
+    "i max: 0.5 A",
+    "protection: D5 blocks a back-feed; Q6 switches the output off on a reverse voltage; 25 V capacitors"
+   ],
+   "flags": [],
+   "id": "T10",
+   "key": "rail:OUT",
+   "kind": "rail",
+   "nets": [
+    "OUT"
+   ],
+   "pages": [
+    "mcu_1",
+    "output",
+    "latch"
+   ],
+   "rows": [
+    [
+     "Comes from",
+     [
+      "PASS_D through D5 (SS14)"
+     ]
+    ],
+    [
+     "Connector pins",
+     [
+      "J2.1"
+     ]
+    ],
+    [
+     "Capacitors to ground (4, 88 uF in all)",
+     [
+      "C24 22uF 25V",
+      "C25 22uF 25V",
+      "C26 22uF 25V",
+      "C27 22uF 25V"
+     ]
+    ],
+    [
+     "Resistors",
+     [
+      "R15 100k to VOUT_ADC",
+      "R28 10k to GND",
+      "R32 15k to FB",
+      "R53 4.7k to REV_K"
+     ]
+    ],
+    [
+     "Other parts",
+     [
+      "D6.3 A (BAT54A)"
+     ]
+    ],
+    [
+     "Test points",
+     [
+      "TP1"
+     ]
+    ]
+   ],
+   "title": "Rail OUT"
+  },
+  {
+   "ask": "every ground pin of every IC and connector is on it, and nothing that should float is",
+   "colours": {
+    "GND": "#2f9e44"
+   },
+   "facts": [],
+   "flags": [],
+   "id": "T11",
+   "key": "gnd",
+   "kind": "gnd",
+   "nets": [
+    "GND"
+   ],
+   "pages": [
+    "usb",
+    "power",
+    "mcu_1",
+    "setpoints",
+    "output",
+    "debug",
+    "latch",
+    "test"
+   ],
+   "rows": [
+    [
+     "GND: IC ground pins",
+     [
+      "U1.2 GND (USBLC6-2SC6)",
+      "U2.2 GND (MT3608)",
+      "U3.1 GND (AMS1117-3.3)",
+      "U4.1 GND (MAX809S)",
+      "U5.8 VSSA (STM32F072CBT6)",
+      "U5.23 VSS_23 (STM32F072CBT6)",
+      "U5.35 VSS_35 (STM32F072CBT6)",
+      "U5.47 VSS_47 (STM32F072CBT6)",
+      "U6.2 GND (INA180A1)",
+      "U7.4 VSS (MCP6002)",
+      "U8.4 GND (SN74LVC1G74)",
+      "U9.4 GND (LM393)",
+      "U10.2 GND (USBLC6-2SC6)"
+     ]
+    ],
+    [
+     "GND: connector pins",
+     [
+      "J1.A1 GND",
+      "J1.A12 GND",
+      "J1.B1 GND",
+      "J1.B12 GND",
+      "J1.SH SHIELD",
+      "J2.2",
+      "J3.5"
+     ]
+    ],
+    [
+     "GND: other parts",
+     [
+      "33 capacitors (C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C31, C32, C33, C34, C35)",
+      "4 diodes (D1, D3, D4, D12)",
+      "4 mounting holes (H1, H2, H3, H4)",
+      "1 transistors (Q6)",
+      "18 resistors (R1, R2, R4, R8, R12, R14, R16, R19, R21, R26, R27, R28, R29, R31, R33, R44, R49, R52)",
+      "1 switches (SW2)",
+      "1 thermistors (TH1)",
+      "2 test points (TP2, TP15)"
+     ]
+    ]
+   ],
+   "title": "Ground"
+  },
+  {
+   "ask": "each data and CC line from the connector to its protection and on to the chip; the pair is not swapped",
+   "colours": {
+    "/mcu_1/CC1_ADC": "#1c7ed6",
+    "/mcu_1/CC2_ADC": "#1c7ed6",
+    "CC1": "#1c7ed6",
+    "CC2": "#1c7ed6",
+    "USB_DM": "#1c7ed6",
+    "USB_DP": "#1c7ed6"
+   },
+   "facts": [],
+   "flags": [],
+   "id": "T12",
+   "key": "usb",
+   "kind": "bus",
+   "lines": [
+    {
+     "cls": "Default",
+     "hang": [
+      "R9 10k to CC1"
+     ],
+     "main": [
+      "U5.10 PA0 (STM32F072CBT6)"
+     ],
+     "name": "CC1_ADC",
+     "net": "/mcu_1/CC1_ADC",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R10 10k to CC2"
+     ],
+     "main": [
+      "U5.11 PA1 (STM32F072CBT6)"
+     ],
+     "name": "CC2_ADC",
+     "net": "/mcu_1/CC2_ADC",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R1 5.1k to GND (pull-down)",
+      "R9 10k to CC1_ADC"
+     ],
+     "main": [
+      "J1.A5 CC1 (USB-C)",
+      "U10.1 IO1_A (USBLC6-2SC6)",
+      "U10.6 IO1_B (USBLC6-2SC6)"
+     ],
+     "name": "CC1",
+     "net": "CC1",
+     "pins": 5,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R2 5.1k to GND (pull-down)",
+      "R10 10k to CC2_ADC"
+     ],
+     "main": [
+      "J1.B5 CC2 (USB-C)",
+      "U10.3 IO2_A (USBLC6-2SC6)",
+      "U10.4 IO2_B (USBLC6-2SC6)"
+     ],
+     "name": "CC2",
+     "net": "CC2",
+     "pins": 5,
+     "tps": []
+    },
+    {
+     "cls": "USB90",
+     "hang": [],
+     "main": [
+      "J1.A7 DN1 (USB-C)",
+      "J1.B7 DN2 (USB-C)",
+      "U1.1 IO1_A (USBLC6-2SC6)",
+      "U1.6 IO1_B (USBLC6-2SC6)",
+      "U5.32 PA11 (STM32F072CBT6)"
+     ],
+     "name": "USB_DM",
+     "net": "USB_DM",
+     "pins": 5,
+     "tps": []
+    },
+    {
+     "cls": "USB90",
+     "hang": [],
+     "main": [
+      "J1.A6 DP1 (USB-C)",
+      "J1.B6 DP2 (USB-C)",
+      "U1.3 IO2_A (USBLC6-2SC6)",
+      "U1.4 IO2_B (USBLC6-2SC6)",
+      "U5.33 PA12 (STM32F072CBT6)"
+     ],
+     "name": "USB_DP",
+     "net": "USB_DP",
+     "pins": 5,
+     "tps": []
+    }
+   ],
+   "nets": [
+    "/mcu_1/CC1_ADC",
+    "/mcu_1/CC2_ADC",
+    "CC1",
+    "CC2",
+    "USB_DM",
+    "USB_DP"
+   ],
+   "pages": [
+    "usb",
+    "mcu_1"
+   ],
+   "rows": [],
+   "title": "USB"
+  },
+  {
+   "ask": "each transmit pin goes to a receive pin, at the same voltage",
+   "colours": {
+    "/debug/DBG_RX": "#f59f00",
+    "/debug/DBG_TX": "#f59f00",
+    "UART_RX": "#f59f00",
+    "UART_TX": "#f59f00"
+   },
+   "facts": [],
+   "flags": [],
+   "id": "T13",
+   "key": "uart",
+   "kind": "bus",
+   "lines": [
+    {
+     "cls": "Default",
+     "hang": [
+      "R42 1k to UART_RX"
+     ],
+     "main": [
+      "J3.7 (DEBUG)"
+     ],
+     "name": "DBG_RX",
+     "net": "/debug/DBG_RX",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R41 1k to UART_TX"
+     ],
+     "main": [
+      "J3.6 (DEBUG)"
+     ],
+     "name": "DBG_TX",
+     "net": "/debug/DBG_TX",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R42 1k to DBG_RX",
+      "R43 100k to +3V3 (pull-up)"
+     ],
+     "main": [
+      "U5.31 PA10 (STM32F072CBT6)"
+     ],
+     "name": "UART_RX",
+     "net": "UART_RX",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R41 1k to DBG_TX"
+     ],
+     "main": [
+      "U5.30 PA9 (STM32F072CBT6)"
+     ],
+     "name": "UART_TX",
+     "net": "UART_TX",
+     "pins": 2,
+     "tps": []
+    }
+   ],
+   "nets": [
+    "/debug/DBG_RX",
+    "/debug/DBG_TX",
+    "UART_RX",
+    "UART_TX"
+   ],
+   "pages": [
+    "mcu_1",
+    "debug"
+   ],
+   "rows": [],
+   "title": "UART"
+  },
+  {
+   "ask": "every header pin goes to the pin the programmer expects, and the header has a ground and a reference",
+   "colours": {
+    "/debug/DBG_RX": "#1098ad",
+    "/debug/DBG_TX": "#1098ad",
+    "NRST": "#1098ad",
+    "SWCLK": "#1098ad",
+    "SWDIO": "#1098ad",
+    "UART_RX": "#1098ad",
+    "UART_TX": "#1098ad"
+   },
+   "facts": [],
+   "flags": [],
+   "id": "T14",
+   "key": "prog",
+   "kind": "bus",
+   "lines": [
+    {
+     "cls": "Default",
+     "hang": [
+      "R42 1k to UART_RX"
+     ],
+     "main": [
+      "J3.7 (DEBUG)"
+     ],
+     "name": "DBG_RX",
+     "net": "/debug/DBG_RX",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R41 1k to UART_TX"
+     ],
+     "main": [
+      "J3.6 (DEBUG)"
+     ],
+     "name": "DBG_TX",
+     "net": "/debug/DBG_TX",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C18 100nF 50V to GND",
+      "R7 10k to +3V3 (pull-up)"
+     ],
+     "main": [
+      "J3.4 (DEBUG)",
+      "U5.7 NRST (STM32F072CBT6)",
+      "D11.1 K1 (BAT54A)"
+     ],
+     "name": "NRST",
+     "net": "NRST",
+     "pins": 6,
+     "tps": [
+      "TP14"
+     ]
+    },
+    {
+     "cls": "Default",
+     "hang": [],
+     "main": [
+      "J3.3 (DEBUG)",
+      "U5.37 PA14 (STM32F072CBT6)"
+     ],
+     "name": "SWCLK",
+     "net": "SWCLK",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [],
+     "main": [
+      "J3.2 (DEBUG)",
+      "U5.34 PA13 (STM32F072CBT6)"
+     ],
+     "name": "SWDIO",
+     "net": "SWDIO",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R42 1k to DBG_RX",
+      "R43 100k to +3V3 (pull-up)"
+     ],
+     "main": [
+      "U5.31 PA10 (STM32F072CBT6)"
+     ],
+     "name": "UART_RX",
+     "net": "UART_RX",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R41 1k to DBG_TX"
+     ],
+     "main": [
+      "U5.30 PA9 (STM32F072CBT6)"
+     ],
+     "name": "UART_TX",
+     "net": "UART_TX",
+     "pins": 2,
+     "tps": []
+    }
+   ],
+   "nets": [
+    "/debug/DBG_RX",
+    "/debug/DBG_TX",
+    "NRST",
+    "SWCLK",
+    "SWDIO",
+    "UART_RX",
+    "UART_TX"
+   ],
+   "pages": [
+    "mcu_1",
+    "debug",
+    "latch",
+    "test"
+   ],
+   "rows": [],
+   "title": "Programming and debug header"
+  },
+  {
+   "ask": "each pin has its pull, its capacitor or button, and nothing else holds it",
+   "colours": {
+    "BOOT0": "#74b816",
+    "NRST": "#74b816",
+    "SUP_RSTn": "#74b816"
+   },
+   "facts": [],
+   "flags": [],
+   "id": "T15",
+   "key": "reset",
+   "kind": "bus",
+   "lines": [
+    {
+     "cls": "Default",
+     "hang": [
+      "R8 10k to GND (pull-down)"
+     ],
+     "main": [
+      "U5.44 BOOT0 (STM32F072CBT6)",
+      "SW1.2 B (BOOT)"
+     ],
+     "name": "BOOT0",
+     "net": "BOOT0",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C18 100nF 50V to GND",
+      "R7 10k to +3V3 (pull-up)"
+     ],
+     "main": [
+      "J3.4 (DEBUG)",
+      "U5.7 NRST (STM32F072CBT6)",
+      "D11.1 K1 (BAT54A)"
+     ],
+     "name": "NRST",
+     "net": "NRST",
+     "pins": 6,
+     "tps": [
+      "TP14"
+     ]
+    },
+    {
+     "cls": "Default",
+     "hang": [],
+     "main": [
+      "U4.2 RESETn (MAX809S)",
+      "D10.2 K2 (BAT54A)",
+      "D11.2 K2 (BAT54A)"
+     ],
+     "name": "SUP_RSTn",
+     "net": "SUP_RSTn",
+     "pins": 3,
+     "tps": []
+    }
+   ],
+   "nets": [
+    "BOOT0",
+    "NRST",
+    "SUP_RSTn"
+   ],
+   "pages": [
+    "power",
+    "mcu_1",
+    "mcu_2",
+    "output",
+    "debug",
+    "latch",
+    "test"
+   ],
+   "rows": [],
+   "title": "Reset and boot pins"
+  },
+  {
+   "ask": "the board is meant to have none of these (a bus under another name would be listed with the signals of its page)",
+   "colours": {},
+   "facts": [],
+   "flags": [],
+   "id": "T16",
+   "key": "none",
+   "kind": "none",
+   "nets": [],
+   "pages": [],
+   "rows": [],
+   "title": "Not on this board: I2C, SPI"
+  },
+  {
+   "ask": "each net goes from the pin that drives it to the pins that use it, and to nothing else",
+   "colours": {
+    "/power/BOOST_FB": "#0b7285",
+    "/power/LED_PWR": "#0b7285"
+   },
+   "facts": [],
+   "flags": [],
+   "id": "T17",
+   "key": "page:power",
+   "kind": "page",
+   "lines": [
+    {
+     "cls": "Default",
+     "hang": [
+      "R3 200k to +6V_SW (divider)",
+      "R4 22k to GND (divider)"
+     ],
+     "main": [
+      "U2.3 FB (MT3608)"
+     ],
+     "name": "BOOST_FB",
+     "net": "/power/BOOST_FB",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "D3 green to GND",
+      "R6 1k to +3V3 (pull-up)"
+     ],
+     "main": [],
+     "name": "LED_PWR",
+     "net": "/power/LED_PWR",
+     "pins": 2,
+     "tps": []
+    }
+   ],
+   "nets": [
+    "/power/BOOST_FB",
+    "/power/LED_PWR"
+   ],
+   "page": "power",
+   "pages": [
+    "power"
+   ],
+   "rows": [],
+   "title": "Other signals on page power"
+  },
+  {
+   "ask": "each net goes from the pin that drives it to the pins that use it, and to nothing else",
+   "colours": {
+    "/mcu_1/BL_PA15": "#0b7285",
+    "/mcu_1/BL_PB6": "#0b7285",
+    "/mcu_1/BL_PB7": "#0b7285",
+    "/mcu_1/DRIVE_MON": "#0b7285",
+    "/mcu_1/LED_RED": "#0b7285",
+    "/mcu_1/LED_RED_DRV": "#0b7285",
+    "/mcu_1/VBUS_ADC": "#0b7285",
+    "/mcu_1/VOUT_ADC": "#0b7285",
+    "/mcu_1/VRAIL_ADC": "#0b7285",
+    "CLR_DRV": "#0b7285",
+    "OUT_EN_SNS": "#0b7285"
+   },
+   "facts": [],
+   "flags": [],
+   "id": "T18",
+   "key": "page:mcu_1",
+   "kind": "page",
+   "lines": [
+    {
+     "cls": "Default",
+     "hang": [
+      "R54 100k to +3V3 (pull-up)"
+     ],
+     "main": [
+      "U5.38 PA15 (STM32F072CBT6)"
+     ],
+     "name": "BL_PA15",
+     "net": "/mcu_1/BL_PA15",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R55 100k to +3V3 (pull-up)"
+     ],
+     "main": [
+      "U5.42 PB6 (STM32F072CBT6)"
+     ],
+     "name": "BL_PB6",
+     "net": "/mcu_1/BL_PB6",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R56 100k to +3V3 (pull-up)"
+     ],
+     "main": [
+      "U5.43 PB7 (STM32F072CBT6)"
+     ],
+     "name": "BL_PB7",
+     "net": "/mcu_1/BL_PB7",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C20 10nF 50V to GND",
+      "R17 100k to DRIVE"
+     ],
+     "main": [
+      "U5.19 PB1 (STM32F072CBT6)"
+     ],
+     "name": "DRIVE_MON",
+     "net": "/mcu_1/DRIVE_MON",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "D4 red to GND",
+      "R18 1k to LED_RED_DRV"
+     ],
+     "main": [],
+     "name": "LED_RED",
+     "net": "/mcu_1/LED_RED",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R18 1k to LED_RED"
+     ],
+     "main": [
+      "U5.29 PA8 (STM32F072CBT6)"
+     ],
+     "name": "LED_RED_DRV",
+     "net": "/mcu_1/LED_RED_DRV",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R11 10k to VBUS_F (divider)",
+      "R12 10k to GND (divider)"
+     ],
+     "main": [
+      "U5.12 PA2 (STM32F072CBT6)"
+     ],
+     "name": "VBUS_ADC",
+     "net": "/mcu_1/VBUS_ADC",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C19 100nF 50V to GND",
+      "R15 100k to OUT (divider)",
+      "R16 47k to GND (divider)"
+     ],
+     "main": [
+      "U5.16 PA6 (STM32F072CBT6)"
+     ],
+     "name": "VOUT_ADC",
+     "net": "/mcu_1/VOUT_ADC",
+     "pins": 4,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R13 22k to +6V (divider)",
+      "R14 10k to GND (divider)"
+     ],
+     "main": [
+      "U5.13 PA3 (STM32F072CBT6)"
+     ],
+     "name": "VRAIL_ADC",
+     "net": "/mcu_1/VRAIL_ADC",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "D14 B5819W to CLRn"
+     ],
+     "main": [
+      "U5.39 PB3 (STM32F072CBT6)"
+     ],
+     "name": "CLR_DRV",
+     "net": "CLR_DRV",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R57 10k to OUT_EN"
+     ],
+     "main": [
+      "U5.40 PB4 (STM32F072CBT6)"
+     ],
+     "name": "OUT_EN_SNS",
+     "net": "OUT_EN_SNS",
+     "pins": 2,
+     "tps": []
+    }
+   ],
+   "nets": [
+    "/mcu_1/BL_PA15",
+    "/mcu_1/BL_PB6",
+    "/mcu_1/BL_PB7",
+    "/mcu_1/DRIVE_MON",
+    "/mcu_1/LED_RED",
+    "/mcu_1/LED_RED_DRV",
+    "/mcu_1/VBUS_ADC",
+    "/mcu_1/VOUT_ADC",
+    "/mcu_1/VRAIL_ADC",
+    "CLR_DRV",
+    "OUT_EN_SNS"
+   ],
+   "page": "mcu_1",
+   "pages": [
+    "mcu_1",
+    "latch"
+   ],
+   "rows": [],
+   "title": "Other signals on page mcu_1"
+  },
+  {
+   "ask": "each net goes from the pin that drives it to the pins that use it, and to nothing else",
+   "colours": {
+    "ISET": "#0b7285",
+    "ISET_DAC": "#0b7285",
+    "VSET": "#0b7285",
+    "VSET_DAC": "#0b7285"
+   },
+   "facts": [],
+   "flags": [],
+   "id": "T19",
+   "key": "page:setpoints",
+   "kind": "page",
+   "lines": [
+    {
+     "cls": "Default",
+     "hang": [
+      "C22 100nF 50V to GND",
+      "R22 10k to ISET_DAC"
+     ],
+     "main": [
+      "U7.5 INB+ (MCP6002)"
+     ],
+     "name": "ISET",
+     "net": "ISET",
+     "pins": 4,
+     "tps": [
+      "TP8"
+     ]
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R21 2M to GND (pull-down)",
+      "R22 10k to ISET"
+     ],
+     "main": [
+      "U5.15 PA5 (STM32F072CBT6)"
+     ],
+     "name": "ISET_DAC",
+     "net": "ISET_DAC",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C21 1uF 25V to GND",
+      "R20 10k to VSET_DAC"
+     ],
+     "main": [
+      "U7.3 INA+ (MCP6002)"
+     ],
+     "name": "VSET",
+     "net": "VSET",
+     "pins": 4,
+     "tps": [
+      "TP7"
+     ]
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R19 2M to GND (pull-down)",
+      "R20 10k to VSET"
+     ],
+     "main": [
+      "U5.14 PA4 (STM32F072CBT6)"
+     ],
+     "name": "VSET_DAC",
+     "net": "VSET_DAC",
+     "pins": 3,
+     "tps": []
+    }
+   ],
+   "nets": [
+    "ISET",
+    "ISET_DAC",
+    "VSET",
+    "VSET_DAC"
+   ],
+   "page": "setpoints",
+   "pages": [
+    "mcu_1",
+    "setpoints",
+    "output",
+    "test"
+   ],
+   "rows": [],
+   "title": "Other signals on page setpoints"
+  },
+  {
+   "ask": "each net goes from the pin that drives it to the pins that use it, and to nothing else",
+   "colours": {
+    "/output/CCCL_B": "#0b7285",
+    "/output/CCCL_C": "#0b7285",
+    "/output/CC_F": "#0b7285",
+    "/output/CC_N": "#0b7285",
+    "/output/CC_O": "#0b7285",
+    "/output/CVCL_B": "#0b7285",
+    "/output/CVCL_C": "#0b7285",
+    "/output/CV_F": "#0b7285",
+    "/output/CV_O": "#0b7285",
+    "/output/DRV_B": "#0b7285",
+    "/output/DRV_E": "#0b7285",
+    "/output/PASS_G": "#0b7285",
+    "/output/SINK_B": "#0b7285",
+    "/output/SINK_C": "#0b7285",
+    "/output/SINK_E": "#0b7285",
+    "DRIVE": "#0b7285",
+    "FB": "#0b7285",
+    "ISENSE": "#0b7285"
+   },
+   "facts": [],
+   "flags": [],
+   "id": "T20",
+   "key": "page:output",
+   "kind": "page",
+   "lines": [
+    {
+     "cls": "Default",
+     "hang": [
+      "R40 10k to DRIVE"
+     ],
+     "main": [
+      "Q5.1 B (SS8550)"
+     ],
+     "name": "CCCL_B",
+     "net": "/output/CCCL_B",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "D9 1N4148W to CC_N"
+     ],
+     "main": [
+      "Q5.3 C (SS8550)"
+     ],
+     "name": "CCCL_C",
+     "net": "/output/CCCL_C",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C30 100nF 50V to CC_N",
+      "R39 100R to DRIVE"
+     ],
+     "main": [],
+     "name": "CC_F",
+     "net": "/output/CC_F",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C30 100nF 50V to CC_F",
+      "D9 1N4148W to CCCL_C",
+      "R38 4.7k to ISENSE"
+     ],
+     "main": [
+      "U7.6 INB- (MCP6002)"
+     ],
+     "name": "CC_N",
+     "net": "/output/CC_N",
+     "pins": 4,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [],
+     "main": [
+      "U7.7 OUTB (MCP6002)",
+      "Q5.2 E (SS8550)",
+      "D8.1 K1 (BAT54A)",
+      "D8.2 K2 (BAT54A)"
+     ],
+     "name": "CC_O",
+     "net": "/output/CC_O",
+     "pins": 4,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R37 10k to DRIVE"
+     ],
+     "main": [
+      "Q4.1 B (SS8550)"
+     ],
+     "name": "CVCL_B",
+     "net": "/output/CVCL_B",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "D7 1N4148W to FB"
+     ],
+     "main": [
+      "Q4.3 C (SS8550)"
+     ],
+     "name": "CVCL_C",
+     "net": "/output/CVCL_C",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C29 1uF 25V to FB",
+      "R36 3.3k to DRIVE"
+     ],
+     "main": [],
+     "name": "CV_F",
+     "net": "/output/CV_F",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R35 2.2k to DRIVE"
+     ],
+     "main": [
+      "U7.1 OUTA (MCP6002)",
+      "Q4.2 E (SS8550)"
+     ],
+     "name": "CV_O",
+     "net": "/output/CV_O",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R25 10k to DRIVE",
+      "R26 22k to GND (pull-down)"
+     ],
+     "main": [
+      "Q2.1 B (MMBT3904)"
+     ],
+     "name": "DRV_B",
+     "net": "/output/DRV_B",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R27 150R to GND (pull-down)"
+     ],
+     "main": [
+      "Q2.2 E (MMBT3904)"
+     ],
+     "name": "DRV_E",
+     "net": "/output/DRV_E",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R24 1k to PASS_S (pull-up)"
+     ],
+     "main": [
+      "Q1.1 G (AOD409)",
+      "Q2.3 C (MMBT3904)"
+     ],
+     "name": "PASS_G",
+     "net": "/output/PASS_G",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R30 2.2k to +3V3A (divider)",
+      "R31 1k to GND (divider)"
+     ],
+     "main": [
+      "Q3.1 B (MMBT3904)"
+     ],
+     "name": "SINK_B",
+     "net": "/output/SINK_B",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [],
+     "main": [
+      "Q3.3 C (MMBT3904)",
+      "D6.1 K1 (BAT54A)",
+      "D6.2 K2 (BAT54A)"
+     ],
+     "name": "SINK_C",
+     "net": "/output/SINK_C",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R29 33R to GND (pull-down)"
+     ],
+     "main": [
+      "Q3.2 E (MMBT3904)"
+     ],
+     "name": "SINK_E",
+     "net": "/output/SINK_E",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R17 100k to DRIVE_MON",
+      "R25 10k to DRV_B",
+      "R35 2.2k to CV_O",
+      "R36 3.3k to CV_F",
+      "R37 10k to CVCL_B",
+      "R39 100R to CC_F",
+      "R40 10k to CCCL_B"
+     ],
+     "main": [
+      "D8.3 A (BAT54A)",
+      "D10.3 A (BAT54A)"
+     ],
+     "name": "DRIVE",
+     "net": "DRIVE",
+     "pins": 10,
+     "tps": [
+      "TP10"
+     ]
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C29 1uF 25V to CV_F",
+      "D7 1N4148W to CVCL_C",
+      "R32 15k to OUT (divider)",
+      "R33 10k to GND (divider)",
+      "R34 1M to +3V3A (divider)"
+     ],
+     "main": [
+      "U7.2 INA- (MCP6002)"
+     ],
+     "name": "FB",
+     "net": "FB",
+     "pins": 7,
+     "tps": [
+      "TP11"
+     ]
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R38 4.7k to CC_N",
+      "R47 10k to ISENSE_F"
+     ],
+     "main": [
+      "U5.17 PA7 (STM32F072CBT6)",
+      "U6.1 OUT (INA180A1)"
+     ],
+     "name": "ISENSE",
+     "net": "ISENSE",
+     "pins": 5,
+     "tps": [
+      "TP9"
+     ]
+    }
+   ],
+   "nets": [
+    "/output/CCCL_B",
+    "/output/CCCL_C",
+    "/output/CC_F",
+    "/output/CC_N",
+    "/output/CC_O",
+    "/output/CVCL_B",
+    "/output/CVCL_C",
+    "/output/CV_F",
+    "/output/CV_O",
+    "/output/DRV_B",
+    "/output/DRV_E",
+    "/output/PASS_G",
+    "/output/SINK_B",
+    "/output/SINK_C",
+    "/output/SINK_E",
+    "DRIVE",
+    "FB",
+    "ISENSE"
+   ],
+   "page": "output",
+   "pages": [
+    "mcu_1",
+    "output",
+    "latch",
+    "test"
+   ],
+   "rows": [],
+   "title": "Other signals on page output"
+  },
+  {
+   "ask": "each net goes from the pin that drives it to the pins that use it, and to nothing else",
+   "colours": {
+    "/latch/ISENSE_F": "#0b7285",
+    "/latch/LED_ON": "#0b7285",
+    "/latch/OC_REF": "#0b7285",
+    "/latch/OT_REF": "#0b7285",
+    "/latch/REV_C": "#0b7285",
+    "/latch/REV_E": "#0b7285",
+    "/latch/REV_K": "#0b7285",
+    "CLRn": "#0b7285",
+    "NTC_V": "#0b7285",
+    "OUT_ARM": "#0b7285",
+    "OUT_EN": "#0b7285"
+   },
+   "facts": [],
+   "flags": [],
+   "id": "T21",
+   "key": "page:latch",
+   "kind": "page",
+   "lines": [
+    {
+     "cls": "Default",
+     "hang": [
+      "C34 100nF 50V to GND",
+      "R47 10k to ISENSE"
+     ],
+     "main": [
+      "U9.2 INA- (LM393)"
+     ],
+     "name": "ISENSE_F",
+     "net": "/latch/ISENSE_F",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "D12 yellow to GND",
+      "R46 1k to OUT_EN"
+     ],
+     "main": [],
+     "name": "LED_ON",
+     "net": "/latch/LED_ON",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R48 33k to +3V3A (divider)",
+      "R49 20k to GND (divider)"
+     ],
+     "main": [
+      "U9.3 INA+ (LM393)"
+     ],
+     "name": "OC_REF",
+     "net": "/latch/OC_REF",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R51 100k to +3V3A (divider)",
+      "R52 10k to GND (divider)"
+     ],
+     "main": [
+      "U9.6 INB- (LM393)"
+     ],
+     "name": "OT_REF",
+     "net": "/latch/OT_REF",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R58 470R to CLRn"
+     ],
+     "main": [
+      "Q6.3 C (MMBT3904)"
+     ],
+     "name": "REV_C",
+     "net": "/latch/REV_C",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C35 100nF 50V to GND",
+      "D13 1N4148W to REV_K"
+     ],
+     "main": [
+      "Q6.2 E (MMBT3904)"
+     ],
+     "name": "REV_E",
+     "net": "/latch/REV_E",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "D13 1N4148W to REV_E",
+      "R53 4.7k to OUT (pull-up)"
+     ],
+     "main": [],
+     "name": "REV_K",
+     "net": "/latch/REV_K",
+     "pins": 2,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "C32 1nF 50V to GND",
+      "D14 B5819W to CLR_DRV",
+      "R45 10k to +3V3 (pull-up)",
+      "R58 470R to REV_C"
+     ],
+     "main": [
+      "U8.6 RDn (SN74LVC1G74)",
+      "U9.1 OUTA (LM393)",
+      "U9.7 OUTB (LM393)",
+      "SW2.1 A (OFF)",
+      "D11.3 A (BAT54A)"
+     ],
+     "name": "CLRn",
+     "net": "CLRn",
+     "pins": 10,
+     "tps": [
+      "TP12"
+     ]
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R50 10k to +3V3A (pull-up)",
+      "TH1 10k B3950 to GND"
+     ],
+     "main": [
+      "U5.18 PB0 (STM32F072CBT6)",
+      "U9.5 INB+ (LM393)"
+     ],
+     "name": "NTC_V",
+     "net": "NTC_V",
+     "pins": 4,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R44 100k to GND (pull-down)"
+     ],
+     "main": [
+      "U5.41 PB5 (STM32F072CBT6)",
+      "U8.1 CP (SN74LVC1G74)"
+     ],
+     "name": "OUT_ARM",
+     "net": "OUT_ARM",
+     "pins": 3,
+     "tps": []
+    },
+    {
+     "cls": "Default",
+     "hang": [
+      "R46 1k to LED_ON",
+      "R57 10k to OUT_EN_SNS"
+     ],
+     "main": [
+      "U8.5 Q (SN74LVC1G74)",
+      "D10.1 K1 (BAT54A)"
+     ],
+     "name": "OUT_EN",
+     "net": "OUT_EN",
+     "pins": 5,
+     "tps": [
+      "TP13"
+     ]
+    }
+   ],
+   "nets": [
+    "/latch/ISENSE_F",
+    "/latch/LED_ON",
+    "/latch/OC_REF",
+    "/latch/OT_REF",
+    "/latch/REV_C",
+    "/latch/REV_E",
+    "/latch/REV_K",
+    "CLRn",
+    "NTC_V",
+    "OUT_ARM",
+    "OUT_EN"
+   ],
+   "page": "latch",
+   "pages": [
+    "mcu_1",
+    "output",
+    "latch",
+    "test"
+   ],
+   "rows": [],
+   "title": "Other signals on page latch"
+  },
+  {
+   "ask": "each open pin may be left open (the datasheet says so), and none is an input that floats",
+   "colours": {},
+   "facts": [],
+   "flags": [],
+   "id": "T22",
+   "key": "open",
+   "kind": "open",
+   "nets": [
+    "unconnected-(J1-SBU1-PadA8)",
+    "unconnected-(J1-SBU2-PadB8)",
+    "unconnected-(U10-VBUS-Pad5)",
+    "unconnected-(U2-NC-Pad6)",
+    "unconnected-(U5-PB10-Pad21)",
+    "unconnected-(U5-PB11-Pad22)",
+    "unconnected-(U5-PB12-Pad25)",
+    "unconnected-(U5-PB13-Pad26)",
+    "unconnected-(U5-PB14-Pad27)",
+    "unconnected-(U5-PB15-Pad28)",
+    "unconnected-(U5-PB2-Pad20)",
+    "unconnected-(U5-PB8-Pad45)",
+    "unconnected-(U5-PB9-Pad46)",
+    "unconnected-(U5-PC13-Pad2)",
+    "unconnected-(U5-PC14-Pad3)",
+    "unconnected-(U5-PC15-Pad4)",
+    "unconnected-(U5-PF0-Pad5)",
+    "unconnected-(U5-PF1-Pad6)",
+    "unconnected-(U8-Qn-Pad3)"
+   ],
+   "pages": [
+    "usb",
+    "power",
+    "mcu_1",
+    "latch"
+   ],
+   "rows": [
+    [
+     "J1 (USB-C)",
+     [
+      "A8 SBU1",
+      "B8 SBU2"
+     ]
+    ],
+    [
+     "U2 (MT3608)",
+     [
+      "6 NC"
+     ]
+    ],
+    [
+     "U5 (STM32F072CBT6)",
+     [
+      "2 PC13",
+      "3 PC14",
+      "4 PC15",
+      "5 PF0",
+      "6 PF1",
+      "20 PB2",
+      "21 PB10",
+      "22 PB11",
+      "25 PB12",
+      "26 PB13",
+      "27 PB14",
+      "28 PB15",
+      "45 PB8",
+      "46 PB9"
+     ]
+    ],
+    [
+     "U8 (SN74LVC1G74)",
+     [
+      "3 Qn"
+     ]
+    ],
+    [
+     "U10 (USBLC6-2SC6)",
+     [
+      "5 VBUS"
+     ]
+    ]
+   ],
+   "title": "Pins left open"
+  }
+ ],
+ "nets": {
+  "+3V3": {
+   "cls": "Power",
+   "pins": [
+    [
+     "C10",
+     "1",
+     ""
+    ],
+    [
+     "C11",
+     "1",
+     ""
+    ],
+    [
+     "C12",
+     "1",
+     ""
+    ],
+    [
+     "C13",
+     "1",
+     ""
+    ],
+    [
+     "C14",
+     "1",
+     ""
+    ],
+    [
+     "C15",
+     "1",
+     ""
+    ],
+    [
+     "C31",
+     "1",
+     ""
+    ],
+    [
+     "C8",
+     "1",
+     ""
+    ],
+    [
+     "J3",
+     "1",
+     ""
+    ],
+    [
+     "R43",
+     "1",
+     ""
+    ],
+    [
+     "R45",
+     "1",
+     ""
+    ],
+    [
+     "R5",
+     "1",
+     ""
+    ],
+    [
+     "R54",
+     "1",
+     ""
+    ],
+    [
+     "R55",
+     "1",
+     ""
+    ],
+    [
+     "R56",
+     "1",
+     ""
+    ],
+    [
+     "R6",
+     "1",
+     ""
+    ],
+    [
+     "R7",
+     "1",
+     ""
+    ],
+    [
+     "SW1",
+     "1",
+     "A"
+    ],
+    [
+     "TP5",
+     "1",
+     ""
+    ],
+    [
+     "U3",
+     "2",
+     "VO"
+    ],
+    [
+     "U4",
+     "3",
+     "VCC"
+    ],
+    [
+     "U5",
+     "1",
+     "VBAT"
+    ],
+    [
+     "U5",
+     "24",
+     "VDD_24"
+    ],
+    [
+     "U5",
+     "36",
+     "VDDIO2"
+    ],
+    [
+     "U5",
+     "48",
+     "VDD_48"
+    ],
+    [
+     "U8",
+     "2",
+     "D"
+    ],
+    [
+     "U8",
+     "7",
+     "SDn"
+    ],
+    [
+     "U8",
+     "8",
+     "VCC"
+    ]
+   ]
+  },
+  "+3V3A": {
+   "cls": "Power",
+   "pins": [
+    [
+     "C16",
+     "1",
+     ""
+    ],
+    [
+     "C17",
+     "1",
+     ""
+    ],
+    [
+     "C23",
+     "1",
+     ""
+    ],
+    [
+     "C28",
+     "1",
+     ""
+    ],
+    [
+     "C9",
+     "1",
+     ""
+    ],
+    [
+     "R30",
+     "1",
+     ""
+    ],
+    [
+     "R34",
+     "1",
+     ""
+    ],
+    [
+     "R48",
+     "1",
+     ""
+    ],
+    [
+     "R5",
+     "2",
+     ""
+    ],
+    [
+     "R50",
+     "1",
+     ""
+    ],
+    [
+     "R51",
+     "1",
+     ""
+    ],
+    [
+     "TP6",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "9",
+     "VDDA"
+    ],
+    [
+     "U6",
+     "5",
+     "VS"
+    ],
+    [
+     "U7",
+     "8",
+     "VDD"
+    ]
+   ]
+  },
+  "+6V": {
+   "cls": "Power",
+   "pins": [
+    [
+     "C33",
+     "1",
+     ""
+    ],
+    [
+     "C5",
+     "1",
+     ""
+    ],
+    [
+     "C6",
+     "1",
+     ""
+    ],
+    [
+     "C7",
+     "1",
+     ""
+    ],
+    [
+     "FB1",
+     "2",
+     ""
+    ],
+    [
+     "R13",
+     "1",
+     ""
+    ],
+    [
+     "R23",
+     "1",
+     ""
+    ],
+    [
+     "TP4",
+     "1",
+     ""
+    ],
+    [
+     "U3",
+     "3",
+     "VI"
+    ],
+    [
+     "U6",
+     "3",
+     "IN+"
+    ],
+    [
+     "U9",
+     "8",
+     "VCC"
+    ]
+   ]
+  },
+  "/debug/DBG_RX": {
+   "cls": "Default",
+   "pins": [
+    [
+     "J3",
+     "7",
+     ""
+    ],
+    [
+     "R42",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "/debug/DBG_TX": {
+   "cls": "Default",
+   "pins": [
+    [
+     "J3",
+     "6",
+     ""
+    ],
+    [
+     "R41",
+     "2",
+     ""
+    ]
+   ]
+  },
+  "/latch/ISENSE_F": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C34",
+     "1",
+     ""
+    ],
+    [
+     "R47",
+     "2",
+     ""
+    ],
+    [
+     "U9",
+     "2",
+     "INA-"
+    ]
+   ]
+  },
+  "/latch/LED_ON": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D12",
+     "2",
+     "A"
+    ],
+    [
+     "R46",
+     "2",
+     ""
+    ]
+   ]
+  },
+  "/latch/OC_REF": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R48",
+     "2",
+     ""
+    ],
+    [
+     "R49",
+     "1",
+     ""
+    ],
+    [
+     "U9",
+     "3",
+     "INA+"
+    ]
+   ]
+  },
+  "/latch/OT_REF": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R51",
+     "2",
+     ""
+    ],
+    [
+     "R52",
+     "1",
+     ""
+    ],
+    [
+     "U9",
+     "6",
+     "INB-"
+    ]
+   ]
+  },
+  "/latch/REV_C": {
+   "cls": "Default",
+   "pins": [
+    [
+     "Q6",
+     "3",
+     "C"
+    ],
+    [
+     "R58",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "/latch/REV_E": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C35",
+     "1",
+     ""
+    ],
+    [
+     "D13",
+     "2",
+     "A"
+    ],
+    [
+     "Q6",
+     "2",
+     "E"
+    ]
+   ]
+  },
+  "/latch/REV_K": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D13",
+     "1",
+     "K"
+    ],
+    [
+     "R53",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "/mcu_1/BL_PA15": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R54",
+     "2",
+     ""
+    ],
+    [
+     "U5",
+     "38",
+     "PA15"
+    ]
+   ]
+  },
+  "/mcu_1/BL_PB6": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R55",
+     "2",
+     ""
+    ],
+    [
+     "U5",
+     "42",
+     "PB6"
+    ]
+   ]
+  },
+  "/mcu_1/BL_PB7": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R56",
+     "2",
+     ""
+    ],
+    [
+     "U5",
+     "43",
+     "PB7"
+    ]
+   ]
+  },
+  "/mcu_1/CC1_ADC": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R9",
+     "2",
+     ""
+    ],
+    [
+     "U5",
+     "10",
+     "PA0"
+    ]
+   ]
+  },
+  "/mcu_1/CC2_ADC": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R10",
+     "2",
+     ""
+    ],
+    [
+     "U5",
+     "11",
+     "PA1"
+    ]
+   ]
+  },
+  "/mcu_1/DRIVE_MON": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C20",
+     "1",
+     ""
+    ],
+    [
+     "R17",
+     "2",
+     ""
+    ],
+    [
+     "U5",
+     "19",
+     "PB1"
+    ]
+   ]
+  },
+  "/mcu_1/LED_RED": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D4",
+     "2",
+     "A"
+    ],
+    [
+     "R18",
+     "2",
+     ""
+    ]
+   ]
+  },
+  "/mcu_1/LED_RED_DRV": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R18",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "29",
+     "PA8"
+    ]
+   ]
+  },
+  "/mcu_1/VBUS_ADC": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R11",
+     "2",
+     ""
+    ],
+    [
+     "R12",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "12",
+     "PA2"
+    ]
+   ]
+  },
+  "/mcu_1/VOUT_ADC": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C19",
+     "1",
+     ""
+    ],
+    [
+     "R15",
+     "2",
+     ""
+    ],
+    [
+     "R16",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "16",
+     "PA6"
+    ]
+   ]
+  },
+  "/mcu_1/VRAIL_ADC": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R13",
+     "2",
+     ""
+    ],
+    [
+     "R14",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "13",
+     "PA3"
+    ]
+   ]
+  },
+  "/output/CCCL_B": {
+   "cls": "Default",
+   "pins": [
+    [
+     "Q5",
+     "1",
+     "B"
+    ],
+    [
+     "R40",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "/output/CCCL_C": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D9",
+     "2",
+     "A"
+    ],
+    [
+     "Q5",
+     "3",
+     "C"
+    ]
+   ]
+  },
+  "/output/CC_F": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C30",
+     "1",
+     ""
+    ],
+    [
+     "R39",
+     "2",
+     ""
+    ]
+   ]
+  },
+  "/output/CC_N": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C30",
+     "2",
+     ""
+    ],
+    [
+     "D9",
+     "1",
+     "K"
+    ],
+    [
+     "R38",
+     "2",
+     ""
+    ],
+    [
+     "U7",
+     "6",
+     "INB-"
+    ]
+   ]
+  },
+  "/output/CC_O": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D8",
+     "1",
+     "K1"
+    ],
+    [
+     "D8",
+     "2",
+     "K2"
+    ],
+    [
+     "Q5",
+     "2",
+     "E"
+    ],
+    [
+     "U7",
+     "7",
+     "OUTB"
+    ]
+   ]
+  },
+  "/output/CVCL_B": {
+   "cls": "Default",
+   "pins": [
+    [
+     "Q4",
+     "1",
+     "B"
+    ],
+    [
+     "R37",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "/output/CVCL_C": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D7",
+     "2",
+     "A"
+    ],
+    [
+     "Q4",
+     "3",
+     "C"
+    ]
+   ]
+  },
+  "/output/CV_F": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C29",
+     "1",
+     ""
+    ],
+    [
+     "R36",
+     "2",
+     ""
+    ]
+   ]
+  },
+  "/output/CV_O": {
+   "cls": "Default",
+   "pins": [
+    [
+     "Q4",
+     "2",
+     "E"
+    ],
+    [
+     "R35",
+     "1",
+     ""
+    ],
+    [
+     "U7",
+     "1",
+     "OUTA"
+    ]
+   ]
+  },
+  "/output/DRV_B": {
+   "cls": "Default",
+   "pins": [
+    [
+     "Q2",
+     "1",
+     "B"
+    ],
+    [
+     "R25",
+     "2",
+     ""
+    ],
+    [
+     "R26",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "/output/DRV_E": {
+   "cls": "Default",
+   "pins": [
+    [
+     "Q2",
+     "2",
+     "E"
+    ],
+    [
+     "R27",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "/output/PASS_D": {
+   "cls": "Power",
+   "pins": [
+    [
+     "D5",
+     "2",
+     "A"
+    ],
+    [
+     "Q1",
+     "2",
+     "D"
+    ]
+   ]
+  },
+  "/output/PASS_G": {
+   "cls": "Default",
+   "pins": [
+    [
+     "Q1",
+     "1",
+     "G"
+    ],
+    [
+     "Q2",
+     "3",
+     "C"
+    ],
+    [
+     "R24",
+     "2",
+     ""
+    ]
+   ]
+  },
+  "/output/PASS_S": {
+   "cls": "Power",
+   "pins": [
+    [
+     "Q1",
+     "3",
+     "S"
+    ],
+    [
+     "R23",
+     "2",
+     ""
+    ],
+    [
+     "R24",
+     "1",
+     ""
+    ],
+    [
+     "U6",
+     "4",
+     "IN-"
+    ]
+   ]
+  },
+  "/output/SINK_B": {
+   "cls": "Default",
+   "pins": [
+    [
+     "Q3",
+     "1",
+     "B"
+    ],
+    [
+     "R30",
+     "2",
+     ""
+    ],
+    [
+     "R31",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "/output/SINK_C": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D6",
+     "1",
+     "K1"
+    ],
+    [
+     "D6",
+     "2",
+     "K2"
+    ],
+    [
+     "Q3",
+     "3",
+     "C"
+    ]
+   ]
+  },
+  "/output/SINK_E": {
+   "cls": "Default",
+   "pins": [
+    [
+     "Q3",
+     "2",
+     "E"
+    ],
+    [
+     "R29",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "/power/+6V_SW": {
+   "cls": "Power",
+   "pins": [
+    [
+     "C3",
+     "1",
+     ""
+    ],
+    [
+     "C4",
+     "1",
+     ""
+    ],
+    [
+     "D2",
+     "1",
+     "K"
+    ],
+    [
+     "FB1",
+     "1",
+     ""
+    ],
+    [
+     "R3",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "/power/BOOST_FB": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R3",
+     "2",
+     ""
+    ],
+    [
+     "R4",
+     "1",
+     ""
+    ],
+    [
+     "U2",
+     "3",
+     "FB"
+    ]
+   ]
+  },
+  "/power/BOOST_SW": {
+   "cls": "SwitchNode",
+   "pins": [
+    [
+     "D2",
+     "2",
+     "A"
+    ],
+    [
+     "L1",
+     "2",
+     ""
+    ],
+    [
+     "U2",
+     "1",
+     "SW"
+    ]
+   ]
+  },
+  "/power/LED_PWR": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D3",
+     "2",
+     "A"
+    ],
+    [
+     "R6",
+     "2",
+     ""
+    ]
+   ]
+  },
+  "BOOT0": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R8",
+     "1",
+     ""
+    ],
+    [
+     "SW1",
+     "2",
+     "B"
+    ],
+    [
+     "U5",
+     "44",
+     "BOOT0"
+    ]
+   ]
+  },
+  "CC1": {
+   "cls": "Default",
+   "pins": [
+    [
+     "J1",
+     "A5",
+     "CC1"
+    ],
+    [
+     "R1",
+     "1",
+     ""
+    ],
+    [
+     "R9",
+     "1",
+     ""
+    ],
+    [
+     "U10",
+     "1",
+     "IO1_A"
+    ],
+    [
+     "U10",
+     "6",
+     "IO1_B"
+    ]
+   ]
+  },
+  "CC2": {
+   "cls": "Default",
+   "pins": [
+    [
+     "J1",
+     "B5",
+     "CC2"
+    ],
+    [
+     "R10",
+     "1",
+     ""
+    ],
+    [
+     "R2",
+     "1",
+     ""
+    ],
+    [
+     "U10",
+     "3",
+     "IO2_A"
+    ],
+    [
+     "U10",
+     "4",
+     "IO2_B"
+    ]
+   ]
+  },
+  "CLR_DRV": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D14",
+     "1",
+     "K"
+    ],
+    [
+     "U5",
+     "39",
+     "PB3"
+    ]
+   ]
+  },
+  "CLRn": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C32",
+     "1",
+     ""
+    ],
+    [
+     "D11",
+     "3",
+     "A"
+    ],
+    [
+     "D14",
+     "2",
+     "A"
+    ],
+    [
+     "R45",
+     "2",
+     ""
+    ],
+    [
+     "R58",
+     "2",
+     ""
+    ],
+    [
+     "SW2",
+     "1",
+     "A"
+    ],
+    [
+     "TP12",
+     "1",
+     ""
+    ],
+    [
+     "U8",
+     "6",
+     "RDn"
+    ],
+    [
+     "U9",
+     "1",
+     "OUTA"
+    ],
+    [
+     "U9",
+     "7",
+     "OUTB"
+    ]
+   ]
+  },
+  "DRIVE": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D10",
+     "3",
+     "A"
+    ],
+    [
+     "D8",
+     "3",
+     "A"
+    ],
+    [
+     "R17",
+     "1",
+     ""
+    ],
+    [
+     "R25",
+     "1",
+     ""
+    ],
+    [
+     "R35",
+     "2",
+     ""
+    ],
+    [
+     "R36",
+     "1",
+     ""
+    ],
+    [
+     "R37",
+     "2",
+     ""
+    ],
+    [
+     "R39",
+     "1",
+     ""
+    ],
+    [
+     "R40",
+     "2",
+     ""
+    ],
+    [
+     "TP10",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "FB": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C29",
+     "2",
+     ""
+    ],
+    [
+     "D7",
+     "1",
+     "K"
+    ],
+    [
+     "R32",
+     "2",
+     ""
+    ],
+    [
+     "R33",
+     "1",
+     ""
+    ],
+    [
+     "R34",
+     "2",
+     ""
+    ],
+    [
+     "TP11",
+     "1",
+     ""
+    ],
+    [
+     "U7",
+     "2",
+     "INA-"
+    ]
+   ]
+  },
+  "GND": {
+   "cls": "Power",
+   "pins": [
+    [
+     "C1",
+     "2",
+     ""
+    ],
+    [
+     "C10",
+     "2",
+     ""
+    ],
+    [
+     "C11",
+     "2",
+     ""
+    ],
+    [
+     "C12",
+     "2",
+     ""
+    ],
+    [
+     "C13",
+     "2",
+     ""
+    ],
+    [
+     "C14",
+     "2",
+     ""
+    ],
+    [
+     "C15",
+     "2",
+     ""
+    ],
+    [
+     "C16",
+     "2",
+     ""
+    ],
+    [
+     "C17",
+     "2",
+     ""
+    ],
+    [
+     "C18",
+     "2",
+     ""
+    ],
+    [
+     "C19",
+     "2",
+     ""
+    ],
+    [
+     "C2",
+     "2",
+     ""
+    ],
+    [
+     "C20",
+     "2",
+     ""
+    ],
+    [
+     "C21",
+     "2",
+     ""
+    ],
+    [
+     "C22",
+     "2",
+     ""
+    ],
+    [
+     "C23",
+     "2",
+     ""
+    ],
+    [
+     "C24",
+     "2",
+     ""
+    ],
+    [
+     "C25",
+     "2",
+     ""
+    ],
+    [
+     "C26",
+     "2",
+     ""
+    ],
+    [
+     "C27",
+     "2",
+     ""
+    ],
+    [
+     "C28",
+     "2",
+     ""
+    ],
+    [
+     "C3",
+     "2",
+     ""
+    ],
+    [
+     "C31",
+     "2",
+     ""
+    ],
+    [
+     "C32",
+     "2",
+     ""
+    ],
+    [
+     "C33",
+     "2",
+     ""
+    ],
+    [
+     "C34",
+     "2",
+     ""
+    ],
+    [
+     "C35",
+     "2",
+     ""
+    ],
+    [
+     "C4",
+     "2",
+     ""
+    ],
+    [
+     "C5",
+     "2",
+     ""
+    ],
+    [
+     "C6",
+     "2",
+     ""
+    ],
+    [
+     "C7",
+     "2",
+     ""
+    ],
+    [
+     "C8",
+     "2",
+     ""
+    ],
+    [
+     "C9",
+     "2",
+     ""
+    ],
+    [
+     "D1",
+     "2",
+     "A2"
+    ],
+    [
+     "D12",
+     "1",
+     "K"
+    ],
+    [
+     "D3",
+     "1",
+     "K"
+    ],
+    [
+     "D4",
+     "1",
+     "K"
+    ],
+    [
+     "H1",
+     "1",
+     ""
+    ],
+    [
+     "H2",
+     "1",
+     ""
+    ],
+    [
+     "H3",
+     "1",
+     ""
+    ],
+    [
+     "H4",
+     "1",
+     ""
+    ],
+    [
+     "J1",
+     "A1",
+     "GND"
+    ],
+    [
+     "J1",
+     "A12",
+     "GND"
+    ],
+    [
+     "J1",
+     "B1",
+     "GND"
+    ],
+    [
+     "J1",
+     "B12",
+     "GND"
+    ],
+    [
+     "J1",
+     "SH",
+     "SHIELD"
+    ],
+    [
+     "J2",
+     "2",
+     ""
+    ],
+    [
+     "J3",
+     "5",
+     ""
+    ],
+    [
+     "Q6",
+     "1",
+     "B"
+    ],
+    [
+     "R1",
+     "2",
+     ""
+    ],
+    [
+     "R12",
+     "2",
+     ""
+    ],
+    [
+     "R14",
+     "2",
+     ""
+    ],
+    [
+     "R16",
+     "2",
+     ""
+    ],
+    [
+     "R19",
+     "2",
+     ""
+    ],
+    [
+     "R2",
+     "2",
+     ""
+    ],
+    [
+     "R21",
+     "2",
+     ""
+    ],
+    [
+     "R26",
+     "2",
+     ""
+    ],
+    [
+     "R27",
+     "2",
+     ""
+    ],
+    [
+     "R28",
+     "2",
+     ""
+    ],
+    [
+     "R29",
+     "2",
+     ""
+    ],
+    [
+     "R31",
+     "2",
+     ""
+    ],
+    [
+     "R33",
+     "2",
+     ""
+    ],
+    [
+     "R4",
+     "2",
+     ""
+    ],
+    [
+     "R44",
+     "2",
+     ""
+    ],
+    [
+     "R49",
+     "2",
+     ""
+    ],
+    [
+     "R52",
+     "2",
+     ""
+    ],
+    [
+     "R8",
+     "2",
+     ""
+    ],
+    [
+     "SW2",
+     "2",
+     "B"
+    ],
+    [
+     "TH1",
+     "2",
+     ""
+    ],
+    [
+     "TP15",
+     "1",
+     ""
+    ],
+    [
+     "TP2",
+     "1",
+     ""
+    ],
+    [
+     "U1",
+     "2",
+     "GND"
+    ],
+    [
+     "U10",
+     "2",
+     "GND"
+    ],
+    [
+     "U2",
+     "2",
+     "GND"
+    ],
+    [
+     "U3",
+     "1",
+     "GND"
+    ],
+    [
+     "U4",
+     "1",
+     "GND"
+    ],
+    [
+     "U5",
+     "23",
+     "VSS_23"
+    ],
+    [
+     "U5",
+     "35",
+     "VSS_35"
+    ],
+    [
+     "U5",
+     "47",
+     "VSS_47"
+    ],
+    [
+     "U5",
+     "8",
+     "VSSA"
+    ],
+    [
+     "U6",
+     "2",
+     "GND"
+    ],
+    [
+     "U7",
+     "4",
+     "VSS"
+    ],
+    [
+     "U8",
+     "4",
+     "GND"
+    ],
+    [
+     "U9",
+     "4",
+     "GND"
+    ]
+   ]
+  },
+  "ISENSE": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R38",
+     "1",
+     ""
+    ],
+    [
+     "R47",
+     "1",
+     ""
+    ],
+    [
+     "TP9",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "17",
+     "PA7"
+    ],
+    [
+     "U6",
+     "1",
+     "OUT"
+    ]
+   ]
+  },
+  "ISET": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C22",
+     "1",
+     ""
+    ],
+    [
+     "R22",
+     "2",
+     ""
+    ],
+    [
+     "TP8",
+     "1",
+     ""
+    ],
+    [
+     "U7",
+     "5",
+     "INB+"
+    ]
+   ]
+  },
+  "ISET_DAC": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R21",
+     "1",
+     ""
+    ],
+    [
+     "R22",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "15",
+     "PA5"
+    ]
+   ]
+  },
+  "NRST": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C18",
+     "1",
+     ""
+    ],
+    [
+     "D11",
+     "1",
+     "K1"
+    ],
+    [
+     "J3",
+     "4",
+     ""
+    ],
+    [
+     "R7",
+     "2",
+     ""
+    ],
+    [
+     "TP14",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "7",
+     "NRST"
+    ]
+   ]
+  },
+  "NTC_V": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R50",
+     "2",
+     ""
+    ],
+    [
+     "TH1",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "18",
+     "PB0"
+    ],
+    [
+     "U9",
+     "5",
+     "INB+"
+    ]
+   ]
+  },
+  "OUT": {
+   "cls": "Power",
+   "pins": [
+    [
+     "C24",
+     "1",
+     ""
+    ],
+    [
+     "C25",
+     "1",
+     ""
+    ],
+    [
+     "C26",
+     "1",
+     ""
+    ],
+    [
+     "C27",
+     "1",
+     ""
+    ],
+    [
+     "D5",
+     "1",
+     "K"
+    ],
+    [
+     "D6",
+     "3",
+     "A"
+    ],
+    [
+     "J2",
+     "1",
+     ""
+    ],
+    [
+     "R15",
+     "1",
+     ""
+    ],
+    [
+     "R28",
+     "1",
+     ""
+    ],
+    [
+     "R32",
+     "1",
+     ""
+    ],
+    [
+     "R53",
+     "2",
+     ""
+    ],
+    [
+     "TP1",
+     "1",
+     ""
+    ]
+   ]
+  },
+  "OUT_ARM": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R44",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "41",
+     "PB5"
+    ],
+    [
+     "U8",
+     "1",
+     "CP"
+    ]
+   ]
+  },
+  "OUT_EN": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D10",
+     "1",
+     "K1"
+    ],
+    [
+     "R46",
+     "1",
+     ""
+    ],
+    [
+     "R57",
+     "1",
+     ""
+    ],
+    [
+     "TP13",
+     "1",
+     ""
+    ],
+    [
+     "U8",
+     "5",
+     "Q"
+    ]
+   ]
+  },
+  "OUT_EN_SNS": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R57",
+     "2",
+     ""
+    ],
+    [
+     "U5",
+     "40",
+     "PB4"
+    ]
+   ]
+  },
+  "SUP_RSTn": {
+   "cls": "Default",
+   "pins": [
+    [
+     "D10",
+     "2",
+     "K2"
+    ],
+    [
+     "D11",
+     "2",
+     "K2"
+    ],
+    [
+     "U4",
+     "2",
+     "RESETn"
+    ]
+   ]
+  },
+  "SWCLK": {
+   "cls": "Default",
+   "pins": [
+    [
+     "J3",
+     "3",
+     ""
+    ],
+    [
+     "U5",
+     "37",
+     "PA14"
+    ]
+   ]
+  },
+  "SWDIO": {
+   "cls": "Default",
+   "pins": [
+    [
+     "J3",
+     "2",
+     ""
+    ],
+    [
+     "U5",
+     "34",
+     "PA13"
+    ]
+   ]
+  },
+  "UART_RX": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R42",
+     "2",
+     ""
+    ],
+    [
+     "R43",
+     "2",
+     ""
+    ],
+    [
+     "U5",
+     "31",
+     "PA10"
+    ]
+   ]
+  },
+  "UART_TX": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R41",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "30",
+     "PA9"
+    ]
+   ]
+  },
+  "USB_DM": {
+   "cls": "USB90",
+   "pins": [
+    [
+     "J1",
+     "A7",
+     "DN1"
+    ],
+    [
+     "J1",
+     "B7",
+     "DN2"
+    ],
+    [
+     "U1",
+     "1",
+     "IO1_A"
+    ],
+    [
+     "U1",
+     "6",
+     "IO1_B"
+    ],
+    [
+     "U5",
+     "32",
+     "PA11"
+    ]
+   ]
+  },
+  "USB_DP": {
+   "cls": "USB90",
+   "pins": [
+    [
+     "J1",
+     "A6",
+     "DP1"
+    ],
+    [
+     "J1",
+     "B6",
+     "DP2"
+    ],
+    [
+     "U1",
+     "3",
+     "IO2_A"
+    ],
+    [
+     "U1",
+     "4",
+     "IO2_B"
+    ],
+    [
+     "U5",
+     "33",
+     "PA12"
+    ]
+   ]
+  },
+  "VBUS": {
+   "cls": "Power",
+   "pins": [
+    [
+     "F1",
+     "1",
+     ""
+    ],
+    [
+     "J1",
+     "A4",
+     "VBUS"
+    ],
+    [
+     "J1",
+     "A9",
+     "VBUS"
+    ],
+    [
+     "J1",
+     "B4",
+     "VBUS"
+    ],
+    [
+     "J1",
+     "B9",
+     "VBUS"
+    ]
+   ]
+  },
+  "VBUS_F": {
+   "cls": "Power",
+   "pins": [
+    [
+     "C1",
+     "1",
+     ""
+    ],
+    [
+     "C2",
+     "1",
+     ""
+    ],
+    [
+     "D1",
+     "1",
+     "A1"
+    ],
+    [
+     "F1",
+     "2",
+     ""
+    ],
+    [
+     "L1",
+     "1",
+     ""
+    ],
+    [
+     "R11",
+     "1",
+     ""
+    ],
+    [
+     "TP3",
+     "1",
+     ""
+    ],
+    [
+     "U1",
+     "5",
+     "VBUS"
+    ],
+    [
+     "U2",
+     "4",
+     "EN"
+    ],
+    [
+     "U2",
+     "5",
+     "IN"
+    ]
+   ]
+  },
+  "VSET": {
+   "cls": "Default",
+   "pins": [
+    [
+     "C21",
+     "1",
+     ""
+    ],
+    [
+     "R20",
+     "2",
+     ""
+    ],
+    [
+     "TP7",
+     "1",
+     ""
+    ],
+    [
+     "U7",
+     "3",
+     "INA+"
+    ]
+   ]
+  },
+  "VSET_DAC": {
+   "cls": "Default",
+   "pins": [
+    [
+     "R19",
+     "1",
+     ""
+    ],
+    [
+     "R20",
+     "1",
+     ""
+    ],
+    [
+     "U5",
+     "14",
+     "PA4"
+    ]
+   ]
+  },
+  "unconnected-(J1-SBU1-PadA8)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "J1",
+     "A8",
+     "SBU1"
+    ]
+   ]
+  },
+  "unconnected-(J1-SBU2-PadB8)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "J1",
+     "B8",
+     "SBU2"
+    ]
+   ]
+  },
+  "unconnected-(U10-VBUS-Pad5)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U10",
+     "5",
+     "VBUS"
+    ]
+   ]
+  },
+  "unconnected-(U2-NC-Pad6)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U2",
+     "6",
+     "NC"
+    ]
+   ]
+  },
+  "unconnected-(U5-PB10-Pad21)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "21",
+     "PB10"
+    ]
+   ]
+  },
+  "unconnected-(U5-PB11-Pad22)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "22",
+     "PB11"
+    ]
+   ]
+  },
+  "unconnected-(U5-PB12-Pad25)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "25",
+     "PB12"
+    ]
+   ]
+  },
+  "unconnected-(U5-PB13-Pad26)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "26",
+     "PB13"
+    ]
+   ]
+  },
+  "unconnected-(U5-PB14-Pad27)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "27",
+     "PB14"
+    ]
+   ]
+  },
+  "unconnected-(U5-PB15-Pad28)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "28",
+     "PB15"
+    ]
+   ]
+  },
+  "unconnected-(U5-PB2-Pad20)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "20",
+     "PB2"
+    ]
+   ]
+  },
+  "unconnected-(U5-PB8-Pad45)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "45",
+     "PB8"
+    ]
+   ]
+  },
+  "unconnected-(U5-PB9-Pad46)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "46",
+     "PB9"
+    ]
+   ]
+  },
+  "unconnected-(U5-PC13-Pad2)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "2",
+     "PC13"
+    ]
+   ]
+  },
+  "unconnected-(U5-PC14-Pad3)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "3",
+     "PC14"
+    ]
+   ]
+  },
+  "unconnected-(U5-PC15-Pad4)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "4",
+     "PC15"
+    ]
+   ]
+  },
+  "unconnected-(U5-PF0-Pad5)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "5",
+     "PF0"
+    ]
+   ]
+  },
+  "unconnected-(U5-PF1-Pad6)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U5",
+     "6",
+     "PF1"
+    ]
+   ]
+  },
+  "unconnected-(U8-Qn-Pad3)": {
+   "cls": "Default",
+   "pins": [
+    [
+     "U8",
+     "3",
+     "Qn"
+    ]
+   ]
+  }
+ },
+ "nets_sha": "d26987cee3c34d057706a11ce7ee5543040a6366a7daf714d6eec9512bceb128",
+ "page_titles": {
+  "debug": "Debug header (not fitted)",
+  "latch": "Output latch and hardware trips",
+  "mcu_1": "Microcontroller",
+  "mcu_2": "Microcontroller",
+  "output": "Linear output stage",
+  "power": "Boost to 6 V, 3.3 V rails",
+  "setpoints": "Set points (voltage, current)",
+  "test": "Test points and feet",
+  "usb": "USB-C in: fuse, clamp, ESD"
+ },
+ "pages": [
+  "usb",
+  "power",
+  "mcu_1",
+  "mcu_2",
+  "setpoints",
+  "output",
+  "debug",
+  "latch",
+  "test"
+ ],
+ "rev": "B",
+ "title": "USB bench supply, 0-5 V 0.5 A (pipeline demo)"
+}

@@ -63,6 +63,10 @@ command here is a stage of `python pipeline/pcb.py <board dir> <stage>` (`pipeli
 **Gate P (boards begun from 2026-11-03):** `pcb.py <board> gate-p` runs the parts and schematic steps, the live stock gate and
 the net-class checks, and freezes the parts (refs, values, footprints, nets, classes) with a review sheet. One independent
 reviewer reads the schematic PDF, BOM and datasheets only and writes `gateP/SCHEMATIC_REVIEW.md`; then the owner approves.
+The owner's own check is the trace sheets (`trace/TRACE_SHEETS.html`, written by `gate-p`, or by `pcb.py <board> trace` at
+any time): the schematic with one kind of net lit at a time, and each micro, radio and power IC beside its datasheet's
+typical application, pin by pin (`scripts/typical.py`, typed from the datasheet). Each is a numbered item on the sheet
+(`docs/02` section 85).
 A part or value change after it re-opens gate P, not a placement round.
 
 ## 5. Software contract (do this BEFORE layout)

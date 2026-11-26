@@ -26,3 +26,6 @@ placer/logs_placer.txt
 placer/howto/raw/
 placer/examples/demo_board/model.json
 placer/examples/demo_board/labels.png
+
+# trace sheets: datasheet figures clipped on this machine (the vendors' drawings; typical_app.py)
+**/trace/figs/

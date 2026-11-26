@@ -594,6 +594,38 @@ def _by_ref(table):
     return out
 
 
+def _trace_items(parts):
+    """The trace sheets and IC comparisons as review items (the owner 2026-11-26: each trace and each IC comparison is
+    a numbered gate P item). Listed only while trace/trace.json describes the nets being frozen."""
+    p = os.path.join(BC.PRJ, "trace", "trace.json")
+    if not os.path.exists(p):
+        return ["Trace sheets: MISSING (pcb.py <board> trace; the schematic is traced net group by net group before approval)"]
+    t = json.load(open(p, encoding="utf-8"))
+    import trace_sheets
+    if t.get("nets_sha") != trace_sheets.nets_sha({n: x["pins"] for n, x in parts["nets"].items()}):
+        return ["Trace sheets: STALE (trace/trace.json is of another schematic: run pcb.py <board> trace, then gate-p)"]
+    where = "trace/TRACE_SHEETS.html"
+    out = []
+    for it in t["items"]:
+        look = f" LOOK AT: {'; '.join(it['flags'])}." if it["flags"] else ""
+        pages = f", pages {', '.join(x or 'root' for x in it['pages'])}" if it.get("pages") else ""
+        out.append(f"Trace {it['id']}, {it['title']}" + (f" ({len(it['nets'])} net(s){pages})" if it["nets"] else "")
+                   + f": {it['ask']}.{look}" + (f" Lit on {where}" if it["nets"] else ""))
+    for f in t.get("flags", []):
+        out.append(f"Trace, look at: {f}")
+    ics = t.get("ics", {})
+    for ic in ics.get("ics", []):
+        n = {k: sum(1 for r in ic["rows"] if r["status"] == k) for k in ("same", "differs", "look", "read")}
+        figs = "; ".join(f"{f['name']}, page {f['page']}" for f in ic.get("figures", []))
+        out.append(f"Datasheet check {ic['id']}, {ic['ref']} {ic['value']} against {ic['doc'] or 'NO COMPARISON WRITTEN'}"
+                   + (f" ({figs})" if figs else "") + f": {n['same']} row(s) as the datasheet, {n['differs']} differ with a reason, "
+                   f"{n['read']} to compare by eye, {n['look']} to look at"
+                   + (f". LOOK AT: {'; '.join(ic['flags'])}" if ic["flags"] else "") + f". Side by side on {where}")
+    if ics.get("skipped"):
+        out.append("ICs left out of the datasheet check, with the reason: " + "; ".join(f"{r} ({why})" for r, why in ics["skipped"]))
+    return out
+
+
 def _sheet_p():
     d = json.load(open(frozen("P"), encoding="utf-8"))
     notes, tests = _by_ref(BC.get("PART_NOTES")), _by_ref(BC.get("PART_TESTS"))
@@ -636,6 +668,7 @@ def _sheet_p():
         col = next((k for k in (rows[0].keys() if rows else []) if k.startswith("Stock ")), "stock")
         out.append(f"Stock gate ({col}): {len(rows) - len(bad)} of {len(rows)} lines OK" +
                    ("; failing: " + "; ".join(f"{r.get('References')} {r.get('Result')}" for r in bad)[:400] if bad else ""))
+    out += _trace_items(d)
     rv = os.path.join(gdir("P"), "SCHEMATIC_REVIEW.md")
     out.append("Independent schematic review: " + ("gateP/SCHEMATIC_REVIEW.md" if os.path.exists(rv) else
                                                    "MISSING (one reviewer, given the schematic PDF and BOM only)"))

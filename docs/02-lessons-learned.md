@@ -2787,3 +2787,32 @@ review rounds.
   compares the board with the route's snapshot, so a capture after `tidy` also keeps the tidy's own edits as hand
   routes. Here three of them (short pieces of a signal's reshaped jog) came back as islands on the next route and left
   three opens, until they were taken out of `hand_routes.json`.
+
+## 85. A wrong schematic passes every gate: trace sheets and the datasheet's typical application (playbook, 2026-11-26)
+
+- **What happened.** A review of the whole process (2026-11-26) found its weakest point: every gate after P checks the
+  board against the schematic, so a schematic that is wrong but consistent (a supply pin on the wrong rail, TX to TX,
+  a pull-up missing, a regulator wired unlike its datasheet) passes ERC, the netlist check, DRC and every finish gate.
+  The one independent review reads a PDF and can miss the same thing. The owner's own habit at work is two paper
+  checks: trace each kind of net on a print with a highlighter (each rail, ground, I2C, SPI, the programming header),
+  and clip the datasheet's "typical application" figure beside each major IC.
+- **Cause.** Nothing in the pipeline showed the owner where a net goes. The schematic PDF shows every net at once in
+  one colour, and a net that leaves a page continues under a label somewhere else; the gate P sheet listed parts,
+  rails and classes as text. Datasheets were read for pins and ratings, not compared as circuits.
+- **Rule now.** `pcb.py <board> trace` (gate-p runs it) writes `trace/TRACE_SHEETS.html`: the schematic pages with one
+  group lit at a time (each rail in the order power flows, ground, USB, I2C, SPI, UART, the programming header, reset
+  and boot pins, the remaining signals page by page, the pins left open), the list of every pin each group reaches,
+  and what a machine can see is odd (a supply pin on no rail, a rail with loads and no capacitor, two pull-ups on an
+  I2C line, a net with one pin). Each group is a numbered item on the gate P sheet. For each micro, radio and power
+  IC, `scripts/typical.py` holds what the datasheet shows on every pin, with the page, and the same page puts the
+  datasheet figure beside the board's circuit with a row a pin: as the datasheet, differs with the recorded reason,
+  or look at. Write `typical.py` from the datasheet of the exact order code while the schematic is drawn, never from
+  memory of the part; a difference with no reason is left for the owner, not explained away.
+- **Also met.** The first run, on a board already approved through gate R, found one difference nobody had recorded:
+  the microcontroller's analogue supply had 100 nF and 1 uF where the datasheet's supply figure shows 10 nF and 1 uF.
+  Two others it showed were already on the gate P sheet (a ceramic where the regulator's datasheet names a tantalum,
+  a smaller input capacitor than the boost converter's figure because of the USB plug-in limit). Datasheet figures
+  are the vendors' drawings: the tool clips them on the owner's machine into `trace/figs/` (git-ignored) and the
+  repository keeps only the document, the page and the address. A wire gets its net from KiCad's own netlist through
+  the pins it touches, and the tool stops if one wire group reaches two nets: a sheet that lights the wrong wire is
+  worse than no sheet.

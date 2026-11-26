@@ -11,5 +11,8 @@ What we already know is imperfect on this revision. Something not on this list i
   set the continuous power, which has to be measured at bring-up.
 - Q1's tab paste is KiCad's stock four-window pattern (90 %), accepted by the owner at gate A (`board.py` IPC_ACCEPT).
 - L3 carries a 3.3 V line across a layer whose signals run up and down (gate B item 14).
+- The microcontroller's analogue supply pin (U5 VDDA) has 100 nF and 1 uF to ground (C16, C17); the datasheet's supply
+  figure shows 10 nF and 1 uF. Found by the datasheet comparison on 2026-11-26, after gate P was approved; nobody had
+  recorded a reason (`trace/TRACE_SHEETS.html`, item A3). Not changed: a change re-opens gate P.
 - The router's results move between runs (two to three connections left open, never the same ones): a rerun of the
   route stage may need its last links finished again.

@@ -15,6 +15,12 @@ power, final copper), "AB" (the default) for the boards begun before. engine/gat
                   stay free) and its review sheet. STOP: one independent schematic review (gateP/SCHEMATIC_REVIEW.md
                   naming the parts hash), then the owner reviews gate P
     approve-p <hash> "<words>"                record the owner's gate P approval (refused without the review)
+    trace         the trace sheets, at any time after the schematic is drawn: trace/TRACE_SHEETS.html, the schematic
+                  with one kind of net lit at a time (each rail from its source, ground, USB, I2C, SPI, UART, the
+                  programming header, reset and boot pins, the other signals page by page, the open pins) and each
+                  major IC beside its datasheet's typical application, pin by pin (scripts/typical.py). gate-p runs
+                  it and lists every item on the review sheet; on an approved board it writes the sheets and changes
+                  no gate (engine/trace_sheets.py, typical_app.py; docs/02 section 85)
     floorplan     the placement as it stands (blocks and connectors), the routing budget, renders, frozen
                   gateF/floorplan.json (outline, connector edges, holes, keep-outs). STOP: one tap from the owner
     approve-f <hash> "<words>"                record the floorplan check (the tap card's answer as the words)
@@ -389,6 +395,8 @@ def gate_p(B, args):
         if os.path.exists(src):
             shutil.copyfile(src, os.path.join(B.bd, "gateP", f))
     B.cli("schematic PDF", "sch", "export", "pdf", "-o", os.path.join(B.bd, "gateP", f"{B.name}_schematic.pdf"), B.sch)
+    B.head("trace sheets: every net group lit on the schematic, each major IC against its datasheet (trace/)")
+    B.script("trace_sheets", tail=3, fatal=False)       # a sheet that cannot be drawn is an item on the review sheet
     B.head("frozen parts and review sheet (gateP/), with the IPC review items (docs/11)")
     B.script("ipc_review", "P", tail=1, fatal=False)
     B.script("gates_spfr", "freeze", "P", tail=2)
@@ -1766,6 +1774,14 @@ def next_cmd(B, args):
 
 
 # ================================================================================================================ main
+def trace(B, args):
+    """The trace sheets and the IC comparisons (trace/), for the owner's highlighter review. A report: it reads the
+    schematic as drawn and freezes nothing, so it runs on a board at any stage, approved or not."""
+    B.head("trace sheets: every net group lit on the schematic, each major IC against its datasheet")
+    B.script("trace_sheets", tail=6)
+    B.done(f"trace sheets in {os.path.relpath(os.path.join(B.bd, 'trace', 'TRACE_SHEETS.html'))}: open it in a browser")
+
+
 def main(argv):
     if len(argv) < 2 or argv[0] in ("-h", "--help"):
         print(__doc__)
@@ -1789,7 +1805,7 @@ def main(argv):
             B.script("gates_spfr", "approve", stage[-1].upper(), *rest, tail=20)
         return 0
     stages = {"scope-check": lambda B: scope_check(B), "gate-s": lambda B: gate_s(B, rest),
-              "gate-p": lambda B: gate_p(B, rest), "floorplan": lambda B: floorplan(B, rest),
+              "gate-p": lambda B: gate_p(B, rest), "floorplan": lambda B: floorplan(B, rest), "trace": lambda B: trace(B, rest),
               "trial": lambda B: trial(B, rest), "gate-r": lambda B: gate_r(B, rest),
               "link-trial": lambda B: (_link_trial(B), B.done("link-trial done")),
               "gate-a": lambda B: gate_a(B, rest), "gate-b": lambda B: gate_b(B, rest),

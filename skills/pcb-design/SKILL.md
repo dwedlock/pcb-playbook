@@ -139,7 +139,10 @@ and 46; GPIO45 high selects a 1.8 V flash supply). Set the net classes and their
 voltage. Fill `board.py` `RAILS`, `STRAPS`, `PART_NOTES` and `PART_TESTS` so the gate P sheet has no blanks. Then one
 independent reviewer (one agent, given only `gateP/<name>_schematic.pdf`, the BOM and the datasheets, never your
 conclusions) writes `gateP/SCHEMATIC_REVIEW.md` naming the parts hash; fix what it finds and run `gate-p` again before the
-owner sees the sheet. After gate P, order codes stay free (`part-numbers`); a value, footprint, net or class change
+owner sees the sheet. For each micro, radio and power IC, type what its datasheet's typical application shows on every pin
+into `scripts/typical.py` (with the page, and the reason for each difference); `gate-p` then writes the trace sheets
+(`trace/TRACE_SHEETS.html`: the schematic with one group of nets lit at a time, each major IC beside its datasheet figure) and
+lists each as a numbered item. Hand the owner that page with the sheet. After gate P, order codes stay free (`part-numbers`); a value, footprint, net or class change
 re-opens gate P.
 
 **Floorplan.** Connectors on their edges, blocks roughed in, holes where the mass is, the antenna keep-out, on the outline

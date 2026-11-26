@@ -39,6 +39,7 @@ python pipeline/pcb.py <board dir> <stage>
 | `approve-s <hash> "<words>"` | records gate S (full hash, words verbatim, the frozen copy committed) | `APPROVALS.json`, `docs/DECISIONS.md` row | |
 | `gate-p` | after gate S: symbols, footprints, schematic (`board.py` `SCH_STYLE`: `pages`, a page per group with the parts wired at their pins, `gen_sch_pages.py`; or `sheet`, one sheet of label stubs, `gen_sch.py`), ERC, netlist and net-class checks, passives, BOM, the live stock gate, schematic PDF; frozen parts (refs, values, footprints, nets with classes, net-class rules; order codes free) and review sheet (each part, each rail from `RAILS`, `STRAPS`, each net class, the stock gate) | `gateP/` | one independent schematic review (`gateP/SCHEMATIC_REVIEW.md`, naming the parts hash), then **gate P** |
 | `approve-p <hash> "<words>"` | records gate P; refused without the schematic review or on a stale gate S | `APPROVALS.json` | |
+| `trace` | at any time after the schematic is drawn (`gate-p` runs it): the trace sheets, one page for a browser. The schematic with one group of nets lit at a time (each rail in the order power flows, ground, USB, I2C, SPI, UART, the programming header, reset and boot pins, the other signals page by page, the pins left open), what each group reaches, and what looks odd; then each micro, radio and power IC beside its datasheet's typical application, a row a pin (`scripts/typical.py`). Freezes nothing and changes no gate (`engine/trace_sheets.py`, `typical_app.py`) | `trace/` | the owner clicks through the items, ticks each one, and answers them by number on the gate P sheet |
 | `floorplan [--rerun]` | after gate P: the placement as it stands, the routing budget, renders; frozen outline, connector sides and edges, holes and keep-outs | `gateF/` | **check F**: one tap |
 | `approve-f <hash> "<words>"` | records the floorplan check (the tap's label as the words) | `APPROVALS.json` | |
 | `gate-a` | symbols, footprints, KiCad project (first run), schematic, ERC, netlist and net-class checks, passives (JLC numbers), placement, placement DRC, the board's own checks, renders, group map, BOM, schematic PDF, CPL check, placement diff, frozen copy + hash; with `FANOUT_AT_PLACEMENT`, every fine-pitch IC's via rows (small parts nudged out of them first, `FANOUT_NUDGE`) and an escape check that fails any pin with no way out on the top layer; the router visual check (`gateA/routability/`); with `GATE_A_LINK_TRIAL`, the link trial below; with gates P and F, the parts must be the approved ones and the outline and connector edges the approved floorplan | `<name>.kicad_*`, `gateA/` | **gate A**: the owner approves |
@@ -65,6 +66,30 @@ stripped, footprints by Role, plus the `.kicad_pro` and `.kicad_dru`), so a gate
 caught. A gate B rerun does not always reproduce it: `power_join` takes its open pairs from kicad-cli's DRC, and KiCad 10.0.7
 reports different unconnected end points on the same file from run to run (three DRCs of one cs_core board gave three
 different lists of 65 pairs). The frozen `gateB/` copy is the record; `route` starts from it, never from a rerun.
+
+### Trace sheets and the datasheet comparison
+
+`trace/TRACE_SHEETS.html` opens from the file system in any browser, with no network. Click an item on the left, or
+any wire, and follow what lights up; the list under the drawing names every pin the group reaches. "Find lit" frames
+the lit wires, the page buttons with a dot hold part of the item, Ctrl+P prints the item on screen (one sheet a page,
+framed on the lit wires) and "Print every item" prints them all. Ticks and notes stay in the browser; "Copy my result
+as text" gives a few lines to paste back.
+
+- Groups come from net names, from the pin names of USB and debug connectors, and on through a series resistor.
+  `board.py` `TRACE_GROUPS = {"spi": ["FLASH_IO2"], "Current loop": ["ISENSE", "ISET"]}` adds nets to a built-in group
+  (`usb i2c spi uart prog reset`) or makes a group; `TRACE_SOURCES = ["VBUS"]` names the rail power enters on when the
+  guess is wrong; `TRACE_NOTES = {"U10.5": "why"}` puts the designer's words beside a "look at" line (the line stays).
+- `scripts/typical.py` holds `TYPICAL = {"U2": dict(doc=..., url=..., pdf=..., pdf_url=..., figures=[dict(name=...,
+  page=1, crop=(x0, y0, x1, y1))], pins={"IN": dict(says="...", want=["rail", "cap>=22u"], why="...")}, ...)}` for
+  every micro, radio and power IC, and `TYPICAL_SKIP = {"U4": "why"}` for one that needs none. `says` is what the
+  datasheet shows on the pin, typed from the datasheet with its page; `want` is a list of checks against the netlist
+  (the full list is at the top of `engine/typical_app.py`); `why` is the reason for a difference. A major IC with no
+  entry, a pin with no row and a failed check with no reason are all "LOOK AT" on the page and on the gate P sheet.
+- The datasheet PDF goes in `<board>/ref/` (git-ignored; fetched from `pdf_url` when it is not there, and checked to be
+  a PDF). The figure is clipped into `trace/figs/` (git-ignored) with Poppler. Vendor drawings never go into the
+  repository: a reader without the PDF sees the document, the figure's name and its page instead.
+- The tool reads the drawing as geometry and names every wire from KiCad's own netlist. It stops, and writes nothing,
+  when a wire group reaches two nets, a wire reaches no pin, or a netlist pin is on no page.
 
 ## What the owner approves
 

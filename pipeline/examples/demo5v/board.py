@@ -195,6 +195,10 @@ SHEET_ITEMS = {"P": [
 # SCHEMATIC_REVIEW_REQUIRED = True  # approve-p needs gateP/SCHEMATIC_REVIEW.md naming the parts hash
 # GATE_B_TRIAL = True             # approve-b needs a trial route of the copy (default on when GATES holds R)
 
+# ---- trace sheets (pcb.py <board> trace): the designer's words beside a "look at" line; the line stays on the sheet
+TRACE_NOTES = {"U10.5": "left open on purpose: on VBUS_F its diodes would feed the source's CC current into an "
+                        "unpowered VBUS (the note on U10 in scripts/design.py)"}
+
 # ---- gate A
 GATE_A_SET = []                   # sibling boards approved together with this one (folders relative to this one)
 SCH_STYLE = "pages"               # schematic: "pages" (a page per group, parts wired at their pins; docs/02 section 71)
