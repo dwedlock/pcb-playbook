@@ -9,7 +9,8 @@ import re
 
 import netnames as NN
 
-PAGE = r"""<title>__TITLE__</title>
+PAGE = r"""<meta charset="utf-8">
+<title>__TITLE__</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root {

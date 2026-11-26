@@ -186,6 +186,7 @@ def test_board():
         pins = {p for p, _, _ in C.of_ref[ic["ref"]]}
         assert pins == {r["pin"] for r in ic["rows"] if r["pin"]} | {r["pin"] for r in ic["io"]}, f"{ic['ref']}: a pin has no row"
     print(f"ok   {len(doc['ics']['ics'])} major IC(s): every pin has a row or is listed as I/O")
+    assert html.startswith('<meta charset="utf-8">')      # opened straight from the folder, the page has no server to say so
     assert html.count("<title>") == 1 and "<html" not in html and "<!doctype" not in html.lower() and "<body" not in html
     assert html.count("</script>") == 2 and len(html.encode("utf-8")) < 12e6
     assert not re.search(r'(src|href)="https?://', html), "the page must load nothing from outside"
