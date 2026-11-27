@@ -68,7 +68,7 @@
    "outline": "70 x 45",
    "date": "2026-11-20",
    "words": "demo5v gate A approved 1aa824c3, items 1 to 18 OK",
-   "status": "approved",
+   "status": "superseded (re-approved 2026-11-27)",
    "approval_sha256": "1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93",
    "placement_sha256": "fa86efc9f26b94bd106e53703db545f7ff665eb35832390f3bc0acc03023ed0e",
    "pro_sha256": "ac11798b25d93ae8e2f0d606abe247eb4cb74a2c7ee256fb73d6037eef1cfc34",
@@ -115,7 +115,7 @@
    "outline": "70 x 45",
    "date": "2026-11-22",
    "words": "demo5v gate B approved d046f8e3, items 1 to 17 OK",
-   "status": "approved",
+   "status": "superseded (gate A re-approved 2026-11-27)",
    "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
    "power_sha256": "3466b0602bd5a046ab4f4d5c4d9e1cbf62e2e8e8d3ec34de28b147f5b41cf744",
    "gate_a_sha256": "1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93",
@@ -153,6 +153,20 @@
    "built_on": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
    "frozen": "pipeline/examples/demo5v_revB/gateR/demo5v_final.kicad_pcb",
    "commit": "c42513f768d6fded6ab2aef82fa0cde99c80a6cd"
+  },
+  {
+   "gate": "A",
+   "board": "demo5v",
+   "outline": "70 x 45",
+   "date": "2026-11-27",
+   "words": "demo5v gate A approved 20f13e38, items 1 to 12 OK",
+   "status": "approved",
+   "approval_sha256": "20f13e38904cc3bf472109a77a762834db02c6c4f15ed9af491330aa621b74f4",
+   "placement_sha256": "73f4e4894ea67eaa0f02ab2ff508d4bca6444816fac653ca9191d0f7cf30f3ad",
+   "pro_sha256": "44954aa45e035da96deb732500dbd9785cb226e40aef4993115be6a2ca16b782",
+   "dru_sha256": "475ec1cecc0fc6a078968752eb7f4e59d9dc48b0ecc8c1cf1661fc2fb11aa8eb",
+   "frozen": "pipeline/examples/demo5v/gateA/demo5v_placement.kicad_pcb",
+   "commit": "059e9d272becb7e77cc24920c75b311bc602125c"
   }
  ]
 }
