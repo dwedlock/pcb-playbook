@@ -306,7 +306,14 @@ IPC_ACCEPT = {"paste": [("Q1.2", "the owner 2026-11-20, card \"Accept it for Q1'
 # ---- fab
 FAB_SETTINGS = ["70 x 45 mm, 4 layers, 1.6 mm, JLC standard stack (engine/stackup4.py), HASL lead-free",
                 "assembly: Economic PCBA, top side only, one reflow (smallest part 0603, finest pitch 0.5 mm)",
-                "J2 (2-way screw terminal) is through-hole: JLC hand-solders it; J3 is not fitted"]
+                "J2 (2-way screw terminal) is through-hole: JLC hand-solders it; J3 is not fitted",
+                "via option: 0.3mm/(0.4/0.45mm), the smallest hole on the board is 0.3 mm (no extra charge; the 0.2 and "
+                "0.25 mm options add a 4-wire test and a dearer laminate)",
+                "quantity: 5 boards, all 5 assembled (the scope's 5 off)",
+                "assembly remark: \"Please solder the 4 USB-C shell legs on J1 (plated slots with no paste opening). J2 "
+                "is a through-hole screw terminal: please hand-solder it with its wire entries facing the board edge. "
+                "J3 is not fitted.\""]
+CONFORMAL_COAT = False            # the scope: no conformal coat, a demo board that people probe (IPC review R2)
 #               + ["vias epoxy filled and capped (JLC: free on 6 layers and up)"] on 6 layers or more (IPC check 1)
 FAB_CONSIGNED = []                # parts the owner supplies to JLC
 # STOCK_WAIVED = {"C123456": "U7 (804 at JLC): waived for 5 boards (owner, date)"}   # the owner's stock-gate waivers

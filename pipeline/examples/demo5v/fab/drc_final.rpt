@@ -1,405 +1,460 @@
 ** Drc report for demo5v.kicad_pcb **
-** Created on 2026-11-22T06:11:20 **
+** Created on 2026-11-27T20:04:06 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 100 DRC violations **
+** Found 114 DRC violations **
 [silk_edge_clearance]: Silkscreen clipped by board edge (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0000 mm)
     Rule: JLC silk to pad; warning
     @(90.0000 mm, 64.0000 mm): Segment on Edge.Cuts
     @(89.6200 mm, 40.0000 mm): Polygon of J2 on F.Silkscreen
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(78.0651 mm, 51.8775 mm): Track [/output/CVCL_C] on L1_Top_Signal_Parts, length 1.4026 mm
-    @(77.0733 mm, 52.8693 mm): Track [/output/CVCL_C] on L1_Top_Signal_Parts, length 0.0777 mm
+    @(59.8096 mm, 44.1686 mm): Track [FB] on L1_Top_Signal_Parts, length 0.4581 mm
+    @(58.4987 mm, 42.8889 mm): Track [FB] on L1_Top_Signal_Parts, length 1.8098 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1018 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(50.8850 mm, 31.9900 mm): Track [/mcu_1/CC2_ADC] on L1_Top_Signal_Parts, length 1.1330 mm
+    @(52.0180 mm, 31.9900 mm): Track [/mcu_1/CC2_ADC] on L1_Top_Signal_Parts, length 0.9600 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(76.6703 mm, 52.9247 mm): Track [/output/CVCL_C] on L1_Top_Signal_Parts, length 0.4566 mm
-    @(76.9402 mm, 52.9247 mm): Track [/output/CVCL_C] on L1_Top_Signal_Parts, length 0.2699 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1026 mm) (L4_Bottom_Signal)
-    Rule: board setup constraints; warning
-    @(48.2530 mm, 36.6744 mm): Track [ISET_DAC] on L4_Bottom_Signal, length 2.9940 mm
-    @(48.2530 mm, 36.6744 mm): Track [ISET_DAC] on L4_Bottom_Signal, length 0.1436 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(37.8114 mm, 31.8514 mm): Track [UART_RX] on L3_Power_Signal, length 8.3785 mm
-    @(37.7492 mm, 32.1164 mm): Track [UART_RX] on L3_Power_Signal, length 0.2028 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(37.6483 mm, 37.3267 mm): Track [UART_RX] on L3_Power_Signal, length 5.1094 mm
-    @(37.7492 mm, 32.1164 mm): Track [UART_RX] on L3_Power_Signal, length 0.2028 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(72.2609 mm, 24.0479 mm): Track [/latch/LED_ON] on L3_Power_Signal, length 5.0916 mm
-    @(72.2609 mm, 29.1395 mm): Track [/latch/LED_ON] on L3_Power_Signal, length 0.1891 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(37.6711 mm, 42.4006 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 1.1659 mm
-    @(37.6711 mm, 42.4006 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 1.4491 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(72.2609 mm, 29.1395 mm): Track [/latch/LED_ON] on L3_Power_Signal, length 0.1891 mm
-    @(72.1508 mm, 29.4387 mm): Track [/latch/LED_ON] on L3_Power_Signal, length 4.9576 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(38.0927 mm, 37.3103 mm): Track [UART_TX] on L3_Power_Signal, length 0.3786 mm
-    @(38.0927 mm, 37.3103 mm): Track [UART_TX] on L3_Power_Signal, length 11.1025 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(67.6000 mm, 54.4505 mm): Track [/output/CC_O] on L3_Power_Signal, length 0.2572 mm
-    @(67.6000 mm, 54.4505 mm): Track [/output/CC_O] on L3_Power_Signal, length 1.4651 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(67.6000 mm, 54.4505 mm): Track [/output/CC_O] on L3_Power_Signal, length 0.2572 mm
-    @(67.6000 mm, 54.7077 mm): Track [/output/CC_O] on L3_Power_Signal, length 0.2154 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(38.4955 mm, 43.2635 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.1817 mm
-    @(38.6240 mm, 43.3920 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 1.7930 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(40.7180 mm, 43.6930 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.0500 mm
-    @(40.4170 mm, 43.3920 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.4257 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(68.7680 mm, 63.3475 mm): Track [/output/CC_N] on L3_Power_Signal, length 0.0783 mm
-    @(68.6897 mm, 63.3475 mm): Track [/output/CC_N] on L3_Power_Signal, length 0.2910 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(68.6897 mm, 63.3475 mm): Track [/output/CC_N] on L3_Power_Signal, length 0.2910 mm
-    @(68.4839 mm, 63.5533 mm): Track [/output/CC_N] on L3_Power_Signal, length 0.7009 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(41.2030 mm, 43.2570 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.0650 mm
-    @(40.7680 mm, 43.6930 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.6159 mm
+    @(60.3971 mm, 44.2980 mm): Track [FB] on L1_Top_Signal_Parts, length 1.1766 mm
+    @(59.8096 mm, 44.1686 mm): Track [FB] on L1_Top_Signal_Parts, length 0.4581 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(65.0031 mm, 20.5091 mm): Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 28.5665 mm
-    @(65.1747 mm, 20.6807 mm): Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 0.2427 mm
+    @(53.8177 mm, 34.0643 mm): Track [/mcu_1/CC2_ADC] on L1_Top_Signal_Parts, length 0.6854 mm
+    @(54.6328 mm, 34.7662 mm): Track [/mcu_1/CC2_ADC] on L1_Top_Signal_Parts, length 0.9926 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(61.2291 mm, 46.2654 mm): Track [FB] on L1_Top_Signal_Parts, length 0.2145 mm
+    @(61.2291 mm, 46.4799 mm): Track [FB] on L1_Top_Signal_Parts, length 0.4412 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(61.2291 mm, 46.4799 mm): Track [FB] on L1_Top_Signal_Parts, length 0.4412 mm
+    @(61.5411 mm, 46.7919 mm): Track [FB] on L1_Top_Signal_Parts, length 0.9891 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(55.2936 mm, 34.7662 mm): Track [/mcu_1/CC2_ADC] on L1_Top_Signal_Parts, length 0.6608 mm
+    @(54.6328 mm, 34.7662 mm): Track [/mcu_1/CC2_ADC] on L1_Top_Signal_Parts, length 0.9926 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(62.6881 mm, 46.9498 mm): Track [FB] on L1_Top_Signal_Parts, length 0.6856 mm
+    @(62.5302 mm, 46.7919 mm): Track [FB] on L1_Top_Signal_Parts, length 0.2233 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(66.7185 mm, 20.6807 mm): Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 1.5438 mm
-    @(67.0054 mm, 21.1013 mm): Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 0.4057 mm
+    @(62.6881 mm, 46.9498 mm): Track [FB] on L1_Top_Signal_Parts, length 0.6856 mm
+    @(63.3737 mm, 46.9498 mm): Track [FB] on L1_Top_Signal_Parts, length 5.6694 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(66.7185 mm, 20.6807 mm): Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 1.5438 mm
-    @(66.7185 mm, 20.8144 mm): Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 0.1337 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(68.0421 mm, 21.1013 mm): Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 1.0367 mm
-    @(68.7347 mm, 21.7939 mm): Track [/mcu_1/LED_RED_DRV] on L1_Top_Signal_Parts, length 0.9795 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(54.8371 mm, 56.4954 mm): Track [VSET] on L3_Power_Signal, length 12.4356 mm
-    @(54.9154 mm, 56.5737 mm): Track [VSET] on L3_Power_Signal, length 0.1107 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(41.7680 mm, 43.6930 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.7319 mm
-    @(41.7030 mm, 43.6930 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.0650 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(58.1345 mm, 56.5737 mm): Track [VSET] on L3_Power_Signal, length 3.0769 mm
-    @(60.3102 mm, 58.7494 mm): Track [VSET] on L3_Power_Signal, length 0.7296 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(41.7680 mm, 43.6930 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.7319 mm
-    @(42.2850 mm, 43.1750 mm): Track [/mcu_1/BL_PB6] on L3_Power_Signal, length 0.4650 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(64.2641 mm, 43.6122 mm): Track [/output/SINK_B] on L3_Power_Signal, length 1.6481 mm
-    @(64.2641 mm, 43.6122 mm): Track [/output/SINK_B] on L3_Power_Signal, length 0.1891 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(64.6127 mm, 44.1499 mm): Track [/output/SINK_B] on L3_Power_Signal, length 0.4503 mm
-    @(64.2641 mm, 43.8013 mm): Track [/output/SINK_B] on L3_Power_Signal, length 0.4930 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(45.9713 mm, 32.0558 mm): Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 0.9151 mm
-    @(45.9713 mm, 32.4890 mm): Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 0.4332 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(45.9159 mm, 32.5444 mm): Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 0.0783 mm
-    @(45.7500 mm, 32.7103 mm): Track [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts, length 0.2346 mm
+    @(63.3737 mm, 52.6192 mm): Track [FB] on L1_Top_Signal_Parts, length 0.5773 mm
+    @(62.9655 mm, 53.0274 mm): Track [FB] on L1_Top_Signal_Parts, length 0.6481 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
     @(58.1587 mm, 39.5150 mm): Track [/latch/OC_REF] on L1_Top_Signal_Parts, length 0.5966 mm
     @(58.7553 mm, 39.5150 mm): Track [/latch/OC_REF] on L1_Top_Signal_Parts, length 0.9556 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(62.5072 mm, 53.4857 mm): Track [FB] on L1_Top_Signal_Parts, length 0.8952 mm
+    @(62.5072 mm, 54.3809 mm): Track [FB] on L1_Top_Signal_Parts, length 0.3776 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(62.2402 mm, 54.6479 mm): Track [FB] on L1_Top_Signal_Parts, length 0.1180 mm
+    @(62.1143 mm, 54.7738 mm): Track [FB] on L1_Top_Signal_Parts, length 0.0112 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(62.2402 mm, 54.6479 mm): Track [FB] on L1_Top_Signal_Parts, length 0.1180 mm
+    @(62.1143 mm, 54.7738 mm): Track [FB] on L1_Top_Signal_Parts, length 0.0112 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(60.7937 mm, 56.1705 mm): Track [FB] on L1_Top_Signal_Parts, length 0.0389 mm
+    @(60.8326 mm, 56.0555 mm): Track [FB] on L1_Top_Signal_Parts, length 0.1150 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(60.7937 mm, 56.1705 mm): Track [FB] on L1_Top_Signal_Parts, length 0.0389 mm
+    @(60.8326 mm, 56.0555 mm): Track [FB] on L1_Top_Signal_Parts, length 0.1150 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1049 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(60.6067 mm, 56.1705 mm): Track [FB] on L1_Top_Signal_Parts, length 0.8529 mm
+    @(60.0036 mm, 56.7736 mm): Pad 2 [FB] of R32 on L1_Top_Signal_Parts
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(60.7531 mm, 57.8959 mm): Track [FB] on L1_Top_Signal_Parts, length 0.6921 mm
+    @(60.7531 mm, 57.5231 mm): Track [FB] on L1_Top_Signal_Parts, length 0.3728 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(58.2617 mm, 58.5155 mm): Track [FB] on L1_Top_Signal_Parts, length 0.8864 mm
+    @(60.0036 mm, 56.7736 mm): Track [FB] on L1_Top_Signal_Parts, length 2.4634 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(31.8000 mm, 39.1365 mm): Track [/mcu_1/BL_PB6] on L4_Bottom_Signal, length 0.1891 mm
+    @(31.9337 mm, 39.2702 mm): Track [/mcu_1/BL_PB6] on L4_Bottom_Signal, length 0.6318 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(31.9337 mm, 39.2702 mm): Track [/mcu_1/BL_PB6] on L4_Bottom_Signal, length 0.6318 mm
+    @(32.5655 mm, 39.2702 mm): Track [/mcu_1/BL_PB6] on L4_Bottom_Signal, length 3.9066 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(64.0766 mm, 44.3037 mm): Track [CLR_DRV] on L4_Bottom_Signal, length 16.6008 mm
+    @(47.4758 mm, 44.3037 mm): Track [CLR_DRV] on L4_Bottom_Signal, length 4.2204 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(58.6067 mm, 59.7469 mm): Track [FB] on L1_Top_Signal_Parts, length 0.5896 mm
+    @(58.2617 mm, 59.4019 mm): Track [FB] on L1_Top_Signal_Parts, length 0.4879 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(43.2554 mm, 44.3037 mm): Track [CLR_DRV] on L4_Bottom_Signal, length 0.7027 mm
+    @(42.7585 mm, 44.8006 mm): Track [CLR_DRV] on L4_Bottom_Signal, length 0.5829 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(56.1928 mm, 43.9654 mm): Track [FB] on L1_Top_Signal_Parts, length 0.5827 mm
+    @(56.1928 mm, 42.0765 mm): Track [FB] on L1_Top_Signal_Parts, length 1.8889 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(61.6454 mm, 34.1306 mm): Track [OUT_EN] on L1_Top_Signal_Parts, length 1.4757 mm
+    @(60.6019 mm, 33.0871 mm): Via [OUT_EN] on L1_Top_Signal_Parts - L4_Bottom_Signal
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(56.4217 mm, 44.7770 mm): Track [FB] on L1_Top_Signal_Parts, length 0.4672 mm
+    @(56.1928 mm, 44.5481 mm): Track [FB] on L1_Top_Signal_Parts, length 0.3237 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(62.9799 mm, 34.3334 mm): Pad 1 [OUT_EN] of R46 on L1_Top_Signal_Parts
+    @(62.7771 mm, 34.1306 mm): Track [OUT_EN] on L1_Top_Signal_Parts, length 0.2040 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(56.4217 mm, 45.2442 mm): Track [FB] on L1_Top_Signal_Parts, length 0.5453 mm
+    @(56.8073 mm, 45.6298 mm): Track [FB] on L1_Top_Signal_Parts, length 0.3650 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(56.3607 mm, 46.4414 mm): Track [FB] on L1_Top_Signal_Parts, length 0.1222 mm
+    @(56.8073 mm, 45.9948 mm): Track [FB] on L1_Top_Signal_Parts, length 0.6316 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(46.4220 mm, 31.8247 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 3.0996 mm
+    @(49.5216 mm, 31.8247 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.0783 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(49.5770 mm, 31.7693 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.3857 mm
+    @(49.9627 mm, 31.7693 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 1.4774 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(66.3499 mm, 29.2283 mm): Track [OUT_EN] on L1_Top_Signal_Parts, length 0.5582 mm
+    @(66.4836 mm, 29.0946 mm): Track [OUT_EN] on L1_Top_Signal_Parts, length 0.1891 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(47.4569 mm, 34.3034 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.4023 mm
+    @(47.4569 mm, 33.9011 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 1.4636 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(66.3499 mm, 29.2283 mm): Track [OUT_EN] on L1_Top_Signal_Parts, length 0.5582 mm
+    @(65.7917 mm, 29.2283 mm): Track [OUT_EN] on L1_Top_Signal_Parts, length 0.3108 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(46.9873 mm, 34.7730 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.6641 mm
+    @(46.9873 mm, 35.0748 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.3018 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(79.9953 mm, 62.5731 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 0.3475 mm
+    @(81.7757 mm, 60.7927 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 2.5179 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(81.7757 mm, 55.2395 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 3.5979 mm
+    @(78.1778 mm, 55.2395 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 0.0789 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(77.8630 mm, 55.3372 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 3.0932 mm
+    @(78.0165 mm, 55.1837 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 0.2171 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(55.5890 mm, 21.3563 mm): Track [UART_RX] on L1_Top_Signal_Parts, length 0.5046 mm
+    @(55.2322 mm, 20.9995 mm): Track [UART_RX] on L1_Top_Signal_Parts, length 18.0591 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1021 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(57.1980 mm, 38.7708 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 1.6741 mm
+    @(56.0142 mm, 39.9546 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 0.0364 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(55.2537 mm, 40.6787 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 0.4186 mm
+    @(55.5497 mm, 40.3827 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 0.6054 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
+    Rule: board setup constraints; warning
+    @(31.4184 mm, 37.5560 mm): Track [CC2] on L3_Power_Signal, length 0.9064 mm
+    @(32.6485 mm, 36.1693 mm): Track [CC2] on L3_Power_Signal, length 1.7396 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(55.2537 mm, 41.3180 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 0.3948 mm
+    @(55.2537 mm, 41.3180 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 0.6393 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
+    Rule: board setup constraints; warning
+    @(31.4184 mm, 37.5560 mm): Track [CC2] on L3_Power_Signal, length 0.9064 mm
+    @(30.7775 mm, 38.1969 mm): Track [CC2] on L3_Power_Signal, length 0.8274 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
+    Rule: board setup constraints; warning
+    @(29.4693 mm, 41.6910 mm): Track [CC2] on L3_Power_Signal, length 0.0141 mm
+    @(29.5334 mm, 41.6269 mm): Track [CC2] on L3_Power_Signal, length 0.0907 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(39.1643 mm, 29.9143 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 2.0745 mm
+    @(40.6312 mm, 31.3812 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 0.2498 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L3_Power_Signal)
     Rule: board setup constraints; warning
-    @(56.1991 mm, 59.9922 mm): Track [ISET] on L3_Power_Signal, length 2.3729 mm
-    @(56.1991 mm, 59.9922 mm): Track [ISET] on L3_Power_Signal, length 1.7341 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    @(30.3247 mm, 44.4989 mm): Track [CC2] on L3_Power_Signal, length 1.4080 mm
+    @(29.5439 mm, 44.4989 mm): Track [CC2] on L3_Power_Signal, length 0.7808 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1005 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(41.1733 mm, 43.3517 mm): Track [OUT_EN_SNS] on L4_Bottom_Signal, length 0.2499 mm
-    @(41.1025 mm, 43.4225 mm): Track [OUT_EN_SNS] on L4_Bottom_Signal, length 0.1001 mm
+    @(58.6727 mm, 33.2902 mm): Via [/latch/ISENSE_F] on L1_Top_Signal_Parts - L4_Bottom_Signal
+    @(58.8342 mm, 33.3088 mm): Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 0.1429 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
     Rule: board setup constraints; warning
-    @(80.5531 mm, 32.2483 mm): Track [SUP_RSTn] on L3_Power_Signal, length 3.7072 mm
-    @(80.5531 mm, 32.2483 mm): Track [SUP_RSTn] on L3_Power_Signal, length 2.5348 mm
+    @(31.4150 mm, 46.9972 mm): Track [CC2] on L3_Power_Signal, length 1.1500 mm
+    @(30.3247 mm, 45.9069 mm): Track [CC2] on L3_Power_Signal, length 1.5419 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(65.7631 mm, 39.8266 mm): Track [NTC_V] on L1_Top_Signal_Parts, length 0.4105 mm
+    @(65.7631 mm, 39.8266 mm): Track [NTC_V] on L1_Top_Signal_Parts, length 1.0994 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(43.5175 mm, 44.5439 mm): Track [BOOT0] on L1_Top_Signal_Parts, length 0.6900 mm
+    @(43.7500 mm, 44.3114 mm): Track [BOOT0] on L1_Top_Signal_Parts, length 0.3288 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(44.1740 mm, 45.3534 mm): Track [BOOT0] on L1_Top_Signal_Parts, length 0.2384 mm
+    @(44.0054 mm, 45.0318 mm): Track [BOOT0] on L1_Top_Signal_Parts, length 0.1530 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(53.7290 mm, 51.9898 mm): Track [CLRn] on L1_Top_Signal_Parts, length 1.7605 mm
+    @(55.4895 mm, 51.9898 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.3495 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(64.1232 mm, 22.2607 mm): Track [/latch/REV_E] on L1_Top_Signal_Parts, length 1.5217 mm
+    @(65.6449 mm, 22.2607 mm): Track [/latch/REV_E] on L1_Top_Signal_Parts, length 0.2681 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(64.3355 mm, 23.2234 mm): Track [/latch/REV_E] on L1_Top_Signal_Parts, length 0.3002 mm
+    @(64.1232 mm, 23.0111 mm): Track [/latch/REV_E] on L1_Top_Signal_Parts, length 0.7504 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(64.4307 mm, 23.4402 mm): Track [/latch/REV_E] on L1_Top_Signal_Parts, length 0.1346 mm
+    @(64.3355 mm, 23.3450 mm): Track [/latch/REV_E] on L1_Top_Signal_Parts, length 0.1216 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(56.3047 mm, 27.6168 mm): Track [NRST] on L1_Top_Signal_Parts, length 1.0593 mm
+    @(56.3047 mm, 26.1847 mm): Track [NRST] on L1_Top_Signal_Parts, length 1.4321 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(58.4224 mm, 56.2570 mm): Track [SUP_RSTn] on L4_Bottom_Signal, length 7.1742 mm
+    @(58.4224 mm, 56.2570 mm): Track [SUP_RSTn] on L4_Bottom_Signal, length 1.1886 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(52.8347 mm, 30.0254 mm): Track [NRST] on L1_Top_Signal_Parts, length 1.4149 mm
+    @(55.2454 mm, 27.6168 mm): Track [NRST] on L1_Top_Signal_Parts, length 1.9929 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(49.4499 mm, 58.0553 mm): Track [SUP_RSTn] on L4_Bottom_Signal, length 5.6358 mm
+    @(51.2482 mm, 56.2570 mm): Track [SUP_RSTn] on L4_Bottom_Signal, length 2.5432 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(40.4266 mm, 29.4575 mm): Track [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts, length 0.9907 mm
+    @(40.9651 mm, 29.4575 mm): Track [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts, length 0.5385 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(41.0205 mm, 29.4021 mm): Track [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts, length 0.0783 mm
+    @(41.4258 mm, 29.4021 mm): Track [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts, length 0.4053 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1002 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(68.0061 mm, 55.9313 mm): Track [/output/CV_O] on L1_Top_Signal_Parts, length 0.8281 mm
+    @(68.0061 mm, 55.9411 mm): Via [/output/CV_O] on L1_Top_Signal_Parts - L4_Bottom_Signal
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(67.0616 mm, 55.8149 mm): Track [/output/CV_O] on L1_Top_Signal_Parts, length 0.3306 mm
+    @(68.0061 mm, 55.9313 mm): Track [/output/CV_O] on L1_Top_Signal_Parts, length 0.8281 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(66.2536 mm, 56.2923 mm): Track [/output/CV_O] on L1_Top_Signal_Parts, length 0.9384 mm
+    @(66.7310 mm, 55.8149 mm): Track [/output/CV_O] on L1_Top_Signal_Parts, length 0.6751 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(65.2618 mm, 56.3457 mm): Track [/output/CV_O] on L1_Top_Signal_Parts, length 0.0735 mm
+    @(66.2536 mm, 56.2923 mm): Track [/output/CV_O] on L1_Top_Signal_Parts, length 0.9384 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1003 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(52.5484 mm, 37.1477 mm): Track [NRST] on L1_Top_Signal_Parts, length 0.2674 mm
+    @(52.5975 mm, 37.1477 mm): Track [NRST] on L1_Top_Signal_Parts, length 1.0090 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(52.8632 mm, 38.9840 mm): Track [NTC_V] on L4_Bottom_Signal, length 0.1041 mm
+    @(53.5314 mm, 39.6522 mm): Track [NTC_V] on L4_Bottom_Signal, length 0.9450 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(53.7235 mm, 39.4601 mm): Track [NTC_V] on L4_Bottom_Signal, length 0.2717 mm
+    @(53.5314 mm, 39.6522 mm): Track [NTC_V] on L4_Bottom_Signal, length 0.9450 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(67.9266 mm, 60.6973 mm): Track [/output/CC_N] on L1_Top_Signal_Parts, length 1.0829 mm
+    @(68.8366 mm, 60.6973 mm): Track [/output/CC_N] on L1_Top_Signal_Parts, length 0.9100 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(51.6834 mm, 38.0127 mm): Track [ISENSE] on L4_Bottom_Signal, length 1.8618 mm
+    @(51.6834 mm, 38.0127 mm): Track [ISENSE] on L4_Bottom_Signal, length 2.0434 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(55.6347 mm, 37.7065 mm): Track [ISENSE] on L1_Top_Signal_Parts, length 0.1891 mm
+    @(55.4456 mm, 37.7065 mm): Track [ISENSE] on L1_Top_Signal_Parts, length 0.1434 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(55.6347 mm, 37.7065 mm): Track [ISENSE] on L1_Top_Signal_Parts, length 0.1891 mm
+    @(55.4456 mm, 37.7065 mm): Track [ISENSE] on L1_Top_Signal_Parts, length 0.1434 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(57.5137 mm, 27.3401 mm): Via [UART_TX] on L1_Top_Signal_Parts - L4_Bottom_Signal
+    @(57.5137 mm, 27.3401 mm): Track [UART_TX] on L4_Bottom_Signal, length 3.5540 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1023 mm) (L3_Power_Signal)
+    Rule: board setup constraints; warning
+    @(38.5209 mm, 35.7711 mm): Track [SWDIO] on L3_Power_Signal, length 0.0560 mm
+    @(38.4813 mm, 35.7315 mm): Track [SWDIO] on L3_Power_Signal, length 0.0798 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
     Rule: board setup constraints; warning
-    @(58.5720 mm, 59.9922 mm): Track [ISET] on L3_Power_Signal, length 3.0461 mm
-    @(60.7259 mm, 62.1461 mm): Via [ISET] on L1_Top_Signal_Parts - L4_Bottom_Signal
+    @(38.5209 mm, 38.0787 mm): Track [SWDIO] on L3_Power_Signal, length 0.1891 mm
+    @(38.5209 mm, 37.8896 mm): Track [SWDIO] on L3_Power_Signal, length 0.2781 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
     Rule: board setup constraints; warning
-    @(77.9317 mm, 35.2737 mm): Track [SUP_RSTn] on L3_Power_Signal, length 4.2426 mm
-    @(77.9317 mm, 34.8697 mm): Track [SUP_RSTn] on L3_Power_Signal, length 0.4040 mm
+    @(71.4906 mm, 48.5009 mm): Track [ISET_DAC] on L3_Power_Signal, length 0.6609 mm
+    @(71.4906 mm, 47.8400 mm): Track [ISET_DAC] on L3_Power_Signal, length 0.5955 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(53.5857 mm, 27.7141 mm): Track [UART_TX] on L4_Bottom_Signal, length 4.5968 mm
+    @(53.9597 mm, 27.3401 mm): Track [UART_TX] on L4_Bottom_Signal, length 0.5289 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(46.3630 mm, 30.3400 mm): Track [UART_TX] on L4_Bottom_Signal, length 1.2977 mm
+    @(45.0653 mm, 30.3400 mm): Track [UART_TX] on L4_Bottom_Signal, length 0.4121 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1035 mm) (L3_Power_Signal)
+    Rule: board setup constraints; warning
+    @(71.9100 mm, 49.0500 mm): Track [ISET_DAC] on L3_Power_Signal, length 0.2970 mm
+    @(71.9766 mm, 48.9869 mm): Track [ISET_DAC] on L3_Power_Signal, length 0.0959 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(44.4495 mm, 30.5437 mm): Track [UART_TX] on L4_Bottom_Signal, length 0.5850 mm
+    @(44.6532 mm, 30.3400 mm): Track [UART_TX] on L4_Bottom_Signal, length 0.2881 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(43.8645 mm, 30.5437 mm): Track [UART_TX] on L4_Bottom_Signal, length 0.3468 mm
+    @(43.6193 mm, 30.7889 mm): Track [UART_TX] on L4_Bottom_Signal, length 1.8155 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(41.8038 mm, 30.7889 mm): Track [UART_TX] on L4_Bottom_Signal, length 0.3674 mm
+    @(41.3549 mm, 30.5291 mm): Track [UART_TX] on L4_Bottom_Signal, length 0.1107 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
+    Rule: board setup constraints; warning
+    @(41.2766 mm, 30.6074 mm): Track [UART_TX] on L4_Bottom_Signal, length 0.0833 mm
+    @(41.1933 mm, 30.6074 mm): Track [UART_TX] on L4_Bottom_Signal, length 2.1536 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(55.0879 mm, 20.9995 mm): Track [UART_RX] on L1_Top_Signal_Parts, length 7.6266 mm
-    @(54.7311 mm, 21.3563 mm): Track [UART_RX] on L1_Top_Signal_Parts, length 0.5046 mm
+    @(67.3544 mm, 61.3075 mm): Track [ISET] on L1_Top_Signal_Parts, length 1.4866 mm
+    @(68.4056 mm, 62.3587 mm): Track [ISET] on L1_Top_Signal_Parts, length 0.3275 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(49.5786 mm, 33.6259 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.2052 mm
-    @(49.7771 mm, 33.4274 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.2807 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(29.7647 mm, 37.4240 mm): Track [/mcu_1/BL_PA15] on L1_Top_Signal_Parts, length 3.8637 mm
-    @(30.0584 mm, 37.4240 mm): Track [/mcu_1/BL_PA15] on L1_Top_Signal_Parts, length 0.2937 mm
+    @(68.7331 mm, 62.3587 mm): Track [ISET] on L1_Top_Signal_Parts, length 0.2745 mm
+    @(68.4056 mm, 62.3587 mm): Track [ISET] on L1_Top_Signal_Parts, length 0.3275 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(40.9797 mm, 21.5100 mm): Track [UART_RX] on L1_Top_Signal_Parts, length 0.2174 mm
-    @(41.1334 mm, 21.3563 mm): Track [UART_RX] on L1_Top_Signal_Parts, length 13.5977 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(50.2267 mm, 33.4274 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.4496 mm
-    @(50.4820 mm, 33.1721 mm): Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.3610 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(57.8453 mm, 36.1897 mm): Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 1.3151 mm
-    @(57.8453 mm, 35.7780 mm): Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 0.4117 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(59.4310 mm, 37.1196 mm): Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 0.2525 mm
-    @(59.4310 mm, 37.1196 mm): Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 0.4497 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(30.2444 mm, 37.6100 mm): Track [/mcu_1/BL_PA15] on L1_Top_Signal_Parts, length 0.5033 mm
-    @(30.2444 mm, 37.6100 mm): Track [/mcu_1/BL_PA15] on L1_Top_Signal_Parts, length 0.2630 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(25.6032 mm, 42.1429 mm): Track [CC1] on L1_Top_Signal_Parts, length 1.0846 mm
-    @(26.3701 mm, 41.3760 mm): Track [CC1] on L1_Top_Signal_Parts, length 1.7489 mm
+    @(64.4456 mm, 62.4472 mm): Track [ISET] on L1_Top_Signal_Parts, length 0.3012 mm
+    @(64.4456 mm, 62.4472 mm): Track [ISET] on L1_Top_Signal_Parts, length 1.1390 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
     Rule: board setup constraints; warning
-    @(52.6200 mm, 25.0221 mm): Track [NRST] on L3_Power_Signal, length 6.5307 mm
-    @(48.0021 mm, 29.6400 mm): Track [NRST] on L3_Power_Signal, length 0.1891 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L3_Power_Signal)
-    Rule: board setup constraints; warning
-    @(47.7576 mm, 29.7737 mm): Track [NRST] on L3_Power_Signal, length 2.7898 mm
-    @(48.0021 mm, 29.6400 mm): Track [NRST] on L3_Power_Signal, length 0.1891 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(40.7547 mm, 21.5100 mm): Track [UART_RX] on L1_Top_Signal_Parts, length 0.2250 mm
-    @(40.7547 mm, 21.5100 mm): Track [UART_RX] on L1_Top_Signal_Parts, length 2.7760 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(38.7918 mm, 23.4729 mm): Track [UART_RX] on L1_Top_Signal_Parts, length 0.9804 mm
-    @(37.8114 mm, 23.4729 mm): Via [UART_RX] on L1_Top_Signal_Parts - L4_Bottom_Signal
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(65.5855 mm, 39.3436 mm): Track [NTC_V] on L1_Top_Signal_Parts, length 0.0915 mm
-    @(65.5855 mm, 39.4351 mm): Track [NTC_V] on L1_Top_Signal_Parts, length 0.5303 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(65.5855 mm, 39.4351 mm): Track [NTC_V] on L1_Top_Signal_Parts, length 0.5303 mm
-    @(65.5855 mm, 39.3436 mm): Track [NTC_V] on L1_Top_Signal_Parts, length 0.0915 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(49.8350 mm, 23.5537 mm): Track [UART_TX] on L1_Top_Signal_Parts, length 1.0902 mm
-    @(49.8904 mm, 23.6091 mm): Track [UART_TX] on L1_Top_Signal_Parts, length 0.0783 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(72.8112 mm, 61.2864 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0885 mm
-    @(72.8112 mm, 61.2864 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.3247 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(48.7448 mm, 23.5537 mm): Track [UART_TX] on L1_Top_Signal_Parts, length 3.5938 mm
-    @(49.8350 mm, 23.5537 mm): Track [UART_TX] on L1_Top_Signal_Parts, length 1.0902 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(73.5200 mm, 61.0568 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.2884 mm
-    @(73.0408 mm, 61.0568 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.4792 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(73.5200 mm, 61.0568 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.2884 mm
-    @(73.9991 mm, 61.0568 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.5664 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(72.2682 mm, 61.3490 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.8727 mm
-    @(72.2682 mm, 61.8294 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.4804 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(72.2036 mm, 62.8500 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.8947 mm
-    @(72.2036 mm, 61.9553 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0914 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
-    Rule: board setup constraints; warning
-    @(63.1015 mm, 48.1937 mm): Track [DRIVE] on L4_Bottom_Signal, length 4.8525 mm
-    @(63.1015 mm, 48.1937 mm): Track [DRIVE] on L4_Bottom_Signal, length 2.9122 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(78.5960 mm, 59.8507 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 1.2352 mm
-    @(78.5960 mm, 58.6174 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 1.2333 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
-    Rule: board setup constraints; warning
-    @(67.0800 mm, 49.2600 mm): Track [DRIVE] on L4_Bottom_Signal, length 1.0665 mm
-    @(66.0137 mm, 48.1937 mm): Track [DRIVE] on L4_Bottom_Signal, length 1.5080 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(77.7226 mm, 60.8215 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 0.1323 mm
-    @(78.5960 mm, 59.8507 mm): Track [DRIVE] on L1_Top_Signal_Parts, length 1.2352 mm
+    @(65.4792 mm, 47.0097 mm): Track [/output/CC_O] on L3_Power_Signal, length 0.1024 mm
+    @(65.5816 mm, 47.0097 mm): Track [/output/CC_O] on L3_Power_Signal, length 0.2932 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
     Rule: board setup constraints; warning
-    @(58.9577 mm, 41.2093 mm): Track [OUT_ARM] on L3_Power_Signal, length 0.4545 mm
-    @(58.6363 mm, 41.5307 mm): Track [OUT_ARM] on L3_Power_Signal, length 1.9366 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(73.0878 mm, 27.5847 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.8070 mm
-    @(73.8948 mm, 27.5847 mm): Track [CLRn] on L1_Top_Signal_Parts, length 2.2479 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(64.1445 mm, 62.1461 mm): Track [ISET] on L1_Top_Signal_Parts, length 0.1891 mm
-    @(64.4119 mm, 62.2244 mm): Track [ISET] on L1_Top_Signal_Parts, length 0.9499 mm
+    @(65.7889 mm, 46.8024 mm): Track [/output/CC_O] on L3_Power_Signal, length 1.2690 mm
+    @(65.5816 mm, 47.0097 mm): Track [/output/CC_O] on L3_Power_Signal, length 0.2932 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
     Rule: board setup constraints; warning
-    @(58.5269 mm, 43.5767 mm): Track [OUT_ARM] on L3_Power_Signal, length 0.0783 mm
-    @(58.6363 mm, 41.5307 mm): Track [OUT_ARM] on L3_Power_Signal, length 1.9366 mm
+    @(68.5355 mm, 56.6673 mm): Via [/output/CC_O] on L1_Top_Signal_Parts - L4_Bottom_Signal
+    @(68.5355 mm, 57.1480 mm): Track [/output/CC_O] on L3_Power_Signal, length 0.4807 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(64.2326 mm, 62.2342 mm): Track [ISET] on L1_Top_Signal_Parts, length 0.9462 mm
+    @(63.2864 mm, 62.2342 mm): Track [ISET] on L1_Top_Signal_Parts, length 0.0638 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
     Rule: board setup constraints; warning
-    @(58.5269 mm, 43.5767 mm): Track [OUT_ARM] on L3_Power_Signal, length 0.0783 mm
-    @(58.6363 mm, 43.4673 mm): Track [OUT_ARM] on L3_Power_Signal, length 0.1547 mm
+    @(68.8900 mm, 57.5025 mm): Track [/output/CC_O] on L3_Power_Signal, length 0.9156 mm
+    @(68.8900 mm, 57.5025 mm): Track [/output/CC_O] on L3_Power_Signal, length 0.5013 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(64.1445 mm, 62.1461 mm): Track [ISET] on L1_Top_Signal_Parts, length 3.4186 mm
-    @(64.1445 mm, 62.1461 mm): Track [ISET] on L1_Top_Signal_Parts, length 0.1891 mm
+    @(58.7516 mm, 62.2793 mm): Track [ISET] on L1_Top_Signal_Parts, length 1.3056 mm
+    @(63.2413 mm, 62.2793 mm): Track [ISET] on L1_Top_Signal_Parts, length 4.4897 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(66.8534 mm, 27.4753 mm): Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.7654 mm
+    @(66.6229 mm, 27.7058 mm): Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.3260 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(67.3946 mm, 28.0165 mm): Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.0535 mm
+    @(66.8534 mm, 27.4753 mm): Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.7654 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1049 mm) (L1_Top_Signal_Parts)
+    Rule: board setup constraints; warning
+    @(68.0189 mm, 28.0380 mm): Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.7498 mm
+    @(68.5491 mm, 28.5682 mm): Pad 2 [OUT_EN_SNS] of R57 on L1_Top_Signal_Parts
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
     Rule: board setup constraints; warning
-    @(58.4715 mm, 43.7104 mm): Track [OUT_ARM] on L3_Power_Signal, length 0.3499 mm
-    @(58.7189 mm, 43.9578 mm): Track [OUT_ARM] on L3_Power_Signal, length 0.1344 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
+    @(67.0472 mm, 31.8336 mm): Track [OUT_ARM] on L3_Power_Signal, length 0.2674 mm
+    @(67.0472 mm, 31.8336 mm): Track [OUT_ARM] on L3_Power_Signal, length 0.1888 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
     Rule: board setup constraints; warning
-    @(54.7597 mm, 37.8956 mm): Track [ISENSE] on L1_Top_Signal_Parts, length 0.4108 mm
-    @(54.6599 mm, 38.0960 mm): Track [ISENSE] on L1_Top_Signal_Parts, length 0.1411 mm
+    @(66.8581 mm, 32.2591 mm): Track [OUT_ARM] on L3_Power_Signal, length 0.7859 mm
+    @(66.8581 mm, 32.0227 mm): Track [OUT_ARM] on L3_Power_Signal, length 0.2364 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(54.7597 mm, 37.8956 mm): Track [ISENSE] on L1_Top_Signal_Parts, length 0.4108 mm
-    @(54.7404 mm, 39.2839 mm): Track [ISENSE] on L1_Top_Signal_Parts, length 1.1074 mm
+    @(29.2607 mm, 47.5040 mm): Track [CC2] on L1_Top_Signal_Parts, length 1.0668 mm
+    @(29.2607 mm, 47.5040 mm): Track [CC2] on L1_Top_Signal_Parts, length 0.3200 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(72.7029 mm, 27.9696 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.5443 mm
-    @(71.7500 mm, 28.9225 mm): Track [CLRn] on L1_Top_Signal_Parts, length 1.3476 mm
+    @(48.1636 mm, 26.4750 mm): Track [CC2] on L1_Top_Signal_Parts, length 0.3086 mm
+    @(47.9454 mm, 26.2568 mm): Track [CC2] on L1_Top_Signal_Parts, length 0.4069 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(75.2478 mm, 55.1509 mm): Track [/output/CCCL_C] on L1_Top_Signal_Parts, length 0.5630 mm
-    @(74.5929 mm, 55.1509 mm): Track [/output/CCCL_C] on L1_Top_Signal_Parts, length 0.6549 mm
+    @(47.6577 mm, 25.9691 mm): Track [CC2] on L1_Top_Signal_Parts, length 5.1071 mm
+    @(42.5506 mm, 25.9691 mm): Track [CC2] on L1_Top_Signal_Parts, length 2.1958 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
+    Rule: board setup constraints; warning
+    @(60.0209 mm, 42.3432 mm): Track [OUT_EN] on L3_Power_Signal, length 0.1107 mm
+    @(60.0209 mm, 42.5323 mm): Track [OUT_EN] on L3_Power_Signal, length 0.1891 mm
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)
+    Rule: board setup constraints; warning
+    @(60.0209 mm, 42.3432 mm): Track [OUT_EN] on L3_Power_Signal, length 0.1107 mm
+    @(60.0209 mm, 42.5323 mm): Track [OUT_EN] on L3_Power_Signal, length 0.1891 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(65.9668 mm, 36.8736 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.8901 mm
-    @(66.3641 mm, 36.8736 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.3973 mm
+    @(72.1951 mm, 59.5609 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.2614 mm
+    @(72.8068 mm, 60.1726 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.8651 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(64.1262 mm, 56.3696 mm): Track [FB] on L1_Top_Signal_Parts, length 0.5039 mm
-    @(64.0630 mm, 56.4328 mm): Track [FB] on L1_Top_Signal_Parts, length 0.0894 mm
+    @(72.8407 mm, 60.6437 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0479 mm
+    @(72.8663 mm, 60.6437 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0256 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(75.7243 mm, 55.5490 mm): Track [/output/CCCL_C] on L1_Top_Signal_Parts, length 3.5199 mm
-    @(75.2478 mm, 55.1509 mm): Track [/output/CCCL_C] on L1_Top_Signal_Parts, length 0.5630 mm
+    @(72.8407 mm, 60.6437 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0479 mm
+    @(72.8663 mm, 60.6437 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0256 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(76.3140 mm, 23.5138 mm): Track [CLRn] on L1_Top_Signal_Parts, length 1.2751 mm
-    @(76.7051 mm, 23.5138 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.3911 mm
+    @(74.1262 mm, 60.9297 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.2134 mm
+    @(74.2771 mm, 60.7788 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0954 mm
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
     Rule: board setup constraints; warning
-    @(76.4374 mm, 56.4224 mm): Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.6873 mm
-    @(75.9514 mm, 55.9364 mm): Via [/output/CC_O] on L1_Top_Signal_Parts - L4_Bottom_Signal
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(78.3976 mm, 57.8185 mm): Track [/output/CC_O] on L1_Top_Signal_Parts, length 1.3961 mm
-    @(78.3976 mm, 56.4224 mm): Track [/output/CC_O] on L1_Top_Signal_Parts, length 1.9602 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(68.4103 mm, 57.0974 mm): Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.4049 mm
-    @(68.4103 mm, 56.6157 mm): Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.3793 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(68.4103 mm, 57.0974 mm): Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.4049 mm
-    @(68.6966 mm, 57.3837 mm): Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.4635 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(68.5779 mm, 57.9659 mm): Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.7212 mm
-    @(68.6966 mm, 57.8472 mm): Track [/output/CC_O] on L1_Top_Signal_Parts, length 0.1679 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(60.3448 mm, 56.4328 mm): Track [FB] on L1_Top_Signal_Parts, length 3.5291 mm
-    @(64.0630 mm, 56.4328 mm): Track [FB] on L1_Top_Signal_Parts, length 0.0894 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(74.8800 mm, 23.6727 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.4876 mm
-    @(75.0389 mm, 23.5138 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.2247 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
-    Rule: board setup constraints; warning
-    @(43.8974 mm, 32.4724 mm): Track [NTC_V] on L4_Bottom_Signal, length 0.0998 mm
-    @(43.9475 mm, 32.4724 mm): Track [NTC_V] on L4_Bottom_Signal, length 0.0501 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
-    Rule: board setup constraints; warning
-    @(43.8974 mm, 32.4724 mm): Track [NTC_V] on L4_Bottom_Signal, length 0.0998 mm
-    @(43.9475 mm, 32.4724 mm): Track [NTC_V] on L4_Bottom_Signal, length 0.0501 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
-    Rule: board setup constraints; warning
-    @(44.3713 mm, 33.0230 mm): Track [NTC_V] on L4_Bottom_Signal, length 0.3799 mm
-    @(44.3713 mm, 33.0230 mm): Track [NTC_V] on L4_Bottom_Signal, length 0.1268 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(74.2300 mm, 23.5103 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.3963 mm
-    @(74.3924 mm, 23.6727 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.2297 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
-    Rule: board setup constraints; warning
-    @(71.4462 mm, 58.9770 mm): Track [/output/CC_N] on L4_Bottom_Signal, length 1.4234 mm
-    @(72.4527 mm, 59.9835 mm): Track [/output/CC_N] on L4_Bottom_Signal, length 0.1891 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
-    Rule: board setup constraints; warning
-    @(41.9987 mm, 30.5291 mm): Track [CC2] on L4_Bottom_Signal, length 0.1891 mm
-    @(42.2370 mm, 30.7674 mm): Track [CC2] on L4_Bottom_Signal, length 0.3370 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)
-    Rule: board setup constraints; warning
-    @(41.5466 mm, 30.7921 mm): Track [CC2] on L4_Bottom_Signal, length 0.1138 mm
-    @(41.4328 mm, 30.7921 mm): Track [CC2] on L4_Bottom_Signal, length 1.9478 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(73.8117 mm, 23.7905 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.2341 mm
-    @(73.9498 mm, 23.7905 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.1381 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(58.3559 mm, 35.6288 mm): Via [CLRn] on L1_Top_Signal_Parts - L4_Bottom_Signal
-    @(58.3559 mm, 35.8937 mm): Track [CLRn] on L1_Top_Signal_Parts, length 0.2649 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(25.9260 mm, 44.9670 mm): Track [CC2] on L1_Top_Signal_Parts, length 1.7638 mm
-    @(25.9309 mm, 46.7357 mm): Track [CC2] on L1_Top_Signal_Parts, length 0.0783 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(25.9863 mm, 46.7911 mm): Track [CC2] on L1_Top_Signal_Parts, length 0.3619 mm
-    @(25.9863 mm, 47.1530 mm): Track [CC2] on L1_Top_Signal_Parts, length 0.4624 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(26.3133 mm, 47.6137 mm): Track [CC2] on L1_Top_Signal_Parts, length 0.6350 mm
-    @(26.3133 mm, 47.4800 mm): Track [CC2] on L1_Top_Signal_Parts, length 0.1337 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(26.9483 mm, 47.6137 mm): Track [CC2] on L1_Top_Signal_Parts, length 2.9581 mm
-    @(30.4618 mm, 47.0583 mm): Track [CC2] on L1_Top_Signal_Parts, length 0.7855 mm
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)
-    Rule: board setup constraints; warning
-    @(26.9483 mm, 47.6137 mm): Track [CC2] on L1_Top_Signal_Parts, length 1.1563 mm
-    @(26.9483 mm, 48.7700 mm): Pad 1 [CC2] of R2 on L1_Top_Signal_Parts
+    @(74.1262 mm, 60.9297 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.2134 mm
+    @(74.2771 mm, 60.7788 mm): Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0954 mm
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(42.7500 mm, 32.8250 mm): Via [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts - L4_Bottom_Signal
+    @(45.7500 mm, 32.7750 mm): Via [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(29.2450 mm, 44.2500 mm): Via [CC2] on L1_Top_Signal_Parts - L4_Bottom_Signal
+    @(42.7500 mm, 32.7750 mm): Via [/mcu_1/DRIVE_MON] on L1_Top_Signal_Parts - L4_Bottom_Signal
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(45.7500 mm, 32.8250 mm): Via [/mcu_1/VRAIL_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal
+    @(48.2250 mm, 35.2500 mm): Via [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts - L4_Bottom_Signal
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(29.8500 mm, 42.8500 mm): Track [USB_DP] on L1_Top_Signal_Parts, length 0.3600 mm
 
 ** Found 0 unconnected pads **
 
@@ -715,7 +770,7 @@
     @(56.5137 mm, 57.3992 mm): Footprint U6
 [footprint_symbol_field_mismatch]: Field 'Description' differs (PCB: '', Schematic: 'the two loop amplifiers: A holds the voltage, B takes over at the current limit')
     Local override; warning
-    @(64.6860 mm, 59.2966 mm): Footprint U7
+    @(64.6859 mm, 59.2966 mm): Footprint U7
 [footprint_symbol_field_mismatch]: Missing symbol field 'MPN' in footprint
     Local override; warning
     @(45.0000 mm, 22.5000 mm): Footprint J3
@@ -796,7 +851,7 @@
     @(69.0479 mm, 26.5568 mm): Footprint R58
 [footprint_symbol_field_mismatch]: Field 'Description' differs (PCB: '', Schematic: 'output off, straight into the latch (works with the firmware stopped)')
     Local override; warning
-    @(79.4337 mm, 28.5886 mm): Footprint SW2
+    @(79.4337 mm, 28.5885 mm): Footprint SW2
 [footprint_symbol_field_mismatch]: Field 'Description' differs (PCB: '', Schematic: 'temperature of the pass transistor's copper (placed against its tab)')
     Local override; warning
     @(72.7818 mm, 46.5572 mm): Footprint TH1

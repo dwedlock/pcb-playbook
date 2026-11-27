@@ -2865,6 +2865,11 @@ What the larger via did to the routing (the same day). Three things the gates di
   closing links by hand run `pcb.py <board> run --kicad gnd_repair`, then `tidy` and `finish`; the finish stage now
   fails a board whose `INNER_GND_FILL` layer has no fill.
 
+- **Read the DRC warnings before gate R, not only the errors.** A script-laid link kept in `hand_routes.json` joined
+  the router's track of one run; the next run's router joined at the link's via instead, and 0.36 mm of the link was
+  left as a dead end. DRC called it a `track_dangling` warning, the track tidy check did not see it (the link is
+  locked), and it reached the owner's gate R approval. The fab README now lists the warnings by type.
+
 Also: the gate A hash is not the same between two runs on the same inputs (the fan-out groups get new ids each run), so
 never run `gate-a` again between the freeze and the owner's approval. And a route run is not repeatable: each of three
 runs on the same gate B copper left a different link open. Capture what closes a run before running again.

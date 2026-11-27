@@ -1,5 +1,5 @@
 {
- "time": "2026-11-22T05:29:30",
+ "time": "2026-11-27T12:39:08",
  "board": "demo5v",
  "all_pass": true,
  "gates": {
@@ -16,15 +16,15 @@
   "every track H/V/45 (copper_style.py --layers all --nets .)": true,
   "no stub, overshoot or doubled track in the routed copper (track_tidy.py --check)": true
  },
- "gate_a_approval": "1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93",
- "gate_b_approval": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
+ "gate_a_approval": "20f13e38904cc3bf472109a77a762834db02c6c4f15ed9af491330aa621b74f4",
+ "gate_b_approval": "8905dccdc9b625751567ad543e16116d794b010492633f65d34c2cdbe9fad4b0",
  "pending": null,
  "escape_record": null,
  "sha256": {
-  "demo5v.kicad_pcb": "a53ff6e0d9fd2f35f1c33a93d81665eb92a01ba2168ca4fe8965930dd3f959e0",
+  "demo5v.kicad_pcb": "218f546991426023832856d9bf1e78c5c6965c1a084602aaced77c8a24f9a182",
   "demo5v.kicad_sch": "f72c1e93322e5d4d3b307ed68d35f04dbb8c6ba23dc7f681fa7477f05b4a0935",
-  "demo5v.kicad_pro": "ac11798b25d93ae8e2f0d606abe247eb4cb74a2c7ee256fb73d6037eef1cfc34",
-  "demo5v.kicad_dru": "37a261e327117e71c7b02874346dafd4a4f1c8e3d51f46c2c444ffd2f5656304",
+  "demo5v.kicad_pro": "44954aa45e035da96deb732500dbd9785cb226e40aef4993115be6a2ca16b782",
+  "demo5v.kicad_dru": "475ec1cecc0fc6a078968752eb7f4e59d9dc48b0ecc8c1cf1661fc2fb11aa8eb",
   "demo5v_usb.kicad_sch": "4f8a59f302746285168660b589627c58a57d255f0069a4fba3f64022db26eb67",
   "demo5v_power.kicad_sch": "d2a605e6b97b4b30055409946c322ca6229b3265dad817f706c968b649fee85a",
   "demo5v_mcu_1.kicad_sch": "2345ba71d49e7bc9b0c035e8e908dcde9d5b0e27e0dbc9709689e50822cd963c",
@@ -34,10 +34,10 @@
   "demo5v_debug.kicad_sch": "27dbf56e946e141805440e1ef13b80d1434261a58879e92a83129737d755e984",
   "demo5v_latch.kicad_sch": "c84f5b036f55766eedc301541af6f3983ebfa14b910b9572ea288a7073364a64",
   "demo5v_test.kicad_sch": "5f2fba5655b0465d8d50e4175c2ac22d6a05c8423b96e1e5452ec13825bf0c19",
-  "fab/jlc/USB_bench_supply_0-5_V_0.5_A_pipeline_demo_B.zip": "31c6b8ff5274019650036c02e682bd52b20697953413212da1524af739e6f028"
+  "fab/jlc/USB_bench_supply_0-5_V_0.5_A_pipeline_demo_B.zip": "d8f19e17433312e0fe65dbe7a79b022b56a457594be7bf2e88a7008313d291f9"
  },
  "tools": {
-  "playbook": "0fcaf066eb375cbdf37afe3d9eec11b8b571d45d+changes",
+  "playbook": "36810896118624f59ad10227f67e064727a50bb9",
   "kicad": "10.0.8",
   "kicad_python": "10.0.8",
   "freerouting": "2.5.0",

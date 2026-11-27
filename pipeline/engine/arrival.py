@@ -199,6 +199,11 @@ def read_fab_bom(path):
     refs = set()
     with open(path, newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
+            # a line with a part-number column and nothing in it is not fitted by the fab (JLC leaves it unselected:
+            # demo5v's J3, listed with no LCSC code), so its designators do not count as fitted on arrival
+            codes = [v for k, v in row.items() if k and re.search(r"lcsc|jlc|part ?#|part number|mpn", k, re.I)]
+            if codes and not any((c or "").strip() for c in codes):
+                continue
             for k, v in row.items():
                 if k and k.strip().lower() in ("designator", "designators", "reference", "references", "refs"):
                     refs |= {x.strip() for x in re.split(r"[,\s]+", v or "") if x.strip()}
