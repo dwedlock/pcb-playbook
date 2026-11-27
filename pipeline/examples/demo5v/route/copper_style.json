@@ -65,10 +65,12 @@
    ],
    "+3V3A": [
     0.21,
+    0.25,
     0.3,
     0.5
    ],
    "+6V": [
+    0.375,
     0.5
    ],
    "PASS_D": [
@@ -79,9 +81,11 @@
     0.5
    ],
    "+6V_SW": [
+    0.375,
     0.5
    ],
    "OUT": [
+    0.375,
     0.5
    ],
    "VBUS": [
@@ -103,7 +107,7 @@
   "duplicate"
  ],
  "result": "PASS",
- "approval_sha256": "97ef76e89867581b193954ccfbbad3ff392b8cf789802c4dfc8b02cede906e0e",
+ "approval_sha256": "ea2219590ca3c29901ab52b48bde73f9223c5c364b6f6e42e0d9babd69cef180",
  "args": {
   "layers": "F.Cu,B.Cu",
   "tracks_only": "",

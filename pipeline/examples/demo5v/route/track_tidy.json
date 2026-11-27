@@ -1,59 +1,6 @@
 {
  "board": "demo5v.kicad_pcb",
  "check": false,
- "counts": {
-  "loop": 1,
-  "bend": 2,
-  "stub": 3
- },
- "items": [
-  {
-   "kind": "loop",
-   "net": "CC1",
-   "layer": "L1_Top_Signal_Parts",
-   "x": 28.245,
-   "y": 41.244,
-   "what": "0.98 mm of doubled track removed"
-  },
-  {
-   "kind": "bend",
-   "net": "CLRn",
-   "layer": "L1_Top_Signal_Parts",
-   "x": 76.434,
-   "y": 26.713,
-   "what": "3 segments with 2 turns re-laid as 2 (2.64 mm)"
-  },
-  {
-   "kind": "stub",
-   "net": "FB",
-   "layer": "L1_Top_Signal_Parts",
-   "x": 58.396,
-   "y": 58.847,
-   "what": "2.27 mm of track that ended on nothing removed"
-  },
-  {
-   "kind": "bend",
-   "net": "FB",
-   "layer": "L1_Top_Signal_Parts",
-   "x": 60.004,
-   "y": 57.146,
-   "what": "3 segments with 2 turns re-laid as 2 (1.96 mm)"
-  },
-  {
-   "kind": "stub",
-   "net": "OUT_ARM",
-   "layer": "L1_Top_Signal_Parts",
-   "x": 43.289,
-   "y": 44.631,
-   "what": "1.21 mm of track that ended on nothing removed"
-  },
-  {
-   "kind": "stub",
-   "net": "OUT_ARM",
-   "layer": "L1_Top_Signal_Parts",
-   "x": 42.433,
-   "y": 43.775,
-   "what": "0.18 mm of track that ended on nothing removed"
-  }
- ]
+ "counts": {},
+ "items": []
 }

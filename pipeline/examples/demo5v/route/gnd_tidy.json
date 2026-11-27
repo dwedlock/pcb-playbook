@@ -1,11 +1,11 @@
 {
 "before": {
-"tracks": 40,
-"vias": 392
+"tracks": 39,
+"vias": 382
 },
 "after": {
-"tracks": 40,
-"vias": 392
+"tracks": 39,
+"vias": 382
 },
 "moved_into_pads": [],
 "tracks_removed": 0,
@@ -13,9 +13,9 @@
 "vias_removed": 0,
 "vias_put_back": 0,
 "vias_kept_by_rule": {
-"stitching": 351,
-"locked (gate B)": 39,
-"power stage": 2
+"locked (gate B)": 38,
+"stitching": 343,
+"power stage": 1
 },
 "lone_piece_vias": 0,
 "power_gate": "POWER GATE: PASS (10 paths)",
@@ -24,5 +24,5 @@
 "tracks": [],
 "vias": []
 },
-"seconds": 344
+"seconds": 404
 }
