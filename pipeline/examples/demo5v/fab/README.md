@@ -6,14 +6,14 @@ Only the owner orders. Nothing here has been uploaded or ordered.
 
 - Board: `demo5v.kicad_pcb` (routed), gate A `20f13e38904cc3bf472109a77a762834db02c6c4f15ed9af491330aa621b74f4` (approved)
 - Gate B copy: `8905dccdc9b625751567ad543e16116d794b010492633f65d34c2cdbe9fad4b0` (approved)
-- Gate R (final copper): `ea2219590ca3c29901ab52b48bde73f9223c5c364b6f6e42e0d9babd69cef180` (approved)
+- Gate R (final copper): `0ac5fcd31cfe944717f9bc714d6b06240288179d831147e3dde06372bde7fc0f` (approved)
 
 ## Final DRC (full, schematic parity)
 
 - errors: 0
 - unconnected items: 0
 - schematic parity: 0 error(s), 154 warning(s) (footprint fields such as MPN not copied from the symbols, fiducials not in the schematic)
-- warnings: 114 (connection_width 109, silk_edge_clearance 1, track_dangling 1, via_dangling 3; each one is listed in `drc_final.rpt`)
+- warnings: 113 (connection_width 109, silk_edge_clearance 1, via_dangling 3; each one is listed in `drc_final.rpt`)
 
 ## Finish gates (gates.json)
 
@@ -29,9 +29,10 @@ Only the owner orders. Nothing here has been uploaded or ordered.
 - copper style (copper_style.py): PASS
 - every track H/V/45 (copper_style.py --layers all --nets .): PASS
 - no stub, overshoot or doubled track in the routed copper (track_tidy.py --check): PASS
-- board SHA-256 218f546991426023832856d9bf1e78c5c6965c1a084602aaced77c8a24f9a182
+- inner GND fill and stitching poured (board.py INNER_GND_FILL): PASS
+- board SHA-256 988d1459d4ea8037c87f7ffe2d77bb4ba34f604992d706b0afa0a7b67f50dbfa
 
-Built with KiCad 10.0.8, Freerouting 2.5.0, Java 25.0.5.0.3, playbook 3681089.
+Built with KiCad 10.0.8, Freerouting 2.5.0, Java 25.0.5.0.3, playbook 891a85a.
 
 ## Order-day settings (JLCPCB)
 
