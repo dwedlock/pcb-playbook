@@ -552,6 +552,98 @@ def jumper_labels(b, fps):
             print(f"  WARNING: no clear spot for the JP1 '{lab}' label")
 
 
+LABEL_BAD = []                        # pin_labels: a label the board asks for that found no clear spot
+
+
+def pin_labels(b, fps):
+    """placement.SILK_LABELS = [(role, pad or None, text, side "F" / "B"[, dict(rot=90, rots=(0, 90), size=1.0,
+    reach=1.0, optional=True)])] (reach: the furthest the label may sit from the part or pad, mm); "{ref}" and "{n}" in the text stand for the part's reference and its number: a silk label at a connector pin, a test pad or a part, in the nearest clear spot (docs/02 section 86). On the part's
+    own side the label goes just outside its courtyard, level with the pin (ink under a body is never seen); on the
+    other side of a through-hole part it goes beside the pad. A spot is clear when it is on the board, 0.2 mm from every
+    pad and courtyard of that side and from the other silk text, and nearer its own pad than any other labelled pad.
+    Returns the labels with no spot: one that is not optional fails the placement checks."""
+    labels = list(getattr(PL, "SILK_LABELS", []) or [])
+    if not labels:
+        return []
+    F, Bk = pcbnew.F_Cu, pcbnew.B_Cu
+    obst = {"F": [], "B": []}
+    for f in fps.values():
+        own = "B" if f.IsFlipped() else "F"
+        obst[own] += courtyard_boxes(f)
+        for p, (_, _, bx) in zip(f.Pads(), pad_boxes(f)):
+            for sd, cu in (("F", F), ("B", Bk)):
+                if p.IsOnLayer(cu) or p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH):
+                    obst[sd].append(bx)
+    for d in b.GetDrawings():                                            # the board name and any other silk text
+        if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+            bb = d.GetBoundingBox()
+            x0, y0 = B(pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetBottom()))
+            x1, y1 = B(pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetTop()))
+            obst["F" if d.GetLayer() == pcbnew.F_SilkS else "B"].append((x0, y0, x1, y1))
+
+    def target(role, pad):
+        f = fps[role]
+        if pad is None:
+            return courtyard(f)
+        return next(bx for n, _, bx in pad_boxes(f) if n == str(pad))
+
+    wanted = {"F": [], "B": []}                                        # every labelled pad, to keep labels unambiguous
+    for role, pad, _, side, *_o in labels:
+        if role in fps and pad is not None:
+            wanted[side].append(target(role, pad))
+    taken, bad, n = {"F": [], "B": []}, [], 0
+    for role, pad, lab, side, *o in labels:
+        o = o[0] if o else {}
+        if role not in fps:
+            raise SystemExit(f"SILK_LABELS: no part with role {role!r}")
+        f = fps[role]
+        size, rots = o.get("size", 1.0), o.get("rots", (o.get("rot", 0),))
+        lab = lab.format(ref=ROLE[role], n=re.sub(r"\D", "", ROLE[role]))
+        t = pcbnew.PCB_TEXT(b)
+        t.SetText(lab); t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size))); t.SetTextThickness(MM(max(0.153, size * 0.15)))
+        bb = t.GetBoundingBox()
+        w0, h0 = pcbnew.ToMM(bb.GetWidth()) + 0.1, pcbnew.ToMM(bb.GetHeight()) + 0.1
+        own = target(role, pad)
+        cx, cy = (own[0] + own[2]) / 2, (own[1] + own[3]) / 2
+        same = ("B" if f.IsFlipped() else "F") == side
+        x0, y0, x1, y1 = courtyard(f) if same else own                  # the box the label sits just outside
+        cands = []
+        for rot in rots:
+            w, h = (h0, w0) if rot in (90, 270) else (w0, h0)
+            for out in (0.0, 0.5, 1.0, 1.5, 2.0, 3.0):
+                for s_ in (0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6):
+                    d = s_ * 0.5
+                    g = 0.25 + out
+                    cands += [(cx + d, y1 + g + h / 2, w, h, rot), (cx + d, y0 - g - h / 2, w, h, rot),
+                              (x1 + g + w / 2, cy + d, w, h, rot), (x0 - g - w / 2, cy + d, w, h, rot)]
+        cands.sort(key=lambda c: math.hypot(c[0] - cx, c[1] - cy))
+        got = None
+        for tx, ty, w, h, rot in cands:
+            bx = (tx - w / 2, ty - h / 2, tx + w / 2, ty + h / 2)
+            if not all(inside_board(px, py, 0.5) for px, py in ((bx[0], bx[1]), (bx[2], bx[3]), (bx[0], bx[3]), (bx[2], bx[1]))):
+                continue
+            if any(box_gap(bx, q) < 0.2 for q in obst[side]) or any(box_gap(bx, q) < 0.3 for q in taken[side]):
+                continue
+            if o.get("reach") is not None and box_gap(bx, (x0, y0, x1, y1)) > o["reach"] + 1e-6:
+                continue
+            mine = box_gap(bx, own)
+            if pad is not None and any(q != own and box_gap(bx, q) < mine + 0.3 for q in wanted[side]):
+                continue
+            got = (tx, ty, bx, rot)
+            break
+        if got is None:
+            msg = f"{ROLE[role]} ({role}){'.' + str(pad) if pad is not None else ''}: no clear spot for the silk label {lab!r} on side {side}"
+            print(("    optional, left off: " if o.get("optional") else "  FAIL silk label ") + msg)
+            if not o.get("optional"):
+                bad.append(msg)
+            continue
+        taken[side].append(got[2])
+        text(b, lab, got[0], got[1], layer=pcbnew.F_SilkS if side == "F" else pcbnew.B_SilkS, size=size, rot=got[3])
+        n += 1
+    print(f"silk labels: {n} of {len(labels)} placed, {len(bad)} required label(s) with no spot")
+    return bad
+
+
 def header_labels(b, fps):
     """The 2x20 socket (j_hdr) is unkeyed: a silk arrow and '1' at pin 1, and rail labels (3V3 at pins 1/17, VSYS at
     pins 36/40, each naming its pins), all outside the socket body (list 5 item 4)."""
@@ -1294,6 +1386,7 @@ def build():
     PL.annotate(b, text, K)
     jumper_labels(b, fps)
     header_labels(b, fps)
+    LABEL_BAD[:] = pin_labels(b, fps)
     group_map(b, fps)
     from silk import place_refs
     place_refs(b)
@@ -1313,6 +1406,8 @@ def build():
     pin_bad = pin_bad + se_bad                     # list 8 item 2: a blocked mouth fails the gate
     stats["escape"] = list(ESCAPE_BAD)             # fanout_ic.escape_check: a pin with no way out fails the gate
     pin_bad = pin_bad + ESCAPE_BAD
+    stats["silk_labels"] = list(LABEL_BAD)         # a label the board asks for with no clear spot fails the gate
+    pin_bad = pin_bad + LABEL_BAD
     if hasattr(PL, "CLICK_SITES"):                 # core board only: add-on outlines and case walls (cs_io has none)
         outl = addon_outlines(fps)
         draw_outlines(b, outl)

@@ -477,6 +477,8 @@ def _schematic(B, args):
     B.script("passives", show=r"^passives:")
     B.head("value against order code (a typed-in LCSC number must be the part its value says)")
     B.script("value_codes", show=r"FAIL|NOT CHECKED|^value codes|fix:")
+    B.head("via tier (the scope's via option against the board's signal via)")
+    B.script("via_tier", show=r"^via tier|fix:")
 
 
 def gate_a(B, args):

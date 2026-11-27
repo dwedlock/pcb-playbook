@@ -15,5 +15,9 @@ What we already know is imperfect on this revision. Something not on this list i
   figure shows 10 nF and 1 uF. Found by the datasheet comparison on 2026-11-26, after gate P was approved; nobody had
   recorded a reason (`trace/TRACE_SHEETS.html`, item A3). The owner's call on 2026-11-27: leave rev B as it is and fit
   10 nF at the next revision.
+- The 13 test pads (TP3 to TP15) have no names on the silkscreen. The scope asked for a label on every test point; the
+  top side has no room beside 6 of them, even for a number. Found by the pre-order review on 2026-11-27. The owner's
+  pick that day: keep 70 x 45 mm, name them on the printed map in the arrival pack, and give them room at the next
+  revision. The output polarity, the rating, BOOT, OFF and the debug pin names are on the silk.
 - The router's results move between runs (two to three connections left open, never the same ones): a rerun of the
   route stage may need its last links finished again.

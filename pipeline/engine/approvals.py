@@ -186,8 +186,10 @@ def approved_text(bd=ME):
         return None
     rel = bd.rel(bd.frozen)
     rev = e.get("commit") or find_commit(bd, e["approval_sha256"])
-    if rev:
-        t, r = git_text(rev, rel), git_rules(rev, rel)
+    # the path the approval recorded comes second: a board folder renamed after its approval (demo5v rev B was approved
+    # in examples/demo5v_revB and took rev A's place later) has another board's copy at today's path in that commit
+    for path in dict.fromkeys([rel, e.get("frozen") or rel]) if rev else ():
+        t, r = git_text(rev, path), git_rules(rev, path)
         if t is not None and r is not None and canon.approval_hash(None, text=t, rules=r) == e["approval_sha256"]:
             return f"approved copy at {rev[:9]}", t, r
     if os.path.exists(bd.frozen) and ahash(bd.frozen) == e["approval_sha256"]:
