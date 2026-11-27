@@ -5,14 +5,19 @@ description: Design a PCB with the scripted KiCad pipeline in pcb-ai-playbook, f
 
 # PCB design: scope to fab package, with the owner's gates
 
-**Version 1.1, 2026-11-06.** The design stages (scope to fab package) are drawn from nine boards taken through gates A and
+**Version 1.2, 2026-11-27.** The design stages (scope to fab package) are drawn from nine boards taken through gates A and
 B. Version 1.0 (2026-11-03) added the owner's gate structure: gates S, P, A, B and R in typed words and a one-tap floorplan
 check F, each with a numbered review sheet. Version 1.1 adds the tools that took cs_probe rev A (8 layers, 577 parts) from
 placement to a fab package with no link left for the owner (`docs/02` sections 46 to 58): the escape check, routability
 map and link trial at gate A, the local links at gate B, and the route's pin escapes, rip-up finish and GND joins. They
 reach the playbook's main branch with cs_probe's pull request (#17). No board made with this pipeline has been built yet,
 so the steps after the order are placeholders, to be filled from the first three builds (mother_hat rev B, cs_probe rev A,
-NAV54L). Evidence and gaps: `skills/pcb-design/READINESS.md` in the playbook.
+NAV54L). Version 1.2 adds rule 12 (say what this is not) and the scope stage's hazards line. Evidence and gaps:
+`skills/pcb-design/READINESS.md` in the playbook.
+
+**What this is not.** The skill, the pipeline and its gates do not replace a qualified engineer, an electrician, or the
+licensing and electrical rules where the owner lives, and passing every gate is not a sign-off by anyone
+(`DISCLAIMER.md` in the playbook).
 
 This file is the order of work and the rules that never bend. The tools, the detail and the lessons live in the playbook
 repo (this one; its path in `$PCB_PLAYBOOK` when the skill is installed apart from it). Keep them there and keep this file short, so a new lesson lands
@@ -68,6 +73,10 @@ in one place.
     approval, before the next stage starts. Take the next free section number on main; cite a lesson by number and title.
 11. **A new rule applies from each board's next gate build.** It re-opens an approved gate only when it is about safety or
     function (a short, a spark gap, a part that cannot work), or when the owner says so; its lesson says which.
+12. **Say what this is not.** When a board touches mains or building wiring, lithium cells, more than about 50 V, a vehicle
+    or boat, a safety or medical use, or is meant for sale, tell the owner at scope that it needs a qualified engineer's or
+    electrician's review and the approvals their country requires, and write the reviewer into the scope (must-have 10's
+    hazards line; `scope-check` holds the schematic until it is answered).
 
 ## House defaults
 
@@ -124,7 +133,8 @@ Commands are `python $PCB_PLAYBOOK/pipeline/pcb.py <board dir> <stage>` unless s
 open question. Ask at scope or lose a round: module or chip-down for each radio and the host, test pads and spare-pin
 breakouts, current per rail (measured on a prototype if one exists), parts on the bottom side, the via tier, each
 connector's worst-case voltage with hot-plug, how far the outline may grow, cost per board at the expected quantity, who
-finishes leftover links, and the house defaults above confirmed as one list. `gate-s` freezes the answered scope.
+finishes leftover links, the hazards line (rule 12), and the house defaults above confirmed as one list. `gate-s` freezes
+the answered scope.
 
 **Parts** (`docs/03`, `docs/04`, `docs/07`). The parts library and `kb/` first, then proven blocks from earlier boards.
 Stock gate: exact suffix, dated count, over 1000, a second source. Rating gate: worst-case voltage and current per rail,

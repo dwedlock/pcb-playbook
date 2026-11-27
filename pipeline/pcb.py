@@ -319,10 +319,13 @@ def scope_check(B):
             if "___" in st or re.search(r"<[^>]+>", st) or re.search(r"\byes / no\b|\ball / some / none\b", st) or \
                     (st.endswith(":") and not data):
                 open_items.append((it, st[:110]))
+    notes = hazard_check(B, [ln for lines in blocks.values() for ln in lines], open_items)
     has_market = re.search(r"^## Market review", t, re.M)
     B.say(f"scope: {os.path.relpath(path)}")
     for it, ln in open_items:
         B.say(f"  {'must-have ' + it if it.isdigit() else it} open: {ln}")
+    for ln in notes:
+        B.say(f"  note: {ln}")
     if not has_market:
         B.say("  note: no '## Market review' section (playbook docs/09 section 4)")
     else:
@@ -334,6 +337,33 @@ def scope_check(B):
         B.say(f"scope-check: {len({i for i, _ in open_items})} item(s) still open: no schematic until they are answered")
         raise StageFail(1)
     B.done("scope-check PASS: every must-have answered")
+
+
+def hazard_check(B, lines, open_items):
+    """AGENTS.md rule 10: must-have 10 names the board's hazards (mains, lithium cells, over about 50 V, a vehicle or
+    boat, a safety or medical use, for sale) and, when there is one, who reviews it professionally. A missing line is open
+    on a board whose scope was never approved; a scope approved before the rule (2026-11-27) gets a note to add it at
+    its next change. Returns the notes; open items go on open_items."""
+    def line(word):
+        return next((ln.strip() for ln in lines if re.match(rf"\s*(?:\d+\.\s+)?{word}\b", ln, re.I)), None)
+    hz, pro = line("Hazards"), line("Professional review")
+    appr = os.path.join(B.bd, "APPROVALS.json")
+    entries = json.load(open(appr, encoding="utf-8")).get("approvals", []) if os.path.exists(appr) else []
+    approved_before = any(str(e.get("gate")) == "S" and e.get("board") == B.name for e in entries)
+    missing = [w for w, ln in (("Hazards", hz), ("Professional review", pro)) if ln is None]
+    if missing:
+        names = "' and '".join(missing)
+        why = (f"no '{names}' line{'s' if len(missing) > 1 else ''} in must-have 10 (AGENTS.md rule 10, DISCLAIMER.md): "
+               "copy from the template in docs/06-scope-intake.md")
+        if approved_before:
+            return [why + ", at this scope's next change"]
+        open_items.append(("10", why))
+        return []
+    answer = hz.split(":", 1)[1].strip() if ":" in hz else ""
+    if answer and not re.match(r"none\b", answer, re.I) and re.search(r"\bnot needed\b", pro, re.I) and "___" not in hz:
+        open_items.append(("10", f"a hazard is named ({answer[:60]}), so it needs professional review and the approvals "
+                                 "its country requires (AGENTS.md rule 10): name the reviewer"))
+    return []
 
 
 # ================================================================================================================ gates S, P, F
@@ -1340,18 +1370,32 @@ def gate_r(B, args):
     for side in ("top", "bottom"):
         B.cli(f"{side} render", "pcb", "render", "--side", side, "--quality", "high", "-w", "2400", "-h", "1600", "-o",
               os.path.join(out, f"{B.name}_{side}.png"), B.pcb, fatal=False)
+    z = final_review_zip(B, out)
+    _stop(B, "R", "final copper", [f"KiCad review copy: {os.path.relpath(z)} (attach it to the gate R reply)"])
+
+
+def final_review_zip(B, out):
+    """Gate R's KiCad review copy: the project, every schematic page, the rules, the board's own libraries and 3D
+    models. Left out: <name>.kicad_prl (one PC's window settings) and the EasyEDA footprint cache (jlc_cpl's working
+    files, not part of the board; files fetched before 2026-11-27 carry the fetching machine's temp path)."""
     import zipfile
+    cache = os.path.normpath(os.path.join(f"{B.name}.3dshapes", "easyeda_fp"))
+    pages = []
+    if os.path.exists(os.path.join(B.bd, "sch_pages.json")):                 # a paged schematic's sheets
+        pages = json.load(open(os.path.join(B.bd, "sch_pages.json"), encoding="utf-8"))["pages"]
     z = os.path.join(out, f"{B.name}_final_review.zip")
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(os.listdir(B.bd)):
             p = os.path.join(B.bd, f)
-            if os.path.isfile(p) and (f.startswith(B.name + ".kicad_") or f in ("fp-lib-table", "sym-lib-table")):
+            if os.path.isfile(p) and f != f"{B.name}.kicad_prl" and (
+                    f.startswith(B.name + ".kicad_") or f in ("fp-lib-table", "sym-lib-table") or f in pages):
                 zf.write(p, f"{B.name}/{f}")
         for d in (f"{B.name}.pretty", f"{B.name}.3dshapes"):
-            for root, _, files in os.walk(os.path.join(B.bd, d)):
-                for f in files:
+            for root, dirs, files in os.walk(os.path.join(B.bd, d)):
+                dirs[:] = sorted(x for x in dirs if os.path.relpath(os.path.join(root, x), B.bd) != cache)
+                for f in sorted(files):
                     zf.write(os.path.join(root, f), os.path.join(B.name, os.path.relpath(os.path.join(root, f), B.bd)))
-    _stop(B, "R", "final copper", [f"KiCad review copy: {os.path.relpath(z)} (attach it to the gate R reply)"])
+    return z
 
 
 # ================================================================================================================ part numbers

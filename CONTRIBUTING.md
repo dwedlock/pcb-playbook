@@ -27,8 +27,9 @@ Thank you for looking. This is a small project with one maintainer, so replies c
 3. **A check that fails is fixed at its cause.** A pull request that loosens a limit or skips a check to get a pass needs
    a reason a reviewer can test.
 4. **No personal or machine details**: names, email addresses, home folders, serial numbers, order numbers, photos with
-   location data. `tools/privacy_check.py` catches the common ones; put your own names in a git-ignored
-   `tools/privacy_blocklist.txt` so it catches those too.
+   location data. `tools/privacy_check.py` catches the common ones, inside zips, PDFs and STEP files too; put your own
+   names in a git-ignored `tools/privacy_blocklist.txt` so it catches those too. A generated file that fails it is fixed
+   in its generator (a PDF carries every part field; a review zip carries what its stage puts in it), then regenerated.
 5. **The demo board's gates.** If your change moves the demo's placement or copper, CI says so. Say it in the pull
    request; the maintainer rebuilds the demo and re-records its approvals.
 6. **Facts come with a source.** A pin, a rating or a fab limit cites the datasheet or the fab's page and the date.

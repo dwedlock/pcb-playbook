@@ -10,6 +10,8 @@ spot to do now, and counts what is left. Press **Loaded** when the part is down,
   not on the board says so, which stops a wrong variant going on.
 - Locks onto the board by its drilled holes and keeps up when the board moves or hands get in the way.
 - Runs locally (Python, OpenCV); nothing is uploaded.
+- It helps you put parts in the right place; it does not check that the board is safe or correct to power
+  (`../DISCLAIMER.md`). Soldering, lithium cells and supplies are your responsibility.
 
 What you need: one webcam over the board (1080p works down to 0805 parts and larger ICs; see Limits for smaller), a
 phone, and a board with a few plated mounting holes or a through-hole header. A second webcam can read the bags instead

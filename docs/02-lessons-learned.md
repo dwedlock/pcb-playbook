@@ -2816,3 +2816,25 @@ review rounds.
   repository keeps only the document, the page and the address. A wire gets its net from KiCad's own netlist through
   the pins it touches, and the tool stops if one wire group reaches two nets: a sheet that lights the wrong wire is
   worse than no sheet.
+
+## 86. A name in two PDFs, a machine path in a review zip, and a scope with no hazards line (playbook, 2026-11-27)
+
+- **What happened.** An independent review of the repository before it went public found the owner's first name in two
+  committed fab PDFs (a part's description carried it before the source was changed to "the owner") and a home folder
+  path 55 times inside the demo board's gate R review zip. `tools/privacy_check.py` passed both: it skipped PDF, zip and
+  STEP files as unreadable. The same review found the disclaimer and AGENTS.md rule 10 (professional review for risky
+  boards) in the README only: the scope template, `scope-check` and the skill never asked.
+- **Cause.** A KiCad PDF carries every field of every part, compressed, written as `\\u0028`-escaped strings: a fix to the
+  source does not reach a PDF until it is exported again. The zip's paths came from easyeda2kicad, which points each
+  footprint's 3D model at its own temporary output folder; `jlc_cpl.py fetch` kept that line in its cache, and gate R
+  zipped the whole `<name>.3dshapes/` folder, cache included. The same zip left out the schematic's pages, so the review
+  copy of a paged schematic opened with empty sheets.
+- **Rule now.** The privacy check opens zips (members and their names, nested zips) and PDFs (the inflated streams, the
+  dictionaries, with escapes undone) and reads STEP as text; a zip it cannot read is a finding. On main, CI fails when the
+  `PRIVACY_BLOCKLIST` secret holds no pattern. A generated file that fails is regenerated from its source, never patched.
+  `jlc_cpl.py fetch` drops the `(model ...)` block it caches; gate R's zip and `review_pack.py` leave out the EasyEDA cache
+  and `<name>.kicad_prl`, and gate R's zip carries every page in `sch_pages.json`. Must-have 10 of the scope has a hazards
+  line and a professional review line; `scope-check` holds the schematic until they are answered, and while a named
+  hazard (mains, lithium cells, over about 50 V, a vehicle or boat, safety or medical, for sale) says "not needed".
+- **Also met.** The history check still skips old PDFs and zips: their blobs stay in git history after the files are
+  fixed. Rewriting history is the owner's call; the fixed files are what a clone shows.
