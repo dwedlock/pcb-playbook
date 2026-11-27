@@ -32,12 +32,13 @@ def _pour_min_w():
 POUR_MIN_W = _pour_min_w()
 
 TO, MM = pcbnew.ToMM, pcbnew.FromMM
-VIA_D, VIA_DRILL = 0.45, 0.2
+import vias                                 # noqa: E402  fit(): no via under the board's VIA_MIN_HOLE
+VIA_D, VIA_DRILL = vias.fit(0.45, 0.2)
 PITCH = float(os.environ.get("STITCH_PITCH", "1.2"))   # mm: stitching grid (cs_io 4-layer gate B: sparse, 4.0)
 CLR = 0.15 + PP.MARGIN   # mm: via edge to other-net copper on the inner signal layers (GND's class 0.15 + margin)
 EDGE = 0.5            # mm: via disc inside the filled pour by this much
 PAD_GAP = 0.05        # mm: via copper to any pad (list 9 item 10; the escape check's own-pad gap)
-TIE_SIZES = ((VIA_D, VIA_DRILL), (0.35, 0.2))   # mm: a join via, the stitching via first, then the signal via (gnd_reach)
+TIE_SIZES = ((VIA_D, VIA_DRILL), vias.fit(0.35, 0.2))   # mm: a join via, the stitching via first, then the signal via (gnd_reach)
 TIE_TRIES = 2000      # join_orphans: spots tried per piece, nearest its pads first
 ISLAND_TIES = []      # join vias laid through another net's inner island this run (save_ties; island_vias keeps them)
 

@@ -44,6 +44,7 @@ import pcbnew
 from PIL import Image, ImageDraw
 
 import board_cfg as BC
+import vias
 import netnames as NN
 
 TO = pcbnew.ToMM
@@ -57,7 +58,7 @@ TO = pcbnew.ToMM
 DEFAULTS = dict(res=0.05, router_margin=0.01, margin=2.5, window_pad=5.0, private_mm2=900.0, far_mm=2.5, tight_mm=0.05,
                 cell=0.5, smooth_mm=3.0, util=0.5, pitch=0.28, outer_weight=0.3, min_box_mm=1.0, ratio_limit=1.0,
                 dense_ratio=0.5, png_px_mm=10, crop_px_mm=40, crop_pad=2.5, route_keepouts=True, default_width=0.127,
-                signal_via=(0.35, 0.2), rail_via=(0.45, 0.2), via_pad_margin=0.05)
+                signal_via=vias.fit(0.35, 0.2), rail_via=vias.fit(0.45, 0.2), via_pad_margin=0.05)
 CFG = dict(DEFAULTS)
 if os.environ.get("PCB_PROJECT"):
     CFG.update(BC.get("ROUTABILITY", {}) or {})

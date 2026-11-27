@@ -48,7 +48,8 @@ W_TRACK = 0.25
 CLR = 0.15            # floor of every power-track clearance; a net class asking more (RF50 0.2) raises it
 MARGIN = 0.02         # on top of every board rule (class clearance, hole to hole, hole clearance), as the escape check
 RASTER = STEP + 0.01  # on top of every rasterised clearance: the 0.05 mm raster can put copper up to a cell inside it
-VIA_D, VIA_DRILL = 0.5, 0.25
+import vias                                 # noqa: E402  fit(): no via under the board's VIA_MIN_HOLE
+VIA_D, VIA_DRILL = vias.fit(0.5, 0.25)
 WIN = 7.0             # mm half-window round the pad
 BX0, BY0, H = 20.0, 20.0, PL.H
 POWER = set(PL.NETCLASSES.get("HighCurrent", {}).get("nets", [])) | set(PL.NETCLASSES.get("Power", {}).get("nets", [])) | \

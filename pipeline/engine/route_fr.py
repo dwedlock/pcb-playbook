@@ -86,8 +86,8 @@ PASSES = {
     "host": ("HOST", ROUTE, 100),
 }
 DIRECTION = dict(ST["direction"])           # stack rule: L3 H, L4 V; L1/L6 any direction
-POWER_VIA = (450, 200)      # um: a rail in a signal class routes with the rails' via (0.2 mm drill, 0.125 ring)
 import vias                                 # noqa: E402  the signal via (the owner 2026-10-17)
+POWER_VIA = tuple(round(x * 1000) for x in vias.fit(0.45, 0.2))   # um: a rail in a signal class routes with the rails' via (0.2 mm drill, 0.125 ring)
 SIG_VIA = tuple(round(x * 1000) for x in vias.signal_via())   # um: 350/200 (0.075 mm ring); vias.py
 OWN_CLASS_VIAS = bool(BC.get("KEEP_CLASS_VIAS"))  # board.py: every class with a via of its own keeps it in Freerouting
 # power classes keep their own via on every board (the owner 2026-10-17: only signal vias go to 0.35 / 0.2); board.py

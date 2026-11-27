@@ -25,7 +25,8 @@ import power_patch as PP                                       # noqa: E402
 import power_stage as PS                                       # noqa: E402
 import toolpaths                                               # noqa: E402
 
-VIA_D, VIA_DRILL = 0.45, 0.2
+import vias                                 # noqa: E402  fit(): no via under the board's VIA_MIN_HOLE
+VIA_D, VIA_DRILL = vias.fit(0.45, 0.2)
 STEP = 0.1
 MM, TO = pcbnew.FromMM, pcbnew.ToMM
 OUTER = (pcbnew.F_Cu, pcbnew.B_Cu)

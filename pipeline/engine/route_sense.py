@@ -143,7 +143,7 @@ def main(rounds=3):
             PJ.VIA_COST = 1e9 if rnd == 0 and la == lc else 30          # one layer first; a via from round 2
             PJ.STEP = 0.05 if rnd == 0 else 0.025
             PJ.GRID_MARGIN = 1.0 if rnd < 2 else 0.5
-            PJ.VIA_D, PJ.VIA_DRILL = PP.signal_via(net, (0.45, 0.2))
+            PJ.VIA_D, PJ.VIA_DRILL = PP.signal_via(net, PP.vias.fit(0.45, 0.2))
             if PJ.join(b, net, a, c, keep):
                 ok += 1
             else:

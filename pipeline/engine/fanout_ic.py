@@ -63,8 +63,9 @@ GROUP = "FANOUT"
 
 
 def signal_via():
+    import vias
     v = BC.get("SIGNAL_VIA", (0.35, 0.2))
-    return float(v[0]), float(v[1])
+    return vias.fit(float(v[0]), float(v[1]))
 
 
 def _classes():

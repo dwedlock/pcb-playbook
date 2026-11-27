@@ -216,7 +216,7 @@ def pin_exit(ex, net, end):
 # spots the review named (KiCad mm, below the pads, either side of the SW_5V track). (role, pad, toward)
 BOOST_GND_VIAS = list(BC.get("BOOST_GND_VIAS", []))   # board.py: (role, pad, (x, y) toward)
 BOOST_GND_STUBS = (0.5, 0.4, 0.3, 0.2)     # list 12 item 14: the pad-to-via stub, widest that passes
-BOOST_GND_SIZES = ((0.6, 0.3), (0.55, 0.3), (0.45, 0.2))   # largest first (the last is DC_VIA): U7.4 returns 1.67 A
+BOOST_GND_SIZES = ((0.6, 0.3), (0.55, 0.3), (0.45, 0.3 if float(BC.get("VIA_MIN_HOLE", 0) or 0) > 0.2 else 0.2))   # largest first (the last is DC_VIA): U7.4 returns 1.67 A
                                                            # (POWER_BUDGET 8.11)
 
 
@@ -286,7 +286,7 @@ def two_layer(b, net, a, c, keep, layers=(pcbnew.F_Cu, pcbnew.B_Cu)):
     A board's SCRIPTED_VIA_HOP pairs use their own side and the inner layer named there."""
     lays, cost, vd = PJ.LAYERS, PJ.VIA_COST, (PJ.VIA_D, PJ.VIA_DRILL)
     PJ.LAYERS, PJ.VIA_COST = layers, 30
-    PJ.VIA_D, PJ.VIA_DRILL = 0.45, 0.2
+    PJ.VIA_D, PJ.VIA_DRILL = DC_VIA
     try:
         ok = PJ.join(b, net, a, c, keep)
     finally:
@@ -343,7 +343,8 @@ def pin_row_link(b, net, a, c, ex, boxes):
 
 
 # ------------------------------------------------------------------------------------------------ nRF54 DC/DC (dcdc)
-DC_VIA = (0.45, 0.2)              # FinePitch class via
+import vias                                 # noqa: E402  fit(): no via under the board's VIA_MIN_HOLE
+DC_VIA = vias.fit(0.45, 0.2)       # FinePitch class via
 DC_W = (0.2, 0.15, 0.1)           # DC/DC track widths, widest first (FinePitch class minimum 0.1). List 11: 0.127 (the
                                   # board's minimum connection width) tried before 0.1 took NRF_DECD's way past C120, so
                                   # NRF_DCC stays 0.1 and its warnings are listed (placement.ACCEPTED_WARNINGS)

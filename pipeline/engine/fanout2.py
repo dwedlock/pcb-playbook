@@ -29,7 +29,8 @@ import power_patch as PP
 import ve_region_check as VR                 # noqa: E402  cs_io VE side keep-out (list 10 item 10)
 
 MM, TO = pcbnew.FromMM, pcbnew.ToMM
-VIA_D, VIA_DRILL, STUB_W = 0.45, 0.2, 0.25
+import vias                                 # noqa: E402  fit(): no via under the board's VIA_MIN_HOLE
+(VIA_D, VIA_DRILL), STUB_W = vias.fit(0.45, 0.2), 0.25
 CLR = 0.2            # placement clearance floor (class clearances + margin raise it: RF50 0.22)
 CLR_RF = 0.25        # next to RF50 copper (list 5 item 8: at least 0.2 mm)
 RF_NETS = {NN.bare(n) for n in PL.NETCLASSES.get("RF50", {}).get("nets", [])}
