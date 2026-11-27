@@ -138,6 +138,17 @@ def inner(repo):
     check(any("R1" in x and "2k2" in x for x in m), "gate A match names the changed value: " + "; ".join(m))
     check(refused(G.freeze, "P", has="REOPEN_GATE_P"), "a changed parts list cannot replace the approved copy silently")
     open(net, "w").write(NET % ("1k", "0402WGF1001TCE"))
+    # a via's size is a layout rule gate A shows (the owner 2026-11-27): alone it leaves gate P standing; a clearance does not
+    keep = open(pro, encoding="utf-8").read()
+    j = json.loads(keep)
+    for c in j["net_settings"]["classes"]:
+        c["via_diameter"], c["via_drill"] = 0.45, 0.3
+    open(pro, "w", encoding="utf-8").write(json.dumps(j))
+    check(G.match_parts(G.parts_data(net, pro)) == [], "a via size alone is not a gate P change")
+    j["net_settings"]["classes"][0]["clearance"] = 0.3
+    open(pro, "w", encoding="utf-8").write(json.dumps(j))
+    check(G.match_parts(G.parts_data(net, pro)) == ["net-class rules changed"], "a class clearance still is")
+    open(pro, "w", encoding="utf-8").write(keep)
 
     # ---- floorplan
     hf = G.freeze("F")

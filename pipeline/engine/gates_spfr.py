@@ -465,7 +465,12 @@ def match_parts(d_live):
             out.append(f"net {n}: " + ("added" if x is None else "removed" if y is None else
                                        f"class {x['cls']} -> {y['cls']}" if x["pins"] == y["pins"] else
                                        f"pins {sorted(set(x['pins']) ^ set(y['pins']))[:6]}"))
-    if a["classes"] != b["classes"]:
+    # A via's pad and hole are layout rules, not parts or nets: gate A's sheet states them and the owner approves them
+    # there, so a change of via size alone leaves gate P standing. The owner's pick 2026-11-27, "Via size belongs to
+    # gate A" (demo5v: every hole to 0.3 mm for the fab's free via option, with the quote on screen). Clearance, track
+    # width and the differential-pair rules of each class are still compared.
+    lay = lambda cs: [{k: v for k, v in c.items() if k not in ("via_diameter", "via_drill")} for c in cs]
+    if lay(a["classes"]) != lay(b["classes"]):
         out.append("net-class rules changed")
     if e is None:
         out.insert(0, "gate P is not approved")
