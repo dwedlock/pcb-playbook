@@ -207,11 +207,23 @@
    "outline": "70 x 45",
    "date": "2026-11-27",
    "words": "demo5v gate R approved ea221959, items 1 to 21 OK",
-   "status": "approved",
+   "status": "superseded (re-approved 2026-11-27)",
    "approval_sha256": "ea2219590ca3c29901ab52b48bde73f9223c5c364b6f6e42e0d9babd69cef180",
    "built_on": "8905dccdc9b625751567ad543e16116d794b010492633f65d34c2cdbe9fad4b0",
    "frozen": "pipeline/examples/demo5v/gateR/demo5v_final.kicad_pcb",
    "commit": "188db292891575605c7344c40a47f0b4793765b3"
+  },
+  {
+   "gate": "R",
+   "board": "demo5v",
+   "outline": "70 x 45",
+   "date": "2026-11-27",
+   "words": "demo5v gate R approved 0ac5fcd3, items 1 to 22 OK",
+   "status": "approved",
+   "approval_sha256": "0ac5fcd31cfe944717f9bc714d6b06240288179d831147e3dde06372bde7fc0f",
+   "built_on": "8905dccdc9b625751567ad543e16116d794b010492633f65d34c2cdbe9fad4b0",
+   "frozen": "pipeline/examples/demo5v/gateR/demo5v_final.kicad_pcb",
+   "commit": "3bba4781adb42e7b7889e42ecff5522c8bbe93e8"
   }
  ]
 }
