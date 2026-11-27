@@ -13,6 +13,7 @@ What we already know is imperfect on this revision. Something not on this list i
 - L3 carries a 3.3 V line across a layer whose signals run up and down (gate B item 14).
 - The microcontroller's analogue supply pin (U5 VDDA) has 100 nF and 1 uF to ground (C16, C17); the datasheet's supply
   figure shows 10 nF and 1 uF. Found by the datasheet comparison on 2026-11-26, after gate P was approved; nobody had
-  recorded a reason (`trace/TRACE_SHEETS.html`, item A3). Not changed: a change re-opens gate P.
+  recorded a reason (`trace/TRACE_SHEETS.html`, item A3). The owner's call on 2026-11-27: leave rev B as it is and fit
+  10 nF at the next revision.
 - The router's results move between runs (two to three connections left open, never the same ones): a rerun of the
   route stage may need its last links finished again.
