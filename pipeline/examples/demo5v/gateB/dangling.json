@@ -1,11 +1,23 @@
 {
  "board": "demo5v",
- "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
+ "approval_sha256": "8905dccdc9b625751567ad543e16116d794b010492633f65d34c2cdbe9fad4b0",
  "cli_ok": true,
- "removed": [],
+ "removed": [
+  {
+   "round": 1,
+   "kind": "via",
+   "net": "+3V3A",
+   "at": [
+    31.182,
+    6.911
+   ],
+   "locked": true,
+   "width_mm": 0.6
+  }
+ ],
  "kept": [],
  "trimmed": [],
- "fanout_kept": 28,
+ "fanout_kept": 26,
  "open_net_kept": [],
  "approved_kept": [],
  "left": []

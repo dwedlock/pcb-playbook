@@ -1,6 +1,6 @@
 {
  "board": "demo5v",
- "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
+ "approval_sha256": "8905dccdc9b625751567ad543e16116d794b010492633f65d34c2cdbe9fad4b0",
  "checks": {
   "summary": {
    "ok": true,
@@ -12,7 +12,7 @@
   },
   "dangling": {
    "ok": true,
-   "detail": "0 removed, 0 left"
+   "detail": "1 removed, 0 left"
   },
   "keepout_boxes": {
    "ok": true,
@@ -28,11 +28,11 @@
   },
   "gnd_reach": {
    "ok": true,
-   "detail": "every GND pad reaches a tied pour piece (39 GND vias, 40 tracks)"
+   "detail": "every GND pad reaches a tied pour piece (37 GND vias, 39 tracks)"
   }
  },
  "ok": true,
- "gate_a_sha256": "1aa824c34beb5d236eebcc911db22bed2b2b992404819fdcd771c32faea7cc93",
+ "gate_a_sha256": "20f13e38904cc3bf472109a77a762834db02c6c4f15ed9af491330aa621b74f4",
  "gate_a_pending": false,
- "written": "2026-11-22T04:22Z"
+ "written": "2026-11-27T07:56Z"
 }

@@ -20,16 +20,16 @@
  "far": [],
  "tight": [],
  "congestion": {
-  "p95": 2.052,
-  "max": 3.102,
+  "p95": 2.073,
+  "max": 3.251,
   "hot_spots": [
    {
     "at": [
-     36.71,
-     24.04
+     36.4,
+     23.65
     ],
-    "area_mm2": 846.8,
-    "max_ratio": 3.1,
+    "area_mm2": 832.8,
+    "max_ratio": 3.25,
     "dir": "H",
     "nets": 61,
     "some": [
@@ -45,26 +45,60 @@
    },
    {
     "at": [
-     10.42,
-     17.67
+     10.39,
+     17.72
     ],
-    "area_mm2": 7.5,
-    "max_ratio": 1.24,
+    "area_mm2": 8.8,
+    "max_ratio": 1.29,
     "dir": "H",
     "nets": 2,
     "some": [
      "CC1",
      "CC2"
     ]
+   },
+   {
+    "at": [
+     55.3,
+     40.37
+    ],
+    "area_mm2": 16.0,
+    "max_ratio": 1.23,
+    "dir": "H",
+    "nets": 5,
+    "some": [
+     "CLRn",
+     "LED_ON",
+     "LED_RED",
+     "LED_RED_DRV",
+     "NRST"
+    ]
+   },
+   {
+    "at": [
+     41.84,
+     35.7
+    ],
+    "area_mm2": 2.0,
+    "max_ratio": 1.07,
+    "dir": "H",
+    "nets": 5,
+    "some": [
+     "LED_RED_DRV",
+     "OUT_ARM",
+     "OUT_EN_SNS",
+     "REV_E",
+     "UART_RX"
+    ]
    }
   ],
   "dense": [
    {
     "at": [
-     14.75,
-     7.89
+     14.78,
+     7.99
     ],
-    "area_mm2": 8.8,
+    "area_mm2": 8.5,
     "max_ratio": 0.66,
     "dir": "H",
     "nets": 3,
@@ -79,26 +113,14 @@
  },
  "ics": [
   {
-   "ref": "J1",
-   "at": [
-    4.25,
-    22.55
-   ],
-   "pins": {
-    "via": 2,
-    "escape": 4
-   },
-   "problems": []
-  },
-  {
    "ref": "U5",
    "at": [
     23.05,
     27.05
    ],
    "pins": {
-    "via": 23,
-    "escape": 2
+    "via": 22,
+    "escape": 3
    },
    "problems": []
   },
@@ -109,7 +131,20 @@
     33.05
    ],
    "pins": {
-    "via": 3
+    "escape": 1,
+    "via": 2
+   },
+   "problems": []
+  },
+  {
+   "ref": "J1",
+   "at": [
+    4.25,
+    22.55
+   ],
+   "pins": {
+    "via": 2,
+    "escape": 4
    },
    "problems": []
   }
@@ -137,22 +172,22 @@
   "route_keepouts": true,
   "default_width": 0.127,
   "signal_via": [
-   0.35,
-   0.2
+   0.45,
+   0.3
   ],
   "rail_via": [
    0.45,
-   0.2
+   0.3
   ],
   "via_pad_margin": 0.05
  },
  "route_keepouts": [],
  "crops": [
-  "routability_J1.png",
   "routability_U5.png",
-  "routability_U8.png"
+  "routability_U8.png",
+  "routability_J1.png"
  ],
- "runtime_s": 6.0,
+ "runtime_s": 6.8,
  "pins": {
   "C18.1": "escape",
   "C19.1": "escape",
@@ -309,7 +344,7 @@
   "U10.6": "escape",
   "U2.3": "escape",
   "U4.2": "escape",
-  "U5.10": "via",
+  "U5.10": "escape",
   "U5.11": "via",
   "U5.12": "via",
   "U5.13": "via",
@@ -341,7 +376,7 @@
   "U7.5": "escape",
   "U7.6": "escape",
   "U7.7": "escape",
-  "U8.1": "via",
+  "U8.1": "escape",
   "U8.5": "via",
   "U8.6": "via",
   "U9.1": "escape",
