@@ -35,9 +35,12 @@ jobs:
     env:
       PRIVACY_BLOCKLIST: ${{ secrets.PRIVACY_BLOCKLIST }}     # private names, one pattern per line (required on main)
     steps:
+      # A pull request is checked at its own head, not at GitHub's test merge: that merge commit is made in the name of
+      # whoever opened the pull request and never reaches main unless the merge button writes it there.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: python3 -m pip install --user pillow
       - name: Privacy check's own tests
         run: python3 tools/test_privacy_check.py

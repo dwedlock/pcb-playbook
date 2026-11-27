@@ -37,6 +37,10 @@ Thank you for looking. This is a small project with one maintainer, so replies c
 AI-written contributions are welcome and normal here. You are responsible for what you submit: read it, run it, and say
 in the pull request what you checked yourself.
 
+**For the maintainer.** GitHub's merge buttons write the merging account's name and email into the new commit, and main's
+privacy check reads every commit's identity. Land a pull request without a new identity: fast-forward main to the
+reviewed head, or merge from a clone whose git identity is a noreply address.
+
 ## Safety claims
 
 Do not describe anything here as safe, certified or compliant. Say what was checked and how (`DISCLAIMER.md`).
