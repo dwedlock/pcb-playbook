@@ -1,4 +1,4 @@
-POWER GATE demo5v (demo5v.kicad_pcb, approval hash ea2219590ca3c29901ab52b48bde73f9223c5c364b6f6e42e0d9babd69cef180)
+POWER GATE demo5v (demo5v.kicad_pcb, approval hash 0ac5fcd31cfe944717f9bc714d6b06240288179d831147e3dde06372bde7fc0f)
 copper at 70 degC (rho 1.724e-05 ohm*mm x 1.196); stack L1_Top_Signal_Parts 35.0 um, L2_GND 15.2 um, L3_Power_Signal 15.2 um, L4_Bottom_Signal 35.0 um; vias at most 1.5 A per 0.3 mm of drill (18 um plating); each path also solved on its net's whole copper; currents and limits: docs/POWER_BUDGET_revA.md section 8
 path                                                      A  drop mV  limit  R mOhm  loss mW  worst via A/lim   iter  result
 VBUS: USB-C J1 -> fuse F1                              0.90      2.3   50.0    2.60      2.1        0.19/1.50    628  ok

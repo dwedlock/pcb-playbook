@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-27T12:32:42",
+    "date": "2026-11-27T20:47:13",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -2373,6 +2373,75 @@
             "type": "silk_edge_clearance"
         },
         {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1023 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [SWDIO] on L3_Power_Signal, length 1.8404 mm",
+                    "pos": {
+                        "x": 38.5209,
+                        "y": 37.6115
+                    },
+                    "uuid": "bfaefb16-43f8-401e-bc47-7f75f43d91cf"
+                },
+                {
+                    "description": "Track [SWDIO] on L3_Power_Signal, length 0.0798 mm",
+                    "pos": {
+                        "x": 38.4813,
+                        "y": 35.7315
+                    },
+                    "uuid": "8c0b03ad-b135-4618-bd5d-8861760e5966"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [SWDIO] on L3_Power_Signal, length 0.1891 mm",
+                    "pos": {
+                        "x": 38.5209,
+                        "y": 38.0787
+                    },
+                    "uuid": "8f1eac91-8791-4447-a356-7e47b641da3f"
+                },
+                {
+                    "description": "Track [SWDIO] on L3_Power_Signal, length 1.0549 mm",
+                    "pos": {
+                        "x": 37.775,
+                        "y": 38.8246
+                    },
+                    "uuid": "d4241d0b-a6cb-4ac0-951b-f07b97047044"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [ISET_DAC] on L3_Power_Signal, length 0.6609 mm",
+                    "pos": {
+                        "x": 71.4906,
+                        "y": 48.5009
+                    },
+                    "uuid": "e7f29c71-aed0-4914-a5b8-bc070d44f493"
+                },
+                {
+                    "description": "Track [ISET_DAC] on L3_Power_Signal, length 0.5955 mm",
+                    "pos": {
+                        "x": 71.4906,
+                        "y": 47.84
+                    },
+                    "uuid": "47f88d62-f0cf-4196-b3c1-328a78e66801"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1018 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
@@ -2442,144 +2511,6 @@
             "type": "connection_width"
         },
         {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [NTC_V] on L1_Top_Signal_Parts, length 0.4105 mm",
-                    "pos": {
-                        "x": 65.7631,
-                        "y": 39.8266
-                    },
-                    "uuid": "c5563f64-def5-4135-acf6-18a8a74d5642"
-                },
-                {
-                    "description": "Track [NTC_V] on L1_Top_Signal_Parts, length 1.0994 mm",
-                    "pos": {
-                        "x": 65.7631,
-                        "y": 39.8266
-                    },
-                    "uuid": "917a283b-b914-4c9b-a344-c8bf62c95bd8"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [BOOT0] on L1_Top_Signal_Parts, length 0.6900 mm",
-                    "pos": {
-                        "x": 43.5175,
-                        "y": 44.5439
-                    },
-                    "uuid": "014baae3-8099-4a75-9b26-6e7b33115d1a"
-                },
-                {
-                    "description": "Track [BOOT0] on L1_Top_Signal_Parts, length 0.3288 mm",
-                    "pos": {
-                        "x": 43.75,
-                        "y": 44.3114
-                    },
-                    "uuid": "327736ff-53b9-4bb1-a4a8-4bbab85d80c2"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [BOOT0] on L1_Top_Signal_Parts, length 0.2384 mm",
-                    "pos": {
-                        "x": 44.174,
-                        "y": 45.3534
-                    },
-                    "uuid": "fc7968e0-e2f0-47e4-b8c7-8c85d7828a59"
-                },
-                {
-                    "description": "Track [BOOT0] on L1_Top_Signal_Parts, length 0.1530 mm",
-                    "pos": {
-                        "x": 44.0054,
-                        "y": 45.0318
-                    },
-                    "uuid": "0dbc035e-88c4-4feb-b17a-f6fa46e566a4"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1023 mm) (L3_Power_Signal)",
-            "items": [
-                {
-                    "description": "Track [SWDIO] on L3_Power_Signal, length 0.0560 mm",
-                    "pos": {
-                        "x": 38.5209,
-                        "y": 35.7711
-                    },
-                    "uuid": "ba7b3921-42bb-4df4-b8c2-4d425b7836b8"
-                },
-                {
-                    "description": "Track [SWDIO] on L3_Power_Signal, length 0.0798 mm",
-                    "pos": {
-                        "x": 38.4813,
-                        "y": 35.7315
-                    },
-                    "uuid": "8c0b03ad-b135-4618-bd5d-8861760e5966"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
-            "items": [
-                {
-                    "description": "Track [SWDIO] on L3_Power_Signal, length 0.1891 mm",
-                    "pos": {
-                        "x": 38.5209,
-                        "y": 38.0787
-                    },
-                    "uuid": "8f1eac91-8791-4447-a356-7e47b641da3f"
-                },
-                {
-                    "description": "Track [SWDIO] on L3_Power_Signal, length 0.2781 mm",
-                    "pos": {
-                        "x": 38.5209,
-                        "y": 37.8896
-                    },
-                    "uuid": "8ad561e7-f8f2-4235-8eeb-88e6ef985195"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
-            "items": [
-                {
-                    "description": "Track [ISET_DAC] on L3_Power_Signal, length 0.6609 mm",
-                    "pos": {
-                        "x": 71.4906,
-                        "y": 48.5009
-                    },
-                    "uuid": "e7f29c71-aed0-4914-a5b8-bc070d44f493"
-                },
-                {
-                    "description": "Track [ISET_DAC] on L3_Power_Signal, length 0.5955 mm",
-                    "pos": {
-                        "x": 71.4906,
-                        "y": 47.84
-                    },
-                    "uuid": "47f88d62-f0cf-4196-b3c1-328a78e66801"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1035 mm) (L3_Power_Signal)",
             "items": [
                 {
@@ -2606,20 +2537,20 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
-                    "description": "Track [ISET] on L1_Top_Signal_Parts, length 1.4866 mm",
-                    "pos": {
-                        "x": 67.3544,
-                        "y": 61.3075
-                    },
-                    "uuid": "14090bc0-e334-46f9-a0c0-22be3ca30cb1"
-                },
-                {
                     "description": "Track [ISET] on L1_Top_Signal_Parts, length 0.3275 mm",
                     "pos": {
                         "x": 68.4056,
                         "y": 62.3587
                     },
                     "uuid": "4544f23c-097f-4f14-9b3c-5a15c507c00a"
+                },
+                {
+                    "description": "Track [ISET] on L1_Top_Signal_Parts, length 1.4866 mm",
+                    "pos": {
+                        "x": 67.3544,
+                        "y": 61.3075
+                    },
+                    "uuid": "14090bc0-e334-46f9-a0c0-22be3ca30cb1"
                 }
             ],
             "severity": "warning",
@@ -2666,6 +2597,236 @@
                         "y": 62.4472
                     },
                     "uuid": "af8c4f98-fe09-4664-a6c5-21a1486d23b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.1024 mm",
+                    "pos": {
+                        "x": 65.4792,
+                        "y": 47.0097
+                    },
+                    "uuid": "277a3f01-2500-485b-8856-92894689799c"
+                },
+                {
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.2932 mm",
+                    "pos": {
+                        "x": 65.5816,
+                        "y": 47.0097
+                    },
+                    "uuid": "cc70f904-7820-4505-b2d0-337081fbf94c"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 1.4757 mm",
+                    "pos": {
+                        "x": 61.6454,
+                        "y": 34.1306
+                    },
+                    "uuid": "b752a1ce-0d13-498a-aa01-433dfd0a92a5"
+                },
+                {
+                    "description": "Via [OUT_EN] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 60.6019,
+                        "y": 33.0871
+                    },
+                    "uuid": "60a1fc41-22a9-4ab1-aceb-e43fdd85aca9"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 1.2690 mm",
+                    "pos": {
+                        "x": 65.7889,
+                        "y": 46.8024
+                    },
+                    "uuid": "f85848a9-2fed-494d-8d5c-056ce21ec72c"
+                },
+                {
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.2932 mm",
+                    "pos": {
+                        "x": 65.5816,
+                        "y": 47.0097
+                    },
+                    "uuid": "cc70f904-7820-4505-b2d0-337081fbf94c"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Pad 1 [OUT_EN] of R46 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 62.979886,
+                        "y": 34.333447
+                    },
+                    "uuid": "c47feb23-9325-4a52-a4c2-88785fa96ee7"
+                },
+                {
+                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 0.2040 mm",
+                    "pos": {
+                        "x": 62.7771,
+                        "y": 34.1306
+                    },
+                    "uuid": "dada7610-8b84-4b63-a47b-ae0a8613900b"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 0.1891 mm",
+                    "pos": {
+                        "x": 66.4836,
+                        "y": 29.0946
+                    },
+                    "uuid": "f4268598-2f05-4e3f-bfa6-a3f4c31ca378"
+                },
+                {
+                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 0.5876 mm",
+                    "pos": {
+                        "x": 66.8991,
+                        "y": 28.5682
+                    },
+                    "uuid": "bd14a980-591e-45fc-8ead-15ffe78d7630"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Via [OUT_EN] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 65.5719,
+                        "y": 29.4481
+                    },
+                    "uuid": "9465563f-da1a-43aa-a0c2-e2e669d902c3"
+                },
+                {
+                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 0.3108 mm",
+                    "pos": {
+                        "x": 65.7917,
+                        "y": 29.2283
+                    },
+                    "uuid": "b306e9fc-e4d2-42cc-954b-5fdd205a3714"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.3260 mm",
+                    "pos": {
+                        "x": 66.6229,
+                        "y": 27.7058
+                    },
+                    "uuid": "bfda4d52-cbc0-441d-b503-5a403c210147"
+                },
+                {
+                    "description": "Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.7654 mm",
+                    "pos": {
+                        "x": 66.8534,
+                        "y": 27.4753
+                    },
+                    "uuid": "7fa64806-76f9-442e-985f-57c04b9b62f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.0535 mm",
+                    "pos": {
+                        "x": 67.3946,
+                        "y": 28.0165
+                    },
+                    "uuid": "f06e0437-fe47-4dd6-8e49-a7bfffb95121"
+                },
+                {
+                    "description": "Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.7654 mm",
+                    "pos": {
+                        "x": 66.8534,
+                        "y": 27.4753
+                    },
+                    "uuid": "7fa64806-76f9-442e-985f-57c04b9b62f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1049 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.7498 mm",
+                    "pos": {
+                        "x": 68.0189,
+                        "y": 28.038
+                    },
+                    "uuid": "b839e840-e804-4f7c-9c8f-762b821176d3"
+                },
+                {
+                    "description": "Pad 2 [OUT_EN_SNS] of R57 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 68.549145,
+                        "y": 28.568216
+                    },
+                    "uuid": "ee583115-d45d-454e-81c4-14726fbf56cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Via [/output/CC_O] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 68.5355,
+                        "y": 56.6673
+                    },
+                    "uuid": "82744dd4-1e60-46e5-9c80-7b139e873360"
+                },
+                {
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.4807 mm",
+                    "pos": {
+                        "x": 68.5355,
+                        "y": 57.148
+                    },
+                    "uuid": "87038395-af39-4b93-b4cd-a0dfec501287"
                 }
             ],
             "severity": "warning",
@@ -2721,112 +2882,20 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
             "items": [
                 {
-                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.1024 mm",
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.9156 mm",
                     "pos": {
-                        "x": 65.4792,
-                        "y": 47.0097
+                        "x": 68.89,
+                        "y": 57.5025
                     },
-                    "uuid": "277a3f01-2500-485b-8856-92894689799c"
+                    "uuid": "905dff15-1e04-4b05-b565-b0966e51cb24"
                 },
                 {
-                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.2932 mm",
+                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.5013 mm",
                     "pos": {
-                        "x": 65.5816,
-                        "y": 47.0097
+                        "x": 68.89,
+                        "y": 57.5025
                     },
-                    "uuid": "cc70f904-7820-4505-b2d0-337081fbf94c"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
-            "items": [
-                {
-                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 1.2690 mm",
-                    "pos": {
-                        "x": 65.7889,
-                        "y": 46.8024
-                    },
-                    "uuid": "f85848a9-2fed-494d-8d5c-056ce21ec72c"
-                },
-                {
-                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.2932 mm",
-                    "pos": {
-                        "x": 65.5816,
-                        "y": 47.0097
-                    },
-                    "uuid": "cc70f904-7820-4505-b2d0-337081fbf94c"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.7654 mm",
-                    "pos": {
-                        "x": 66.8534,
-                        "y": 27.4753
-                    },
-                    "uuid": "7fa64806-76f9-442e-985f-57c04b9b62f2"
-                },
-                {
-                    "description": "Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.3260 mm",
-                    "pos": {
-                        "x": 66.6229,
-                        "y": 27.7058
-                    },
-                    "uuid": "bfda4d52-cbc0-441d-b503-5a403c210147"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.0535 mm",
-                    "pos": {
-                        "x": 67.3946,
-                        "y": 28.0165
-                    },
-                    "uuid": "f06e0437-fe47-4dd6-8e49-a7bfffb95121"
-                },
-                {
-                    "description": "Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.7654 mm",
-                    "pos": {
-                        "x": 66.8534,
-                        "y": 27.4753
-                    },
-                    "uuid": "7fa64806-76f9-442e-985f-57c04b9b62f2"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1049 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [OUT_EN_SNS] on L1_Top_Signal_Parts, length 0.7498 mm",
-                    "pos": {
-                        "x": 68.0189,
-                        "y": 28.038
-                    },
-                    "uuid": "b839e840-e804-4f7c-9c8f-762b821176d3"
-                },
-                {
-                    "description": "Pad 2 [OUT_EN_SNS] of R57 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 68.549145,
-                        "y": 28.568216
-                    },
-                    "uuid": "ee583115-d45d-454e-81c4-14726fbf56cf"
+                    "uuid": "70fad5f9-4b6b-4fea-81c9-aaa4baf84d3f"
                 }
             ],
             "severity": "warning",
@@ -2928,43 +2997,20 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
-                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 5.1071 mm",
-                    "pos": {
-                        "x": 47.6577,
-                        "y": 25.9691
-                    },
-                    "uuid": "6c5159ba-682e-4693-96bf-233f4a8950f0"
-                },
-                {
                     "description": "Track [CC2] on L1_Top_Signal_Parts, length 2.1958 mm",
                     "pos": {
                         "x": 42.5506,
                         "y": 25.9691
                     },
                     "uuid": "39742e7a-e389-424b-964c-b234085660a2"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [/latch/OC_REF] on L1_Top_Signal_Parts, length 0.5966 mm",
-                    "pos": {
-                        "x": 58.1587,
-                        "y": 39.515
-                    },
-                    "uuid": "4c22c6d4-971f-42d1-9e9a-a73c92618458"
                 },
                 {
-                    "description": "Track [/latch/OC_REF] on L1_Top_Signal_Parts, length 0.9556 mm",
+                    "description": "Track [CC2] on L1_Top_Signal_Parts, length 5.1071 mm",
                     "pos": {
-                        "x": 58.7553,
-                        "y": 39.515
+                        "x": 47.6577,
+                        "y": 25.9691
                     },
-                    "uuid": "aad36db2-9334-4f48-808b-1190415be4f9"
+                    "uuid": "6c5159ba-682e-4693-96bf-233f4a8950f0"
                 }
             ],
             "severity": "warning",
@@ -3135,6 +3181,29 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
+                    "description": "Track [/latch/OC_REF] on L1_Top_Signal_Parts, length 0.5966 mm",
+                    "pos": {
+                        "x": 58.1587,
+                        "y": 39.515
+                    },
+                    "uuid": "4c22c6d4-971f-42d1-9e9a-a73c92618458"
+                },
+                {
+                    "description": "Track [/latch/OC_REF] on L1_Top_Signal_Parts, length 0.9556 mm",
+                    "pos": {
+                        "x": 58.7553,
+                        "y": 39.515
+                    },
+                    "uuid": "aad36db2-9334-4f48-808b-1190415be4f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
                     "description": "Track [FB] on L1_Top_Signal_Parts, length 0.8952 mm",
                     "pos": {
                         "x": 62.5072,
@@ -3250,20 +3319,20 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1049 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.8529 mm",
-                    "pos": {
-                        "x": 60.6067,
-                        "y": 56.1705
-                    },
-                    "uuid": "c8c55c5f-7b2e-40f0-9722-0bb62b3ff3c4"
-                },
-                {
                     "description": "Pad 2 [FB] of R32 on L1_Top_Signal_Parts",
                     "pos": {
                         "x": 60.003576,
                         "y": 56.773566
                     },
                     "uuid": "ea25d332-a05d-452f-8d47-7224eff65572"
+                },
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.8529 mm",
+                    "pos": {
+                        "x": 60.6067,
+                        "y": 56.1705
+                    },
+                    "uuid": "c8c55c5f-7b2e-40f0-9722-0bb62b3ff3c4"
                 }
             ],
             "severity": "warning",
@@ -3316,222 +3385,15 @@
             "type": "connection_width"
         },
         {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.5896 mm",
-                    "pos": {
-                        "x": 58.6067,
-                        "y": 59.7469
-                    },
-                    "uuid": "fba85d30-d01f-4e7b-846d-f3cc27bb91a2"
-                },
-                {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.4879 mm",
-                    "pos": {
-                        "x": 58.2617,
-                        "y": 59.4019
-                    },
-                    "uuid": "22bb709a-bb6a-4e53-8eac-7251e7438a2f"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.5827 mm",
-                    "pos": {
-                        "x": 56.1928,
-                        "y": 43.9654
-                    },
-                    "uuid": "0b79c35a-80b2-42ec-8be0-4851a1491280"
-                },
-                {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 1.8889 mm",
-                    "pos": {
-                        "x": 56.1928,
-                        "y": 42.0765
-                    },
-                    "uuid": "48944319-a8fb-43dc-a677-233a074a95e6"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.4672 mm",
-                    "pos": {
-                        "x": 56.4217,
-                        "y": 44.777
-                    },
-                    "uuid": "2b31def4-3f74-4f89-baff-7eee426d785c"
-                },
-                {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.3237 mm",
-                    "pos": {
-                        "x": 56.1928,
-                        "y": 44.5481
-                    },
-                    "uuid": "e0adbeac-b129-47fb-ac44-95761dec0f0c"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.5453 mm",
-                    "pos": {
-                        "x": 56.4217,
-                        "y": 45.2442
-                    },
-                    "uuid": "aa5fe1d4-31b1-4472-b073-450dd95d7ca8"
-                },
-                {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.3650 mm",
-                    "pos": {
-                        "x": 56.8073,
-                        "y": 45.6298
-                    },
-                    "uuid": "871dc58e-f719-4673-94b6-ddcb12183a40"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.1222 mm",
-                    "pos": {
-                        "x": 56.3607,
-                        "y": 46.4414
-                    },
-                    "uuid": "79259171-5869-410c-8366-f80cb5e4d24f"
-                },
-                {
-                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.6316 mm",
-                    "pos": {
-                        "x": 56.8073,
-                        "y": 45.9948
-                    },
-                    "uuid": "7b335c61-df91-458a-94b6-8c706dd31f51"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 1.4757 mm",
-                    "pos": {
-                        "x": 61.6454,
-                        "y": 34.1306
-                    },
-                    "uuid": "b752a1ce-0d13-498a-aa01-433dfd0a92a5"
-                },
-                {
-                    "description": "Via [OUT_EN] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 60.6019,
-                        "y": 33.0871
-                    },
-                    "uuid": "60a1fc41-22a9-4ab1-aceb-e43fdd85aca9"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Pad 1 [OUT_EN] of R46 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 62.979886,
-                        "y": 34.333447
-                    },
-                    "uuid": "c47feb23-9325-4a52-a4c2-88785fa96ee7"
-                },
-                {
-                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 0.2040 mm",
-                    "pos": {
-                        "x": 62.7771,
-                        "y": 34.1306
-                    },
-                    "uuid": "dada7610-8b84-4b63-a47b-ae0a8613900b"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 0.5582 mm",
-                    "pos": {
-                        "x": 66.3499,
-                        "y": 29.2283
-                    },
-                    "uuid": "b861c2c6-c350-4ff5-bc8f-443307ceb651"
-                },
-                {
-                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 0.1891 mm",
-                    "pos": {
-                        "x": 66.4836,
-                        "y": 29.0946
-                    },
-                    "uuid": "f4268598-2f05-4e3f-bfa6-a3f4c31ca378"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 0.5582 mm",
-                    "pos": {
-                        "x": 66.3499,
-                        "y": 29.2283
-                    },
-                    "uuid": "b861c2c6-c350-4ff5-bc8f-443307ceb651"
-                },
-                {
-                    "description": "Track [OUT_EN] on L1_Top_Signal_Parts, length 0.3108 mm",
-                    "pos": {
-                        "x": 65.7917,
-                        "y": 29.2283
-                    },
-                    "uuid": "b306e9fc-e4d2-42cc-954b-5fdd205a3714"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
             "items": [
                 {
-                    "description": "Track [/mcu_1/BL_PB6] on L4_Bottom_Signal, length 0.1891 mm",
+                    "description": "Track [/mcu_1/BL_PB6] on L4_Bottom_Signal, length 2.7543 mm",
                     "pos": {
-                        "x": 31.8,
-                        "y": 39.1365
+                        "x": 29.8524,
+                        "y": 37.1889
                     },
-                    "uuid": "9889b2dc-d2ee-405e-b09e-64ccac8d4bda"
+                    "uuid": "81564ee4-df24-42e8-bd27-f6593a068b7d"
                 },
                 {
                     "description": "Track [/mcu_1/BL_PB6] on L4_Bottom_Signal, length 0.6318 mm",
@@ -3618,6 +3480,29 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.4879 mm",
+                    "pos": {
+                        "x": 58.2617,
+                        "y": 59.4019
+                    },
+                    "uuid": "22bb709a-bb6a-4e53-8eac-7251e7438a2f"
+                },
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.5896 mm",
+                    "pos": {
+                        "x": 58.6067,
+                        "y": 59.7469
+                    },
+                    "uuid": "fba85d30-d01f-4e7b-846d-f3cc27bb91a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
                     "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 3.0996 mm",
                     "pos": {
                         "x": 46.422,
@@ -3684,23 +3569,138 @@
             "type": "connection_width"
         },
         {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
-                    "description": "Via [/output/CC_O] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.5827 mm",
                     "pos": {
-                        "x": 68.5355,
-                        "y": 56.6673
+                        "x": 56.1928,
+                        "y": 43.9654
                     },
-                    "uuid": "82744dd4-1e60-46e5-9c80-7b139e873360"
+                    "uuid": "0b79c35a-80b2-42ec-8be0-4851a1491280"
                 },
                 {
-                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.4807 mm",
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 1.8889 mm",
                     "pos": {
-                        "x": 68.5355,
-                        "y": 57.148
+                        "x": 56.1928,
+                        "y": 42.0765
                     },
-                    "uuid": "87038395-af39-4b93-b4cd-a0dfec501287"
+                    "uuid": "48944319-a8fb-43dc-a677-233a074a95e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.4672 mm",
+                    "pos": {
+                        "x": 56.4217,
+                        "y": 44.777
+                    },
+                    "uuid": "2b31def4-3f74-4f89-baff-7eee426d785c"
+                },
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.3237 mm",
+                    "pos": {
+                        "x": 56.1928,
+                        "y": 44.5481
+                    },
+                    "uuid": "e0adbeac-b129-47fb-ac44-95761dec0f0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.3650 mm",
+                    "pos": {
+                        "x": 56.8073,
+                        "y": 45.6298
+                    },
+                    "uuid": "871dc58e-f719-4673-94b6-ddcb12183a40"
+                },
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.5453 mm",
+                    "pos": {
+                        "x": 56.4217,
+                        "y": 45.2442
+                    },
+                    "uuid": "aa5fe1d4-31b1-4472-b073-450dd95d7ca8"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 0.6316 mm",
+                    "pos": {
+                        "x": 56.8073,
+                        "y": 45.9948
+                    },
+                    "uuid": "7b335c61-df91-458a-94b6-8c706dd31f51"
+                },
+                {
+                    "description": "Track [FB] on L1_Top_Signal_Parts, length 3.3109 mm",
+                    "pos": {
+                        "x": 56.2743,
+                        "y": 46.5278
+                    },
+                    "uuid": "6d99013c-4db1-48a4-a3a3-d4a2af7c9a96"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.6641 mm",
+                    "pos": {
+                        "x": 46.9873,
+                        "y": 34.773
+                    },
+                    "uuid": "bb7ab1c4-c7dd-452e-8058-4c43d93812e1"
+                },
+                {
+                    "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.3018 mm",
+                    "pos": {
+                        "x": 46.9873,
+                        "y": 35.0748
+                    },
+                    "uuid": "618e80eb-b53f-48d8-8a98-5e953949ed7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 0.5046 mm",
+                    "pos": {
+                        "x": 55.589,
+                        "y": 21.3563
+                    },
+                    "uuid": "f6a4f74f-0ce7-477b-9688-fcb6ebd1c714"
+                },
+                {
+                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 18.0591 mm",
+                    "pos": {
+                        "x": 55.2322,
+                        "y": 20.9995
+                    },
+                    "uuid": "ec9dc4ab-3a17-4e29-979d-12d968898325"
                 }
             ],
             "severity": "warning",
@@ -3710,20 +3710,66 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
             "items": [
                 {
-                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.9156 mm",
+                    "description": "Track [CC2] on L3_Power_Signal, length 1.7396 mm",
                     "pos": {
-                        "x": 68.89,
-                        "y": 57.5025
+                        "x": 32.6485,
+                        "y": 36.1693
                     },
-                    "uuid": "905dff15-1e04-4b05-b565-b0966e51cb24"
+                    "uuid": "ed3d67c5-fc17-4acd-808b-4fa9c38ecf1a"
                 },
                 {
-                    "description": "Track [/output/CC_O] on L3_Power_Signal, length 0.5013 mm",
+                    "description": "Track [CC2] on L3_Power_Signal, length 0.1566 mm",
                     "pos": {
-                        "x": 68.89,
-                        "y": 57.5025
+                        "x": 31.4184,
+                        "y": 37.3994
                     },
-                    "uuid": "70fad5f9-4b6b-4fea-81c9-aaa4baf84d3f"
+                    "uuid": "080053dc-2de6-440a-bdef-3cd0e20c5ead"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L3_Power_Signal, length 0.9064 mm",
+                    "pos": {
+                        "x": 31.4184,
+                        "y": 37.556
+                    },
+                    "uuid": "9d59a8c7-a176-49a2-8528-d229466b05b6"
+                },
+                {
+                    "description": "Track [CC2] on L3_Power_Signal, length 0.8274 mm",
+                    "pos": {
+                        "x": 30.7775,
+                        "y": 38.1969
+                    },
+                    "uuid": "3188b289-a00e-4cc4-99bb-347dacde0a42"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L3_Power_Signal, length 0.0141 mm",
+                    "pos": {
+                        "x": 29.4693,
+                        "y": 41.691
+                    },
+                    "uuid": "fdd2f760-49ce-4c2c-a0da-3e4efedece38"
+                },
+                {
+                    "description": "Track [CC2] on L3_Power_Signal, length 0.0907 mm",
+                    "pos": {
+                        "x": 29.5334,
+                        "y": 41.6269
+                    },
+                    "uuid": "a893d977-e624-4b87-a408-472f4e8ea9a4"
                 }
             ],
             "severity": "warning",
@@ -3747,6 +3793,29 @@
                         "y": 60.7927
                     },
                     "uuid": "5957718b-ea14-4f85-9e28-ecfc3462c2d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L3_Power_Signal, length 1.4080 mm",
+                    "pos": {
+                        "x": 30.3247,
+                        "y": 44.4989
+                    },
+                    "uuid": "28230dc1-e0f7-4adb-a807-f336d0188f1f"
+                },
+                {
+                    "description": "Track [CC2] on L3_Power_Signal, length 0.7808 mm",
+                    "pos": {
+                        "x": 29.5439,
+                        "y": 44.4989
+                    },
+                    "uuid": "0220bfa9-f898-4273-85ec-f0d823b42e92"
                 }
             ],
             "severity": "warning",
@@ -3822,6 +3891,29 @@
             "type": "connection_width"
         },
         {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "items": [
+                {
+                    "description": "Track [CC2] on L3_Power_Signal, length 1.1500 mm",
+                    "pos": {
+                        "x": 31.415,
+                        "y": 46.9972
+                    },
+                    "uuid": "7107c56e-0359-4834-9f10-86ec45cb2cee"
+                },
+                {
+                    "description": "Track [CC2] on L3_Power_Signal, length 1.5419 mm",
+                    "pos": {
+                        "x": 30.3247,
+                        "y": 45.9069
+                    },
+                    "uuid": "44c1e2da-e299-49ff-8e10-b286e5937de4"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
@@ -3871,29 +3963,6 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
-                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 0.5046 mm",
-                    "pos": {
-                        "x": 55.589,
-                        "y": 21.3563
-                    },
-                    "uuid": "f6a4f74f-0ce7-477b-9688-fcb6ebd1c714"
-                },
-                {
-                    "description": "Track [UART_RX] on L1_Top_Signal_Parts, length 18.0591 mm",
-                    "pos": {
-                        "x": 55.2322,
-                        "y": 20.9995
-                    },
-                    "uuid": "ec9dc4ab-3a17-4e29-979d-12d968898325"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
                     "description": "Track [DRIVE] on L1_Top_Signal_Parts, length 2.0745 mm",
                     "pos": {
                         "x": 39.1643,
@@ -3914,138 +3983,46 @@
             "type": "connection_width"
         },
         {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
-                    "description": "Track [CC2] on L3_Power_Signal, length 0.9064 mm",
+                    "description": "Track [NTC_V] on L1_Top_Signal_Parts, length 0.4105 mm",
                     "pos": {
-                        "x": 31.4184,
-                        "y": 37.556
+                        "x": 65.7631,
+                        "y": 39.8266
                     },
-                    "uuid": "9d59a8c7-a176-49a2-8528-d229466b05b6"
+                    "uuid": "c5563f64-def5-4135-acf6-18a8a74d5642"
                 },
                 {
-                    "description": "Track [CC2] on L3_Power_Signal, length 1.7396 mm",
+                    "description": "Track [NTC_V] on L1_Top_Signal_Parts, length 1.0994 mm",
                     "pos": {
-                        "x": 32.6485,
-                        "y": 36.1693
+                        "x": 65.7631,
+                        "y": 39.8266
                     },
-                    "uuid": "ed3d67c5-fc17-4acd-808b-4fa9c38ecf1a"
+                    "uuid": "917a283b-b914-4c9b-a344-c8bf62c95bd8"
                 }
             ],
             "severity": "warning",
             "type": "connection_width"
         },
         {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
-                    "description": "Track [CC2] on L3_Power_Signal, length 0.9064 mm",
+                    "description": "Track [BOOT0] on L1_Top_Signal_Parts, length 0.6900 mm",
                     "pos": {
-                        "x": 31.4184,
-                        "y": 37.556
+                        "x": 43.5175,
+                        "y": 44.5439
                     },
-                    "uuid": "9d59a8c7-a176-49a2-8528-d229466b05b6"
+                    "uuid": "014baae3-8099-4a75-9b26-6e7b33115d1a"
                 },
                 {
-                    "description": "Track [CC2] on L3_Power_Signal, length 0.8274 mm",
+                    "description": "Track [BOOT0] on L1_Top_Signal_Parts, length 0.3288 mm",
                     "pos": {
-                        "x": 30.7775,
-                        "y": 38.1969
+                        "x": 43.75,
+                        "y": 44.3114
                     },
-                    "uuid": "3188b289-a00e-4cc4-99bb-347dacde0a42"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
-            "items": [
-                {
-                    "description": "Track [CC2] on L3_Power_Signal, length 0.0141 mm",
-                    "pos": {
-                        "x": 29.4693,
-                        "y": 41.691
-                    },
-                    "uuid": "fdd2f760-49ce-4c2c-a0da-3e4efedece38"
-                },
-                {
-                    "description": "Track [CC2] on L3_Power_Signal, length 0.0907 mm",
-                    "pos": {
-                        "x": 29.5334,
-                        "y": 41.6269
-                    },
-                    "uuid": "a893d977-e624-4b87-a408-472f4e8ea9a4"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L3_Power_Signal)",
-            "items": [
-                {
-                    "description": "Track [CC2] on L3_Power_Signal, length 1.4080 mm",
-                    "pos": {
-                        "x": 30.3247,
-                        "y": 44.4989
-                    },
-                    "uuid": "28230dc1-e0f7-4adb-a807-f336d0188f1f"
-                },
-                {
-                    "description": "Track [CC2] on L3_Power_Signal, length 0.7808 mm",
-                    "pos": {
-                        "x": 29.5439,
-                        "y": 44.4989
-                    },
-                    "uuid": "0220bfa9-f898-4273-85ec-f0d823b42e92"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
-            "items": [
-                {
-                    "description": "Track [CC2] on L3_Power_Signal, length 1.1500 mm",
-                    "pos": {
-                        "x": 31.415,
-                        "y": 46.9972
-                    },
-                    "uuid": "7107c56e-0359-4834-9f10-86ec45cb2cee"
-                },
-                {
-                    "description": "Track [CC2] on L3_Power_Signal, length 1.5419 mm",
-                    "pos": {
-                        "x": 30.3247,
-                        "y": 45.9069
-                    },
-                    "uuid": "44c1e2da-e299-49ff-8e10-b286e5937de4"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1005 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Via [/latch/ISENSE_F] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 58.6727,
-                        "y": 33.2902
-                    },
-                    "uuid": "0620bb15-b699-4781-8863-e293390e3e15"
-                },
-                {
-                    "description": "Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 0.1429 mm",
-                    "pos": {
-                        "x": 58.8342,
-                        "y": 33.3088
-                    },
-                    "uuid": "c98ed4fb-1e7c-42f4-8df2-5a793c2f77c9"
+                    "uuid": "327736ff-53b9-4bb1-a4a8-4bbab85d80c2"
                 }
             ],
             "severity": "warning",
@@ -4055,20 +4032,20 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
-                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 1.7605 mm",
+                    "description": "Track [BOOT0] on L1_Top_Signal_Parts, length 0.2384 mm",
                     "pos": {
-                        "x": 53.729,
-                        "y": 51.9898
+                        "x": 44.174,
+                        "y": 45.3534
                     },
-                    "uuid": "0aff747a-879d-4ad9-8f0f-a3a09e21208d"
+                    "uuid": "fc7968e0-e2f0-47e4-b8c7-8c85d7828a59"
                 },
                 {
-                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.3495 mm",
+                    "description": "Track [BOOT0] on L1_Top_Signal_Parts, length 0.1530 mm",
                     "pos": {
-                        "x": 55.4895,
-                        "y": 51.9898
+                        "x": 44.0054,
+                        "y": 45.0318
                     },
-                    "uuid": "3d62f2e7-4118-44bb-9295-441ca31ffd89"
+                    "uuid": "0dbc035e-88c4-4feb-b17a-f6fa46e566a4"
                 }
             ],
             "severity": "warning",
@@ -4138,6 +4115,167 @@
                         "y": 23.345
                     },
                     "uuid": "be466058-c70c-4abc-b611-ce34ffd79d9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 1.7605 mm",
+                    "pos": {
+                        "x": 53.729,
+                        "y": 51.9898
+                    },
+                    "uuid": "0aff747a-879d-4ad9-8f0f-a3a09e21208d"
+                },
+                {
+                    "description": "Track [CLRn] on L1_Top_Signal_Parts, length 0.3495 mm",
+                    "pos": {
+                        "x": 55.4895,
+                        "y": 51.9898
+                    },
+                    "uuid": "3d62f2e7-4118-44bb-9295-441ca31ffd89"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 1.0593 mm",
+                    "pos": {
+                        "x": 56.3047,
+                        "y": 27.6168
+                    },
+                    "uuid": "5494b585-42f3-46ad-904a-e85e9937b12f"
+                },
+                {
+                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 1.4321 mm",
+                    "pos": {
+                        "x": 56.3047,
+                        "y": 26.1847
+                    },
+                    "uuid": "42d7ee54-284a-4a09-8716-41216048c43a"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 1.4149 mm",
+                    "pos": {
+                        "x": 52.8347,
+                        "y": 30.0254
+                    },
+                    "uuid": "3202893a-682a-4965-9779-f2ebb0cfb55f"
+                },
+                {
+                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 1.9929 mm",
+                    "pos": {
+                        "x": 55.2454,
+                        "y": 27.6168
+                    },
+                    "uuid": "6d7faf07-1678-4351-929c-a99b7fcc1cb4"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [SUP_RSTn] on L4_Bottom_Signal, length 7.1742 mm",
+                    "pos": {
+                        "x": 58.4224,
+                        "y": 56.257
+                    },
+                    "uuid": "2119ab08-4d64-4117-8c36-2da4acdf0e18"
+                },
+                {
+                    "description": "Track [SUP_RSTn] on L4_Bottom_Signal, length 1.1886 mm",
+                    "pos": {
+                        "x": 58.4224,
+                        "y": 56.257
+                    },
+                    "uuid": "b6fa8673-dde4-4b7e-8e56-91df556ce12a"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1005 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Via [/latch/ISENSE_F] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 58.6727,
+                        "y": 33.2902
+                    },
+                    "uuid": "0620bb15-b699-4781-8863-e293390e3e15"
+                },
+                {
+                    "description": "Track [/latch/ISENSE_F] on L1_Top_Signal_Parts, length 0.1429 mm",
+                    "pos": {
+                        "x": 58.8342,
+                        "y": 33.3088
+                    },
+                    "uuid": "c98ed4fb-1e7c-42f4-8df2-5a793c2f77c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1003 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 0.2674 mm",
+                    "pos": {
+                        "x": 52.5484,
+                        "y": 37.1477
+                    },
+                    "uuid": "9c26b8c2-bcc1-4205-bef0-4488d260a087"
+                },
+                {
+                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 1.0090 mm",
+                    "pos": {
+                        "x": 52.5975,
+                        "y": 37.1477
+                    },
+                    "uuid": "eee122dd-2f9a-474c-8dd5-2aa63a24551d"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
+            "items": [
+                {
+                    "description": "Track [SUP_RSTn] on L4_Bottom_Signal, length 5.6358 mm",
+                    "pos": {
+                        "x": 49.4499,
+                        "y": 58.0553
+                    },
+                    "uuid": "241ee629-2195-447e-95f6-1bead8fb1a4a"
+                },
+                {
+                    "description": "Track [SUP_RSTn] on L4_Bottom_Signal, length 2.5432 mm",
+                    "pos": {
+                        "x": 51.2482,
+                        "y": 56.257
+                    },
+                    "uuid": "87828d05-26b1-47d5-bdfa-759a1a3e6039"
                 }
             ],
             "severity": "warning",
@@ -4282,98 +4420,6 @@
             "type": "connection_width"
         },
         {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1028 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 1.0593 mm",
-                    "pos": {
-                        "x": 56.3047,
-                        "y": 27.6168
-                    },
-                    "uuid": "5494b585-42f3-46ad-904a-e85e9937b12f"
-                },
-                {
-                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 1.4321 mm",
-                    "pos": {
-                        "x": 56.3047,
-                        "y": 26.1847
-                    },
-                    "uuid": "42d7ee54-284a-4a09-8716-41216048c43a"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
-            "items": [
-                {
-                    "description": "Track [SUP_RSTn] on L4_Bottom_Signal, length 7.1742 mm",
-                    "pos": {
-                        "x": 58.4224,
-                        "y": 56.257
-                    },
-                    "uuid": "2119ab08-4d64-4117-8c36-2da4acdf0e18"
-                },
-                {
-                    "description": "Track [SUP_RSTn] on L4_Bottom_Signal, length 1.1886 mm",
-                    "pos": {
-                        "x": 58.4224,
-                        "y": 56.257
-                    },
-                    "uuid": "b6fa8673-dde4-4b7e-8e56-91df556ce12a"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
-            "items": [
-                {
-                    "description": "Track [SUP_RSTn] on L4_Bottom_Signal, length 5.6358 mm",
-                    "pos": {
-                        "x": 49.4499,
-                        "y": 58.0553
-                    },
-                    "uuid": "241ee629-2195-447e-95f6-1bead8fb1a4a"
-                },
-                {
-                    "description": "Track [SUP_RSTn] on L4_Bottom_Signal, length 2.5432 mm",
-                    "pos": {
-                        "x": 51.2482,
-                        "y": 56.257
-                    },
-                    "uuid": "87828d05-26b1-47d5-bdfa-759a1a3e6039"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 1.4149 mm",
-                    "pos": {
-                        "x": 52.8347,
-                        "y": 30.0254
-                    },
-                    "uuid": "3202893a-682a-4965-9779-f2ebb0cfb55f"
-                },
-                {
-                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 1.9929 mm",
-                    "pos": {
-                        "x": 55.2454,
-                        "y": 27.6168
-                    },
-                    "uuid": "6d7faf07-1678-4351-929c-a99b7fcc1cb4"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
             "items": [
                 {
@@ -4420,29 +4466,6 @@
             "type": "connection_width"
         },
         {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1003 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 0.2674 mm",
-                    "pos": {
-                        "x": 52.5484,
-                        "y": 37.1477
-                    },
-                    "uuid": "9c26b8c2-bcc1-4205-bef0-4488d260a087"
-                },
-                {
-                    "description": "Track [NRST] on L1_Top_Signal_Parts, length 1.0090 mm",
-                    "pos": {
-                        "x": 52.5975,
-                        "y": 37.1477
-                    },
-                    "uuid": "eee122dd-2f9a-474c-8dd5-2aa63a24551d"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
@@ -4466,29 +4489,6 @@
             "type": "connection_width"
         },
         {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.6641 mm",
-                    "pos": {
-                        "x": 46.9873,
-                        "y": 34.773
-                    },
-                    "uuid": "bb7ab1c4-c7dd-452e-8058-4c43d93812e1"
-                },
-                {
-                    "description": "Track [/mcu_1/VBUS_ADC] on L1_Top_Signal_Parts, length 0.3018 mm",
-                    "pos": {
-                        "x": 46.9873,
-                        "y": 35.0748
-                    },
-                    "uuid": "618e80eb-b53f-48d8-8a98-5e953949ed7a"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
             "items": [
                 {
@@ -4506,6 +4506,29 @@
                         "y": 38.0127
                     },
                     "uuid": "fdaecf7b-164f-42b7-9fd1-455e8d56d924"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISENSE] on L1_Top_Signal_Parts, length 0.1891 mm",
+                    "pos": {
+                        "x": 55.6347,
+                        "y": 37.7065
+                    },
+                    "uuid": "fe6c7ed0-3e2d-4d93-996e-168cf9382fa4"
+                },
+                {
+                    "description": "Track [ISENSE] on L1_Top_Signal_Parts, length 0.1434 mm",
+                    "pos": {
+                        "x": 55.4456,
+                        "y": 37.7065
+                    },
+                    "uuid": "368282ae-f968-4795-9b36-8b499a94cd4f"
                 }
             ],
             "severity": "warning",
@@ -4650,29 +4673,6 @@
             "type": "connection_width"
         },
         {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.2614 mm",
-                    "pos": {
-                        "x": 72.1951,
-                        "y": 59.5609
-                    },
-                    "uuid": "6336e77f-281e-4ce9-a02c-2723e43f8a60"
-                },
-                {
-                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.8651 mm",
-                    "pos": {
-                        "x": 72.8068,
-                        "y": 60.1726
-                    },
-                    "uuid": "24e93ad3-e016-4ee6-b2f7-8b9e40a5d847"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L4_Bottom_Signal)",
             "items": [
                 {
@@ -4722,20 +4722,20 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
             "items": [
                 {
-                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0479 mm",
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.2614 mm",
                     "pos": {
-                        "x": 72.8407,
-                        "y": 60.6437
+                        "x": 72.1951,
+                        "y": 59.5609
                     },
-                    "uuid": "c15fdc99-cc0d-4deb-a9c2-18061f0c6c70"
+                    "uuid": "6336e77f-281e-4ce9-a02c-2723e43f8a60"
                 },
                 {
-                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0256 mm",
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.8651 mm",
                     "pos": {
-                        "x": 72.8663,
-                        "y": 60.6437
+                        "x": 72.8068,
+                        "y": 60.1726
                     },
-                    "uuid": "420367ef-285d-4d24-a0ab-6db739629a0b"
+                    "uuid": "24e93ad3-e016-4ee6-b2f7-8b9e40a5d847"
                 }
             ],
             "severity": "warning",
@@ -4791,20 +4791,43 @@
             "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L3_Power_Signal)",
             "items": [
                 {
+                    "description": "Track [OUT_EN] on L3_Power_Signal, length 8.6474 mm",
+                    "pos": {
+                        "x": 60.0209,
+                        "y": 51.1797
+                    },
+                    "uuid": "923066c9-74f5-4424-ad75-8518dfa6699a"
+                },
+                {
                     "description": "Track [OUT_EN] on L3_Power_Signal, length 0.1107 mm",
                     "pos": {
                         "x": 60.0209,
                         "y": 42.3432
                     },
                     "uuid": "3d9e9656-2ab3-4141-bf0d-5535b5afa642"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
+            "items": [
+                {
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0479 mm",
+                    "pos": {
+                        "x": 72.8407,
+                        "y": 60.6437
+                    },
+                    "uuid": "c15fdc99-cc0d-4deb-a9c2-18061f0c6c70"
                 },
                 {
-                    "description": "Track [OUT_EN] on L3_Power_Signal, length 0.1891 mm",
+                    "description": "Track [ISET_DAC] on L1_Top_Signal_Parts, length 0.0256 mm",
                     "pos": {
-                        "x": 60.0209,
-                        "y": 42.5323
+                        "x": 72.8663,
+                        "y": 60.6437
                     },
-                    "uuid": "f6471b27-870a-4050-8eaa-4c9a6872ffca"
+                    "uuid": "420367ef-285d-4d24-a0ab-6db739629a0b"
                 }
             ],
             "severity": "warning",
@@ -4828,29 +4851,6 @@
                         "y": 60.7788
                     },
                     "uuid": "0f3a495c-efc1-454f-a7a1-d08cb3e43797"
-                }
-            ],
-            "severity": "warning",
-            "type": "connection_width"
-        },
-        {
-            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1270 mm; actual 0.1000 mm) (L1_Top_Signal_Parts)",
-            "items": [
-                {
-                    "description": "Track [ISENSE] on L1_Top_Signal_Parts, length 0.1891 mm",
-                    "pos": {
-                        "x": 55.6347,
-                        "y": 37.7065
-                    },
-                    "uuid": "fe6c7ed0-3e2d-4d93-996e-168cf9382fa4"
-                },
-                {
-                    "description": "Track [ISENSE] on L1_Top_Signal_Parts, length 0.1434 mm",
-                    "pos": {
-                        "x": 55.4456,
-                        "y": 37.7065
-                    },
-                    "uuid": "368282ae-f968-4795-9b36-8b499a94cd4f"
                 }
             ],
             "severity": "warning",
@@ -4923,21 +4923,6 @@
             ],
             "severity": "warning",
             "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [USB_DP] on L1_Top_Signal_Parts, length 0.3600 mm",
-                    "pos": {
-                        "x": 29.85,
-                        "y": 42.85
-                    },
-                    "uuid": "4f201112-76c3-4c24-a588-161fb2ef187c"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
         }
     ]
 }

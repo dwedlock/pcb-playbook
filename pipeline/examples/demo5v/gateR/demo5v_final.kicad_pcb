@@ -45585,15 +45585,6 @@
 		(uuid "470281a6-dfd6-4037-b877-43a612164324")
 	)
 	(segment
-		(start 29.85 42.85)
-		(end 29.85 43.21)
-		(width 0.2)
-		(locked yes)
-		(layer "F.Cu")
-		(net "USB_DP")
-		(uuid "4f201112-76c3-4c24-a588-161fb2ef187c")
-	)
-	(segment
 		(start 27.2566 43.1605)
 		(end 28.1555 43.1605)
 		(width 0.15)
