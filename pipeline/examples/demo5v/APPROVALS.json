@@ -167,6 +167,39 @@
    "dru_sha256": "475ec1cecc0fc6a078968752eb7f4e59d9dc48b0ecc8c1cf1661fc2fb11aa8eb",
    "frozen": "pipeline/examples/demo5v/gateA/demo5v_placement.kicad_pcb",
    "commit": "059e9d272becb7e77cc24920c75b311bc602125c"
+  },
+  {
+   "gate": "B",
+   "board": "demo5v",
+   "outline": "70 x 45",
+   "date": "2026-11-27",
+   "words": "demo5v gate B approved 8905dccd, items 1 to 12 OK",
+   "status": "approved",
+   "approval_sha256": "8905dccdc9b625751567ad543e16116d794b010492633f65d34c2cdbe9fad4b0",
+   "power_sha256": "3f93089d4fdf7add5bd1bfe8b19c6a4f957d28b197c5d3e974eab4adc48f51b2",
+   "gate_a_sha256": "20f13e38904cc3bf472109a77a762834db02c6c4f15ed9af491330aa621b74f4",
+   "pro_sha256": "44954aa45e035da96deb732500dbd9785cb226e40aef4993115be6a2ca16b782",
+   "dru_sha256": "475ec1cecc0fc6a078968752eb7f4e59d9dc48b0ecc8c1cf1661fc2fb11aa8eb",
+   "frozen": "pipeline/examples/demo5v/gateB/demo5v_power.kicad_pcb",
+   "commit": "fc9cb81f3711c2e1b2342bb65f0af707d81f5667",
+   "checks": {
+    "summary": true,
+    "power_gate": true,
+    "dangling": true,
+    "keepout_boxes": true,
+    "report": true,
+    "copper_style": true,
+    "gnd_reach": true
+   },
+   "check_details": {
+    "summary": "0 DRC errors, 0 power/ground, scripted or gate-B signal opens, 0 dangling, 0 gate B copper warnings (0 accepted with their reasons)",
+    "power_gate": "10 paths ok; 0 vias ACCEPTED over its rule",
+    "dangling": "1 removed, 0 left",
+    "keepout_boxes": "no copper in a keep-out box but an allowed pad's net (0 boxes, 0 rule areas), none under a screw head (4 holes), no fill in a no-pour area, dead pads clear",
+    "report": "gate_b_report.json and routing_room.json carry this board's hash",
+    "copper_style": "tidy: no off-angle, stair, width-step, zone-edge or duplicate items",
+    "gnd_reach": "every GND pad reaches a tied pour piece (37 GND vias, 39 tracks)"
+   }
   }
  ]
 }
