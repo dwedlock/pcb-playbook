@@ -14,6 +14,9 @@ in this repo uploads, orders or approves anything.
 
 New here? Read `START_HERE.md`: it takes you from an empty folder to the worked example in about half an hour.
 
+**Links:** [videos on YouTube](https://www.youtube.com/channel/UCzrlrYkI-Juc0DERp5MwTAQ) ·
+[buy the project a coffee](https://buymeacoffee.com/pcbplaybook)
+
 ## Status: read this first
 
 - **No board made with `pipeline/` has been built and tested yet** (2026-11-20). Nine boards have passed the owner's
@@ -110,6 +113,9 @@ in `docs/02` still name those first boards and the scripts that built them; the 
 Parts data in `kb/` is dated per part; the oldest entries are from 2026-09-28.
 
 ## Taking part
+
+The explainer videos are on the project's
+[YouTube channel](https://www.youtube.com/channel/UCzrlrYkI-Juc0DERp5MwTAQ).
 
 Questions, a board you made with this, a lesson of your own, a fix: see `CONTRIBUTING.md`. Security or privacy problem:
 `SECURITY.md`. To cite the project: `CITATION.cff`.
