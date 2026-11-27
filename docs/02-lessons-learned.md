@@ -2850,3 +2850,22 @@ Rules.
   the board's size, layers and smallest hole into the quote form at check F.
 - **The quote form's defaults are not the board's.** This one opened on leaded HASL; the board wants lead-free.
 
+What the larger via did to the routing (the same day). Three things the gates did not stop:
+
+- **A fan-out via can give way to a pre-link, and gate B only logs it.** U5 pin 10's 0.45 mm via no longer cleared the
+  fixed +3V3A run beside it by 0.02 mm, so the pin was left with no via and the trial route's "2 open" was that pin
+  every time. Read the gate B log for "gives way" before the owner reviews, and lay that pin's escape as a hand route
+  (`hand_routes.json`, applied before Freerouting): here a via under the chip's body and a run on L3.
+- **Hand routes from the old copper are stale after a re-open.** The 43 captured links of the 0.2 mm board gave the
+  first trial 17 DRC errors, one of them a short. After a gate A or B re-open, delete `hand_routes.json` and capture
+  again from the new board.
+- **`gnd_repair` pours the inner GND fill and the stitching grid only when no link is open.** The last link was closed
+  by script after the route stage, so the first frozen gate R copy had neither: 223 vias where the old board had 564,
+  and L3 at 9 % copper against L2's 93 %. The review sheet's via count and copper balance lines showed it. After
+  closing links by hand run `pcb.py <board> run --kicad gnd_repair`, then `tidy` and `finish`; the finish stage now
+  fails a board whose `INNER_GND_FILL` layer has no fill.
+
+Also: the gate A hash is not the same between two runs on the same inputs (the fan-out groups get new ids each run), so
+never run `gate-a` again between the freeze and the owner's approval. And a route run is not repeatable: each of three
+runs on the same gate B copper left a different link open. Capture what closes a run before running again.
+

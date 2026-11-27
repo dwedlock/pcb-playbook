@@ -129,6 +129,26 @@ old scope been approved, the freeze would have refused until the owner's yes and
 change is the lesson: every gate after S is built again, which is why a think before the order is cheap and a think
 after it is not.
 
+**A second worked example: the quote re-opens the via size.** The same board, rev B, had passed gate R and had a fab
+package. On order day (2026-11-27) the owner read the fab's quote for 5 boards: about A$75 with the 0.2 mm via holes the
+board used, A$19.68 with 0.3 mm holes, because the small-hole option also brings a 4-wire test and a dearer laminate.
+The owner's words: rework to 0.3 mm and save A$55.68 on this order and on every order placed from the public example.
+What that cost, with the times of that day (UTC):
+
+| Step | What changed | Time |
+|---|---|---|
+| The one setting | `board.py` `VIA_MIN_HOLE = 0.3`; every step that makes a via sizes it through `engine/vias.py` | 05:27 |
+| Gate A again | approved placement held with `pin_placed`; fan-out rows 0.6 to 0.65 mm apart; no part moved; frozen, then the owner's typed line | 05:55, approved 06:02 |
+| Gate B again | power copper laid again round the larger vias; one neck moved 0.1 mm sideways; trial route 2 open, 0 DRC errors; the owner's typed line | 08:30, approved 10:43 |
+| Route, finish | three route runs of about 12 minutes; four links the router could not close with the larger vias laid by script and kept in `hand_routes.json`; every finish gate passed | 10:50 to 13:50 |
+| Gate R again | frozen with its review sheet and KiCad copy; waits for the owner's typed line | 14:10 |
+
+The owner's part was two taps and three typed lines. The schematic, the parts, the floorplan and the placement were not
+touched, and the pipeline rebuilt only what the via size reaches. A board laid out by hand would have had its fan-out,
+its power copper and its routing redrawn in the editor; here the cost overshoot found at the end cost one working day
+of machine time, and nothing before gate A was redone. What went wrong along the way, and the rules that came of it, are
+in docs/02 section 86.
+
 ### Tidying approved copper after routing
 
 The route stage and `tidy` run `engine/track_tidy.py` on the routing's own copper only (`--keep` the gate B board), and

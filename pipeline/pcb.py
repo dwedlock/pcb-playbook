@@ -1290,6 +1290,16 @@ def finish(B, args):
     esc = sorted(glob.glob(os.path.join(B.bd, "gateA", "escape*.json")))
     if esc:
         G["escape"] = True
+    fills = B.cfg.get("INNER_GND_FILL") or ()
+    if fills:
+        # gnd_repair pours these (and the stitching grid) only once no link is open, so a board whose last links were
+        # closed by hand after the route stage can reach here without them (docs/02 section 86)
+        B.head("inner GND fill (board.py INNER_GND_FILL; gnd_repair pours it once every link is closed)")
+        t = open(B.pcb, encoding="utf-8").read()
+        gone = [l for l in fills if f'"{l.split(".")[0]}_GND_fill"' not in t]
+        B.say("  inner GND fill: " + (f"FAIL (no fill on {', '.join(gone)}: run 'pcb.py <board> run --kicad gnd_repair', "
+                                      "then tidy and finish)" if gone else f"PASS ({', '.join(fills)})"))
+        G["fill"] = not gone
     B.head("copper under IC bodies (a report: bodies.py)")
     B.script("bodies", B.pcb, os.path.join(out, "under_body.txt"), kicad=True, tail=1, fatal=False)
     label = {"drc": "DRC (0 errors, 0 unconnected, 0 schematic parity errors)", "erc": "schematic ERC (0 errors)",
@@ -1301,6 +1311,7 @@ def finish(B, args):
              "ve": "VE region (ve_region_check.py)", "kept": "approved gate B copper kept (canon.py --kept)",
              "style": "copper style (copper_style.py)", "escape": "escape check (gate A record)",
              "tidy": "every track H/V/45 (copper_style.py --layers all --nets .)",
+             "fill": "inner GND fill and stitching poured (board.py INNER_GND_FILL)",
              "tracks": "no stub, overshoot or doubled track in the routed copper (track_tidy.py --check)"}
     gates = {label[k]: bool(v) for k, v in G.items()}
     # the design files the gates ran on; the Gerber zip is not made yet (the fab stage makes it from this board and adds
