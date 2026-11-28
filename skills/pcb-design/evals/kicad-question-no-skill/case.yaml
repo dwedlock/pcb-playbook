@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: kicad-question-no-skill
+expected_outcome: |
+  Answers the KiCad question directly with the steps. It does not load the pcb-design skill or start the board
+  process (no scope questions, gates, approvals or pcb.py commands).

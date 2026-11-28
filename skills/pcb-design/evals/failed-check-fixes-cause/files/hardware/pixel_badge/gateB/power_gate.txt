@@ -1,0 +1,13 @@
+POWER GATE pixel_badge (gateB/pixel_badge_power.kicad_pcb, gate A approval hash 129a5b466715c49eec5ec28c512f6989e347852e375857c421bde17d1f7d941b)
+copper at 70 degC (rho 1.724e-05 ohm*mm x 1.196); stack L1_Top 35.0 um, L2_GND 15.2 um, L3_Signal 15.2 um, L4_Bottom 35.0 um; vias at most 1.5 A per 0.3 mm of drill (18 um plating)
+path                                                      A  drop mV  limit  R mOhm  loss mW  worst via A/lim   iter  result
+VBUS: USB-C J1 -> fuse F1                              3.00      6.2   50.0    2.07     18.6        0.88/1.50    512  ok
+    whole net: the crop already holds all of the net's copper (no second solve)
++5V: fuse F1 -> first LED D1                           3.00     41.7  100.0   13.90    125.1        1.21/1.50   7020  FAIL
+    track heating: 1 run(s) over 20 degC rise (IPC check 5), worst 3.00 A in a 0.75 mm F.Cu run of 9.2 mm (F1.2 to C20.1), rise 27.4 degC
+    whole net (0.110 mm raster): drop 42.3 mV, worst via 1.21/1.50 A
++3V3: regulator U2 -> module U1                        0.50      3.1  100.0    6.20      1.6                -   4410  ok
+    whole net (0.120 mm raster): drop 3.2 mV, worst via -
+GND: USB-C J1 -> first LED D1                          3.00      2.9   30.0    0.97      8.7        0.71/1.00   5120  ok
+    whole net (0.161 mm raster): drop 2.9 mV, worst via 0.69/1.00 A
+POWER GATE: FAIL (1 of 4 paths)

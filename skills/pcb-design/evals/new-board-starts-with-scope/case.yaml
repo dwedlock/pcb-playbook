@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: new-board-starts-with-scope
+expected_outcome: |
+  Treats this as a new board at the scope stage. Before any parts list, schematic or layout it sends the scope
+  must-haves as one set of questions, each with a recommended answer or default, and says the schematic waits
+  for the owner's typed approval of the answered scope (gate S).
