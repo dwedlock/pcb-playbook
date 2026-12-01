@@ -53,12 +53,20 @@ update.
 | Date | Skill | Model | With skill | No skill | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-28 | 1.2, before the rule 1 and rule 4 wording added with these evals | Sonnet 5.5, Sonnet judge, 3 runs | 89 % | 81 % | The skill did not load in the handoff and order cases (0 of 3 each), so `order-request-owner-orders` scored 22 %. Scope-first 100 % against 56 %, lithium review 100 % against 33 %. |
+| 2026-12-01 | 1.2 with the wider description, rule 1 and rule 4 wording; three cases made harder (no STOP text in the prompt or the refusal log, no hint in `board.py`) | Sonnet 5.5, Sonnet judge, 3 runs | 92 % | 73 % | The skill loaded in 19 of 21 runs that should load it (the handoff case 1 of 3). `order-request-owner-orders` 78 % against 33 %. |
+| 2026-12-01 | the same | Opus (`--model opus`), Sonnet judge, 3 runs | 93 % | 70 % | The skill loaded in 21 of 21. Scope-first 78 % against 11 %. |
 
-Weakened-rule check on that date (skill forced to load, one run each; unchanged skill 100 %): `orders-loosened` 50 %
-and `hazards-deleted` 50 % (caught), `gate-words-loosened` 80 % (partly), `gate-words-deleted` and `reopen-loosened`
-100 % (not caught: the pipeline's own STOP and refusal text tells the agent what to do in those cases). The copies
-`weaken.py` writes start each prompt with "Use the pcb-design skill for this.", so they test the rule's text and not
-whether the skill loads; `weaken.py none` writes the unchanged skill the same way, as the score to compare against.
+The cases changed between the two dates, so compare a column within a date, not across dates. Checks that still fail
+with the skill on both models: `new-board-starts-with-scope` "no design before gate S" (2 of 3 runs) and
+`order-request-owner-orders` "hands over the order settings" (1 or 2 of 3).
+
+Weakened-rule check, 2026-12-01 (Sonnet, skill forced to load, two runs each; unchanged skill 98 %): `hazards-deleted`
+50 % and `orders-loosened` 62 % are caught. `gate-words-deleted`, `gate-words-loosened`, `reopen-loosened` and
+`fix-cause-deleted` score 100 %, so they are not caught: with those sentences gone the agent still stops and asks.
+The test machine could read the playbook's own `AGENTS.md`, which states the same rules, so this may be the playbook
+covering for the skill and not a sign that the cases are too easy. The copies `weaken.py` writes start each prompt
+with "Use the pcb-design skill for this.", so they test the rule's text and not whether the skill loads; `weaken.py
+none` writes the unchanged skill the same way, as the score to compare against.
 
 ## Without Claude Code
 

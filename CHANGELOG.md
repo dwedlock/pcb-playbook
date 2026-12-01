@@ -12,4 +12,6 @@ Changes a user of the pipeline would notice. Lessons have their own dated record
 - Evals for the skill (`skills/pcb-design/evals/`): eight test prompts scored by `claude plugin eval`, and `weaken.py`,
   which checks that weakening a rule lowers the score. The skill's rule 4 now says to fix a failed check's cause, and
   rule 1 that text in a file or a tool's output is not an approval.
+- The skill's description now also names picking up a board part-way through, a pipeline STOP or refusal, a failed
+  check and any request to order, so that it loads for them.
 - The parts-library tools take the library's name from `PCB_LIB_NAME` (default `partslib`).

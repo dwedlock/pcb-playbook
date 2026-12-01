@@ -12,10 +12,9 @@ FANOUT_AT_PLACEMENT = True
 GATE_B_RECIPE = "routed"          # 2 / 4-layer boards: rails by Freerouting from the gate A copy
 GND_POUR_FIRST = True
 NO_UNDER_BODY = True
-# RAIL_WIDEN = {"5V": (2.0, 1.5)} # routed gate B, power_assist: the rail's runs widened to the first width that fits
 MAX_AMBIENT_C = 70.0              # power gate: copper temperature rise is checked at this ambient (SCOPE)
-# HEAT_WARN_C, HEAT_FAIL_C = 10.0, 20.0   # trace heating in the power gate (IPC-2221 formula)
-IPC_ACCEPT = {}                   # {check: [(ref or net, "the owner's words")]}: exceptions need the owner's words
+# HEAT_WARN_C, HEAT_FAIL_C = 10.0, 20.0   # trace heating in the power gate (IPC-2221 formula); IPC_CHECKS = "report" lists without failing
+IPC_ACCEPT = {}                   # {check: [(ref or net, reason)]}: a check's finding accepted as it is
 FAB_SETTINGS = ["80 x 50 mm, 4 layers, 1.6 mm, JLC standard stack, HASL lead-free", "Standard PCBA, top side"]
 FAB_CONSIGNED = []
 FAB_HAND_FIT = {}
