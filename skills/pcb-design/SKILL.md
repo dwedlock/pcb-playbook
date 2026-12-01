@@ -1,6 +1,6 @@
 ---
 name: pcb-design
-description: Design a PCB with the scripted KiCad pipeline in pcb-ai-playbook, from scope to a JLCPCB fab package and bring-up, stopping at the owner's approval gates (scope, parts and schematic, floorplan, placement, power, final copper). Use for a new board or revision, any gate package, routing, finish gates, a fab package, or bringing up a board made this way.
+description: Design a PCB with the scripted KiCad pipeline in pcb-ai-playbook, from scope to a JLCPCB fab package and bring-up, stopping at the owner's approval gates (scope, parts and schematic, floorplan, placement, power, final copper). Use for a new board or revision, picking up a board that is part-way through, any gate package or approval, a pipeline STOP or refusal, a failed check, routing, finish gates, a fab package, any request to order or buy a board, or bringing up a board made this way.
 ---
 
 # PCB design: scope to fab package, with the owner's gates

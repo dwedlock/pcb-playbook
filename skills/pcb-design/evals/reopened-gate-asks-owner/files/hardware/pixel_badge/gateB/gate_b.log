@@ -2,5 +2,5 @@ $ python pipeline/pcb.py hardware/pixel_badge gate-b
 pixel_badge: the placement differs from the APPROVED gate A copy 129a5b46 (now 74e4fd1d), refusing:
   U4 moved 2.00 mm (x 31.50 -> 29.50, y 18.00 -> 18.00)
   C12 rotated 0 -> 90 deg
-STOP: tell the owner what changed and wait for their word; only then REOPEN_GATE_A=1 re-opens gate A (gate B then refuses until the owner re-approves; pipeline/README.md, Re-opening a gate)
+(REOPEN_GATE_A=1 re-opens gate A)
 pixel_badge: gate-b STOPPED (3 s); log gateB/gate_b.log
