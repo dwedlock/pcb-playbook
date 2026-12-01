@@ -5,12 +5,15 @@
 Covers what the check reads inside files it used to skip: a name or a path in a zip member (nested zips too) and in a
 zip member's name, a name in a PDF's compressed stream, in its info dictionary and right after a KiCad \\u0028 escape,
 and a STEP file read as text. Also: a picture inside a zip is not read as text, an unreadable zip is a finding, the
-allow list matches a zip member by its "<zip>!<member>" label. The test strings are built by joining pieces, so this
+allow list matches a zip member by its "<zip>!<member>" label. In the history scan a merge commit's name, address and
+message are skipped, and an ordinary commit's are not. The test strings are built by joining pieces, so this
 file itself passes the check."""
 import io
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import zipfile
 import zlib
 
@@ -112,6 +115,31 @@ def test_clean_pdf_passes():
 def test_step_read_as_text():
     hits = scan("b.step", ("ISO-10303-21;\nFILE_NAME('b.step','2026-11-27',('" + NAME + "'),(''),'','','');\n").encode())
     assert any("blocklist" in h for h in hits), hits
+
+
+def test_history_skips_merge_commit_identity():
+    """a merge made with the private name is not a finding; the same name on an ordinary commit is"""
+    with tempfile.TemporaryDirectory() as d:
+        def g(*args, who="bot"):
+            env = dict(os.environ, GIT_AUTHOR_NAME=who, GIT_COMMITTER_NAME=who, GIT_AUTHOR_EMAIL=who + "@example.com",
+                       GIT_COMMITTER_EMAIL=who + "@example.com")
+            subprocess.run(["git", "-C", d, "-c", "commit.gpgsign=false", *args], check=True, capture_output=True, env=env)
+        g("init", "-q", "-b", "main")
+        g("commit", "-q", "--allow-empty", "-m", "first")
+        g("checkout", "-q", "-b", "side")
+        g("commit", "-q", "--allow-empty", "-m", "work")
+        g("checkout", "-q", "main")
+        g("merge", "-q", "--no-ff", "side", "-m", "Merge branch from " + NAME, who=NAME)
+        root, P.ROOT = P.ROOT, d
+        try:
+            hits = []
+            P.scan_history(BLOCK, [], hits)
+            assert not hits, hits
+            g("commit", "-q", "--allow-empty", "-m", "more", who=NAME)
+            P.scan_history(BLOCK, [], hits)
+            assert any("identity" in h for h in hits), hits
+        finally:
+            P.ROOT = root
 
 
 if __name__ == "__main__":

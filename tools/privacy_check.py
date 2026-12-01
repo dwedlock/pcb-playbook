@@ -29,6 +29,9 @@ one entry per line, `<path glob>: <regular expression the whole match must fit>`
 `<zip>!<member>`). Keep that file short: every entry is a decision a reviewer can see. Standard library only, plus
 Pillow for the pictures.
 
+--history skips the name, address and message of a merge commit (the host's merge button writes the merging account
+into it); the lines a merge adds are read like any other commit's.
+
 Limit: --history reads the lines each commit added to text files; it does not open zips and PDFs that an older commit
 added and a later one replaced. The files as they stand are always opened.
 """
@@ -227,9 +230,14 @@ def files(args):
 
 
 def scan_history(block, allow, hits):
-    """Every commit reachable from any ref: its message, author and committer, and each line it added."""
-    for line in git("log", "--all", "--format=%H%x09%an <%ae>%x09%cn <%ce>").splitlines():
-        sha, *who = line.split("\t")
+    """Every commit reachable from any ref: its message, author and committer, and each line it added.
+
+    A merge commit (two or more parents) is read for its lines only: the host's merge button writes the merging
+    account's name and address into it and the branch name into its message, and it carries no work of its own."""
+    for line in git("log", "--all", "--format=%H%x09%P%x09%an <%ae>%x09%cn <%ce>").splitlines():
+        sha, parents, *who = line.split("\t")
+        if len(parents.split()) > 1:
+            continue
         for w in who:
             scan_text(f"commit {sha[:9]} identity", w, block, allow, hits)
         scan_text(f"commit {sha[:9]} message", git("show", "-s", "--format=%B", sha), block, allow, hits)

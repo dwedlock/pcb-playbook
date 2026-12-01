@@ -15,3 +15,5 @@ Changes a user of the pipeline would notice. Lessons have their own dated record
 - The skill's description now also names picking up a board part-way through, a pipeline STOP or refusal, a failed
   check and any request to order, so that it loads for them.
 - The parts-library tools take the library's name from `PCB_LIB_NAME` (default `partslib`).
+- The privacy check's history scan skips the name, address and message of a merge commit (the owner's pick): GitHub's
+  "Create a merge commit" button no longer fails it. The lines a merge adds are still read.
