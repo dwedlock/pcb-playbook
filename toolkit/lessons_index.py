@@ -21,7 +21,7 @@ STAGES = [
     ("Before any board work", "every session",
      ["0", "42", "6", "72"]),
     ("Scope and process", "before gate S; when a gate is re-opened or re-approved",
-     ["42", "21", "36", "75", "86", "87"]),
+     ["42", "21", "36", "75", "86", "87", "88"]),
     ("Parts, datasheets and footprints", "before gate P, and whenever a part or an order code changes",
      ["1", "6b", "6c", "6d", "39", "40", "43", "72", "76", "77", "85"]),
     ("Schematic", "before gate P",

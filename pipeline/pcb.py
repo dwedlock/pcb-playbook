@@ -9,6 +9,16 @@ power, final copper), "AB" (the default) for the boards begun before. engine/gat
     gate-s        scope-check, then the frozen scope gateS/SCOPE_<name>.md and its review sheet. STOP: the owner
                   reviews the scope
     approve-s <hash> "<words>"                record the owner's gate S approval
+    import <copy of their project> [--no-render]
+                  a board begun elsewhere (after its scope; README.md, "A board begun elsewhere"): copies a KiCad
+                  project (a folder, its .kicad_pro or a .zip; always a COPY, the owner keeps their own) into
+                  import/source/ without writing to the path given, and reviews it: their ERC and DRC, DRC under the
+                  house rules, schematic against board, how far it is placed and routed. import/IMPORT_REVIEW.md
+                  recommends how much to carry. STOP: the owner picks the level
+    import-apply redraw|circuit|placement|copper
+                  writes scripts/design.py (their parts with their own references), the symbols, footprints and net
+                  classes, at "placement" their outline and placed parts, at "copper" the switch that makes gate B
+                  start from their copper. Every gate is then built and approved as for any board
     gate-p [--skip-footprints]
                   symbols, footprints, schematic, ERC, netlist and net-class checks, passives, BOM, the live stock gate,
                   schematic PDF, frozen parts gateP/parts.json (parts, values, footprints, nets, classes; order codes
@@ -400,6 +410,71 @@ def gate_s(B, args):
     _stop(B, "S", "scope")
 
 
+def import_review(B, args):
+    """A board begun elsewhere: the review of a copy of the person's project (engine/import_board.py). The scope comes
+    first, as for any board; nothing here writes a source file."""
+    paths = [x for x in args if not x.startswith("--")]
+    if not paths:
+        raise SystemExit("import: give the COPY of their KiCad project (a folder, its .kicad_pro, or a .zip)")
+    if has_gate(B, "S"):
+        B.head("lock: gate S (scope) approved and current (the scope is agreed before their files are read)")
+        B.script("gates_spfr", "check", "S", tail=1)
+    else:
+        scope_check(B)
+    B.head("their project: copied into import/source/, reviewed from a scratch copy (import/IMPORT_REVIEW.md)")
+    B.script("import_board", "review", os.path.abspath(paths[0]), *[x for x in args if x.startswith("--")], kicad=True,
+             tail=14)
+    rv = json.load(open(os.path.join(B.bd, "import", "review.json"), encoding="utf-8"))
+    B.say("")
+    B.say(f"IMPORT review: {os.path.relpath(os.path.join(B.bd, 'import', 'IMPORT_REVIEW.md'))}  recommended level: {rv['level']}")
+    B.say("STOP: the owner picks how much of their board to carry (a tap card: redraw, circuit, placement, copper; give "
+          "the review's recommendation and why). Then:")
+    B.say(f"  python pipeline/pcb.py {os.path.relpath(B.bd)} import-apply <level>")
+    B.done("import review done")
+
+
+def import_apply(B, args):
+    """The owner's level, written into the board's sources (engine/import_board.py apply)."""
+    if not args:
+        raise SystemExit("import-apply: give the level the owner picked: redraw, circuit, placement or copper")
+    B.head(f"their board carried at the owner's level: {args[0]}")
+    B.script("import_board", "apply", args[0], kicad=True, tail=30)
+    B.done(f"import-apply {args[0]} done; next: python pipeline/pcb.py {os.path.relpath(B.bd)} next")
+
+
+def _import_step(B):
+    """next_step for a board begun elsewhere (board.py BEGUN_ELSEWHERE, or an import/ folder) whose import is not
+    finished: (kind, lines), else None."""
+    imp = os.path.join(B.bd, "import")
+    if not (B.cfg.get("BEGUN_ELSEWHERE") or os.path.isdir(imp)) or os.path.exists(os.path.join(imp, "import.json")):
+        return None
+    cmd = f"python pipeline/pcb.py {os.path.relpath(B.bd)}"
+    if not os.path.exists(os.path.join(imp, "review.json")):
+        return "run", ["this board was begun elsewhere. Ask the owner to upload a COPY of their KiCad project (the "
+                       "folder or a .zip), never their only one, and to keep their own saved copy in case this "
+                       "process breaks their work. The pipeline reads only its own copy and checks theirs is unchanged.",
+                       f"then: {cmd} import <path to the copy>",
+                       "read first: pipeline/README.md, \"A board begun elsewhere\""]
+    rv = json.load(open(os.path.join(imp, "review.json"), encoding="utf-8"))
+    return "owner", [f"STOP: their board is reviewed (import/IMPORT_REVIEW.md). The owner picks how much to carry; the "
+                     f"review recommends \"{rv['level']}\"" + "".join(f"; {w}" for w in rv.get("why", [])) + ".",
+                     "ask with a tap card (redraw, circuit, placement, copper) and the review's reasons; a wrong "
+                     "schematic may mean drawing it again (redraw)",
+                     f"when they have picked: {cmd} import-apply <level>"]
+
+
+def _import_check(B, stage):
+    """A board begun elsewhere, carried in: the work as this gate built it against their files (a report and review
+    sheet items; engine/import_board.py check)."""
+    rec = os.path.join(B.bd, "import", "import.json")
+    if not os.path.exists(rec) or json.load(open(rec, encoding="utf-8")).get("level") == "redraw":
+        return
+    if stage == "A" and json.load(open(rec, encoding="utf-8")).get("level") == "circuit":
+        return
+    B.head("imported work against their files (import/)")
+    B.script("import_board", "check", stage, kicad=True, tail=2, fatal=False)
+
+
 def _no_copper(B, args, stage):
     if os.path.exists(B.pcb) and re.search(r"\(segment\b", open(B.pcb, encoding="utf-8").read()) and "--rerun" not in args:
         raise SystemExit(f"{B.name}: {os.path.basename(B.pcb)} carries copper (gate B or routing): {stage} would regenerate "
@@ -416,6 +491,7 @@ def gate_p(B, args):
     os.makedirs(os.path.join(B.bd, "gateP"), exist_ok=True)
     os.makedirs(os.path.join(B.bd, "gateA"), exist_ok=True)       # make_bom and stock_check write gateA/ first
     _schematic(B, args)
+    _import_check(B, "P")
     B.head("BOM, live stock gate, schematic PDF")
     B.script("make_bom", tail=1)
     B.script("stock_check", show=r"FAIL|^stock gate", fatal=False)            # dated gateA/STOCK_CHECK.csv
@@ -452,6 +528,7 @@ def floorplan(B, args):
     if rc:
         B.say("gen_pcb.py failed")
         raise StageFail(1)
+    _import_check(B, "A")
     B.head("routing budget: wire demand and IC fan-out room (gateF/route_budget.png)")
     B.script("route_budget", B.pcb, "--out", out, kicad=True, tail=4, fatal=False)
     B.head("renders")
@@ -530,6 +607,7 @@ def gate_a(B, args):
     if rc:
         B.say("gen_pcb.py failed")
         raise StageFail(1)
+    _import_check(B, "A")
     drc = os.path.join(B.bd, "gateA", "drc_placement.json")
     B.cli("placement DRC", "pcb", "drc", "--format", "json", "--severity-all", "-o", drc, B.pcb)
     j, err, warn, _, _ = drc_counts(drc)
@@ -933,6 +1011,11 @@ def gate_b_routed(B):
     else:
         copy_set(B, os.path.join(B.bd, "gateA", f"{B.name}_placement"), os.path.join(B.bd, B.name))
     B.script("placement_diff", B.pcb, tail=1)
+    if B.cfg.get("IMPORTED_COPPER") and not start:
+        # a board begun elsewhere, carried at "copper": their tracks, arcs, vias and zones go down first, locked, and
+        # the steps below add only what is missing (engine/import_board.py copper; gateB/import_copper.json)
+        B.head("their copper from import/source/, locked (a board begun elsewhere)")
+        B.script("import_board", "copper", kicad=True, tail=14)
     B.head("pre-links, USB-C crossovers, supply rails (route_fr power), isolated side (route_fr barrier), GND vias, pours")
     fr = {"FR_THREADS": "1"}           # one optimizer thread: every pass, and the frozen hash, repeat on a rerun (list 10)
     steps = [
@@ -1756,6 +1839,8 @@ def next_step(B):
             continue
         if state == "not built":
             extra = []
+            if kind in "PA" and _import_step(B):
+                return _import_step(B)
             if kind == "S":
                 extra = [f"before it: every must-have in SCOPE_{B.name}.md answered with the owner (docs/06-scope-intake.md)"]
             if kind == "P":
@@ -1857,6 +1942,7 @@ def main(argv):
               "fab": lambda B: fab(B, rest), "arrival": lambda B: arrival(B, rest),
               "part-numbers": lambda B: part_numbers(B, rest),
               "status": lambda B: status(B, rest), "next": lambda B: next_cmd(B, rest), "test": lambda B: tests(B, rest),
+              "import": lambda B: import_review(B, rest), "import-apply": lambda B: import_apply(B, rest),
               "capture": lambda B: B.script("hand_routes", "capture", kicad=True, tail=6)}
     if stage not in stages:
         raise SystemExit(f"unknown stage {stage}: {', '.join(list(stages) + ['approve', 'approve-b', 'approve-s', 'approve-p', 'approve-f', 'approve-r', 'run'])}")

@@ -31,23 +31,58 @@ takes another copy). It never overwrites a folder that has a `board.py`, a KiCad
 
 ### A board begun elsewhere
 
-There is no import step yet (checked 2026-12-02 on a half-routed 94-part KiCad board). Start the board in an empty
-folder and keep the existing project beside it as the reference, never inside the board folder: the stages write
-`<name>.kicad_sch` and `<name>.kicad_pcb` from `scripts/design.py` and `scripts/placement.py`, so a hand-drawn
-schematic or a placed board of the same name would be replaced. What carries over today, by hand or by a script you
-write:
+A board someone has already started in KiCad (6 or later) comes in through an import, after its scope and before gate
+P. The order is fixed:
 
-- The circuit: every part and its pin-to-net map go into `design.py`. Reference designators are numbered in the order
-  parts are added (R1, R2, ...), so the old ones survive only when they have no gaps and the parts go in in that order.
-  The schematic is then drawn by the pipeline; check it against the old netlist pin by pin before gate P.
-- The placement: every part the old board placed can be a `PLACE` row (board frame, origin lower left, y up); a shaped
-  outline goes in `placement.outline()`.
-- The copper: not yet. `hand_routes.json` holds straight tracks and vias only (no arcs, no pours) and is laid at the
-  route stage, after gate B has laid its own power copper.
+1. **Scope first, as for any board.** `python pipeline/new_board.py <repo>/hardware/<board> --begun-elsewhere` in a
+   new, empty folder (it refuses a folder that holds a design), then the scope with the owner and gate S. Their files
+   are not needed yet.
+2. **A copy, never the original.** Ask the owner to upload a copy of the project folder (or a `.zip` of it) and to
+   keep their own saved copy, in case this process breaks their work. The import never writes to the path it is
+   given: it copies the files into `import/source/`, works from a scratch copy of that, and hashes the given folder
+   before and after (a change stops the run).
+3. **Review.** `python pipeline/pcb.py <board> import <the copy>` writes `import/IMPORT_REVIEW.md`: which KiCad saved
+   it, the circuit (parts, nets, order codes), ERC and DRC under their own settings, DRC under the house rules (what
+   their settings let through), schematic against board, how much is placed and routed, their rules and net classes
+   beside the house values. It writes no source file.
+4. **The owner picks how much to carry.** The review recommends a level and says what each gate will stop on; ask the
+   owner with a tap card. Then `python pipeline/pcb.py <board> import-apply <level>`:
 
-Expect the gates to list what the old project's own settings let through (courtyard overlaps, thin silk text, tracks
-and clearances under the house defaults); each is the owner's call at its gate. Parts with no LCSC number fail the
-stock gate until they have one.
+| Level | Comes across | Where new work starts |
+| --- | --- | --- |
+| `redraw` | nothing: their schematic PDF stays as the reference | gate P, the circuit drawn again (a schematic that is wrong) |
+| `circuit` | every part with its own reference, value, footprint, order codes and pin nets; their symbols; net classes | the floorplan and gate A: the placement is new |
+| `placement` | the circuit, their outline, silk and rule areas, and every part they placed, where they put it | gate B: the copper is new |
+| `copper` | the placement, and their tracks, arcs, vias and zones | gate B adds what is missing and checks all of it |
+
+5. **Every gate still runs and is approved in the owner's words**, imported work included. A gate that only reviews
+   their work shows it beside the pipeline's: gate P's sheet lists whether the regenerated circuit is still theirs pin
+   for pin, gate A's log how many pads sit where their board had them, gate B's `import_copper.json` what copper was
+   laid and what stayed behind.
+
+What to expect:
+
+- The schematic is drawn again by the pipeline, a page per sheet of theirs. Their drawing is not kept;
+  `import/their_schematic.pdf` is, for the independent review at gate P.
+- Symbols of theirs that are not KiCad's own become box symbols with the pins as they drew them, and footprints that
+  are not KiCad's own are saved as they sit on their board (`<name>_imported.pretty`). Gate P checks each against
+  the datasheet of the exact part: an import carries their mistakes as faithfully as their work.
+- The house rules run in full. Their project may have switched checks off (courtyards, silk) or used smaller limits;
+  the review lists these, and the gates stop on them. Moving a part at gate A leaves the copper on its nets behind at
+  gate B. Their silk text under 1.0 mm is raised to JLC's minimum on the way in (`IMPORT_SILK = "theirs"` in
+  `board.py` keeps their sizes, and the silk gate then lists them).
+- Gate B checks their copper as it checks its own (necks in a pour, track style, the power gate) and stops on what it
+  finds. Their copper is locked, so the tools do not rework it: the owner chooses between an exception in their own
+  words, a fix in their KiCad copy and a fresh import, or `import-apply placement` and new copper. In the test on this
+  playbook's example board, half routed, gate B closed every link with 0 DRC errors and stopped on 59 copper warnings.
+- Parts with no LCSC number fail the stock gate until they have one (`passives.py` picks plain resistors and
+  capacitors).
+- `import/source/` holds the owner's files. Commit it only in a repository they agreed to; gate B reads their copper
+  from it.
+
+Not imported: KiCad 5 and EAGLE projects (open a copy in KiCad, save, upload that), their custom DRC rules, text
+variables and simulation models. The import does not judge the design: it does not replace a qualified engineer's
+review (`DISCLAIMER.md`).
 
 ## Stages
 

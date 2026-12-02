@@ -9,3 +9,8 @@ __pycache__/
 fp-info-cache
 *.3dshapes/
 route_baseline.kicad_pcb
+# a board begun elsewhere: the import's scratch copies (import/source/ is the upload itself: commit it only in a
+# repository its owner agreed to)
+import/work/
+import/.incoming/
+import/.fpcheck.pretty/

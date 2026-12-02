@@ -51,8 +51,9 @@ python pipeline/new_board.py <your repo>/hardware/<board> --outline "40 x 30"
 python pipeline/pcb.py <your repo>/hardware/<board> next
 ```
 
-Use a new, empty folder. A board you have already started in KiCad stays where it is: read `pipeline/README.md`,
-"A board begun elsewhere", before you bring it in.
+Use a new, empty folder. A board you have already started in KiCad stays where it is: add `--begun-elsewhere`, agree
+the scope as for any board, and the assistant then asks for a copy of your project and reviews it before anything is
+carried in (`pipeline/README.md`, "A board begun elsewhere"). Give it a copy and keep your own.
 
 `next` prints the one next action. The first is always the scope: fill in `SCOPE_<board>.md` (`docs/06-scope-intake.md`
 explains each question). No schematic is drawn until the must-haves are answered, because a wrong answer there costs a

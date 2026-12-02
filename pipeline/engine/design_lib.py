@@ -17,11 +17,20 @@ def group(name):
     GROUPS.setdefault(name, [])
 
 
-def add(prefix, role, lib, value, fp, pins, desc="", mpn="", lcsc="", dnp=False, no_bom=False, ds="", hand=False):
+def add(prefix, role, lib, value, fp, pins, desc="", mpn="", lcsc="", dnp=False, no_bom=False, ds="", hand=False,
+        ref=None):
     """hand=True: fitted by hand after JLC assembly (through-hole parts on a one-sided JLC load): it stays in the gate A
-    BOM, marked HAND-LOADED, but is left out of the JLC BOM and CPL (KiCad 'exclude from BOM / position files')."""
-    _cnt[prefix] = _cnt.get(prefix, 0) + 1
-    ref = f"{prefix}{_cnt[prefix]}"
+    BOM, marked HAND-LOADED, but is left out of the JLC BOM and CPL (KiCad 'exclude from BOM / position files').
+    ref: keep this reference designator (a board begun elsewhere keeps its own, engine/import_board.py); the parts
+    added after it without one number on from the highest so far."""
+    if ref is None:
+        _cnt[prefix] = _cnt.get(prefix, 0) + 1
+        ref = f"{prefix}{_cnt[prefix]}"
+    else:
+        m = re.fullmatch(re.escape(prefix) + r"(\d+)", ref)
+        assert m, f"{role}: reference {ref!r} does not start with {prefix!r} and end in a number"
+        _cnt[prefix] = max(_cnt.get(prefix, 0), int(m.group(1)))
+    assert ref not in PARTS, f"{role}: reference {ref} used twice"
     assert role not in ROLE, f"duplicate role {role}"
     for n, net in pins.items():
         assert net is None or re.fullmatch(r"[A-Za-z0-9_+.\-]+", net), f"{role}: bad net name {net!r}"
