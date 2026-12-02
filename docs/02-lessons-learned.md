@@ -2858,3 +2858,33 @@ review rounds.
   278 of 278 pads in place, the shaped outline through `placement.outline()`); the copper did not: `hand_routes.json`
   holds no arcs or pours, and gate B lays its own power copper before hand routes come back. The gates also listed what
   the old project's settings had hidden (45 courtyard overlaps, 0.6 mm silk text, 0.15 mm tracks).
+
+## 88. Importing a board begun elsewhere: scope first, a copy only, a review before anything is carried (playbook, 2026-12-02)
+
+- **What happened.** After section 87 the owner asked for an import step, in this order: talk through the scope as for
+  any board, then take the person's file and look at it, then recommend which gate it enters (a wrong schematic may mean
+  drawing it again). The person uploads a copy and keeps their own saved project, in case the tools break it.
+- **Rule now.** `new_board.py <dir> --begun-elsewhere`, gate S as usual, then `pcb.py <board> import <copy>`: a review
+  only (`import/IMPORT_REVIEW.md`). It copies the upload into `import/source/`, never writes to the folder given (hashed
+  before and after) and never opens their files in place. The owner then picks a level on a tap card and
+  `import-apply <level>` writes the sources: `redraw` (nothing), `circuit` (`design.py`, their references kept),
+  `placement` (plus `placement.py`, their outline and drawings), `copper` (plus their tracks, vias and zones laid locked
+  at gate B). Every gate after it still runs and still needs the owner's words; the import only decides what the gates
+  start from. `pipeline/README.md`, "A board begun elsewhere".
+- **The review recommends, the owner decides.** The level is the highest one nothing blocks: parts with no reference
+  number block everything; schematic and board apart block the placement; a placement the house rules refuse on more
+  than a fifth of the parts, or copper that fails them on more than a quarter of its items, blocks the copper. The sheet
+  lists what each later gate will stop on (order codes, courtyards, silk, track widths), found by running the house
+  rules (`engine/house_rules.py`, the same ones `gen_pcb.py` writes) on their board as it came.
+- **What the check proves.** Gate P compares the regenerated netlist with theirs pin for pin, gate A the pads with
+  theirs, and both go on the review sheet as items. Tested on the playbook's own example (151 parts, 72 nets, 4 layers,
+  411 pads, 840 tracks, 499 vias, 7 zones carried) and on a hand-drawn 94-part 2-layer board through gate P.
+- **Traps met.** (a) A footprint may hold several pads with one number: match a pad by number and position, or parts
+  are reported as moved. (b) KiCad's board-edge box includes the line width: measure the outline on the line centres or
+  a 70 mm board becomes 70.1. (c) In `pcbnew`, after `BOARD.Remove()` or a zone fill the track and zone lists can come
+  back as bare pointers: count before, or reload the board. (d) An empty `.pretty` folder needs
+  `PCB_IO_MGR.FindPlugin(PCB_IO_MGR.KICAD_SEXP)` to save a footprint into. (e) A footprint exported from their board
+  keeps their extra fields; strip them, or the gate A lock sees a difference. (f) Their net names differ between
+  schematic and board on a paged design: compare how the pins group, not the names.
+- **Not carried.** Their design rules (the house rules replace them; their net classes are kept) and copper on a net whose part moved since their placement (listed in `gateB/import_copper.json`).
+  A project that is not KiCad 6 or later must be opened and saved in KiCad 10 by its owner first.

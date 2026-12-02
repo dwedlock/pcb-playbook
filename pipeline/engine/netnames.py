@@ -11,6 +11,12 @@ def bare(name):
     return (name or "").rsplit("/", 1)[-1]
 
 
+def path(name):
+    """A raw name or sheet path without its outer slashes: '/sub/SDA' -> 'sub/SDA', '/power/' -> 'power'. For
+    import_board.py, which keeps the page in a name it carries over from someone else's project."""
+    return (name or "").strip("/")
+
+
 def find(board, name):
     """The board's NETINFO_ITEM for a bare or full net name; SystemExit if it is not on the board."""
     for cand in (name, "/" + bare(name), bare(name)):

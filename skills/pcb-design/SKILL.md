@@ -115,6 +115,7 @@ Commands are `python $PCB_PLAYBOOK/pipeline/pcb.py <board dir> <stage>` unless s
 |---|---|---|---|---|---|
 | 0 | Start | `pipeline/new_board.py <repo>/hardware/<board> --outline "W x H"` (writes `GATES = "SPFABR"`) | | Board folder on its own branch | |
 | 1 | Scope | `scope-check`, then `gate-s`, `approve-s` | Scope with a recommended answer per item, market review, one tap card per choice, then the gate S sheet | **Gate S: typed approval** | high |
+| 1b | Import (only a board begun elsewhere: `new_board.py --begun-elsewhere`) | `import <a copy of their project>`, then `import-apply <level>` | Ask for a copy, never their only file. The import review and one tap card: redraw, circuit, placement or copper, with the review's recommendation | The owner's pick; every later gate still runs | high |
 | 2 | Parts | `design.py`, `run stock_check` | Login-walled datasheets to fetch; BOM cost against the target | Stock and rating gates pass | high |
 | 3 | Schematic | `gate-p`, one independent review, `approve-p` | The gate P sheet: parts, rails, straps, net classes, stock, the review's findings | **Gate P: typed approval** | high; the review xhigh |
 | 3b | Floorplan | `floorplan`, `approve-f` | One render and the sheet: outline, connector edges, fan-out room | **Check F: one tap** | medium |

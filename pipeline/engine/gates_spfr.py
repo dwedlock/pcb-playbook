@@ -730,6 +730,9 @@ def write_sheet(g):
     h, built = stamp(g)
     items = SHEETS[g]()
     items += [str(x) for x in (BC.get("SHEET_ITEMS", {}) or {}).get(g, [])]   # the board's own calls for the owner
+    imp = os.path.join(BC.PRJ, "import", "gate_items.json")     # a board begun elsewhere: what was carried, checked
+    if os.path.exists(imp):                                     # against their files (import_board.py check)
+        items += [str(x) for x in json.load(open(imp, encoding="utf-8")).get(g, [])]
     ipc = os.path.join(gdir(g), f"IPC_REVIEW_{g}.json")         # ipc_review.py's items (docs/11-ipc-rules.md)
     if os.path.exists(ipc):
         items += [f"IPC {k}, {v} (gate{g}/IPC_REVIEW_{g}.md)" for k, v in json.load(open(ipc, encoding="utf-8")).items()]
