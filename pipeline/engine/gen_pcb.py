@@ -1523,6 +1523,8 @@ def report(b, fps, padnet):
             out["area_used_" + ("top" if side == "F" else "bottom")] += (cx1 - cx0) * (cy1 - cy0)
         if side == "B":
             out["bottom_parts"].append(role)
+        if not list(fp.Pads()):
+            continue                                       # no pads (a silk logo, an imported board's artwork)
         px0, py0, px1, py1 = pads_box(fp)
         if not (inside_board(px0, py0) and inside_board(px1, py1) and inside_board(px0, py1) and inside_board(px1, py0)):
             out["outside"].append(role)
