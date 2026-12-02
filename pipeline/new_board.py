@@ -11,7 +11,8 @@ Writes, from pipeline/board_template/:
     fp-lib-table, sym-lib-table the board's own libraries only, by ${KIPRJMOD} (no global KiCad table needed)
     SCOPE_<name>.md             the scope template from docs/06-scope-intake.md, as it stands when this runs
     README.md, .gitignore
-and refuses to touch a folder that already has a board.py. Next: fill SCOPE_<name>.md with the owner, then
+and refuses a folder that already has a board.py, a KiCad (or older EAGLE / KiCad 5) design, or any file it would
+write. Next: fill SCOPE_<name>.md with the owner, then
 python pipeline/pcb.py <board dir> scope-check."""
 import argparse
 import datetime
@@ -54,6 +55,14 @@ def main(argv=None):
     bd = os.path.abspath(a.board_dir)
     if os.path.exists(os.path.join(bd, "board.py")):
         raise SystemExit(f"{bd} already has a board.py: new_board.py never overwrites a board")
+    design = sorted(f for f in (os.listdir(bd) if os.path.isdir(bd) else [])
+                    if f.endswith((".kicad_pro", ".kicad_sch", ".kicad_pcb", ".pro", ".sch", ".brd")))
+    if design:
+        # a board begun elsewhere: this would overwrite its library tables and README, and the first gate run would
+        # write a generated schematic over its own (a friend's half-finished board, 2026-12-02)
+        raise SystemExit(f"{bd} already holds a design ({', '.join(design[:4])}): start the board in an empty folder "
+                         f"and keep the existing project elsewhere as the reference (pipeline/README.md, \"A board "
+                         f"begun elsewhere\")")
     name = a.name or os.path.basename(bd).replace("-", "_")
     if not NAME_OK.match(name):
         raise SystemExit(f"board name {name!r}: letters, digits and '_' only, starting with a letter (it names the "
@@ -70,6 +79,11 @@ def main(argv=None):
             text = text.replace(k, v)
         return text
 
+    targets = [fill(os.path.relpath(os.path.join(r, f), TEMPLATE)) for r, _, fs in os.walk(TEMPLATE) for f in fs
+               if not f.endswith(".pyc")] + ["fp-lib-table", "sym-lib-table", f"SCOPE_{name}.md"]
+    clash = sorted(f for f in targets if os.path.exists(os.path.join(bd, f)))
+    if clash:
+        raise SystemExit(f"{bd} already has {', '.join(clash)}: new_board.py never overwrites a file (use an empty folder)")
     written = []
     for root, _, files in os.walk(TEMPLATE):
         for f in sorted(files):

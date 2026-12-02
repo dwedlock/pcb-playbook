@@ -26,7 +26,28 @@ python pipeline/new_board.py <repo>/hardware/<board> --outline "W x H"
 writes the board folder: `board.py` (settings), `scripts/design.py`, `scripts/placement.py`, `scripts/symbols_<name>.py`,
 `scripts/power_paths.py` (skeletons), its own `fp-lib-table` and `sym-lib-table`, `README.md`, `.gitignore`, and
 `SCOPE_<name>.md` copied from the template in `docs/06-scope-intake.md` as it stands when you run it (`--scope-template`
-takes another copy). It never overwrites a folder that has a `board.py`. `examples/demo5v/` is a finished small board.
+takes another copy). It never overwrites a folder that has a `board.py`, a KiCad design or any file it would write.
+`examples/demo5v/` is a finished small board.
+
+### A board begun elsewhere
+
+There is no import step yet (checked 2026-12-02 on a half-routed 94-part KiCad board). Start the board in an empty
+folder and keep the existing project beside it as the reference, never inside the board folder: the stages write
+`<name>.kicad_sch` and `<name>.kicad_pcb` from `scripts/design.py` and `scripts/placement.py`, so a hand-drawn
+schematic or a placed board of the same name would be replaced. What carries over today, by hand or by a script you
+write:
+
+- The circuit: every part and its pin-to-net map go into `design.py`. Reference designators are numbered in the order
+  parts are added (R1, R2, ...), so the old ones survive only when they have no gaps and the parts go in in that order.
+  The schematic is then drawn by the pipeline; check it against the old netlist pin by pin before gate P.
+- The placement: every part the old board placed can be a `PLACE` row (board frame, origin lower left, y up); a shaped
+  outline goes in `placement.outline()`.
+- The copper: not yet. `hand_routes.json` holds straight tracks and vias only (no arcs, no pours) and is laid at the
+  route stage, after gate B has laid its own power copper.
+
+Expect the gates to list what the old project's own settings let through (courtyard overlaps, thin silk text, tracks
+and clearances under the house defaults); each is the owner's call at its gate. Parts with no LCSC number fail the
+stock gate until they have one.
 
 ## Stages
 

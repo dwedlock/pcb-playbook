@@ -2838,3 +2838,23 @@ review rounds.
   hazard (mains, lithium cells, over about 50 V, a vehicle or boat, safety or medical, for sale) says "not needed".
 - **Also met.** The history check still skips old PDFs and zips: their blobs stay in git history after the files are
   fixed. Rewriting history is the owner's call; the fixed files are what a clone shows.
+
+## 87. A board begun elsewhere: the first two commands wrote over it (playbook, 2026-12-02)
+
+- **What happened.** A friend of the owner asked to put a board about half done in KiCad through the process. The check
+  used a stand-in drawn by hand in KiCad (a 94-part, 2-layer USB hub with its own libraries, arc tracks and pours, the
+  copper of half its nets removed). `new_board.py` run on its folder overwrote its README and both library tables, so
+  its own symbols and footprints no longer resolved. `gate-p` then wrote a 2-part generated schematic over its
+  23,000-line one and changed its `.kicad_pro`, with no warning; `gate-a` refuses only a board that already has tracks.
+- **Cause.** The stages own `<name>.kicad_sch` and `<name>.kicad_pcb` and write them from `design.py` and
+  `placement.py`; `new_board.py` guarded only against an existing `board.py`. Two smaller faults showed on the way: the
+  stock gate spent about a minute of empty retries on every BOM line with no LCSC number (31 lines, about 30 minutes),
+  and `gen_pcb.py`'s placement report crashed on a logo footprint with no pads.
+- **Rule now.** `new_board.py` refuses a folder that holds a KiCad (or EAGLE / KiCad 5) design or any file it would
+  write: start in an empty folder and keep the old project beside it as the reference (`pipeline/README.md`, "A board
+  begun elsewhere"). The stock gate fails a line with no LCSC number at once, without a lookup. A footprint with no pads
+  is left out of the placement report.
+- **Also met.** With a throwaway import script the circuit and placement carried exactly (45 of 45 nets pin for pin,
+  278 of 278 pads in place, the shaped outline through `placement.outline()`); the copper did not: `hand_routes.json`
+  holds no arcs or pours, and gate B lays its own power copper before hand routes come back. The gates also listed what
+  the old project's settings had hidden (45 courtyard overlaps, 0.6 mm silk text, 0.15 mm tracks).
