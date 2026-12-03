@@ -115,7 +115,8 @@ python pipeline/pcb.py <board dir> <stage>
 | `approve-r <hash> "<words>"` | records gate R; `fab` then builds only from that board | `APPROVALS.json` | |
 | `part-numbers` | after an order-code change in `design.py` that keeps the footprint and pins (the owner's card 2026-10-19 "At fab time": no gate re-opens): schematic, ERC, netlist and net-class checks, the board's Value / MPN / LCSC fields (`engine/part_numbers.py`, refused if anything else or any copper changes), JLC rotation fields and the CPL check (it stops on a new code with no `jlc_cpl` TABLE row: `jlc_cpl.py fit <board> --only <LCSC> --write`, then run it again), the gate A BOM and the live stock gate; run it after every `route` (which starts from the approved copy) and before `finish`; a `gate-a --rerun` after it still keeps the approved copy (docs/02 section 80) | `gateA/BOM_<name>.csv`, `gateA/STOCK_CHECK.csv`, `gateA/jlc_cpl_check.csv` | fields only |
 | `fab` | final DRC, JLC Gerbers + drill zip, BOM and CPL (Fabrication Toolkit CLI, automatic translations on), the BOM merged to one line per LCSC part number (`engine/jlc_bom.py`: JLC leaves a part split over several lines unselected, docs/02 section 59), CPL check against the EasyEDA pads, 3D-body check, STEP, PDFs, renders, interactive BOM, the owner's shopping list (`SHOPPING_LIST.md` plus DigiKey, Mouser and LCSC BOM-upload CSVs: consigned, hand-fit and unsourced parts), `fab/gates.json` (the finish record plus the SHA-256 of the Gerber zip made here; the package is not ready to order if the board changed after the finish gates, docs/02 section 69), fab README, `fab_files.sha256`; with `engine/arrival.py` the order check (`fab/arrival/`: a part fitted in the design but in neither the fab BOM nor the owner's fit list stops the package) | `fab/` | the owner orders |
-| `arrival` [`--no-render`], `arrival score <readings.txt>` | when the boards come back (`docs/10`): the arrival pack from the board, `inspect.json` (optional; board.py `FAB_HAND_FIT` counts as the owner's fit list) and the fab BOM, then the owner's meter readings scored against it | `arrival/` | the owner inspects and measures before fitting or powering anything |
+| `arrival` [`--no-render`], `arrival score <readings.txt>` | when the boards come back (`docs/10`): the arrival pack from the board, `inspect.json` (optional; board.py `FAB_HAND_FIT` counts as the owner's fit list) and the fab BOM, then the owner's meter readings scored against it; each scored sheet is kept dated in `arrival/scores/` and becomes a test in `HW_TESTS.json` | `arrival/` | the owner inspects and measures before fitting or powering anything |
+| `test-report`, `test-report add ...`, `test-report state <state>` | the board's hardware test report (below): every hardware test run on it, its date, result and record. No KiCad needed | `HW_TESTS.json`, `<repo>/Hardware Test Reports/<name>_rev<X>.md` | |
 | `status` | the gates the board holds, approvals, frozen hashes, finish gates, fab package | | |
 | `test [name...]` | every engine `test_*.py` and the board's own `scripts/test_*.py` under KiCad's python with the board's environment; pass counts per file | `logs/test.log` | |
 | `run [--kicad] <script> [args]` | one engine or board script with the board's environment (paths are from your folder) | | |
@@ -125,6 +126,41 @@ stripped, footprints by Role, plus the `.kicad_pro` and `.kicad_dru`), so a gate
 caught. A gate B rerun does not always reproduce it: `power_join` takes its open pairs from kicad-cli's DRC, and KiCad 10.0.7
 reports different unconnected end points on the same file from run to run (three DRCs of one cs_core board gave three
 different lists of 65 pairs). The frozen `gateB/` copy is the record; `route` starts from it, never from a rerun.
+
+### Hardware Test Reports
+
+Every repository that holds boards keeps a folder `Hardware Test Reports` at its root (the owner's standing rule,
+2026-12-03): one report per board revision, `<name>_rev<X>.md`, and an index, `README.md`. A report lists every hardware
+test run on that revision (arrival inspection, power-off resistance, first power, the bring-up test code, functional and
+field tests, rework checks), each with its date, the unit it ran on (`board 1`), its result (PASS, FAIL, CHECK, INFO) and
+the file that holds the details, then the faults still without a fix, what is still to test, and the procedures and test
+code ready to run. A board not built yet gets a report that says so.
+
+The source is the board's record, `HW_TESTS.json` in the board folder; the report is generated from it and never edited
+(`engine/hw_tests.py`). Nothing has to be remembered for the report to exist: `new_board.py`, `fab` and `arrival` write
+it, and `arrival score` records each scored sheet. Record everything else as it happens:
+
+```
+python pipeline/pcb.py <board dir> test-report add --test "First power, 12 V in" --result PASS --unit "board 1" \
+    --kind power --summary "idle 1.8 mA, +5V 5.12 V" --record BRINGUP_<name>_revA.md
+python pipeline/pcb.py <board dir> test-report add --test "Bring-up self-test" --unit "board 1" --kind code --log selftest.txt
+python pipeline/pcb.py <board dir> test-report add ... --result FAIL ... --resolution "U12 reflowed, 2026-11-14"
+python pipeline/pcb.py <board dir> test-report state ordered --date 2026-11-20 --note "5 PCBs, 2 assembled"
+python pipeline/engine/hw_tests.py repo <repo dir> --branches     # every board's report and the index
+```
+
+- `--log` counts a test program's PASS, FAIL and WARN lines (the bring-up test code prints one per part and net) and
+  copies the output into the board's `test_logs/` when it is not in the board folder already. A FAIL sets the result.
+- A FAIL stays under "Faults without a recorded fix" until its record has a `resolution`.
+- `state` records the owner's steps the pipeline cannot see: `ordered`, `built`, `verified`, `superseded`. Without one,
+  the report reads the board's own records: `designed` once `fab/README.md` exists, else `in design` with the gates
+  approved so far.
+- A board that predates the pipeline (no `board.py`) gets a `HW_TESTS.json` by hand with its name and revisions.
+- `repo --branches` also reads board folders that are only on other fetched branches, from git, and says so in their
+  report; a folder here that holds only the test record leans on the branch that holds its design. `repo --check` exits
+  1 when a report or the index is out of date. The per-board runs leave the index alone, so two board branches never
+  clash on it: run `repo` on the main branch after a merge.
+- A report is rewritten only when something other than its date changed.
 
 ### Trace sheets and the datasheet comparison
 
@@ -227,6 +263,7 @@ Record what was carried and why in the board's README.
 
 | File | What |
 |---|---|
+| `HW_TESTS.json` | the board's hardware test record: its revisions' states and every test (date, unit, result, record), the source of its `Hardware Test Reports` page |
 | `board.py` | name, outline, rev, owner; `GATE_A_SET`, gate recipes, `LAYER_STACK`, `GATE_B_CHECKS`, `KEEPOUT_COUNTS`, `COPPER_STYLE`, `COPPER_STYLE_ALL` (finish: every track H, V or 45 degrees), `STEP_ENV`, `SKIP_STEPS`, the fan-out and early-link switches (`FANOUT_AT_PLACEMENT`, `FANOUT_NUDGE`, `FANOUT_NETS_ADD`, `GATE_A_LINK_TRIAL`, `LOCAL_LINKS`, `NO_UNDER_BODY`, `PIN_ESCAPE`), `NET_VOLTAGE` and `VSPACE_GROUPS` (voltage spacing), fab notes (`FAB_SETTINGS`, `FAB_CONSIGNED`, `FAB_HAND_FIT`, `FAB_QTY`); for `planes` boards the power tables (`POWER_LINKS`, `POWER_TRUNKS`, `ISLAND_NETS`, ...). Every key is optional (`board_template/board.py` lists them) |
 | `scripts/design.py` | parts wired by pin name, LCSC numbers |
 | `scripts/placement.py` | outline, fixed parts, groups, anchors, net classes, routing settings |

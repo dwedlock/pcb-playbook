@@ -78,7 +78,15 @@ power, final copper), "AB" (the default) for the boards begun before. engine/gat
     arrival [--no-render] | arrival score <readings.txt>
                   when boards come back (docs/10): arrival/ARRIVAL_<name>.md from the board, inspect.json and the fab
                   BOM (probe and visual maps, numbered checks with pass ranges), then the owner's meter readings scored
-                  against it. Before any part is fitted or power applied
+                  against it. Before any part is fitted or power applied. A scored sheet is kept in arrival/scores/
+                  and becomes a test in the board's hardware test record
+    test-report [add ... | state ...]
+                  the board's hardware test report, <repo>/Hardware Test Reports/<name>_rev<X>.md: every hardware test
+                  run on the board (arrival, power-off resistance, first power, the bring-up test code, functional and
+                  field tests), its date, result and record, from the board's HW_TESTS.json (engine/hw_tests.py).
+                  `test-report add --test "..." --result PASS|FAIL|CHECK|INFO [--unit "board 1"] [--log <output>]
+                  [--record <file>] [--summary "..."]` records one test; `test-report state ordered|built|verified`
+                  the revision's state. The fab and arrival stages write it too, so every board has one
     status        where the board is: approvals, frozen hashes, gates, fab package
     next          the one next action for this board and what blocks it: a command to run, or STOP with the line the
                   owner types, and the docs/02 sections to read first (from the gate records; start every session here)
@@ -1592,7 +1600,10 @@ def arrival(B, args):
             B.say("  usage: pcb.py <board> arrival score <readings.txt> (one `<check> <value>` per line; docs/10)")
             raise StageFail(1)
         B.head(f"score {args[1]} against {os.path.relpath(out)}")
-        rc, _ = B.script("arrival", B.bd, "score", os.path.abspath(args[1]), "--out", out, tail=60, fatal=False)
+        rc, txt = B.script("arrival", B.bd, "score", os.path.abspath(args[1]), "--out", out, tail=60, fatal=False)
+        sheet = re.findall(r"^score sheet: (.+)$", txt, re.M)
+        if sheet:                                          # the scored sheet becomes a test in HW_TESTS.json
+            B.script("hw_tests", "score", B.bd, sheet[-1].strip(), tail=6, fatal=False, label="hardware test record")
         if rc:
             B.say(f"{B.name}: arrival readings NOT all PASS: stop before fitting or powering (docs/10 section 2)")
             raise StageFail(1)
@@ -1604,7 +1615,30 @@ def arrival(B, args):
         B.say(f"{B.name}: arrival pack written to {os.path.relpath(out)} with {len(problems)} STOP problem(s): fix "
               "inspect.json, the BOM or the board first")
         raise StageFail(1)
+    _hw_report(B)
     B.done(f"arrival pack: {os.path.relpath(out)}/ARRIVAL_{B.name}.md")
+
+
+def _hw_report(B):
+    """The board's hardware test report (engine/hw_tests.py), kept current by every stage that changes what it says."""
+    B.script("hw_tests", "report", B.bd, tail=3, fatal=False, label="hardware test report")
+
+
+def test_report(bd, args):
+    """The hardware test report and its record (engine/hw_tests.py; the owner's rule 2026-12-03: every repository with
+    boards keeps a folder `Hardware Test Reports`, one report per board with every hardware test, its result and a date).
+    Plain files only, so it runs without KiCad: on the bench PC, in the cloud, anywhere the repository is."""
+    if not os.path.isdir(bd):
+        raise SystemExit(f"no board folder {bd}")
+    sub = args[0] if args and args[0] in ("add", "state", "score") else "report"
+    rest = list(args[1:] if sub != "report" else args)
+    for i, x in enumerate(rest[:-1]):                      # a test program's output, given from the caller's folder
+        if x == "--log" and os.path.exists(rest[i + 1]):
+            rest[i + 1] = os.path.abspath(rest[i + 1])
+    if sub == "score" and rest and os.path.exists(rest[0]):
+        rest[0] = os.path.abspath(rest[0])
+    return subprocess.run([sys.executable, "-u", os.path.join(ENGINE, "hw_tests.py"), sub, os.path.abspath(bd),
+                           *rest]).returncode
 
 
 def fab(B, args):
@@ -1727,6 +1761,8 @@ def fab(B, args):
         assembled = os.path.exists(os.path.join(F, "jlc", "bom.csv"))
         if B.script("gerber_zip", zips[0], len(cu), *([] if assembled else ["--no-paste"]), tail=4, fatal=False)[0]:
             bad.append("Gerber zip incomplete")
+    B.head("hardware test report: the board's report in 'Hardware Test Reports' (engine/hw_tests.py)")
+    _hw_report(B)
     if bad:
         B.say(f"{B.name}: fab package written to {os.path.relpath(F)} but NOT ready to order: {', '.join(bad)}")
         raise StageFail(1)
@@ -1800,6 +1836,10 @@ def status(B, args):
         B.say(f"  finish gates: {'ALL PASS' if jg['all_pass'] else 'FAIL'} ({jg['time']})")
     f = os.path.join(B.bd, "fab", "README.md")
     B.say(f"  fab package: {'present' if os.path.exists(f) else 'not built'}")
+    hw = os.path.join(B.bd, "HW_TESTS.json")
+    n = len(json.load(open(hw, encoding="utf-8")).get("tests", [])) if os.path.exists(hw) else 0
+    B.say(f"  hardware tests: {n} recorded ({'HW_TESTS.json' if n else 'none yet'}); report in "
+          f"'{os.path.join(B.cfg.root(), 'Hardware Test Reports')}' (test-report)")
     lock = os.path.join(B.bd, ".pcb.lock")
     if os.path.exists(lock):
         B.say(f"  running now: {open(lock).read().strip()}")
@@ -1887,6 +1927,8 @@ def next_step(B):
         return "run", [f"{cmd} fab", f"read first: {_lessons_for('Fab package and the order')}"]
     return "done", ["the fab package is built: fab/README.md. One independent pre-order review, then the owner orders "
                     "(never you).", f"when the boards arrive, before any part is fitted or powered: {cmd} arrival",
+                    f"after every bench test (arrival readings record themselves): {cmd} test-report add --test \"...\" "
+                    "--result PASS|FAIL|CHECK --unit \"board 1\" [--log <test output>] (Hardware Test Reports/)",
                     f"read first: {_lessons_for('Fab package and the order')}"]
 
 
@@ -1928,6 +1970,8 @@ def main(argv):
         with B:
             B.script("approvals", stage, *rest, tail=20)
         return 0
+    if stage == "test-report":
+        return test_report(bd, rest)
     if stage in ("approve-s", "approve-p", "approve-f", "approve-r"):
         B = Board(bd, stage)
         with B:
@@ -1945,7 +1989,7 @@ def main(argv):
               "import": lambda B: import_review(B, rest), "import-apply": lambda B: import_apply(B, rest),
               "capture": lambda B: B.script("hand_routes", "capture", kicad=True, tail=6)}
     if stage not in stages:
-        raise SystemExit(f"unknown stage {stage}: {', '.join(list(stages) + ['approve', 'approve-b', 'approve-s', 'approve-p', 'approve-f', 'approve-r', 'run'])}")
+        raise SystemExit(f"unknown stage {stage}: {', '.join(list(stages) + ['approve', 'approve-b', 'approve-s', 'approve-p', 'approve-f', 'approve-r', 'run', 'test-report'])}")
     B = Board(bd, stage)
     if stage in ("status", "next"):
         stages[stage](B)

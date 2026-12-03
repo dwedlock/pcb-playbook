@@ -2888,3 +2888,24 @@ review rounds.
   schematic and board on a paged design: compare how the pins group, not the names.
 - **Not carried.** Their design rules (the house rules replace them; their net classes are kept) and copper on a net whose part moved since their placement (listed in `gateB/import_copper.json`).
   A project that is not KiCad 6 or later must be opened and saved in KiCad 10 by its owner first.
+
+## 89. Bench results lived in chat and scattered logs: one hardware test report per board (playbook, 2026-12-03)
+
+- **What happened.** Three boards had been on the bench (mother_hat rev A and rev B, NAV54 rev D). Their results sat in
+  a bring-up log in one repository, a worked example in `docs/10`, a shared folder and chat messages; rev A's README
+  still said "not built" weeks after its +5V short. `arrival score` printed its table and kept
+  nothing. Nobody could answer "what has been tested on this board, when, and did it pass" from the repository alone,
+  and the other dozen boards had no page saying they had not been built.
+- **Rule now** (the owner's, 2026-12-03). Every repository that holds boards keeps a `Hardware Test Reports` folder at
+  its root: one report per board revision, with every hardware test, its date, the unit, its result and the file that
+  holds the details, the faults still without a fix, what is left to test and the test code ready to run. The source
+  is the board's `HW_TESTS.json`; the report is generated (`engine/hw_tests.py`) and never edited. `new_board.py`,
+  `fab` and `arrival` write it, so every board has one from its first day; `arrival score` keeps each scored sheet in
+  `arrival/scores/` and records it; everything else goes in with `pcb.py <board> test-report add` as it happens,
+  `--log` for the test code's output (its PASS, FAIL and WARN lines are counted) and `--resolution` when a FAIL is fixed.
+  A FAIL never leaves the record; it gains the fix.
+- **How to apply.** Record a test the day it runs, in the board's own thread, with the unit (`board 1`) and the record
+  file, not only in the chat. A board from before the pipeline gets a `HW_TESTS.json` by hand. On the main branch,
+  `hw_tests.py repo <repo> --branches` writes every report and the index, including boards still on their own branches;
+  per-board runs leave the index alone so two board branches never clash on it. The folder name has spaces because the
+  owner named it so: quote it in a shell.
