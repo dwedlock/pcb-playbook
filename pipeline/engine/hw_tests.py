@@ -43,6 +43,7 @@ import datetime
 import glob
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -65,6 +66,19 @@ INDEX_DATE = re.compile(r"^Report date: .*$", re.M)
 
 
 # ------------------------------------------------------------------------------------------------------------ git
+# Paths here are repository paths and git refs, never net names: posixpath and short_ref, not netnames.bare().
+def short_ref(ref):
+    """'origin/claude/x' -> 'claude/x': a fetched branch's name without its remote."""
+    i = ref.find("/")
+    return ref[i + 1:] if i >= 0 else ref
+
+
+def posix_rel(rel):
+    """A folder relative to the repository root, with forward slashes; '' for the root itself."""
+    p = posixpath.normpath(rel.replace(os.sep, "/")) if rel else ""
+    return "" if p == "." else p
+
+
 def git(cwd, *args):
     r = subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     return r.stdout if r.returncode == 0 else None
@@ -91,7 +105,7 @@ class View:
     design is still on the board's own branch."""
 
     def __init__(self, root, rel, branch=None, fallback=None):
-        self.root, self.rel, self.branch = root, rel.replace(os.sep, "/").strip("/"), branch
+        self.root, self.rel, self.branch = root, posix_rel(rel), branch
         self.dir = os.path.join(root, self.rel) if self.rel else root
         self._names = None
         self.fb = View(root, rel, fallback) if fallback and not branch else None
@@ -145,7 +159,7 @@ class View:
         if self.branch:
             if not base:
                 return None
-            br = self.branch.split("/", 1)[1] if self.branch.startswith("origin/") else self.branch
+            br = short_ref(self.branch)
             path = f"{self.rel}/{rel}" if self.rel else rel
             return f"{base}/{'tree' if rel.endswith('/') else 'blob'}/{urllib.parse.quote(br)}/{urllib.parse.quote(path)}"
         return urllib.parse.quote(os.path.relpath(os.path.join(self.dir, rel), reports_dir).replace(os.sep, "/"))
@@ -262,11 +276,12 @@ def link_or_text(view, target, reports_dir, base):
         return ""
     if re.match(r"https?://", target):
         u = urllib.parse.urlsplit(target)
-        label = urllib.parse.unquote(u.path.rstrip("/").rsplit("/", 1)[-1] or u.netloc) + (f"#{u.fragment}" if u.fragment else "")
+        name = posixpath.basename(posixpath.normpath(u.path)) if u.path not in ("", "/") else ""
+        label = urllib.parse.unquote(name or u.netloc) + (f"#{u.fragment}" if u.fragment else "")
         return f"[{cell(label)}]({target})"
     rel = target.split("#")[0]
     if view.exists(rel) or (not view.branch and os.path.isdir(os.path.join(view.dir, rel))) or \
-            any(n.startswith(rel.rstrip("/") + "/") for n in view.names()):
+            any(n.startswith(posixpath.normpath(rel) + "/") for n in view.names()):
         href = view.link(rel, reports_dir, base)
         if href:
             frag = "#" + target.split("#", 1)[1] if "#" in target else ""
@@ -286,7 +301,8 @@ def plan_items(view, mod, rec_rev, name):
             out.append(("Bring-up checklist or log", n))
     code = set()                                           # test code kept in the board folder (two levels at most)
     for n in names:
-        parts = n.split("/")[:-1]
+        d = posixpath.dirname(n)
+        parts = d.split("/") if d else []
         for i, p in enumerate(parts[:2]):
             if re.search(r"(?i)(bring.?up|self.?test|_test$|^test$)", p):
                 code.add("/".join(parts[:i + 1]) + "/")
@@ -312,10 +328,10 @@ def report_text(view, name, rev, rec, mod, reports_dir, base, today):
         state, sdate, note = "in design", None, ""
     tests = [t for t in rec.get("tests", []) if str(t.get("rev", rev)) == rev]
     tests.sort(key=lambda t: t.get("date", ""))                 # the record's own order within a day
-    where = f"`{view.rel or '.'}`" + (f" on branch `{view.branch.split('/', 1)[-1]}` (not merged into this branch)"
+    where = f"`{view.rel or '.'}`" + (f" on branch `{short_ref(view.branch)}` (not merged into this branch)"
                                        if view.branch else "")
     if view.fb:
-        where += (f"; its design is on branch `{view.fb.branch.split('/', 1)[-1]}` (not merged into this branch), its "
+        where += (f"; its design is on branch `{short_ref(view.fb.branch)}` (not merged into this branch), its "
                   "test record here")
     units = []
     for t in tests:
@@ -435,7 +451,7 @@ def branch_boards(root):
     refs = (git(root, "for-each-ref", "--format=%(refname:short)", "refs/remotes") or "").split()
     best = {}
     for ref in refs:
-        if ref.endswith("/HEAD") or ref.split("/", 1)[-1] == cur or "/" not in ref:
+        if ref.endswith("/HEAD") or short_ref(ref) == cur or "/" not in ref:
             continue
         names = (git(root, "ls-tree", "-r", "--name-only", ref) or "").splitlines()
         dirs = set()
