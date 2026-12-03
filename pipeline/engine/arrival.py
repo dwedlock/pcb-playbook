@@ -9,6 +9,8 @@ From the board's routed .kicad_pcb and a short `inspect.json` in the board folde
   arrival/map_probe_top.png    probe points P1.. and GND points G1.. on a drawing of the board (and _bottom when used)
   arrival/map_visual_top.png   pin 1 / cathode of every polarised part, bridge-risk spots B1.., photo windows W1..
   arrival/windows/W<n>.png     what each close-up photo window should look like (refs, pin 1 dots, bridge spots)
+  arrival/scores/<date>_<readings>.md   `score`'s table with the readings as reported: the board's hardware test record
+                               (HW_TESTS.json, engine/hw_tests.py) points at it
 
 Expected resistances come from the board's own resistor network: every resistor, inductor, ferrite, fuse and
 low-value shunt that is fitted on arrival, with ICs, diodes and capacitors open. That value is the most a healthy
@@ -23,6 +25,7 @@ readings.txt: one reading per line, `<check> <value>`, for example `P3 51.2k`, `
 `I1 18mA`; a line `board 2` starts the next board, so both assembled boards go in one file and are compared.
 """
 import argparse
+import datetime
 import json
 import math
 import os
@@ -1418,6 +1421,13 @@ def score(board_dir, readings, out=None):
         L.append("| " + " | ".join(str(x) for x in r) + " |")
     text = "\n".join(L) + "\n"
     print(text)
+    # the dated sheet the board's hardware test record points at (hw_tests.py score; pcb.py arrival score runs it)
+    sheet = os.path.join(out, "scores", f"{datetime.date.today().isoformat()}_{os.path.splitext(os.path.basename(readings))[0]}.md")
+    os.makedirs(os.path.dirname(sheet), exist_ok=True)
+    with open(sheet, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text + "\n## Readings as reported\n\n```\n" + open(readings, encoding="utf-8", errors="replace").read().rstrip()
+                + "\n```\n")
+    print(f"score sheet: {sheet}")
     return worst, rows
 
 

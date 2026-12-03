@@ -11,6 +11,7 @@ Writes, from pipeline/board_template/:
     fp-lib-table, sym-lib-table the board's own libraries only, by ${KIPRJMOD} (no global KiCad table needed)
     SCOPE_<name>.md             the scope template from docs/06-scope-intake.md, as it stands when this runs
     README.md, .gitignore
+    <repo>/Hardware Test Reports/<name>_revA.md   the board's hardware test report (engine/hw_tests.py): none yet
 and refuses a folder that already has a board.py, a KiCad (or older EAGLE / KiCad 5) design, or any file it would
 write. Next: fill SCOPE_<name>.md with the owner, then
 python pipeline/pcb.py <board dir> scope-check.
@@ -112,6 +113,9 @@ def main(argv=None):
     written += ["fp-lib-table", "sym-lib-table", f"SCOPE_{name}.md"]
     rel = os.path.relpath(bd)
     print(f"new board {name} in {rel}: {', '.join(sorted(written))}")
+    sys.path.insert(0, os.path.join(PIPE, "engine"))
+    import hw_tests                                    # its hardware test report exists from the first day (none yet)
+    hw_tests.do_report(bd)
     print(f"next: fill SCOPE_{name}.md with the owner (and its market review), then\n"
           f"  python {os.path.relpath(os.path.join(PIPE, 'pcb.py'))} {rel} scope-check")
     if a.begun_elsewhere:

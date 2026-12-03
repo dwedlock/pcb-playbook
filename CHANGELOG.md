@@ -17,3 +17,8 @@ Changes a user of the pipeline would notice. Lessons have their own dated record
 - The parts-library tools take the library's name from `PCB_LIB_NAME` (default `partslib`).
 - The privacy check's history scan skips the name, address and message of a merge commit (the owner's pick): GitHub's
   "Create a merge commit" button no longer fails it. The lines a merge adds are still read.
+- Hardware Test Reports: every repository with boards keeps a folder `Hardware Test Reports`, one report per board
+  revision listing every hardware test, its date, the unit, its result and its record, generated from the board's
+  `HW_TESTS.json` (`pcb.py <board> test-report`, `engine/hw_tests.py`). `new_board.py`, `fab` and `arrival` write it;
+  `arrival score` keeps each scored sheet in `arrival/scores/` and records it; `test-report add --log` counts a test
+  program's PASS and FAIL lines. This repository's own folder covers its three boards.

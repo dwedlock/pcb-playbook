@@ -104,6 +104,7 @@ The owner's standing choices. Use them without asking; at scope, ask only to cha
 | Early blockers | No blocker may first show at the last gate (the owner, 2026-11-04). On planes boards gate A runs the link trial (`GATE_A_LINK_TRIAL`) and gate B lays the short local links before the power copper (`LOCAL_LINKS`), so a pair the placement walls in is fixed while a part can still move |
 | Fab package | Includes the owner's shopping list (DigiKey or Mouser first) for every part JLC does not fit |
 | Test code | Every board gets bring-up test code that checks every part, checks each net against the board's netlist, and prints pass or fail per part |
+| Test reports | Every repository with boards keeps a `Hardware Test Reports` folder: one report per board revision with every hardware test, its result and its date, generated from the board's `HW_TESTS.json` (`test-report`) |
 | After testing | Remind the owner to conformal-coat every board |
 
 ## The stages
@@ -128,7 +129,7 @@ Commands are `python $PCB_PLAYBOOK/pipeline/pcb.py <board dir> <stage>` unless s
 | 9 | Fab package | `fab` (builds only from the gate R board; its order check builds the arrival pack) | Fab README, shopping list, arrival pack, open items | Package built from the gated files; no orphan part; the Gerber zip has every layer, each mask with openings | medium |
 | 10 | Pre-order review | one independent reviewer | Findings | Each finding fixed or accepted by the owner | xhigh |
 | 11 | Order | order-day DRC | Order brief and check list | **The owner orders** | low |
-| 12 | Arrival and bring-up | `arrival`, `arrival score <readings>`, then the board's test code | Arrival sheet (`arrival/ARRIVAL_<board>.md`), bring-up checklist, dated log | Arrival checks pass before any part is fitted or powered; every function checked | high |
+| 12 | Arrival and bring-up | `arrival`, `arrival score <readings>`, then the board's test code; `test-report add` after each test | Arrival sheet (`arrival/ARRIVAL_<board>.md`), bring-up checklist, dated log, the board's page in `Hardware Test Reports` | Arrival checks pass before any part is fitted or powered; every function checked; every test recorded with its date and result | high |
 | 13 | Close the loop | `lib_sync.py`, `lib_board.py`, `lib_errata.py`, `lib_check.py` | Board state, errata | Library, register and lessons current | low |
 
 ### Stage notes
@@ -227,7 +228,10 @@ review: a part fitted in the design but in neither the fab BOM nor the owner's f
 **Assembly and bring-up.** PLACEHOLDER until the first three builds report. Use
 `skills/pcb-design/references/fab-assembly-bringup.md`: the checklist to run, what to record, and the questions those
 builds must answer. Until then: first power from a current-limited supply, run the board's test code, keep a dated log, and
-add every fault's root cause to `docs/02` with the stage that should have caught it.
+add every fault's root cause to `docs/02` with the stage that should have caught it. Record every test as it happens with
+`pcb.py <board> test-report add` (`--log` for the test code's output, `--resolution` once a FAIL is fixed; arrival scores
+record themselves): it writes the board's page in the repository's `Hardware Test Reports` folder, which the fab stage
+started and which says "none yet" until the first test (`pipeline/README.md`, "Hardware Test Reports").
 
 **Close the loop.** The board's state goes into the parts library (`lib_board.py <board> <rev> <state>`); a part found wrong
 gets an erratum (`lib_errata.py`) before the generator is fixed; update the register row and write the lessons section.

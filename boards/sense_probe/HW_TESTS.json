@@ -1,0 +1,11 @@
+{
+ "board": "cs_probe",
+ "revs": {
+  "A": {
+   "state": "ordered",
+   "date": "2026-11-20",
+   "note": "5 PCBs, 2 assembled by the fab; not built yet"
+  }
+ },
+ "tests": []
+}
