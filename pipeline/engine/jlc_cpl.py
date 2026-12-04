@@ -844,6 +844,32 @@ def ee_pin_names(lcsc):
 # =================================================================================================================
 # fetch
 # =================================================================================================================
+def drop_models(t):
+    """A footprint's text without its (model ...) blocks: easyeda2kicad points them at its own output folder."""
+    out, i = [], 0
+    for m in re.finditer(r"[ \t]*(\(model\s)", t):
+        if m.start() < i:
+            continue
+        depth, j = 0, m.start(1)
+        while j < len(t):
+            if t[j] == '"':                     # a quoted path may hold brackets and escaped quotes
+                q = re.compile(r'"(?:[^"\\]|\\.)*"').match(t, j)
+                j = q.end() - 1 if q else len(t)
+            elif t[j] == "(":
+                depth += 1
+            elif t[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        out.append(t[i:m.start()])
+        i = j + 1
+        if t[i:i + 1] == "\n":
+            i += 1
+    out.append(t[i:])
+    return "".join(out)
+
+
 def fetch_one(lcsc, force=False, tries=5):
     mod = os.path.join(CACHE, lcsc + ".kicad_mod")
     if os.path.exists(mod) and not force:
@@ -858,7 +884,10 @@ def fetch_one(lcsc, force=False, tries=5):
                             os.path.join(tmp, "lib")], capture_output=True, text=True, cwd=tmp)
         mods = glob.glob(os.path.join(tmp, "lib.pretty", "*.kicad_mod"))
         if mods:
-            shutil.copyfile(mods[0], mod)
+            with open(mods[0], encoding="utf-8") as f:
+                t = f.read()
+            with open(mod, "w", encoding="utf-8") as f:
+                f.write(drop_models(t))         # its model points into tmp, deleted below (and names this machine)
             sym = os.path.join(tmp, "lib.kicad_sym")
             if os.path.exists(sym):
                 shutil.copyfile(sym, os.path.join(CACHE, lcsc + ".kicad_sym"))

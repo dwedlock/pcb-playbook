@@ -109,18 +109,22 @@ def main(argv):
         if r.get("DNP"):
             continue
         lcsc = r["LCSC"].strip()
-        c = lookup_jlc(lcsc)
-        if c is None:
-            c = lookup(lcsc)
-            if c is not None:
-                c["src"] = "JLC mirror (jlcsearch)"
-            else:
-                c = lookup_lcsc(lcsc)
-        time.sleep(0.3)
+        c = None
+        if lcsc:                           # a line with no LCSC number has nothing to look up: it fails at once (an
+            c = lookup_jlc(lcsc)           # imported board's BOM can hold dozens, each ~1 min of empty retries)
+            if c is None:
+                c = lookup(lcsc)
+                if c is not None:
+                    c["src"] = "JLC mirror (jlcsearch)"
+                else:
+                    c = lookup_lcsc(lcsc)
+            time.sleep(0.3)
         stock = c.get("stock") if c else None
         jmpn = (c.get("mfr") or "") if c else ""
         flags = []
-        if c is None:
+        if not lcsc:
+            flags.append("no LCSC number")
+        elif c is None:
             flags.append("not found")
         elif (stock or 0) < STOCK_MIN:
             flags.append(f"stock {stock} < {STOCK_MIN}")

@@ -1,5 +1,6 @@
 # The checks on every pull request and on main.
-#   privacy     no email address, personal path, key or blocklisted name in the files or the pull request's commits
+#   privacy     no email address, personal path, key or blocklisted name in the files (inside zips and PDFs too) or the
+#               commits; on main the PRIVACY_BLOCKLIST secret must be set
 #   placer      the placer's tests that need no camera
 #   tests       the engine's tests on the demo board (no network beyond the installs)
 #   demo-gate-a gate A rebuilt on the demo board must reproduce the hash its APPROVALS.json holds: an engine change
@@ -32,14 +33,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
-      PRIVACY_BLOCKLIST: ${{ secrets.PRIVACY_BLOCKLIST }}     # optional: extra private names, one pattern per line
+      PRIVACY_BLOCKLIST: ${{ secrets.PRIVACY_BLOCKLIST }}     # private names, one pattern per line (required on main)
     steps:
+      # A pull request is checked at its own head, not at GitHub's test merge: that merge commit is made in the name of
+      # whoever opened the pull request and never reaches main unless the merge button writes it there.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: python3 -m pip install --user pillow
-      - name: Privacy check (files and history)
-        run: python3 tools/privacy_check.py --history --require-exif
+      - name: Privacy check's own tests
+        run: python3 tools/test_privacy_check.py
+      # On main the blocklist secret must be set. A pull request from a fork gets no secrets, so there it is optional.
+      - name: Privacy check (files, inside zips and PDFs, and history)
+        run: python3 tools/privacy_check.py --history --require-exif ${{ github.event_name != 'pull_request' && '--require-blocklist' || '' }}
 
   placer:
     runs-on: ubuntu-24.04

@@ -1,4 +1,4 @@
-"""The scope's via tier against the board's signal via (docs/02 section 86).
+"""The scope's via tier against the board's signal via (docs/02 section 90).
 
 The scope sheet has a line "Signal via tier: <hole> / <pad> mm": the owner's choice of the fab's via option, which is a
 cost question (a hole under 0.3 mm moves a JLC order to a dearer option and adds the 4-wire test). The engine has its

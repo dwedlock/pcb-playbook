@@ -1,0 +1,78 @@
+{
+ "board": "pixel_badge",
+ "rev": "A",
+ "approvals": [
+  {
+   "gate": "S",
+   "board": "pixel_badge",
+   "outline": "80 x 50",
+   "date": "2026-11-20",
+   "words": "pixel_badge gate S approved 01d31116, items 1 to 14 OK",
+   "status": "approved",
+   "approval_sha256": "01d311162cc38f8b9b2bb5532bd8452046cc162c739e61b55d6a5e917c2e373c",
+   "built_on": null,
+   "frozen": "hardware/pixel_badge/gateS/",
+   "commit": null
+  },
+  {
+   "gate": "P",
+   "board": "pixel_badge",
+   "outline": "80 x 50",
+   "date": "2026-11-22",
+   "words": "pixel_badge gate P approved d266bdc5, items 1 to 52 OK",
+   "status": "approved",
+   "approval_sha256": "d266bdc5022989528548aeb5a9fa10b9f7ebc4b9c9a57a5942a67371149f2e9a",
+   "built_on": "01d311162cc38f8b9b2bb5532bd8452046cc162c739e61b55d6a5e917c2e373c",
+   "frozen": "hardware/pixel_badge/gateP/",
+   "commit": null
+  },
+  {
+   "gate": "F",
+   "board": "pixel_badge",
+   "outline": "80 x 50",
+   "date": "2026-11-23",
+   "words": "Looks right",
+   "status": "approved",
+   "approval_sha256": "149f0ec93ae81729c5958adfb48948360e5e6f340b5cbf70fcae259b2cb47207",
+   "built_on": "d266bdc5022989528548aeb5a9fa10b9f7ebc4b9c9a57a5942a67371149f2e9a",
+   "frozen": "hardware/pixel_badge/gateF/",
+   "commit": null
+  },
+  {
+   "gate": "A",
+   "board": "pixel_badge",
+   "outline": "80 x 50",
+   "date": "2026-11-25",
+   "words": "pixel_badge gate A approved 129a5b46, items 1 to 18 OK",
+   "status": "approved",
+   "approval_sha256": "129a5b466715c49eec5ec28c512f6989e347852e375857c421bde17d1f7d941b",
+   "built_on": "149f0ec93ae81729c5958adfb48948360e5e6f340b5cbf70fcae259b2cb47207",
+   "frozen": "hardware/pixel_badge/gateA/",
+   "commit": null
+  },
+  {
+   "gate": "B",
+   "board": "pixel_badge",
+   "outline": "80 x 50",
+   "date": "2026-11-26",
+   "words": "pixel_badge gate B approved 456014a7, items 1 to 16 OK",
+   "status": "approved",
+   "approval_sha256": "456014a772d1dc83a657a6e9c657235964e477f49e042a737d4565e611f19bce",
+   "built_on": "129a5b466715c49eec5ec28c512f6989e347852e375857c421bde17d1f7d941b",
+   "frozen": "hardware/pixel_badge/gateB/",
+   "commit": null
+  },
+  {
+   "gate": "R",
+   "board": "pixel_badge",
+   "outline": "80 x 50",
+   "date": "2026-11-27",
+   "words": "pixel_badge gate R approved 2614ac23, items 1 to 21 OK",
+   "status": "approved",
+   "approval_sha256": "2614ac23426ba72e3666aa9c96f1711d2f540778694e78cb193b12f6f9bee3e0",
+   "built_on": "456014a772d1dc83a657a6e9c657235964e477f49e042a737d4565e611f19bce",
+   "frozen": "hardware/pixel_badge/gateR/",
+   "commit": null
+  }
+ ]
+}

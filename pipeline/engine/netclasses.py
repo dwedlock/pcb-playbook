@@ -43,16 +43,23 @@ def resolve(name, nets):
     return paged[0] if len(paged) == 1 else None                  # a paged schematic's '/<page>/NAME'
 
 
+def house_default(default):
+    """The house Default net class from a .kicad_pro's Default: 0.15 mm tracks, 0.13 mm clearance and the board's
+    signal via, or board.py DEFAULT_CLASS (also what import_board.py checks a board begun elsewhere against)."""
+    base = dict(default)
+    vd, vh = vias.signal_via()                # 0.35/0.2 mm: every class without its own via size routes with it
+    base.update(track_width=0.15, clearance=0.13, via_diameter=vd, via_drill=vh)
+    base.update(BC.get("DEFAULT_CLASS", {}) or {})   # board.py: e.g. 0.2 / 0.2 mm for 2 oz outer copper (JLC)
+    return base
+
+
 def write(pro=None):
     import placement as PL
     nets = netlist_nets()
     pro = pro or os.path.join(PRJ, f"{BOARD}.kicad_pro")
     j = json.load(open(pro, encoding="utf-8"))
     ns = j["net_settings"]
-    base = dict(next(c for c in ns["classes"] if c["name"] == "Default"))
-    vd, vh = vias.signal_via()                # 0.35/0.2 mm: every class without its own via size routes with it
-    base.update(track_width=0.15, clearance=0.13, via_diameter=vd, via_drill=vh)
-    base.update(BC.get("DEFAULT_CLASS", {}) or {})   # board.py: e.g. 0.2 / 0.2 mm for 2 oz outer copper (JLC)
+    base = house_default(next(c for c in ns["classes"] if c["name"] == "Default"))
     classes = [dict(base, name="Default", priority=2147483647)]
     for i, (cname, d) in enumerate(PL.NETCLASSES.items()):
         c = dict(base); c.update(name=cname, priority=i, **d["rules"])

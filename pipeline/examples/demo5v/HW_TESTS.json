@@ -1,0 +1,11 @@
+{
+ "board": "demo5v",
+ "revs": {
+  "B": {
+   "state": "ordered",
+   "date": "2026-11-28",
+   "note": "5 boards, all assembled by the fab; not built yet"
+  }
+ },
+ "tests": []
+}

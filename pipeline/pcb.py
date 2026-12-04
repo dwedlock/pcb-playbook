@@ -9,6 +9,16 @@ power, final copper), "AB" (the default) for the boards begun before. engine/gat
     gate-s        scope-check, then the frozen scope gateS/SCOPE_<name>.md and its review sheet. STOP: the owner
                   reviews the scope
     approve-s <hash> "<words>"                record the owner's gate S approval
+    import <copy of their project> [--no-render]
+                  a board begun elsewhere (after its scope; README.md, "A board begun elsewhere"): copies a KiCad
+                  project (a folder, its .kicad_pro or a .zip; always a COPY, the owner keeps their own) into
+                  import/source/ without writing to the path given, and reviews it: their ERC and DRC, DRC under the
+                  house rules, schematic against board, how far it is placed and routed. import/IMPORT_REVIEW.md
+                  recommends how much to carry. STOP: the owner picks the level
+    import-apply redraw|circuit|placement|copper
+                  writes scripts/design.py (their parts with their own references), the symbols, footprints and net
+                  classes, at "placement" their outline and placed parts, at "copper" the switch that makes gate B
+                  start from their copper. Every gate is then built and approved as for any board
     gate-p [--skip-footprints]
                   symbols, footprints, schematic, ERC, netlist and net-class checks, passives, BOM, the live stock gate,
                   schematic PDF, frozen parts gateP/parts.json (parts, values, footprints, nets, classes; order codes
@@ -68,7 +78,15 @@ power, final copper), "AB" (the default) for the boards begun before. engine/gat
     arrival [--no-render] | arrival score <readings.txt>
                   when boards come back (docs/10): arrival/ARRIVAL_<name>.md from the board, inspect.json and the fab
                   BOM (probe and visual maps, numbered checks with pass ranges), then the owner's meter readings scored
-                  against it. Before any part is fitted or power applied
+                  against it. Before any part is fitted or power applied. A scored sheet is kept in arrival/scores/
+                  and becomes a test in the board's hardware test record
+    test-report [add ... | state ...]
+                  the board's hardware test report, <repo>/Hardware Test Reports/<name>_rev<X>.md: every hardware test
+                  run on the board (arrival, power-off resistance, first power, the bring-up test code, functional and
+                  field tests), its date, result and record, from the board's HW_TESTS.json (engine/hw_tests.py).
+                  `test-report add --test "..." --result PASS|FAIL|CHECK|INFO [--unit "board 1"] [--log <output>]
+                  [--record <file>] [--summary "..."]` records one test; `test-report state ordered|built|verified`
+                  the revision's state. The fab and arrival stages write it too, so every board has one
     status        where the board is: approvals, frozen hashes, gates, fab package
     next          the one next action for this board and what blocks it: a command to run, or STOP with the line the
                   owner types, and the docs/02 sections to read first (from the gate records; start every session here)
@@ -319,10 +337,13 @@ def scope_check(B):
             if "___" in st or re.search(r"<[^>]+>", st) or re.search(r"\byes / no\b|\ball / some / none\b", st) or \
                     (st.endswith(":") and not data):
                 open_items.append((it, st[:110]))
+    notes = hazard_check(B, [ln for lines in blocks.values() for ln in lines], open_items)
     has_market = re.search(r"^## Market review", t, re.M)
     B.say(f"scope: {os.path.relpath(path)}")
     for it, ln in open_items:
         B.say(f"  {'must-have ' + it if it.isdigit() else it} open: {ln}")
+    for ln in notes:
+        B.say(f"  note: {ln}")
     if not has_market:
         B.say("  note: no '## Market review' section (playbook docs/09 section 4)")
     else:
@@ -334,6 +355,33 @@ def scope_check(B):
         B.say(f"scope-check: {len({i for i, _ in open_items})} item(s) still open: no schematic until they are answered")
         raise StageFail(1)
     B.done("scope-check PASS: every must-have answered")
+
+
+def hazard_check(B, lines, open_items):
+    """AGENTS.md rule 10: must-have 10 names the board's hazards (mains, lithium cells, over about 50 V, a vehicle or
+    boat, a safety or medical use, for sale) and, when there is one, who reviews it professionally. A missing line is open
+    on a board whose scope was never approved; a scope approved before the rule (2026-11-27) gets a note to add it at
+    its next change. Returns the notes; open items go on open_items."""
+    def line(word):
+        return next((ln.strip() for ln in lines if re.match(rf"\s*(?:\d+\.\s+)?{word}\b", ln, re.I)), None)
+    hz, pro = line("Hazards"), line("Professional review")
+    appr = os.path.join(B.bd, "APPROVALS.json")
+    entries = json.load(open(appr, encoding="utf-8")).get("approvals", []) if os.path.exists(appr) else []
+    approved_before = any(str(e.get("gate")) == "S" and e.get("board") == B.name for e in entries)
+    missing = [w for w, ln in (("Hazards", hz), ("Professional review", pro)) if ln is None]
+    if missing:
+        names = "' and '".join(missing)
+        why = (f"no '{names}' line{'s' if len(missing) > 1 else ''} in must-have 10 (AGENTS.md rule 10, DISCLAIMER.md): "
+               "copy from the template in docs/06-scope-intake.md")
+        if approved_before:
+            return [why + ", at this scope's next change"]
+        open_items.append(("10", why))
+        return []
+    answer = hz.split(":", 1)[1].strip() if ":" in hz else ""
+    if answer and not re.match(r"none\b", answer, re.I) and re.search(r"\bnot needed\b", pro, re.I) and "___" not in hz:
+        open_items.append(("10", f"a hazard is named ({answer[:60]}), so it needs professional review and the approvals "
+                                 "its country requires (AGENTS.md rule 10): name the reviewer"))
+    return []
 
 
 # ================================================================================================================ gates S, P, F
@@ -370,6 +418,71 @@ def gate_s(B, args):
     _stop(B, "S", "scope")
 
 
+def import_review(B, args):
+    """A board begun elsewhere: the review of a copy of the person's project (engine/import_board.py). The scope comes
+    first, as for any board; nothing here writes a source file."""
+    paths = [x for x in args if not x.startswith("--")]
+    if not paths:
+        raise SystemExit("import: give the COPY of their KiCad project (a folder, its .kicad_pro, or a .zip)")
+    if has_gate(B, "S"):
+        B.head("lock: gate S (scope) approved and current (the scope is agreed before their files are read)")
+        B.script("gates_spfr", "check", "S", tail=1)
+    else:
+        scope_check(B)
+    B.head("their project: copied into import/source/, reviewed from a scratch copy (import/IMPORT_REVIEW.md)")
+    B.script("import_board", "review", os.path.abspath(paths[0]), *[x for x in args if x.startswith("--")], kicad=True,
+             tail=14)
+    rv = json.load(open(os.path.join(B.bd, "import", "review.json"), encoding="utf-8"))
+    B.say("")
+    B.say(f"IMPORT review: {os.path.relpath(os.path.join(B.bd, 'import', 'IMPORT_REVIEW.md'))}  recommended level: {rv['level']}")
+    B.say("STOP: the owner picks how much of their board to carry (a tap card: redraw, circuit, placement, copper; give "
+          "the review's recommendation and why). Then:")
+    B.say(f"  python pipeline/pcb.py {os.path.relpath(B.bd)} import-apply <level>")
+    B.done("import review done")
+
+
+def import_apply(B, args):
+    """The owner's level, written into the board's sources (engine/import_board.py apply)."""
+    if not args:
+        raise SystemExit("import-apply: give the level the owner picked: redraw, circuit, placement or copper")
+    B.head(f"their board carried at the owner's level: {args[0]}")
+    B.script("import_board", "apply", args[0], kicad=True, tail=30)
+    B.done(f"import-apply {args[0]} done; next: python pipeline/pcb.py {os.path.relpath(B.bd)} next")
+
+
+def _import_step(B):
+    """next_step for a board begun elsewhere (board.py BEGUN_ELSEWHERE, or an import/ folder) whose import is not
+    finished: (kind, lines), else None."""
+    imp = os.path.join(B.bd, "import")
+    if not (B.cfg.get("BEGUN_ELSEWHERE") or os.path.isdir(imp)) or os.path.exists(os.path.join(imp, "import.json")):
+        return None
+    cmd = f"python pipeline/pcb.py {os.path.relpath(B.bd)}"
+    if not os.path.exists(os.path.join(imp, "review.json")):
+        return "run", ["this board was begun elsewhere. Ask the owner to upload a COPY of their KiCad project (the "
+                       "folder or a .zip), never their only one, and to keep their own saved copy in case this "
+                       "process breaks their work. The pipeline reads only its own copy and checks theirs is unchanged.",
+                       f"then: {cmd} import <path to the copy>",
+                       "read first: pipeline/README.md, \"A board begun elsewhere\""]
+    rv = json.load(open(os.path.join(imp, "review.json"), encoding="utf-8"))
+    return "owner", [f"STOP: their board is reviewed (import/IMPORT_REVIEW.md). The owner picks how much to carry; the "
+                     f"review recommends \"{rv['level']}\"" + "".join(f"; {w}" for w in rv.get("why", [])) + ".",
+                     "ask with a tap card (redraw, circuit, placement, copper) and the review's reasons; a wrong "
+                     "schematic may mean drawing it again (redraw)",
+                     f"when they have picked: {cmd} import-apply <level>"]
+
+
+def _import_check(B, stage):
+    """A board begun elsewhere, carried in: the work as this gate built it against their files (a report and review
+    sheet items; engine/import_board.py check)."""
+    rec = os.path.join(B.bd, "import", "import.json")
+    if not os.path.exists(rec) or json.load(open(rec, encoding="utf-8")).get("level") == "redraw":
+        return
+    if stage == "A" and json.load(open(rec, encoding="utf-8")).get("level") == "circuit":
+        return
+    B.head("imported work against their files (import/)")
+    B.script("import_board", "check", stage, kicad=True, tail=2, fatal=False)
+
+
 def _no_copper(B, args, stage):
     if os.path.exists(B.pcb) and re.search(r"\(segment\b", open(B.pcb, encoding="utf-8").read()) and "--rerun" not in args:
         raise SystemExit(f"{B.name}: {os.path.basename(B.pcb)} carries copper (gate B or routing): {stage} would regenerate "
@@ -386,6 +499,7 @@ def gate_p(B, args):
     os.makedirs(os.path.join(B.bd, "gateP"), exist_ok=True)
     os.makedirs(os.path.join(B.bd, "gateA"), exist_ok=True)       # make_bom and stock_check write gateA/ first
     _schematic(B, args)
+    _import_check(B, "P")
     B.head("BOM, live stock gate, schematic PDF")
     B.script("make_bom", tail=1)
     B.script("stock_check", show=r"FAIL|^stock gate", fatal=False)            # dated gateA/STOCK_CHECK.csv
@@ -422,6 +536,7 @@ def floorplan(B, args):
     if rc:
         B.say("gen_pcb.py failed")
         raise StageFail(1)
+    _import_check(B, "A")
     B.head("routing budget: wire demand and IC fan-out room (gateF/route_budget.png)")
     B.script("route_budget", B.pcb, "--out", out, kicad=True, tail=4, fatal=False)
     B.head("renders")
@@ -502,6 +617,7 @@ def gate_a(B, args):
     if rc:
         B.say("gen_pcb.py failed")
         raise StageFail(1)
+    _import_check(B, "A")
     drc = os.path.join(B.bd, "gateA", "drc_placement.json")
     B.cli("placement DRC", "pcb", "drc", "--format", "json", "--severity-all", "-o", drc, B.pcb)
     j, err, warn, _, _ = drc_counts(drc)
@@ -905,6 +1021,11 @@ def gate_b_routed(B):
     else:
         copy_set(B, os.path.join(B.bd, "gateA", f"{B.name}_placement"), os.path.join(B.bd, B.name))
     B.script("placement_diff", B.pcb, tail=1)
+    if B.cfg.get("IMPORTED_COPPER") and not start:
+        # a board begun elsewhere, carried at "copper": their tracks, arcs, vias and zones go down first, locked, and
+        # the steps below add only what is missing (engine/import_board.py copper; gateB/import_copper.json)
+        B.head("their copper from import/source/, locked (a board begun elsewhere)")
+        B.script("import_board", "copper", kicad=True, tail=14)
     B.head("pre-links, USB-C crossovers, supply rails (route_fr power), isolated side (route_fr barrier), GND vias, pours")
     fr = {"FR_THREADS": "1"}           # one optimizer thread: every pass, and the frozen hash, repeat on a rerun (list 10)
     steps = [
@@ -1293,7 +1414,7 @@ def finish(B, args):
     fills = B.cfg.get("INNER_GND_FILL") or ()
     if fills:
         # gnd_repair pours these (and the stitching grid) only once no link is open, so a board whose last links were
-        # closed by hand after the route stage can reach here without them (docs/02 section 86)
+        # closed by hand after the route stage can reach here without them (docs/02 section 90)
         B.head("inner GND fill (board.py INNER_GND_FILL; gnd_repair pours it once every link is closed)")
         t = open(B.pcb, encoding="utf-8").read()
         gone = [l for l in fills if f'"{l.split(".")[0]}_GND_fill"' not in t]
@@ -1353,18 +1474,32 @@ def gate_r(B, args):
     for side in ("top", "bottom"):
         B.cli(f"{side} render", "pcb", "render", "--side", side, "--quality", "high", "-w", "2400", "-h", "1600", "-o",
               os.path.join(out, f"{B.name}_{side}.png"), B.pcb, fatal=False)
+    z = final_review_zip(B, out)
+    _stop(B, "R", "final copper", [f"KiCad review copy: {os.path.relpath(z)} (attach it to the gate R reply)"])
+
+
+def final_review_zip(B, out):
+    """Gate R's KiCad review copy: the project, every schematic page, the rules, the board's own libraries and 3D
+    models. Left out: <name>.kicad_prl (one PC's window settings) and the EasyEDA footprint cache (jlc_cpl's working
+    files, not part of the board; files fetched before 2026-11-27 carry the fetching machine's temp path)."""
     import zipfile
+    cache = os.path.normpath(os.path.join(f"{B.name}.3dshapes", "easyeda_fp"))
+    pages = []
+    if os.path.exists(os.path.join(B.bd, "sch_pages.json")):                 # a paged schematic's sheets
+        pages = json.load(open(os.path.join(B.bd, "sch_pages.json"), encoding="utf-8"))["pages"]
     z = os.path.join(out, f"{B.name}_final_review.zip")
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(os.listdir(B.bd)):
             p = os.path.join(B.bd, f)
-            if os.path.isfile(p) and (f.startswith(B.name + ".kicad_") or f in ("fp-lib-table", "sym-lib-table")):
+            if os.path.isfile(p) and f != f"{B.name}.kicad_prl" and (
+                    f.startswith(B.name + ".kicad_") or f in ("fp-lib-table", "sym-lib-table") or f in pages):
                 zf.write(p, f"{B.name}/{f}")
         for d in (f"{B.name}.pretty", f"{B.name}.3dshapes"):
-            for root, _, files in os.walk(os.path.join(B.bd, d)):
-                for f in files:
+            for root, dirs, files in os.walk(os.path.join(B.bd, d)):
+                dirs[:] = sorted(x for x in dirs if os.path.relpath(os.path.join(root, x), B.bd) != cache)
+                for f in sorted(files):
                     zf.write(os.path.join(root, f), os.path.join(B.name, os.path.relpath(os.path.join(root, f), B.bd)))
-    _stop(B, "R", "final copper", [f"KiCad review copy: {os.path.relpath(z)} (attach it to the gate R reply)"])
+    return z
 
 
 # ================================================================================================================ part numbers
@@ -1478,7 +1613,10 @@ def arrival(B, args):
             B.say("  usage: pcb.py <board> arrival score <readings.txt> (one `<check> <value>` per line; docs/10)")
             raise StageFail(1)
         B.head(f"score {args[1]} against {os.path.relpath(out)}")
-        rc, _ = B.script("arrival", B.bd, "score", os.path.abspath(args[1]), "--out", out, tail=60, fatal=False)
+        rc, txt = B.script("arrival", B.bd, "score", os.path.abspath(args[1]), "--out", out, tail=60, fatal=False)
+        sheet = re.findall(r"^score sheet: (.+)$", txt, re.M)
+        if sheet:                                          # the scored sheet becomes a test in HW_TESTS.json
+            B.script("hw_tests", "score", B.bd, sheet[-1].strip(), tail=6, fatal=False, label="hardware test record")
         if rc:
             B.say(f"{B.name}: arrival readings NOT all PASS: stop before fitting or powering (docs/10 section 2)")
             raise StageFail(1)
@@ -1490,7 +1628,30 @@ def arrival(B, args):
         B.say(f"{B.name}: arrival pack written to {os.path.relpath(out)} with {len(problems)} STOP problem(s): fix "
               "inspect.json, the BOM or the board first")
         raise StageFail(1)
+    _hw_report(B)
     B.done(f"arrival pack: {os.path.relpath(out)}/ARRIVAL_{B.name}.md")
+
+
+def _hw_report(B):
+    """The board's hardware test report (engine/hw_tests.py), kept current by every stage that changes what it says."""
+    B.script("hw_tests", "report", B.bd, tail=3, fatal=False, label="hardware test report")
+
+
+def test_report(bd, args):
+    """The hardware test report and its record (engine/hw_tests.py; the owner's rule 2026-12-03: every repository with
+    boards keeps a folder `Hardware Test Reports`, one report per board with every hardware test, its result and a date).
+    Plain files only, so it runs without KiCad: on the bench PC, in the cloud, anywhere the repository is."""
+    if not os.path.isdir(bd):
+        raise SystemExit(f"no board folder {bd}")
+    sub = args[0] if args and args[0] in ("add", "state", "score") else "report"
+    rest = list(args[1:] if sub != "report" else args)
+    for i, x in enumerate(rest[:-1]):                      # a test program's output, given from the caller's folder
+        if x == "--log" and os.path.exists(rest[i + 1]):
+            rest[i + 1] = os.path.abspath(rest[i + 1])
+    if sub == "score" and rest and os.path.exists(rest[0]):
+        rest[0] = os.path.abspath(rest[0])
+    return subprocess.run([sys.executable, "-u", os.path.join(ENGINE, "hw_tests.py"), sub, os.path.abspath(bd),
+                           *rest]).returncode
 
 
 def fab(B, args):
@@ -1613,6 +1774,8 @@ def fab(B, args):
         assembled = os.path.exists(os.path.join(F, "jlc", "bom.csv"))
         if B.script("gerber_zip", zips[0], len(cu), *([] if assembled else ["--no-paste"]), tail=4, fatal=False)[0]:
             bad.append("Gerber zip incomplete")
+    B.head("hardware test report: the board's report in 'Hardware Test Reports' (engine/hw_tests.py)")
+    _hw_report(B)
     if bad:
         B.say(f"{B.name}: fab package written to {os.path.relpath(F)} but NOT ready to order: {', '.join(bad)}")
         raise StageFail(1)
@@ -1686,6 +1849,10 @@ def status(B, args):
         B.say(f"  finish gates: {'ALL PASS' if jg['all_pass'] else 'FAIL'} ({jg['time']})")
     f = os.path.join(B.bd, "fab", "README.md")
     B.say(f"  fab package: {'present' if os.path.exists(f) else 'not built'}")
+    hw = os.path.join(B.bd, "HW_TESTS.json")
+    n = len(json.load(open(hw, encoding="utf-8")).get("tests", [])) if os.path.exists(hw) else 0
+    B.say(f"  hardware tests: {n} recorded ({'HW_TESTS.json' if n else 'none yet'}); report in "
+          f"'{os.path.join(B.cfg.root(), 'Hardware Test Reports')}' (test-report)")
     lock = os.path.join(B.bd, ".pcb.lock")
     if os.path.exists(lock):
         B.say(f"  running now: {open(lock).read().strip()}")
@@ -1725,6 +1892,8 @@ def next_step(B):
             continue
         if state == "not built":
             extra = []
+            if kind in "PA" and _import_step(B):
+                return _import_step(B)
             if kind == "S":
                 extra = [f"before it: every must-have in SCOPE_{B.name}.md answered with the owner (docs/06-scope-intake.md)"]
             if kind == "P":
@@ -1771,6 +1940,8 @@ def next_step(B):
         return "run", [f"{cmd} fab", f"read first: {_lessons_for('Fab package and the order')}"]
     return "done", ["the fab package is built: fab/README.md. One independent pre-order review, then the owner orders "
                     "(never you).", f"when the boards arrive, before any part is fitted or powered: {cmd} arrival",
+                    f"after every bench test (arrival readings record themselves): {cmd} test-report add --test \"...\" "
+                    "--result PASS|FAIL|CHECK --unit \"board 1\" [--log <test output>] (Hardware Test Reports/)",
                     f"read first: {_lessons_for('Fab package and the order')}"]
 
 
@@ -1812,6 +1983,8 @@ def main(argv):
         with B:
             B.script("approvals", stage, *rest, tail=20)
         return 0
+    if stage == "test-report":
+        return test_report(bd, rest)
     if stage in ("approve-s", "approve-p", "approve-f", "approve-r"):
         B = Board(bd, stage)
         with B:
@@ -1826,9 +1999,10 @@ def main(argv):
               "fab": lambda B: fab(B, rest), "arrival": lambda B: arrival(B, rest),
               "part-numbers": lambda B: part_numbers(B, rest),
               "status": lambda B: status(B, rest), "next": lambda B: next_cmd(B, rest), "test": lambda B: tests(B, rest),
+              "import": lambda B: import_review(B, rest), "import-apply": lambda B: import_apply(B, rest),
               "capture": lambda B: B.script("hand_routes", "capture", kicad=True, tail=6)}
     if stage not in stages:
-        raise SystemExit(f"unknown stage {stage}: {', '.join(list(stages) + ['approve', 'approve-b', 'approve-s', 'approve-p', 'approve-f', 'approve-r', 'run'])}")
+        raise SystemExit(f"unknown stage {stage}: {', '.join(list(stages) + ['approve', 'approve-b', 'approve-s', 'approve-p', 'approve-f', 'approve-r', 'run', 'test-report'])}")
     B = Board(bd, stage)
     if stage in ("status", "next"):
         stages[stage](B)

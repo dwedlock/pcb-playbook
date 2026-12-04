@@ -1,5 +1,8 @@
 # Workflow: from "I want a board" to fab files
 
+This process does not replace a qualified engineer, an electrician or the rules where you live: read `DISCLAIMER.md`
+before you build, power or sell a board made with it.
+
 This is the order of work for every board. Steps in **bold** are gates: do not continue until the gate passes. Every
 command here is a stage of `python pipeline/pcb.py <board dir> <stage>` (`pipeline/README.md` lists them all), and
 `python pipeline/pcb.py <board dir> next` says which one a board is waiting for. Script names are files in
@@ -28,6 +31,9 @@ command here is a stage of `python pipeline/pcb.py <board dir> <stage>` (`pipeli
   review at scope, and the effort level for each stage).
 - Record the project's hard rules in the scope (for the boat project this began in: advisory-only, offline-first, no
   single point of failure, read-only AI access).
+- Answer the hazards line of must-have 10 (`AGENTS.md` rule 10): a board on mains or building wiring, lithium cells, more
+  than about 50 V, a vehicle or boat, a safety or medical use, or for sale needs a qualified professional's review and the
+  approvals its country requires. Say so in the first scope message and name the reviewer in the scope.
 
 ## 2. Parts research (per part; use `kb/` first - it may already be done)
 

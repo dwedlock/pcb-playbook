@@ -1,4 +1,4 @@
-"""Tests of the board's smallest via hole (board.py VIA_MIN_HOLE, docs/02 section 86): vias.fit() raises a via to it
+"""Tests of the board's smallest via hole (board.py VIA_MIN_HOLE, docs/02 section 90): vias.fit() raises a via to it
 and keeps the ring, a board that sets none is unchanged, and the IC fan-out spaces its staggered rows for the larger
 hole.
 

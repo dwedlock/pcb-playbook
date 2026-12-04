@@ -199,6 +199,14 @@ table, every finding with its photo, what was fitted or changed, and the time ea
 `skills/pcb-design/references/fab-assembly-bringup.md` and `docs/02`, and a rule that a check could enforce goes into
 `arrival.py` (as the orphan check did) or the fab stage.
 
+Every test also goes into the board's hardware test record, `HW_TESTS.json`, which writes the board's page in the
+repository's `Hardware Test Reports` folder (the owner's standing rule, 2026-12-03; `pipeline/README.md`, "Hardware Test
+Reports"): one line per test with its date, the unit, the result and the file that holds the details, here the bring-up
+log or the scored sheet. `pcb.py <board> arrival score` keeps each scored sheet as `arrival/scores/<date>_<readings>.md`
+and records it by itself, one line per board; the camera check, first power, the hand-fit steps and the test code are
+recorded with `pcb.py <board> test-report add` (`--log` for the test code's output). A FAIL keeps its line and gains a
+`--resolution` once it is fixed, so the report shows every fault the board ever had and how it was cleared.
+
 ## 6. Tools
 
 | Tool | Where | Does |

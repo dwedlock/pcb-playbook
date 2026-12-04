@@ -33,6 +33,9 @@ credited: [`FINDINGS.md`](FINDINGS.md).
   are added to it, and the next revision works through the list;
 - the sources (`scripts/design.py`, `scripts/placement.py`, `board.py`) and the KiCad project generated from them;
 - `fab/`: the files as ordered (Gerbers, drill, BOM, pick-and-place) with their checksums;
-- the bring-up log, once boards exist.
+- the bring-up log, once boards exist;
+- `HW_TESTS.json`: every hardware test run on the board, with its date and result. It writes the board's page in
+  [`Hardware Test Reports`](../Hardware%20Test%20Reports/README.md) at the top of this repository, which says "none yet"
+  until a board has been built.
 
 Board files are hardware designs under CERN-OHL-P v2; their scripts are MIT (`LICENSE.md`).

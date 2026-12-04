@@ -46,9 +46,9 @@ def main():
         for f in json.load(open(pages, encoding="utf-8"))["pages"]:
             shutil.copy2(os.path.join(PRJ, f), os.path.join(dst, f))
     shutil.copy2(pcb, os.path.join(dst, f"{NAME}.kicad_pcb"))
-    for d in (f"{NAME}.pretty", f"{NAME}.3dshapes"):
-        if os.path.isdir(os.path.join(PRJ, d)):
-            shutil.copytree(os.path.join(PRJ, d), os.path.join(dst, d))
+    for d in (f"{NAME}.pretty", f"{NAME}.3dshapes"):           # not the EasyEDA footprint cache: jlc_cpl's working
+        if os.path.isdir(os.path.join(PRJ, d)):                  # files, not the board (older ones carry a temp path)
+            shutil.copytree(os.path.join(PRJ, d), os.path.join(dst, d), ignore=shutil.ignore_patterns("easyeda_fp"))
     shutil.copy2(os.path.join(PRJ, "sym-lib-table"), dst)
     # footprint libraries outside the folder: copy in the footprints the board uses, point the table inside
     used = set(re.findall(r'\(footprint "([^":]+):([^"]+)"', open(pcb).read()))

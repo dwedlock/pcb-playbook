@@ -12,7 +12,7 @@ template.
    `docs/09-multi-board-process.md` section 4) and send it with the template, so the human picks rather than researches.
 2. The must-haves block the first schematic. Everything else must arrive before routing starts.
 3. "Unknown" is a valid answer. Record it as an open question, apply the default from the table below, and raise it again at the next
-   review.
+   review. The hazards line of must-have 10 is the exception: it needs a real answer.
 4. Log every answer and decision in the project's scope decisions log, so nothing is asked twice.
 5. Hold the gates of `docs/08-staged-layout.md` (boards begun from 2026-11-03; older boards hold gates A and B only):
    1. **gate S** (the human approves): this scope, with every must-have answered (`pcb.py <board> gate-s`);
@@ -48,6 +48,11 @@ template.
 10. Hard rules: the house rules list (the pcb-design skill's house defaults) confirmed or changed, what the board must never
     do, what needs the human's approval, and whether the tools may leave links for the human to finish by hand. The human
     approves gates S, P, A, B and R and taps the floorplan check (`docs/08-staged-layout.md`).
+    Hazards and professional review (`AGENTS.md` rule 10, `DISCLAIMER.md`): does the board touch mains or building wiring,
+    lithium cells, more than about 50 V, a vehicle or boat, a safety or medical use, or is it meant for sale? If any of
+    these, say in the first scope message that it needs a qualified engineer's or electrician's review and the approvals
+    the human's country requires, and name the reviewer and the approvals in the scope. `scope-check` keeps the schematic
+    blocked until the hazards line is answered, and while a named hazard has "not needed" for its review.
 
 ## Inputs that cost a rework round when they arrived late
 
@@ -123,6 +128,8 @@ Filled by: <name> · Date: <YYYY-MM-DD> · Ready for: schematic / placement / ro
     Must never do:
     Ask me before:
     Links the tools leave: the tools close every link / I finish up to ___ by hand
+    Hazards (DISCLAIMER.md): mains or building wiring / lithium cells / over 50 V / vehicle or boat / safety or medical / for sale / none of these: ___
+    Professional review: not needed (none of these) / needed: reviewer ___, approvals for my country ___
 
 ## Market review (Claude researches, you pick)
 | Product | Price (where, date) | Functions | Power | Size | Lacks for our use |

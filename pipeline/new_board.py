@@ -11,8 +11,14 @@ Writes, from pipeline/board_template/:
     fp-lib-table, sym-lib-table the board's own libraries only, by ${KIPRJMOD} (no global KiCad table needed)
     SCOPE_<name>.md             the scope template from docs/06-scope-intake.md, as it stands when this runs
     README.md, .gitignore
-and refuses to touch a folder that already has a board.py. Next: fill SCOPE_<name>.md with the owner, then
-python pipeline/pcb.py <board dir> scope-check."""
+    <repo>/Hardware Test Reports/<name>_revA.md   the board's hardware test report (engine/hw_tests.py): none yet
+and refuses a folder that already has a board.py, a KiCad (or older EAGLE / KiCad 5) design, or any file it would
+write. Next: fill SCOPE_<name>.md with the owner, then
+python pipeline/pcb.py <board dir> scope-check.
+
+--begun-elsewhere: the board exists already as someone's KiCad project. The folder is still new and empty, and the
+scope still comes first; board.py then says BEGUN_ELSEWHERE, and `pcb.py <board dir> next` asks for a copy of their
+project after the scope and runs the import (pipeline/README.md, "A board begun elsewhere")."""
 import argparse
 import datetime
 import os
@@ -50,10 +56,20 @@ def main(argv=None):
     ap.add_argument("--outline", default="50 x 50", help='board outline "W x H" in mm (default "50 x 50")')
     ap.add_argument("--scope-template", default=SCOPE_DOC, help="file holding the scope template (default the "
                     "playbook's docs/06-scope-intake.md)")
+    ap.add_argument("--begun-elsewhere", action="store_true", help="the board exists as a KiCad project: after the "
+                    "scope, `pcb.py <board dir> import <a copy of it>` reviews it and carries it in")
     a = ap.parse_args(argv)
     bd = os.path.abspath(a.board_dir)
     if os.path.exists(os.path.join(bd, "board.py")):
         raise SystemExit(f"{bd} already has a board.py: new_board.py never overwrites a board")
+    design = sorted(f for f in (os.listdir(bd) if os.path.isdir(bd) else [])
+                    if f.endswith((".kicad_pro", ".kicad_sch", ".kicad_pcb", ".pro", ".sch", ".brd")))
+    if design:
+        # a board begun elsewhere: this would overwrite its library tables and README, and the first gate run would
+        # write a generated schematic over its own (a friend's half-finished board, 2026-12-02)
+        raise SystemExit(f"{bd} already holds a design ({', '.join(design[:4])}): start the board in an empty folder "
+                         f"and keep the existing project elsewhere as the reference (pipeline/README.md, \"A board "
+                         f"begun elsewhere\")")
     name = a.name or os.path.basename(bd).replace("-", "_")
     if not NAME_OK.match(name):
         raise SystemExit(f"board name {name!r}: letters, digits and '_' only, starting with a letter (it names the "
@@ -70,6 +86,11 @@ def main(argv=None):
             text = text.replace(k, v)
         return text
 
+    targets = [fill(os.path.relpath(os.path.join(r, f), TEMPLATE)) for r, _, fs in os.walk(TEMPLATE) for f in fs
+               if not f.endswith(".pyc")] + ["fp-lib-table", "sym-lib-table", f"SCOPE_{name}.md"]
+    clash = sorted(f for f in targets if os.path.exists(os.path.join(bd, f)))
+    if clash:
+        raise SystemExit(f"{bd} already has {', '.join(clash)}: new_board.py never overwrites a file (use an empty folder)")
     written = []
     for root, _, files in os.walk(TEMPLATE):
         for f in sorted(files):
@@ -81,14 +102,26 @@ def main(argv=None):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, "w", encoding="utf-8", newline="\n").write(fill(open(src, encoding="utf-8").read()))
             written.append(rel)
+    if a.begun_elsewhere:
+        with open(os.path.join(bd, "board.py"), "a", encoding="utf-8", newline="\n") as f:
+            f.write("\n# ---- a board begun elsewhere (new_board.py --begun-elsewhere): after the scope, `pcb.py <board> next` asks\n"
+                    "#      for a COPY of their KiCad project and runs the import review (pipeline/README.md)\n"
+                    "BEGUN_ELSEWHERE = True\n")
     lib_tables(bd, name)
     scope = scope_template(a.scope_template).replace("<Board name>", name)
     open(os.path.join(bd, f"SCOPE_{name}.md"), "w", encoding="utf-8", newline="\n").write(scope)
     written += ["fp-lib-table", "sym-lib-table", f"SCOPE_{name}.md"]
     rel = os.path.relpath(bd)
     print(f"new board {name} in {rel}: {', '.join(sorted(written))}")
+    sys.path.insert(0, os.path.join(PIPE, "engine"))
+    import hw_tests                                    # its hardware test report exists from the first day (none yet)
+    hw_tests.do_report(bd)
     print(f"next: fill SCOPE_{name}.md with the owner (and its market review), then\n"
           f"  python {os.path.relpath(os.path.join(PIPE, 'pcb.py'))} {rel} scope-check")
+    if a.begun_elsewhere:
+        print("begun elsewhere: their files are not needed yet. After the scope is approved, ask for a COPY of the\n"
+              "  project (they keep their own saved copy), then: "
+              f"python {os.path.relpath(os.path.join(PIPE, 'pcb.py'))} {rel} import <the copy>")
     return 0
 
 

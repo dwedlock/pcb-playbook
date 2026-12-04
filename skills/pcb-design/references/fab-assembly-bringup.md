@@ -15,7 +15,9 @@ delete the placeholder.
 
 ## What to record for each board
 
-Write it as a dated log in the board's folder (`BRINGUP_<board>_<rev>.md`), then copy the lessons here.
+Write it as a dated log in the board's folder (`BRINGUP_<board>_<rev>.md`), then copy the lessons here. Each test also
+gets one line in the board's `HW_TESTS.json` (`pcb.py <board> test-report add`), which writes the board's page in the
+repository's `Hardware Test Reports` folder: date, unit, test, result, and the log as its record.
 
 1. **Order.** Files hash, options chosen (assembly level, surface finish, via tier, stencil), the fab's DFM questions and the
    answers, cost, order and arrival dates.

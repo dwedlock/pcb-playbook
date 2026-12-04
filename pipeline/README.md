@@ -4,6 +4,9 @@ One board-neutral engine (`engine/`), one entry point (`pcb.py`), one folder per
 gate windows, effort levels, market review) is `docs/09-multi-board-process.md`; the stages and gates are `docs/01`,
 `docs/06` and `docs/08`; the IPC checks each gate runs are `docs/11`. KiCad only. Generated files are never edited by hand. Only the owner orders.
 
+Passing every stage and gate here is not a sign-off by an engineer or an electrician, and it makes no board legal to sell
+or safe to connect to mains, lithium cells or high voltage: read `../DISCLAIMER.md` first.
+
 ## Set up a machine
 
 ```
@@ -23,7 +26,63 @@ python pipeline/new_board.py <repo>/hardware/<board> --outline "W x H"
 writes the board folder: `board.py` (settings), `scripts/design.py`, `scripts/placement.py`, `scripts/symbols_<name>.py`,
 `scripts/power_paths.py` (skeletons), its own `fp-lib-table` and `sym-lib-table`, `README.md`, `.gitignore`, and
 `SCOPE_<name>.md` copied from the template in `docs/06-scope-intake.md` as it stands when you run it (`--scope-template`
-takes another copy). It never overwrites a folder that has a `board.py`. `examples/demo5v/` is a finished small board.
+takes another copy). It never overwrites a folder that has a `board.py`, a KiCad design or any file it would write.
+`examples/demo5v/` is a finished small board.
+
+### A board begun elsewhere
+
+A board someone has already started in KiCad (6 or later) comes in through an import, after its scope and before gate
+P. The order is fixed:
+
+1. **Scope first, as for any board.** `python pipeline/new_board.py <repo>/hardware/<board> --begun-elsewhere` in a
+   new, empty folder (it refuses a folder that holds a design), then the scope with the owner and gate S. Their files
+   are not needed yet.
+2. **A copy, never the original.** Ask the owner to upload a copy of the project folder (or a `.zip` of it) and to
+   keep their own saved copy, in case this process breaks their work. The import never writes to the path it is
+   given: it copies the files into `import/source/`, works from a scratch copy of that, and hashes the given folder
+   before and after (a change stops the run).
+3. **Review.** `python pipeline/pcb.py <board> import <the copy>` writes `import/IMPORT_REVIEW.md`: which KiCad saved
+   it, the circuit (parts, nets, order codes), ERC and DRC under their own settings, DRC under the house rules (what
+   their settings let through), schematic against board, how much is placed and routed, their rules and net classes
+   beside the house values. It writes no source file.
+4. **The owner picks how much to carry.** The review recommends a level and says what each gate will stop on; ask the
+   owner with a tap card. Then `python pipeline/pcb.py <board> import-apply <level>`:
+
+| Level | Comes across | Where new work starts |
+| --- | --- | --- |
+| `redraw` | nothing: their schematic PDF stays as the reference | gate P, the circuit drawn again (a schematic that is wrong) |
+| `circuit` | every part with its own reference, value, footprint, order codes and pin nets; their symbols; net classes | the floorplan and gate A: the placement is new |
+| `placement` | the circuit, their outline, silk and rule areas, and every part they placed, where they put it | gate B: the copper is new |
+| `copper` | the placement, and their tracks, arcs, vias and zones | gate B adds what is missing and checks all of it |
+
+5. **Every gate still runs and is approved in the owner's words**, imported work included. A gate that only reviews
+   their work shows it beside the pipeline's: gate P's sheet lists whether the regenerated circuit is still theirs pin
+   for pin, gate A's log how many pads sit where their board had them, gate B's `import_copper.json` what copper was
+   laid and what stayed behind.
+
+What to expect:
+
+- The schematic is drawn again by the pipeline, a page per sheet of theirs. Their drawing is not kept;
+  `import/their_schematic.pdf` is, for the independent review at gate P.
+- Symbols of theirs that are not KiCad's own become box symbols with the pins as they drew them, and footprints that
+  are not KiCad's own are saved as they sit on their board (`<name>_imported.pretty`). Gate P checks each against
+  the datasheet of the exact part: an import carries their mistakes as faithfully as their work.
+- The house rules run in full. Their project may have switched checks off (courtyards, silk) or used smaller limits;
+  the review lists these, and the gates stop on them. Moving a part at gate A leaves the copper on its nets behind at
+  gate B. Their silk text under 1.0 mm is raised to JLC's minimum on the way in (`IMPORT_SILK = "theirs"` in
+  `board.py` keeps their sizes, and the silk gate then lists them).
+- Gate B checks their copper as it checks its own (necks in a pour, track style, the power gate) and stops on what it
+  finds. Their copper is locked, so the tools do not rework it: the owner chooses between an exception in their own
+  words, a fix in their KiCad copy and a fresh import, or `import-apply placement` and new copper. In the test on this
+  playbook's example board, half routed, gate B closed every link with 0 DRC errors and stopped on 59 copper warnings.
+- Parts with no LCSC number fail the stock gate until they have one (`passives.py` picks plain resistors and
+  capacitors).
+- `import/source/` holds the owner's files. Commit it only in a repository they agreed to; gate B reads their copper
+  from it.
+
+Not imported: KiCad 5 and EAGLE projects (open a copy in KiCad, save, upload that), their custom DRC rules, text
+variables and simulation models. The import does not judge the design: it does not replace a qualified engineer's
+review (`DISCLAIMER.md`).
 
 ## Stages
 
@@ -56,7 +115,8 @@ python pipeline/pcb.py <board dir> <stage>
 | `approve-r <hash> "<words>"` | records gate R; `fab` then builds only from that board | `APPROVALS.json` | |
 | `part-numbers` | after an order-code change in `design.py` that keeps the footprint and pins (the owner's card 2026-10-19 "At fab time": no gate re-opens): schematic, ERC, netlist and net-class checks, the board's Value / MPN / LCSC fields (`engine/part_numbers.py`, refused if anything else or any copper changes), JLC rotation fields and the CPL check (it stops on a new code with no `jlc_cpl` TABLE row: `jlc_cpl.py fit <board> --only <LCSC> --write`, then run it again), the gate A BOM and the live stock gate; run it after every `route` (which starts from the approved copy) and before `finish`; a `gate-a --rerun` after it still keeps the approved copy (docs/02 section 80) | `gateA/BOM_<name>.csv`, `gateA/STOCK_CHECK.csv`, `gateA/jlc_cpl_check.csv` | fields only |
 | `fab` | final DRC, JLC Gerbers + drill zip, BOM and CPL (Fabrication Toolkit CLI, automatic translations on), the BOM merged to one line per LCSC part number (`engine/jlc_bom.py`: JLC leaves a part split over several lines unselected, docs/02 section 59), CPL check against the EasyEDA pads, 3D-body check, STEP, PDFs, renders, interactive BOM, the owner's shopping list (`SHOPPING_LIST.md` plus DigiKey, Mouser and LCSC BOM-upload CSVs: consigned, hand-fit and unsourced parts), `fab/gates.json` (the finish record plus the SHA-256 of the Gerber zip made here; the package is not ready to order if the board changed after the finish gates, docs/02 section 69), fab README, `fab_files.sha256`; with `engine/arrival.py` the order check (`fab/arrival/`: a part fitted in the design but in neither the fab BOM nor the owner's fit list stops the package) | `fab/` | the owner orders |
-| `arrival` [`--no-render`], `arrival score <readings.txt>` | when the boards come back (`docs/10`): the arrival pack from the board, `inspect.json` (optional; board.py `FAB_HAND_FIT` counts as the owner's fit list) and the fab BOM, then the owner's meter readings scored against it | `arrival/` | the owner inspects and measures before fitting or powering anything |
+| `arrival` [`--no-render`], `arrival score <readings.txt>` | when the boards come back (`docs/10`): the arrival pack from the board, `inspect.json` (optional; board.py `FAB_HAND_FIT` counts as the owner's fit list) and the fab BOM, then the owner's meter readings scored against it; each scored sheet is kept dated in `arrival/scores/` and becomes a test in `HW_TESTS.json` | `arrival/` | the owner inspects and measures before fitting or powering anything |
+| `test-report`, `test-report add ...`, `test-report state <state>` | the board's hardware test report (below): every hardware test run on it, its date, result and record. No KiCad needed | `HW_TESTS.json`, `<repo>/Hardware Test Reports/<name>_rev<X>.md` | |
 | `status` | the gates the board holds, approvals, frozen hashes, finish gates, fab package | | |
 | `test [name...]` | every engine `test_*.py` and the board's own `scripts/test_*.py` under KiCad's python with the board's environment; pass counts per file | `logs/test.log` | |
 | `run [--kicad] <script> [args]` | one engine or board script with the board's environment (paths are from your folder) | | |
@@ -66,6 +126,41 @@ stripped, footprints by Role, plus the `.kicad_pro` and `.kicad_dru`), so a gate
 caught. A gate B rerun does not always reproduce it: `power_join` takes its open pairs from kicad-cli's DRC, and KiCad 10.0.7
 reports different unconnected end points on the same file from run to run (three DRCs of one cs_core board gave three
 different lists of 65 pairs). The frozen `gateB/` copy is the record; `route` starts from it, never from a rerun.
+
+### Hardware Test Reports
+
+Every repository that holds boards keeps a folder `Hardware Test Reports` at its root (the owner's standing rule,
+2026-12-03): one report per board revision, `<name>_rev<X>.md`, and an index, `README.md`. A report lists every hardware
+test run on that revision (arrival inspection, power-off resistance, first power, the bring-up test code, functional and
+field tests, rework checks), each with its date, the unit it ran on (`board 1`), its result (PASS, FAIL, CHECK, INFO) and
+the file that holds the details, then the faults still without a fix, what is still to test, and the procedures and test
+code ready to run. A board not built yet gets a report that says so.
+
+The source is the board's record, `HW_TESTS.json` in the board folder; the report is generated from it and never edited
+(`engine/hw_tests.py`). Nothing has to be remembered for the report to exist: `new_board.py`, `fab` and `arrival` write
+it, and `arrival score` records each scored sheet. Record everything else as it happens:
+
+```
+python pipeline/pcb.py <board dir> test-report add --test "First power, 12 V in" --result PASS --unit "board 1" \
+    --kind power --summary "idle 1.8 mA, +5V 5.12 V" --record BRINGUP_<name>_revA.md
+python pipeline/pcb.py <board dir> test-report add --test "Bring-up self-test" --unit "board 1" --kind code --log selftest.txt
+python pipeline/pcb.py <board dir> test-report add ... --result FAIL ... --resolution "U12 reflowed, 2026-11-14"
+python pipeline/pcb.py <board dir> test-report state ordered --date 2026-11-20 --note "5 PCBs, 2 assembled"
+python pipeline/engine/hw_tests.py repo <repo dir> --branches     # every board's report and the index
+```
+
+- `--log` counts a test program's PASS, FAIL and WARN lines (the bring-up test code prints one per part and net) and
+  copies the output into the board's `test_logs/` when it is not in the board folder already. A FAIL sets the result.
+- A FAIL stays under "Faults without a recorded fix" until its record has a `resolution`.
+- `state` records the owner's steps the pipeline cannot see: `ordered`, `built`, `verified`, `superseded`. Without one,
+  the report reads the board's own records: `designed` once `fab/README.md` exists, else `in design` with the gates
+  approved so far.
+- A board that predates the pipeline (no `board.py`) gets a `HW_TESTS.json` by hand with its name and revisions.
+- `repo --branches` also reads board folders that are only on other fetched branches, from git, and says so in their
+  report; a folder here that holds only the test record leans on the branch that holds its design. `repo --check` exits
+  1 when a report or the index is out of date. The per-board runs leave the index alone, so two board branches never
+  clash on it: run `repo` on the main branch after a merge.
+- A report is rewritten only when something other than its date changed.
 
 ### Trace sheets and the datasheet comparison
 
@@ -150,7 +245,7 @@ The owner's part was two taps and four typed lines. The schematic, the parts, th
 touched, and the pipeline rebuilt only what the via size reaches. A board laid out by hand would have had its fan-out,
 its power copper and its routing redrawn in the editor; here the cost overshoot found at the end cost one working day
 of machine time, and nothing before gate A was redone. What went wrong along the way, and the rules that came of it, are
-in docs/02 section 86.
+in docs/02 section 90.
 
 ### Tidying approved copper after routing
 
@@ -191,6 +286,7 @@ Record what was carried and why in the board's README.
 
 | File | What |
 |---|---|
+| `HW_TESTS.json` | the board's hardware test record: its revisions' states and every test (date, unit, result, record), the source of its `Hardware Test Reports` page |
 | `board.py` | name, outline, rev, owner; `GATE_A_SET`, gate recipes, `LAYER_STACK`, `GATE_B_CHECKS`, `KEEPOUT_COUNTS`, `COPPER_STYLE`, `COPPER_STYLE_ALL` (finish: every track H, V or 45 degrees), `STEP_ENV`, `SKIP_STEPS`, the fan-out and early-link switches (`FANOUT_AT_PLACEMENT`, `FANOUT_NUDGE`, `FANOUT_NETS_ADD`, `GATE_A_LINK_TRIAL`, `LOCAL_LINKS`, `NO_UNDER_BODY`, `PIN_ESCAPE`), `NET_VOLTAGE` and `VSPACE_GROUPS` (voltage spacing), fab notes (`FAB_SETTINGS`, `FAB_CONSIGNED`, `FAB_HAND_FIT`, `FAB_QTY`); for `planes` boards the power tables (`POWER_LINKS`, `POWER_TRUNKS`, `ISLAND_NETS`, ...). Every key is optional (`board_template/board.py` lists them) |
 | `scripts/design.py` | parts wired by pin name, LCSC numbers |
 | `scripts/placement.py` | outline, fixed parts, groups, anchors, net classes, routing settings |

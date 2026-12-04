@@ -2817,7 +2817,100 @@ review rounds.
   the pins it touches, and the tool stops if one wire group reaches two nets: a sheet that lights the wrong wire is
   worse than no sheet.
 
-## 86. The scope said 0.3 mm vias, the copper had 0.2 mm, and the quote showed it on order day (playbook demo5v rev B, 2026-11-27)
+## 86. A name in two PDFs, a machine path in a review zip, and a scope with no hazards line (playbook, 2026-11-27)
+
+- **What happened.** An independent review of the repository before it went public found the owner's first name in two
+  committed fab PDFs (a part's description carried it before the source was changed to "the owner") and a home folder
+  path 55 times inside the demo board's gate R review zip. `tools/privacy_check.py` passed both: it skipped PDF, zip and
+  STEP files as unreadable. The same review found the disclaimer and AGENTS.md rule 10 (professional review for risky
+  boards) in the README only: the scope template, `scope-check` and the skill never asked.
+- **Cause.** A KiCad PDF carries every field of every part, compressed, written as `\\u0028`-escaped strings: a fix to the
+  source does not reach a PDF until it is exported again. The zip's paths came from easyeda2kicad, which points each
+  footprint's 3D model at its own temporary output folder; `jlc_cpl.py fetch` kept that line in its cache, and gate R
+  zipped the whole `<name>.3dshapes/` folder, cache included. The same zip left out the schematic's pages, so the review
+  copy of a paged schematic opened with empty sheets.
+- **Rule now.** The privacy check opens zips (members and their names, nested zips) and PDFs (the inflated streams, the
+  dictionaries, with escapes undone) and reads STEP as text; a zip it cannot read is a finding. On main, CI fails when the
+  `PRIVACY_BLOCKLIST` secret holds no pattern. A generated file that fails is regenerated from its source, never patched.
+  `jlc_cpl.py fetch` drops the `(model ...)` block it caches; gate R's zip and `review_pack.py` leave out the EasyEDA cache
+  and `<name>.kicad_prl`, and gate R's zip carries every page in `sch_pages.json`. Must-have 10 of the scope has a hazards
+  line and a professional review line; `scope-check` holds the schematic until they are answered, and while a named
+  hazard (mains, lithium cells, over about 50 V, a vehicle or boat, safety or medical, for sale) says "not needed".
+- **Also met.** The history check still skips old PDFs and zips: their blobs stay in git history after the files are
+  fixed. Rewriting history is the owner's call; the fixed files are what a clone shows.
+
+## 87. A board begun elsewhere: the first two commands wrote over it (playbook, 2026-12-02)
+
+- **What happened.** A friend of the owner asked to put a board about half done in KiCad through the process. The check
+  used a stand-in drawn by hand in KiCad (a 94-part, 2-layer USB hub with its own libraries, arc tracks and pours, the
+  copper of half its nets removed). `new_board.py` run on its folder overwrote its README and both library tables, so
+  its own symbols and footprints no longer resolved. `gate-p` then wrote a 2-part generated schematic over its
+  23,000-line one and changed its `.kicad_pro`, with no warning; `gate-a` refuses only a board that already has tracks.
+- **Cause.** The stages own `<name>.kicad_sch` and `<name>.kicad_pcb` and write them from `design.py` and
+  `placement.py`; `new_board.py` guarded only against an existing `board.py`. Two smaller faults showed on the way: the
+  stock gate spent about a minute of empty retries on every BOM line with no LCSC number (31 lines, about 30 minutes),
+  and `gen_pcb.py`'s placement report crashed on a logo footprint with no pads.
+- **Rule now.** `new_board.py` refuses a folder that holds a KiCad (or EAGLE / KiCad 5) design or any file it would
+  write: start in an empty folder and keep the old project beside it as the reference (`pipeline/README.md`, "A board
+  begun elsewhere"). The stock gate fails a line with no LCSC number at once, without a lookup. A footprint with no pads
+  is left out of the placement report.
+- **Also met.** With a throwaway import script the circuit and placement carried exactly (45 of 45 nets pin for pin,
+  278 of 278 pads in place, the shaped outline through `placement.outline()`); the copper did not: `hand_routes.json`
+  holds no arcs or pours, and gate B lays its own power copper before hand routes come back. The gates also listed what
+  the old project's settings had hidden (45 courtyard overlaps, 0.6 mm silk text, 0.15 mm tracks).
+
+## 88. Importing a board begun elsewhere: scope first, a copy only, a review before anything is carried (playbook, 2026-12-02)
+
+- **What happened.** After section 87 the owner asked for an import step, in this order: talk through the scope as for
+  any board, then take the person's file and look at it, then recommend which gate it enters (a wrong schematic may mean
+  drawing it again). The person uploads a copy and keeps their own saved project, in case the tools break it.
+- **Rule now.** `new_board.py <dir> --begun-elsewhere`, gate S as usual, then `pcb.py <board> import <copy>`: a review
+  only (`import/IMPORT_REVIEW.md`). It copies the upload into `import/source/`, never writes to the folder given (hashed
+  before and after) and never opens their files in place. The owner then picks a level on a tap card and
+  `import-apply <level>` writes the sources: `redraw` (nothing), `circuit` (`design.py`, their references kept),
+  `placement` (plus `placement.py`, their outline and drawings), `copper` (plus their tracks, vias and zones laid locked
+  at gate B). Every gate after it still runs and still needs the owner's words; the import only decides what the gates
+  start from. `pipeline/README.md`, "A board begun elsewhere".
+- **The review recommends, the owner decides.** The level is the highest one nothing blocks: parts with no reference
+  number block everything; schematic and board apart block the placement; a placement the house rules refuse on more
+  than a fifth of the parts, or copper that fails them on more than a quarter of its items, blocks the copper. The sheet
+  lists what each later gate will stop on (order codes, courtyards, silk, track widths), found by running the house
+  rules (`engine/house_rules.py`, the same ones `gen_pcb.py` writes) on their board as it came.
+- **What the check proves.** Gate P compares the regenerated netlist with theirs pin for pin, gate A the pads with
+  theirs, and both go on the review sheet as items. Tested on the playbook's own example (151 parts, 72 nets, 4 layers,
+  411 pads, 840 tracks, 499 vias, 7 zones carried) and on a hand-drawn 94-part 2-layer board through gate P.
+- **Traps met.** (a) A footprint may hold several pads with one number: match a pad by number and position, or parts
+  are reported as moved. (b) KiCad's board-edge box includes the line width: measure the outline on the line centres or
+  a 70 mm board becomes 70.1. (c) In `pcbnew`, after `BOARD.Remove()` or a zone fill the track and zone lists can come
+  back as bare pointers: count before, or reload the board. (d) An empty `.pretty` folder needs
+  `PCB_IO_MGR.FindPlugin(PCB_IO_MGR.KICAD_SEXP)` to save a footprint into. (e) A footprint exported from their board
+  keeps their extra fields; strip them, or the gate A lock sees a difference. (f) Their net names differ between
+  schematic and board on a paged design: compare how the pins group, not the names.
+- **Not carried.** Their design rules (the house rules replace them; their net classes are kept) and copper on a net whose part moved since their placement (listed in `gateB/import_copper.json`).
+  A project that is not KiCad 6 or later must be opened and saved in KiCad 10 by its owner first.
+
+## 89. Bench results lived in chat and scattered logs: one hardware test report per board (playbook, 2026-12-03)
+
+- **What happened.** Three boards had been on the bench (mother_hat rev A and rev B, NAV54 rev D). Their results sat in
+  a bring-up log in one repository, a worked example in `docs/10`, a shared folder and chat messages; rev A's README
+  still said "not built" weeks after its +5V short. `arrival score` printed its table and kept
+  nothing. Nobody could answer "what has been tested on this board, when, and did it pass" from the repository alone,
+  and the other dozen boards had no page saying they had not been built.
+- **Rule now** (the owner's, 2026-12-03). Every repository that holds boards keeps a `Hardware Test Reports` folder at
+  its root: one report per board revision, with every hardware test, its date, the unit, its result and the file that
+  holds the details, the faults still without a fix, what is left to test and the test code ready to run. The source
+  is the board's `HW_TESTS.json`; the report is generated (`engine/hw_tests.py`) and never edited. `new_board.py`,
+  `fab` and `arrival` write it, so every board has one from its first day; `arrival score` keeps each scored sheet in
+  `arrival/scores/` and records it; everything else goes in with `pcb.py <board> test-report add` as it happens,
+  `--log` for the test code's output (its PASS, FAIL and WARN lines are counted) and `--resolution` when a FAIL is fixed.
+  A FAIL never leaves the record; it gains the fix.
+- **How to apply.** Record a test the day it runs, in the board's own thread, with the unit (`board 1`) and the record
+  file, not only in the chat. A board from before the pipeline gets a `HW_TESTS.json` by hand. On the main branch,
+  `hw_tests.py repo <repo> --branches` writes every report and the index, including boards still on their own branches;
+  per-board runs leave the index alone so two board branches never clash on it. The folder name has spaces because the
+  owner named it so: quote it in a shell.
+
+## 90. The scope said 0.3 mm vias, the copper had 0.2 mm, and the quote showed it on order day (playbook demo5v rev B, 2026-11-27)
 
 What happened. The demo board had passed every gate and had a fab package. On order day the owner opened the fab's
 quote: 5 boards, 4 layers, 70 x 45 mm. With the via option the board needed (0.2 mm holes) it read about A$75; with

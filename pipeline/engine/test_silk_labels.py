@@ -1,4 +1,4 @@
-"""Test of the silk labels a board asks for (placement.SILK_LABELS, gen_pcb.pin_labels; docs/02 section 86): on the
+"""Test of the silk labels a board asks for (placement.SILK_LABELS, gen_pcb.pin_labels; docs/02 section 90): on the
 generated board every label that is not optional is drawn on its side's silk layer, at least 1.0 mm high, and clear of
 every pad on that side (the fab cuts ink off pads). A board with no SILK_LABELS has nothing to check.
 

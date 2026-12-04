@@ -21,13 +21,13 @@ STAGES = [
     ("Before any board work", "every session",
      ["0", "42", "6", "72"]),
     ("Scope and process", "before gate S; when a gate is re-opened or re-approved",
-     ["42", "21", "36", "75", "86"]),
+     ["42", "21", "36", "75", "86", "87", "88", "90"]),
     ("Parts, datasheets and footprints", "before gate P, and whenever a part or an order code changes",
      ["1", "6b", "6c", "6d", "39", "40", "43", "72", "76", "77", "85"]),
     ("Schematic", "before gate P",
      ["2", "40", "43", "71", "76", "78", "85"]),
     ("Placement", "before the floorplan check and gate A",
-     ["3", "9", "13", "14", "15", "18", "24", "34", "36", "47", "7", "79", "81", "86"]),
+     ["3", "9", "13", "14", "15", "18", "24", "34", "36", "47", "7", "79", "81", "90"]),
     ("Power copper", "before gate B",
      ["6e", "6h", "10", "11", "16", "17", "20", "28", "29", "31", "32", "33", "35", "37", "38", "41", "44", "48", "49",
       "51", "52", "62", "64", "70", "73", "82", "83", "84"]),
@@ -38,9 +38,9 @@ STAGES = [
     ("Finish gates and verification", "before the finish stage and gate R",
      ["4", "45", "6g", "73"]),
     ("Fab package and the order", "before the fab stage, and again on order day",
-     ["6g", "58", "59", "69", "80", "54", "43", "5", "5b"]),
+     ["6g", "58", "59", "69", "80", "54", "43", "5", "5b", "86"]),
     ("Arrival and assembly", "when the boards come back",
-     ["8", "54", "60", "61"]),
+     ["8", "54", "60", "61", "89"]),
 ]
 
 HEAD = re.compile(r"^## (\d+[a-z]?)\. (.+?)\s*$")
