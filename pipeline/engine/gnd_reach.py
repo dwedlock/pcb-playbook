@@ -37,7 +37,8 @@ NET = "GND"
 OUTER = (pcbnew.F_Cu, pcbnew.B_Cu)
 TIED_ROLES = ("in_pad", "ep_stub", "power", "rf", "decap")
 TIE_EDGE, TIE_STEP, TIE_TRIES = 0.02, 0.05, 400   # mm, mm, spots: a via inside an untied pour piece (tie_pieces)
-PAD_VIA = (0.35, 0.2)  # mm: a via in a small pad (board.py GND_REACH_PAD_VIAS), the signal via size (the owner 2026-10-17)
+import vias                                 # noqa: E402  fit(): no via under the board's VIA_MIN_HOLE
+PAD_VIA = vias.fit(0.35, 0.2)  # mm: a via in a small pad (board.py GND_REACH_PAD_VIAS), the signal via size (the owner 2026-10-17)
 TIE_VIAS = ((fanout2.VIA_D, fanout2.VIA_DRILL), PAD_VIA)   # a piece tie: the fan-out's via, else the signal via (same drill)
 REACH_SHARE = 1.5    # mm: a pad the pour can't reach may take a stub to a GND via this close when no via of its own fits
 COLOURS = {"in_pad": (30, 150, 60), "ep_stub": (0, 150, 150), "power": (230, 120, 0), "rf": (150, 60, 190),

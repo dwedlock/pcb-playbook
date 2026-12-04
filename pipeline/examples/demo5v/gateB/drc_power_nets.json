@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-22T04:16:17",
+    "date": "2026-11-27T07:50:33",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -42,334 +42,12 @@
             "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
-                    "pos": {
-                        "x": 45.25,
-                        "y": 33.8375
-                    },
-                    "uuid": "0153a688-3098-407d-965a-1079380bb872"
-                },
-                {
-                    "description": "Pad 14 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 45.25,
-                        "y": 33.8375
-                    },
-                    "uuid": "8b12fcdf-4bbb-421a-9c8b-6e4780b6a171"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
-                    "pos": {
-                        "x": 40.75,
-                        "y": 42.1625
-                    },
-                    "uuid": "1e1249c3-f3b0-4209-870d-ff5ee7ac161a"
-                },
-                {
-                    "description": "Pad 38 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 40.75,
-                        "y": 42.1625
-                    },
-                    "uuid": "d51ccd69-781e-45ae-8000-ca396e426340"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
-                    "pos": {
-                        "x": 44.75,
-                        "y": 33.8375
-                    },
-                    "uuid": "1e81de5a-b04e-4de7-8bce-76aa6f8da5f0"
-                },
-                {
-                    "description": "Pad 15 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 44.75,
-                        "y": 33.8375
-                    },
-                    "uuid": "6f085833-b208-483c-b621-63ad484fa9f0"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0000 mm",
-                    "pos": {
-                        "x": 28.245,
-                        "y": 41.25
-                    },
-                    "uuid": "1f389fb2-bff3-4b30-af93-074de55b900a"
-                },
-                {
-                    "description": "Pad A5 [<no net>] of J1 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 28.245,
-                        "y": 41.25
-                    },
-                    "uuid": "e6ddce78-9033-45f9-90be-f0f4b05f6fec"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
-                    "pos": {
-                        "x": 43.25,
-                        "y": 42.1625
-                    },
-                    "uuid": "24a06422-d665-49c3-b83b-2ec8618ea647"
-                },
-                {
-                    "description": "Pad 43 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 43.25,
-                        "y": 42.1625
-                    },
-                    "uuid": "a46f9fcd-e060-4098-b3a9-db931b17763d"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
-                    "pos": {
-                        "x": 47.1625,
-                        "y": 36.25
-                    },
-                    "uuid": "27150788-5dfa-481a-b864-34721657d63a"
-                },
-                {
-                    "description": "Pad 10 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 47.1625,
-                        "y": 36.25
-                    },
-                    "uuid": "c53949ea-8115-4fed-aa69-b15c90fd37e5"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
-                    "pos": {
-                        "x": 38.8375,
-                        "y": 37.25
-                    },
-                    "uuid": "30b88326-dcfc-465f-af6b-134e4bdc76bd"
-                },
-                {
-                    "description": "Pad 29 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 38.8375,
-                        "y": 37.25
-                    },
-                    "uuid": "0c48f89f-2cf9-4c7c-9995-fa03bbd51c95"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
-                    "pos": {
-                        "x": 38.8375,
-                        "y": 37.75
-                    },
-                    "uuid": "3108a5d6-8b3e-466a-8c24-6d62e05ce677"
-                },
-                {
-                    "description": "Pad 30 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 38.8375,
-                        "y": 37.75
-                    },
-                    "uuid": "55efe80f-aad0-48ca-ba83-0b1916e4f381"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
-                    "pos": {
-                        "x": 47.1625,
-                        "y": 35.75
-                    },
-                    "uuid": "3f484b3d-dfaf-467b-b4e6-64aa8088c447"
-                },
-                {
-                    "description": "Pad 11 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 47.1625,
-                        "y": 35.75
-                    },
-                    "uuid": "a283cbc2-c23e-4640-a09b-71efde51053a"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0000 mm",
-                    "pos": {
-                        "x": 28.245,
-                        "y": 44.25
-                    },
-                    "uuid": "429f023d-91b9-462a-8694-c4ecaadbe085"
-                },
-                {
-                    "description": "Pad B5 [<no net>] of J1 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 28.245,
-                        "y": 44.25
-                    },
-                    "uuid": "aa769ec9-3bf3-4dcc-8729-a591d2f7119a"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
-                    "pos": {
-                        "x": 44.25,
-                        "y": 33.8375
-                    },
-                    "uuid": "4bf26cbe-9a18-40c9-a4ec-dd4a8e25366f"
-                },
-                {
-                    "description": "Pad 16 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 44.25,
-                        "y": 33.8375
-                    },
-                    "uuid": "91ccaba7-9bac-403f-9641-1e485e8a8835"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 0.7000 mm",
-                    "pos": {
-                        "x": 61.45,
-                        "y": 31.25
-                    },
-                    "uuid": "4e58031a-5969-48db-877c-bb4514f7dba7"
-                },
-                {
-                    "description": "Pad 1 [<no net>] of U8 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 61.45,
-                        "y": 31.25
-                    },
-                    "uuid": "4754f01a-d2b1-4c8b-b938-7cd8e0eb3b24"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
-                    "pos": {
-                        "x": 42.75,
-                        "y": 42.1625
-                    },
-                    "uuid": "4f04bcc1-5524-498e-98bb-161d43cde2a0"
-                },
-                {
-                    "description": "Pad 42 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 42.75,
-                        "y": 42.1625
-                    },
-                    "uuid": "ddd04a53-10af-4f00-852f-81bdf94f8044"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
-                    "pos": {
-                        "x": 41.75,
-                        "y": 42.1625
-                    },
-                    "uuid": "52b6838d-c761-4eb4-84df-a9294e48cb99"
-                },
-                {
-                    "description": "Pad 40 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 41.75,
-                        "y": 42.1625
-                    },
-                    "uuid": "ac0498d1-ebde-468c-bc6b-4fb9794b9261"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
                     "pos": {
                         "x": 42.25,
                         "y": 42.1625
                     },
-                    "uuid": "568d2a0c-0156-42f9-9773-9ba2f12b3066"
+                    "uuid": "0993ae67-36a1-4a93-80c9-584c75e03847"
                 },
                 {
                     "description": "Pad 41 [<no net>] of U5 on L1_Top_Signal_Parts",
@@ -377,7 +55,7 @@
                         "x": 42.25,
                         "y": 42.1625
                     },
-                    "uuid": "2c4509d6-2361-4a8f-902e-5e4de067f668"
+                    "uuid": "c53d3d08-a4a5-4509-a545-67722256a7bf"
                 }
             ],
             "severity": "error",
@@ -387,58 +65,12 @@
             "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.3000 mm",
-                    "pos": {
-                        "x": 64.55,
-                        "y": 32.75
-                    },
-                    "uuid": "601433c8-ce24-4624-94ce-9156944b6d38"
-                },
-                {
-                    "description": "Pad 5 [<no net>] of U8 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 64.55,
-                        "y": 32.75
-                    },
-                    "uuid": "f4e2eaae-95dd-4649-9df3-382f7de1a3b2"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
-                    "pos": {
-                        "x": 45.75,
-                        "y": 33.8375
-                    },
-                    "uuid": "60260767-e8ef-4e6f-96a3-9110e4cc1649"
-                },
-                {
-                    "description": "Pad 13 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 45.75,
-                        "y": 33.8375
-                    },
-                    "uuid": "b93091d6-3501-41bb-9df4-c8b85d9e1e1d"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
                     "pos": {
                         "x": 47.1625,
                         "y": 35.25
                     },
-                    "uuid": "60b56032-ca85-410b-a347-528a1c616618"
+                    "uuid": "0a2c29d8-3467-4134-82dc-cc6e2b924cd5"
                 },
                 {
                     "description": "Pad 12 [<no net>] of U5 on L1_Top_Signal_Parts",
@@ -446,7 +78,7 @@
                         "x": 47.1625,
                         "y": 35.25
                     },
-                    "uuid": "8eb82cf1-a2a3-480b-a8ab-d7056e09f561"
+                    "uuid": "3a4db4a7-680a-4285-aeb4-09a5ba42ecdd"
                 }
             ],
             "severity": "error",
@@ -456,104 +88,12 @@
             "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
-                    "pos": {
-                        "x": 43.25,
-                        "y": 33.8375
-                    },
-                    "uuid": "6dcb872c-08da-42c2-9881-3498f5bfa807"
-                },
-                {
-                    "description": "Pad 18 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 43.25,
-                        "y": 33.8375
-                    },
-                    "uuid": "d24a2820-2e0f-4430-84fd-c4bf5099f5e7"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 0.7000 mm",
-                    "pos": {
-                        "x": 64.55,
-                        "y": 32.25
-                    },
-                    "uuid": "7d5e7ac8-284c-4aca-bc30-ab028c43157c"
-                },
-                {
-                    "description": "Pad 6 [<no net>] of U8 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 64.55,
-                        "y": 32.25
-                    },
-                    "uuid": "c2a129fb-547c-409b-ace6-dc1006d30626"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
-                    "pos": {
-                        "x": 42.75,
-                        "y": 33.8375
-                    },
-                    "uuid": "a138a24c-0de8-42d7-aba4-429e1ced0e54"
-                },
-                {
-                    "description": "Pad 19 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 42.75,
-                        "y": 33.8375
-                    },
-                    "uuid": "e09f6a8b-a32b-45af-810a-dbd24cc432c5"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
-                    "pos": {
-                        "x": 38.8375,
-                        "y": 38.25
-                    },
-                    "uuid": "a7433795-aa4a-427f-8fe7-2defe6882ce4"
-                },
-                {
-                    "description": "Pad 31 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 38.8375,
-                        "y": 38.25
-                    },
-                    "uuid": "8e9ad65a-460e-444f-b665-88fd79db2f27"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
                     "pos": {
                         "x": 47.1625,
                         "y": 37.75
                     },
-                    "uuid": "b51376a3-1008-473b-9733-592247eeb4dc"
+                    "uuid": "11967244-c882-4df7-afeb-8efc136a8378"
                 },
                 {
                     "description": "Pad 7 [<no net>] of U5 on L1_Top_Signal_Parts",
@@ -561,7 +101,7 @@
                         "x": 47.1625,
                         "y": 37.75
                     },
-                    "uuid": "3e9c372c-142f-4029-8768-86e45e9fcbcb"
+                    "uuid": "c64447e4-1b98-44f8-bddb-00e15eecef31"
                 }
             ],
             "severity": "error",
@@ -571,81 +111,12 @@
             "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
-                    "pos": {
-                        "x": 43.75,
-                        "y": 42.1625
-                    },
-                    "uuid": "bd7a5a18-e327-4d4e-8d9a-47d2c67d6fc3"
-                },
-                {
-                    "description": "Pad 44 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 43.75,
-                        "y": 42.1625
-                    },
-                    "uuid": "8e3a262e-e3a3-49a1-b8e3-7a8e207a4d9e"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
-                    "pos": {
-                        "x": 43.75,
-                        "y": 33.8375
-                    },
-                    "uuid": "ccad94e6-3eaa-4c21-bbd0-82ed2af00e13"
-                },
-                {
-                    "description": "Pad 17 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 43.75,
-                        "y": 33.8375
-                    },
-                    "uuid": "58952b73-786a-485c-ba3b-e87876fc5043"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
-                    "pos": {
-                        "x": 40.25,
-                        "y": 42.1625
-                    },
-                    "uuid": "e7dfb4b0-25ce-4da4-8f50-17f16b0ab04b"
-                },
-                {
-                    "description": "Pad 37 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 40.25,
-                        "y": 42.1625
-                    },
-                    "uuid": "3b48b400-071f-444b-880d-c8ca9947253c"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.6125 mm",
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
                     "pos": {
                         "x": 41.25,
                         "y": 42.1625
                     },
-                    "uuid": "ebca11c1-2b17-4e7a-beac-f4b3b6579dcd"
+                    "uuid": "1f0e85f1-4048-4d21-9289-058e05272216"
                 },
                 {
                     "description": "Pad 39 [<no net>] of U5 on L1_Top_Signal_Parts",
@@ -653,7 +124,7 @@
                         "x": 41.25,
                         "y": 42.1625
                     },
-                    "uuid": "dcb05f6b-7667-470e-9dc1-f8497ac0d41e"
+                    "uuid": "b925e74c-6364-4a7f-9881-7018fcc4e12b"
                 }
             ],
             "severity": "error",
@@ -663,12 +134,81 @@
             "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0125 mm",
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 37.25
+                    },
+                    "uuid": "28e4f938-39e3-4b50-b3f0-ef6fa43c4954"
+                },
+                {
+                    "description": "Pad 29 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 37.25
+                    },
+                    "uuid": "aba5718c-d913-43c3-bcd5-5edb3134c878"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
+                    "pos": {
+                        "x": 44.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "2985519c-23b5-42eb-ad5b-10c9f5ab1bea"
+                },
+                {
+                    "description": "Pad 15 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 44.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "689e07e5-687e-46df-b70e-b04994db4f85"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 38.25
+                    },
+                    "uuid": "2b4ff261-2a36-4ca3-bf72-a6446e1af1c1"
+                },
+                {
+                    "description": "Pad 31 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 38.25
+                    },
+                    "uuid": "9faa595c-5223-478c-bd3c-1220a6b7dd5a"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
                     "pos": {
                         "x": 38.8375,
                         "y": 39.75
                     },
-                    "uuid": "f552b4be-7411-45d6-84ff-59577be6befa"
+                    "uuid": "403aff89-b258-4088-9ee0-d6c615444f4d"
                 },
                 {
                     "description": "Pad 34 [<no net>] of U5 on L1_Top_Signal_Parts",
@@ -676,195 +216,425 @@
                         "x": 38.8375,
                         "y": 39.75
                     },
-                    "uuid": "d008e2c9-77af-409f-bf14-f4ff4196a2ca"
+                    "uuid": "801c48db-1945-4cbb-858e-5a019a448015"
                 }
             ],
             "severity": "error",
             "type": "solder_mask_bridge"
         },
         {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Pad 1 [<no net>] of U8 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 61.45,
-                        "y": 31.25
-                    },
-                    "uuid": "4754f01a-d2b1-4c8b-b938-7cd8e0eb3b24"
-                },
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 60.75,
-                        "y": 31.25
-                    },
-                    "uuid": "fd4aece8-3224-46bb-95c5-114c57816024"
-                }
-            ],
-            "severity": "error",
-            "type": "hole_clearance"
-        },
-        {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
-            "items": [
-                {
-                    "description": "Pad 6 [<no net>] of U8 on L1_Top_Signal_Parts",
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.4000 mm",
                     "pos": {
                         "x": 64.55,
-                        "y": 32.25
+                        "y": 32.75
                     },
-                    "uuid": "c2a129fb-547c-409b-ace6-dc1006d30626"
+                    "uuid": "4db8bb4a-656b-4eb3-8c95-8a16199f81af"
                 },
                 {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "description": "Pad 5 [<no net>] of U8 on L1_Top_Signal_Parts",
                     "pos": {
-                        "x": 65.25,
-                        "y": 32.25
+                        "x": 64.55,
+                        "y": 32.75
                     },
-                    "uuid": "783325e8-d4cd-4bc8-8871-57194ba1b48d"
+                    "uuid": "20cf1384-e2a4-4f03-9cce-a94a95a0acb2"
                 }
             ],
             "severity": "error",
-            "type": "hole_clearance"
+            "type": "solder_mask_bridge"
         },
         {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Pad 10 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
                     "pos": {
-                        "x": 47.1625,
-                        "y": 36.25
+                        "x": 41.75,
+                        "y": 42.1625
                     },
-                    "uuid": "c53949ea-8115-4fed-aa69-b15c90fd37e5"
+                    "uuid": "4edb9312-bb4c-4126-ae4f-4e75967167b8"
                 },
                 {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "description": "Pad 40 [<no net>] of U5 on L1_Top_Signal_Parts",
                     "pos": {
-                        "x": 48.175,
-                        "y": 36.25
+                        "x": 41.75,
+                        "y": 42.1625
                     },
-                    "uuid": "e14a838c-212a-4977-bbfc-477a9848f126"
+                    "uuid": "250b9de8-374a-41e3-af09-ccdc20578cdb"
                 }
             ],
             "severity": "error",
-            "type": "hole_clearance"
+            "type": "solder_mask_bridge"
         },
         {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Pad 12 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
                     "pos": {
-                        "x": 47.1625,
-                        "y": 35.25
-                    },
-                    "uuid": "8eb82cf1-a2a3-480b-a8ab-d7056e09f561"
-                },
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 48.175,
-                        "y": 35.25
-                    },
-                    "uuid": "a3f59b58-d973-4d38-b562-87fc3d193a30"
-                }
-            ],
-            "severity": "error",
-            "type": "hole_clearance"
-        },
-        {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
-            "items": [
-                {
-                    "description": "Pad 13 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 45.75,
+                        "x": 43.75,
                         "y": 33.8375
                     },
-                    "uuid": "b93091d6-3501-41bb-9df4-c8b85d9e1e1d"
+                    "uuid": "5fbb9ff4-da5f-4213-b6cf-ea6d98512567"
                 },
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 45.75,
-                        "y": 32.825
-                    },
-                    "uuid": "97a22d65-958d-4b99-b5ae-6ce205ed4d3b"
-                }
-            ],
-            "severity": "error",
-            "type": "hole_clearance"
-        },
-        {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
-            "items": [
-                {
-                    "description": "Pad 15 [<no net>] of U5 on L1_Top_Signal_Parts",
-                    "pos": {
-                        "x": 44.75,
-                        "y": 33.8375
-                    },
-                    "uuid": "6f085833-b208-483c-b621-63ad484fa9f0"
-                },
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 44.75,
-                        "y": 32.825
-                    },
-                    "uuid": "c7603ad2-df4c-4cfd-bb54-fec2b706818c"
-                }
-            ],
-            "severity": "error",
-            "type": "hole_clearance"
-        },
-        {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
-            "items": [
                 {
                     "description": "Pad 17 [<no net>] of U5 on L1_Top_Signal_Parts",
                     "pos": {
                         "x": 43.75,
                         "y": 33.8375
                     },
-                    "uuid": "58952b73-786a-485c-ba3b-e87876fc5043"
-                },
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 43.75,
-                        "y": 32.825
-                    },
-                    "uuid": "6cdef2ee-3b0a-4a3e-b77a-c90671e20625"
+                    "uuid": "0b721c7b-86e9-4f26-80e4-ab0ffff007c9"
                 }
             ],
             "severity": "error",
-            "type": "hole_clearance"
+            "type": "solder_mask_bridge"
         },
         {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "description": "Front solder mask aperture bridges items with different nets",
             "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 33.8375
+                    },
+                    "uuid": "677d992a-e54d-4418-a9cf-5ad866bf0a6d"
+                },
+                {
+                    "description": "Pad 18 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 33.8375
+                    },
+                    "uuid": "a5d06cd2-9c6a-45e0-94d2-b2c0cf5a38be"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
+                    "pos": {
+                        "x": 45.25,
+                        "y": 33.8375
+                    },
+                    "uuid": "7997fac2-345f-4751-ac95-ca9a57197fcc"
+                },
+                {
+                    "description": "Pad 14 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 45.25,
+                        "y": 33.8375
+                    },
+                    "uuid": "c75f0ce4-a1d8-46a5-a2a1-5cfbd45757b7"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 42.1625
+                    },
+                    "uuid": "7ec94f80-bea7-4081-9855-36d6d04152ac"
+                },
+                {
+                    "description": "Pad 43 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 42.1625
+                    },
+                    "uuid": "21468ba1-3b34-4afd-9861-8cc99eda44cb"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 42.1625
+                    },
+                    "uuid": "87c23cac-1fb0-4164-8f66-f908bb24678a"
+                },
+                {
+                    "description": "Pad 42 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 42.1625
+                    },
+                    "uuid": "ed07d1e7-dab5-4faa-a18d-dd5e6a0daf4b"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "8cb5e477-521c-4212-8abc-fabd3c6337bb"
+                },
                 {
                     "description": "Pad 19 [<no net>] of U5 on L1_Top_Signal_Parts",
                     "pos": {
                         "x": 42.75,
                         "y": 33.8375
                     },
-                    "uuid": "e09f6a8b-a32b-45af-810a-dbd24cc432c5"
-                },
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 42.75,
-                        "y": 32.825
-                    },
-                    "uuid": "a138be05-2999-4b89-96c8-0fe1269db9ae"
+                    "uuid": "5b6d1fdb-9fd0-43e5-977b-dff2262ed5ff"
                 }
             ],
             "severity": "error",
-            "type": "hole_clearance"
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
+                    "pos": {
+                        "x": 47.1625,
+                        "y": 35.75
+                    },
+                    "uuid": "901a2376-7653-4c44-82b2-ea382f6a3801"
+                },
+                {
+                    "description": "Pad 11 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 47.1625,
+                        "y": 35.75
+                    },
+                    "uuid": "c04f42b7-46ae-403a-a951-513dbc606aa0"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 37.75
+                    },
+                    "uuid": "99fb7d40-ea57-40a6-a9f0-8cd2e4f92f8a"
+                },
+                {
+                    "description": "Pad 30 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 38.8375,
+                        "y": 37.75
+                    },
+                    "uuid": "89c1d295-7b54-4699-8157-4a5f118c7516"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "b7a54034-9e09-4b7e-84ff-e430b24594c6"
+                },
+                {
+                    "description": "Pad 13 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "026f4a9d-2a94-4c18-99e3-7089d9711ddf"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
+                    "pos": {
+                        "x": 40.75,
+                        "y": 42.1625
+                    },
+                    "uuid": "b9abbdfc-ce22-46d6-a45b-d85ea1f581ba"
+                },
+                {
+                    "description": "Pad 38 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 40.75,
+                        "y": 42.1625
+                    },
+                    "uuid": "e13a1698-054e-4807-acac-f2e1236b966f"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0625 mm",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 42.1625
+                    },
+                    "uuid": "c3e02af3-5c3f-49bb-abcb-b1f00c8d66ba"
+                },
+                {
+                    "description": "Pad 44 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 42.1625
+                    },
+                    "uuid": "ff1ba554-19fa-45dc-8c96-f55540588191"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0500 mm",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 44.25
+                    },
+                    "uuid": "c7061ed7-ec01-4dcf-978b-e87032c0aacc"
+                },
+                {
+                    "description": "Pad B5 [<no net>] of J1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 44.25
+                    },
+                    "uuid": "1e131319-f37a-4eee-a107-bf4ae294646d"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
+                    "pos": {
+                        "x": 40.25,
+                        "y": 42.1625
+                    },
+                    "uuid": "e130ac92-91e4-411e-943c-f272bba33539"
+                },
+                {
+                    "description": "Pad 37 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 40.25,
+                        "y": 42.1625
+                    },
+                    "uuid": "4b1d4ff5-ffb3-4515-8f33-8f223cf98e74"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.7125 mm",
+                    "pos": {
+                        "x": 44.25,
+                        "y": 33.8375
+                    },
+                    "uuid": "e7c52475-f0bc-4840-8013-275511a4d351"
+                },
+                {
+                    "description": "Pad 16 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 44.25,
+                        "y": 33.8375
+                    },
+                    "uuid": "148affa1-e0ac-49d3-a916-84ce15a23d6e"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 0.7500 mm",
+                    "pos": {
+                        "x": 64.55,
+                        "y": 32.25
+                    },
+                    "uuid": "ea351a91-4a94-4842-b6f8-cd53898fd67a"
+                },
+                {
+                    "description": "Pad 6 [<no net>] of U8 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.55,
+                        "y": 32.25
+                    },
+                    "uuid": "c3dd73eb-6e4f-4697-90b0-e037e3a80a87"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [<no net>] on L1_Top_Signal_Parts, length 1.0500 mm",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 41.25
+                    },
+                    "uuid": "edac1bd4-c9e8-43b7-a8a9-ea8da784e7a0"
+                },
+                {
+                    "description": "Pad A5 [<no net>] of J1 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 28.245,
+                        "y": 41.25
+                    },
+                    "uuid": "4cc17742-8ba6-4cfc-81ae-e0b302e34081"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
         },
         {
             "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
@@ -875,15 +645,15 @@
                         "x": 28.245,
                         "y": 41.25
                     },
-                    "uuid": "e6ddce78-9033-45f9-90be-f0f4b05f6fec"
+                    "uuid": "4cc17742-8ba6-4cfc-81ae-e0b302e34081"
                 },
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
-                        "x": 29.245,
+                        "x": 29.295,
                         "y": 41.25
                     },
-                    "uuid": "b5f2026e-4412-4b45-9df6-6db85ccbc2fd"
+                    "uuid": "5dccd973-6f14-499e-9606-2e0ab5aeb6a8"
                 }
             ],
             "severity": "error",
@@ -898,15 +668,153 @@
                         "x": 28.245,
                         "y": 44.25
                     },
-                    "uuid": "aa769ec9-3bf3-4dcc-8729-a591d2f7119a"
+                    "uuid": "1e131319-f37a-4eee-a107-bf4ae294646d"
                 },
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
-                        "x": 29.245,
+                        "x": 29.295,
                         "y": 44.25
                     },
-                    "uuid": "1e3b6baa-8af0-4545-891f-712b84af418d"
+                    "uuid": "22c40b80-a073-4ad9-ad43-559682d0a22b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [<no net>] of U8 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 64.55,
+                        "y": 32.25
+                    },
+                    "uuid": "c3dd73eb-6e4f-4697-90b0-e037e3a80a87"
+                },
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 65.3,
+                        "y": 32.25
+                    },
+                    "uuid": "419f7638-84af-4745-b5ff-7f962982008a"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Pad 12 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 47.1625,
+                        "y": 35.25
+                    },
+                    "uuid": "3a4db4a7-680a-4285-aeb4-09a5ba42ecdd"
+                },
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.225,
+                        "y": 35.25
+                    },
+                    "uuid": "a656a3a7-c0f9-4c2c-a9bd-7b62e022db0c"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Pad 13 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "026f4a9d-2a94-4c18-99e3-7089d9711ddf"
+                },
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 32.775
+                    },
+                    "uuid": "d80e071d-8653-4a6c-990f-f2da01240b28"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Pad 15 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 44.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "689e07e5-687e-46df-b70e-b04994db4f85"
+                },
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 44.75,
+                        "y": 32.775
+                    },
+                    "uuid": "3b824b30-63fd-4252-89bc-58fb4f0854b4"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Pad 17 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "0b721c7b-86e9-4f26-80e4-ab0ffff007c9"
+                },
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 32.775
+                    },
+                    "uuid": "33d45da4-f02b-4192-a29c-52844303f0ea"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Pad 19 [<no net>] of U5 on L1_Top_Signal_Parts",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 33.8375
+                    },
+                    "uuid": "5b6d1fdb-9fd0-43e5-977b-dff2262ed5ff"
+                },
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 32.775
+                    },
+                    "uuid": "43a7008b-84de-4ab1-ba13-51a9ff8acdde"
                 }
             ],
             "severity": "error",
@@ -921,15 +829,15 @@
                         "x": 38.8375,
                         "y": 37.75
                     },
-                    "uuid": "55efe80f-aad0-48ca-ba83-0b1916e4f381"
+                    "uuid": "89c1d295-7b54-4699-8157-4a5f118c7516"
                 },
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
-                        "x": 37.825,
+                        "x": 37.775,
                         "y": 37.75
                     },
-                    "uuid": "61bedb31-f06d-42ce-b789-ccbb85a0fa38"
+                    "uuid": "8cd70f89-9a88-475d-ba0b-6a0bcc0f78f0"
                 }
             ],
             "severity": "error",
@@ -944,15 +852,15 @@
                         "x": 38.8375,
                         "y": 39.75
                     },
-                    "uuid": "d008e2c9-77af-409f-bf14-f4ff4196a2ca"
+                    "uuid": "801c48db-1945-4cbb-858e-5a019a448015"
                 },
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
-                        "x": 37.825,
+                        "x": 37.775,
                         "y": 39.75
                     },
-                    "uuid": "71fd877b-14bb-4ba1-bab1-effcc21dce45"
+                    "uuid": "6fbd5950-5405-4d44-9c03-aa0ca4b29730"
                 }
             ],
             "severity": "error",
@@ -967,15 +875,15 @@
                         "x": 40.75,
                         "y": 42.1625
                     },
-                    "uuid": "d51ccd69-781e-45ae-8000-ca396e426340"
+                    "uuid": "e13a1698-054e-4807-acac-f2e1236b966f"
                 },
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
                         "x": 40.75,
-                        "y": 43.175
+                        "y": 43.225
                     },
-                    "uuid": "3f3604e7-b3f4-4301-b354-cf51fc269690"
+                    "uuid": "89d4820e-d80d-4e99-bbdd-6d2c557ea176"
                 }
             ],
             "severity": "error",
@@ -990,15 +898,15 @@
                         "x": 41.75,
                         "y": 42.1625
                     },
-                    "uuid": "ac0498d1-ebde-468c-bc6b-4fb9794b9261"
+                    "uuid": "250b9de8-374a-41e3-af09-ccdc20578cdb"
                 },
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
                         "x": 41.75,
-                        "y": 43.175
+                        "y": 43.225
                     },
-                    "uuid": "6dfe672b-f61c-4a17-9cc2-7538c69d0ab9"
+                    "uuid": "32c176af-d2de-480b-8bbf-8f63de19d7f5"
                 }
             ],
             "severity": "error",
@@ -1013,15 +921,15 @@
                         "x": 42.75,
                         "y": 42.1625
                     },
-                    "uuid": "ddd04a53-10af-4f00-852f-81bdf94f8044"
+                    "uuid": "ed07d1e7-dab5-4faa-a18d-dd5e6a0daf4b"
                 },
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
                         "x": 42.75,
-                        "y": 43.175
+                        "y": 43.225
                     },
-                    "uuid": "e4e8b14d-caeb-4763-9e6a-3f03db6c8e6c"
+                    "uuid": "a9d1b7d4-9b5e-40c3-b86a-e9573d275540"
                 }
             ],
             "severity": "error",
@@ -1036,15 +944,15 @@
                         "x": 43.75,
                         "y": 42.1625
                     },
-                    "uuid": "8e3a262e-e3a3-49a1-b8e3-7a8e207a4d9e"
+                    "uuid": "ff1ba554-19fa-45dc-8c96-f55540588191"
                 },
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
                         "x": 43.75,
-                        "y": 43.175
+                        "y": 43.225
                     },
-                    "uuid": "5baef414-d17e-4ca9-8efc-b12416522dc9"
+                    "uuid": "ad2a59b2-899f-4e8a-b51e-87ec1a59d889"
                 }
             ],
             "severity": "error",
@@ -1059,7 +967,7 @@
                         "x": 63.0,
                         "y": 32.0
                     },
-                    "uuid": "fe8bb111-523b-47c1-ae1f-a17cc61ba302"
+                    "uuid": "42704879-52d7-421b-96b3-031c2438139d"
                 }
             ],
             "severity": "warning",
@@ -1074,7 +982,7 @@
                         "x": 90.0,
                         "y": 64.0
                     },
-                    "uuid": "34f5bc74-8d3e-46e8-a7d9-3e0a7347cf61"
+                    "uuid": "5ff60fc4-457c-4c6d-a1f2-6e01fdeb8dd6"
                 },
                 {
                     "description": "Polygon of J2 on F.Silkscreen",
@@ -1082,7 +990,7 @@
                         "x": 89.62,
                         "y": 40.0
                     },
-                    "uuid": "56c62aa1-f15f-4446-927d-be7e3c7d7032"
+                    "uuid": "b4f07ffc-47b3-4322-974f-525e92663677"
                 }
             ],
             "severity": "warning",
@@ -1094,280 +1002,10 @@
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
-                        "x": 29.245,
+                        "x": 29.295,
                         "y": 44.25
                     },
-                    "uuid": "1e3b6baa-8af0-4545-891f-712b84af418d"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 48.775,
-                        "y": 37.75
-                    },
-                    "uuid": "37976c93-36b2-4f56-9395-d3ef1d7973a5"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 40.75,
-                        "y": 43.175
-                    },
-                    "uuid": "3f3604e7-b3f4-4301-b354-cf51fc269690"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 44.25,
-                        "y": 32.225
-                    },
-                    "uuid": "49b54cbf-e20c-4424-b43d-e192885128ee"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 43.75,
-                        "y": 43.175
-                    },
-                    "uuid": "5baef414-d17e-4ca9-8efc-b12416522dc9"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 37.825,
-                        "y": 37.75
-                    },
-                    "uuid": "61bedb31-f06d-42ce-b789-ccbb85a0fa38"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 43.75,
-                        "y": 32.825
-                    },
-                    "uuid": "6cdef2ee-3b0a-4a3e-b77a-c90671e20625"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 41.75,
-                        "y": 43.175
-                    },
-                    "uuid": "6dfe672b-f61c-4a17-9cc2-7538c69d0ab9"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 37.825,
-                        "y": 39.75
-                    },
-                    "uuid": "71fd877b-14bb-4ba1-bab1-effcc21dce45"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 65.25,
-                        "y": 32.25
-                    },
-                    "uuid": "783325e8-d4cd-4bc8-8871-57194ba1b48d"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 45.75,
-                        "y": 32.825
-                    },
-                    "uuid": "97a22d65-958d-4b99-b5ae-6ce205ed4d3b"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 65.849999,
-                        "y": 32.75
-                    },
-                    "uuid": "9b2aed72-c7e9-4974-8c0a-24a453916b91"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 42.75,
-                        "y": 32.825
-                    },
-                    "uuid": "a138be05-2999-4b89-96c8-0fe1269db9ae"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 37.225,
-                        "y": 38.25
-                    },
-                    "uuid": "a2cae294-d6cf-4d95-a156-c5e370987d51"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 48.175,
-                        "y": 35.25
-                    },
-                    "uuid": "a3f59b58-d973-4d38-b562-87fc3d193a30"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 48.775,
-                        "y": 35.75
-                    },
-                    "uuid": "a7073986-1c39-4696-9df1-a2e819aaa677"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 45.25,
-                        "y": 32.225
-                    },
-                    "uuid": "ab45f3da-126a-4721-81da-3c44895ad47a"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 42.25,
-                        "y": 43.775
-                    },
-                    "uuid": "acb43e70-304a-43db-9140-ec2e4a9c3934"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 29.245,
-                        "y": 41.25
-                    },
-                    "uuid": "b5f2026e-4412-4b45-9df6-6db85ccbc2fd"
+                    "uuid": "22c40b80-a073-4ad9-ad43-559682d0a22b"
                 }
             ],
             "severity": "warning",
@@ -1380,9 +1018,9 @@
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
                         "x": 40.25,
-                        "y": 43.775
+                        "y": 43.875
                     },
-                    "uuid": "c2af7739-c881-4637-bc3a-2ba50e8ea468"
+                    "uuid": "2e1ee3b8-fed0-47f8-b7d0-c8c2d6ffd6bc"
                 }
             ],
             "severity": "warning",
@@ -1394,10 +1032,40 @@
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
-                        "x": 41.25,
-                        "y": 43.775
+                        "x": 48.875,
+                        "y": 37.75
                     },
-                    "uuid": "c4e901d0-a44c-44ee-8c96-b6c5b77ef6c3"
+                    "uuid": "3261cc84-cd08-414d-ad69-207ece72a766"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 41.75,
+                        "y": 43.225
+                    },
+                    "uuid": "32c176af-d2de-480b-8bbf-8f63de19d7f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 32.775
+                    },
+                    "uuid": "33d45da4-f02b-4192-a29c-52844303f0ea"
                 }
             ],
             "severity": "warning",
@@ -1410,9 +1078,9 @@
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
                         "x": 44.75,
-                        "y": 32.825
+                        "y": 32.775
                     },
-                    "uuid": "c7603ad2-df4c-4cfd-bb54-fec2b706818c"
+                    "uuid": "3b824b30-63fd-4252-89bc-58fb4f0854b4"
                 }
             ],
             "severity": "warning",
@@ -1424,40 +1092,10 @@
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
-                        "x": 43.25,
-                        "y": 43.775
+                        "x": 65.3,
+                        "y": 32.25
                     },
-                    "uuid": "cb8beec9-6d65-495e-ac6b-af7d3fa93306"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 43.25,
-                        "y": 32.225
-                    },
-                    "uuid": "de44f03b-99c5-4c8d-8ab7-550a25863859"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 48.175,
-                        "y": 36.25
-                    },
-                    "uuid": "e14a838c-212a-4977-bbfc-477a9848f126"
+                    "uuid": "419f7638-84af-4745-b5ff-7f962982008a"
                 }
             ],
             "severity": "warning",
@@ -1470,9 +1108,9 @@
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
                         "x": 42.75,
-                        "y": 43.175
+                        "y": 32.775
                     },
-                    "uuid": "e4e8b14d-caeb-4763-9e6a-3f03db6c8e6c"
+                    "uuid": "43a7008b-84de-4ab1-ba13-51a9ff8acdde"
                 }
             ],
             "severity": "warning",
@@ -1484,25 +1122,265 @@
                 {
                     "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
                     "pos": {
-                        "x": 37.225,
+                        "x": 45.25,
+                        "y": 32.125
+                    },
+                    "uuid": "47b37dd6-4279-4d60-bae0-1aa72e398a03"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 29.295,
+                        "y": 41.25
+                    },
+                    "uuid": "5dccd973-6f14-499e-9606-2e0ab5aeb6a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 37.775,
+                        "y": 39.75
+                    },
+                    "uuid": "6fbd5950-5405-4d44-9c03-aa0ca4b29730"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 43.875
+                    },
+                    "uuid": "78a74684-f0fc-4129-88c8-f1c59e778580"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 40.75,
+                        "y": 43.225
+                    },
+                    "uuid": "89d4820e-d80d-4e99-bbdd-6d2c557ea176"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 41.25,
+                        "y": 43.875
+                    },
+                    "uuid": "8a11b3d7-c7fa-4345-b4d1-3ead8ec90eee"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 37.775,
+                        "y": 37.75
+                    },
+                    "uuid": "8cd70f89-9a88-475d-ba0b-6a0bcc0f78f0"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.875,
+                        "y": 35.75
+                    },
+                    "uuid": "993bbe36-1556-4063-b2df-a3261bcc7395"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 65.95,
+                        "y": 32.75
+                    },
+                    "uuid": "9f080af4-d3ff-4f71-acc1-0eb08f721726"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 48.225,
+                        "y": 35.25
+                    },
+                    "uuid": "a656a3a7-c0f9-4c2c-a9bd-7b62e022db0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 42.75,
+                        "y": 43.225
+                    },
+                    "uuid": "a9d1b7d4-9b5e-40c3-b86a-e9573d275540"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 37.125,
+                        "y": 38.25
+                    },
+                    "uuid": "aa473cef-b3de-4867-aae3-c2ed8a09e69d"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 43.225
+                    },
+                    "uuid": "ad2a59b2-899f-4e8a-b51e-87ec1a59d889"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 44.25,
+                        "y": 32.125
+                    },
+                    "uuid": "ca3a8eaf-ccd7-4782-8b8e-7c4f92c30de4"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 42.25,
+                        "y": 43.875
+                    },
+                    "uuid": "d0ba4e10-0964-4eec-b63c-63ec4b10c7d4"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 45.75,
+                        "y": 32.775
+                    },
+                    "uuid": "d80e071d-8653-4a6c-990f-f2da01240b28"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 43.25,
+                        "y": 32.125
+                    },
+                    "uuid": "f0736c9c-f3f2-436c-ab87-8e179aad18a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
+                    "pos": {
+                        "x": 37.125,
                         "y": 37.25
                     },
-                    "uuid": "edcc9ff5-5f83-4b6e-82ae-abaeb24d622c"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [<no net>] on L1_Top_Signal_Parts - L4_Bottom_Signal",
-                    "pos": {
-                        "x": 60.75,
-                        "y": 31.25
-                    },
-                    "uuid": "fd4aece8-3224-46bb-95c5-114c57816024"
+                    "uuid": "fe80cf36-749f-4b32-877d-2f6fd99e6525"
                 }
             ],
             "severity": "warning",

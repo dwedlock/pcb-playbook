@@ -940,7 +940,8 @@ def main():
                               for t in objs if t.GetClass() == "PCB_VIA"])
 
     inner = tuple(PP.stack().get("inner_signal", ()))
-    via = tuple(BC.get("SIGNAL_VIA", None) or (0.35, 0.2))
+    import vias
+    via = vias.fit(*tuple(BC.get("SIGNAL_VIA", None) or (0.35, 0.2)))
     vias_ok = bool(inner) and c.get("vias", True)
 
     def unstrip():

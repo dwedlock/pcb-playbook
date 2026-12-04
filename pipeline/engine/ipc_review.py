@@ -118,6 +118,11 @@ def footprints(pcb):
 
 
 def r2(bp):
+    if BC.get("CONFORMAL_COAT", True) is False:      # the scope says no coat (demo5v: a board that people probe)
+        SUMMARY["R2"] = "coating plan: none, the scope says this board is not coated"
+        return ["**R2. Coating plan** (IPC-CC-830, IPC-HDBK-830). The scope says this board is not coated (board.py "
+                "CONFORMAL_COAT = False), so nothing is masked. The voltage-spacing check judges every pad at the "
+                "uncoated column.", "- [ ] Reviewed"]
     lines = ["**R2. Coating plan** (IPC-CC-830, IPC-HDBK-830; J-STD-001 for cleaning). Every board is coated after "
              "testing; mask these before coating, and clean flux off first."]
     SUMMARY["R2"] = ("coating plan: what stays bare (connectors, test pads, buttons, sensors that breathe or see) and "
@@ -261,8 +266,19 @@ def r6():
             "- Holes plated and clean; no lifted copper; edges routed clean, no delamination (haloing in from the "
             "edge at most half the way to the nearest copper, and at most 2.5 mm).",
             "- Bow and twist at most 0.75 % (a board with SMT parts): lay it on glass, a 100 mm board may lift 0.75 mm.",
-            "- Silkscreen legible and off the pads; the ENIG finish even, no black pads.",
+            "- Silkscreen legible and off the pads; " + finish_line(),
             "- [ ] Checked on each board of the order"]
+
+
+def finish_line():
+    """The arrival check's line for the ordered surface finish (board.py FAB_SETTINGS names it)."""
+    named = " ".join(BC.get("FAB_SETTINGS", []) or [])
+    if re.search(r"\bHASL|\bHAL\b", named, re.I):
+        return ("the HASL finish covers every pad with no bare copper, and the fine-pitch pads are flat enough to "
+                "seat their part (no solder humps or bridges between pads).")
+    if re.search(r"\bOSP\b", named, re.I):
+        return "the OSP finish even in colour, no dark or bare copper pads."
+    return "the ENIG finish even, no black pads."
 
 
 def r7():

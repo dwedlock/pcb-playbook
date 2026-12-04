@@ -60,62 +60,35 @@
  "probes": [
   {
    "id": "P1",
-   "net": "+3V3",
+   "net": "VBUS",
    "point": {
-    "net": "+3V3",
-    "ref": "TP5",
+    "net": "VBUS",
+    "ref": "F1",
     "pad": "1",
-    "what": "test pad TP5",
-    "x": 33.5,
-    "y": 12.6,
+    "what": "F1 pad 1 (PTC 1.5A 24V, 1812)",
+    "x": 11.77,
+    "y": 20.9,
     "side": "top",
-    "score": 100
+    "score": 70.0
    },
-   "gnd": "G2",
-   "r_expect": 2556.792969715969,
-   "r_full": 2556.792969715969,
+   "gnd": "G1",
+   "r_expect": 19999.99999999998,
+   "r_full": 19999.99999999998,
    "short_below": 5.0,
-   "same_node": [],
-   "via": [],
+   "same_node": [
+    "VBUS_F"
+   ],
+   "via": [
+    "F1",
+    "L1"
+   ],
    "sets": [
-    "R6 1 k to LED_PWR",
-    "R54 100 k to BL_PA15",
-    "R55 100 k to BL_PB6",
-    "R45 10 k to CLRn",
-    "+4 more"
+    "R11 10 k to VBUS_ADC"
    ],
    "note": ""
   },
   {
    "id": "P2",
-   "net": "+3V3A",
-   "point": {
-    "net": "+3V3A",
-    "ref": "TP6",
-    "pad": "1",
-    "what": "test pad TP6",
-    "x": 33.39,
-    "y": 14.84,
-    "side": "top",
-    "score": 100
-   },
-   "gnd": "G2",
-   "r_expect": 2554.5929697159695,
-   "r_full": 2554.5929697159695,
-   "short_below": 5.0,
-   "same_node": [],
-   "via": [],
-   "sets": [
-    "R50 10 k to NTC_V",
-    "R30 2.2 k to SINK_B",
-    "R34 1 M to FB",
-    "R51 100 k to OT_REF",
-    "+2 more"
-   ],
-   "note": ""
-  },
-  {
-   "id": "P3",
    "net": "+6V",
    "point": {
     "net": "+6V",
@@ -128,8 +101,8 @@
     "score": 100
    },
    "gnd": "G2",
-   "r_expect": 27968.503937007223,
-   "r_full": 27968.503937007223,
+   "r_expect": 27968.503937008303,
+   "r_full": 27968.503937008303,
    "short_below": 5.0,
    "same_node": [
     "/output/PASS_S",
@@ -144,10 +117,93 @@
     "R3 200 k to BOOST_FB",
     "R24 1 k to PASS_G"
    ],
+   "note": "set by R3 200k and R4 22k: 0.6 V x (1 + 200k / 22k) = 6.05 V"
+  },
+  {
+   "id": "P3",
+   "net": "+3V3",
+   "point": {
+    "net": "+3V3",
+    "ref": "TP5",
+    "pad": "1",
+    "what": "test pad TP5",
+    "x": 33.5,
+    "y": 12.6,
+    "side": "top",
+    "score": 100
+   },
+   "gnd": "G2",
+   "r_expect": 2556.792969715968,
+   "r_full": 2556.792969715968,
+   "short_below": 5.0,
+   "same_node": [],
+   "via": [],
+   "sets": [
+    "R6 1 k to LED_PWR",
+    "R55 100 k to BL_PB6",
+    "R7 10 k to NRST",
+    "R54 100 k to BL_PA15",
+    "+4 more"
+   ],
    "note": ""
   },
   {
    "id": "P4",
+   "net": "+3V3A",
+   "point": {
+    "net": "+3V3A",
+    "ref": "TP6",
+    "pad": "1",
+    "what": "test pad TP6",
+    "x": 33.39,
+    "y": 14.84,
+    "side": "top",
+    "score": 100
+   },
+   "gnd": "G2",
+   "r_expect": 2554.592969715969,
+   "r_full": 2554.592969715969,
+   "short_below": 5.0,
+   "same_node": [],
+   "via": [],
+   "sets": [
+    "R30 2.2 k to SINK_B",
+    "R34 1 M to FB",
+    "R48 33 k to OC_REF",
+    "R5 2.2 to +3V3",
+    "+2 more"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P5",
+   "net": "OUT",
+   "point": {
+    "net": "OUT",
+    "ref": "TP1",
+    "pad": "1",
+    "what": "test pad TP1",
+    "x": 57.0,
+    "y": 14.0,
+    "side": "top",
+    "score": 100
+   },
+   "gnd": "G2",
+   "r_expect": 6804.509566226193,
+   "r_full": 6804.509566226193,
+   "short_below": 5.0,
+   "same_node": [],
+   "via": [],
+   "sets": [
+    "R15 100 k to VOUT_ADC",
+    "R53 4.7 k to REV_K",
+    "R32 15 k to FB",
+    "R28 10 k to GND"
+   ],
+   "note": "stays off until the firmware is loaded and an 'on' command or the button turns it on"
+  },
+  {
+   "id": "P6",
    "net": "/output/PASS_D",
    "point": {
     "net": "/output/PASS_D",
@@ -167,37 +223,46 @@
    "via": [],
    "sets": [],
    "note": ""
-  },
+  }
+ ],
+ "pairs": [],
+ "power_steps": [
   {
-   "id": "P5",
-   "net": "OUT",
-   "point": {
-    "net": "OUT",
-    "ref": "TP1",
-    "pad": "1",
-    "what": "test pad TP1",
-    "x": 57.0,
-    "y": 14.0,
-    "side": "top",
-    "score": 100
+   "n": 1,
+   "title": "USB 5 V in, nothing on the output terminal, no firmware loaded",
+   "how": "",
+   "supply": "a bench supply set to 5.0 V with its current limit at 200 mA, into J1 through a USB-C cable or breakout; or a USB port through a USB power meter",
+   "limit_ma": 200,
+   "idle": {
+    "id": "I1",
+    "step": 1,
+    "range": [
+     0.003,
+     0.08
+    ]
    },
-   "gnd": "G2",
-   "r_expect": 6804.509566226195,
-   "r_full": 6804.509566226195,
-   "short_below": 5.0,
-   "same_node": [],
-   "via": [],
-   "sets": [
-    "R32 15 k to FB",
-    "R53 4.7 k to REV_K",
-    "R28 10 k to GND",
-    "R15 100 k to VOUT_ADC"
+   "checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5"
    ],
-   "note": ""
-  },
+   "note": "The idle current is an estimate: nobody has measured this board yet, and the first good board sets it for the rest. A blank microcontroller may start its USB bootloader, which is normal. Stop if any part is warm to the touch.",
+   "input": "V1"
+  }
+ ],
+ "vchecks": [
   {
-   "id": "P6",
+   "id": "V1",
+   "step": 1,
    "net": "VBUS",
+   "kind": "range",
+   "range": [
+    4.75,
+    5.25
+   ],
+   "note": "",
    "point": {
     "net": "VBUS",
     "ref": "F1",
@@ -208,26 +273,97 @@
     "side": "top",
     "score": 70.0
    },
-   "gnd": "G1",
-   "r_expect": 19999.99999999987,
-   "r_full": 19999.99999999987,
-   "short_below": 5.0,
-   "same_node": [
-    "VBUS_F"
+   "probe": "P1"
+  },
+  {
+   "id": "V2",
+   "step": 1,
+   "net": "+6V",
+   "kind": "range",
+   "range": [
+    5.8,
+    6.2
    ],
-   "via": [
-    "F1",
-    "L1"
+   "note": "",
+   "point": {
+    "net": "+6V",
+    "ref": "TP4",
+    "pad": "1",
+    "what": "test pad TP4",
+    "x": 33.61,
+    "y": 10.35,
+    "side": "top",
+    "score": 100
+   },
+   "probe": "P2"
+  },
+  {
+   "id": "V3",
+   "step": 1,
+   "net": "+3V3",
+   "kind": "range",
+   "range": [
+    3.23,
+    3.37
    ],
-   "sets": [
-    "R11 10 k to VBUS_ADC"
+   "note": "",
+   "point": {
+    "net": "+3V3",
+    "ref": "TP5",
+    "pad": "1",
+    "what": "test pad TP5",
+    "x": 33.5,
+    "y": 12.6,
+    "side": "top",
+    "score": 100
+   },
+   "probe": "P3"
+  },
+  {
+   "id": "V4",
+   "step": 1,
+   "net": "+3V3A",
+   "kind": "range",
+   "range": [
+    3.2,
+    3.37
    ],
-   "note": ""
+   "note": "",
+   "point": {
+    "net": "+3V3A",
+    "ref": "TP6",
+    "pad": "1",
+    "what": "test pad TP6",
+    "x": 33.39,
+    "y": 14.84,
+    "side": "top",
+    "score": 100
+   },
+   "probe": "P4"
+  },
+  {
+   "id": "V5",
+   "step": 1,
+   "net": "OUT",
+   "kind": "off",
+   "range": [
+    null,
+    0.3
+   ],
+   "note": "",
+   "point": {
+    "net": "OUT",
+    "ref": "TP1",
+    "pad": "1",
+    "what": "test pad TP1",
+    "x": 57.0,
+    "y": 14.0,
+    "side": "top",
+    "score": 100
+   },
+   "probe": "P5"
   }
  ],
- "pairs": [],
- "power_steps": [],
- "vchecks": [],
  "bridge_spots": [
   {
    "id": "B1",
@@ -237,10 +373,42 @@
    "gap": 0.2,
    "sev": 3,
    "x": 8.25,
-   "y": 19.65,
+   "y": 25.35,
    "side": "top",
    "empty": false,
    "pairs": [
+    {
+     "a": "J1.A9",
+     "b": "J1.A12",
+     "na": "VBUS",
+     "nb": "GND",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A9",
+     "b": "J1.B1",
+     "na": "VBUS",
+     "nb": "GND",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A12",
+     "b": "J1.B4",
+     "na": "GND",
+     "nb": "VBUS",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.B1",
+     "b": "J1.B4",
+     "na": "GND",
+     "nb": "VBUS",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
     {
      "a": "J1.A1",
      "b": "J1.A4",
@@ -275,38 +443,6 @@
     },
     {
      "a": "J1.A9",
-     "b": "J1.A12",
-     "na": "VBUS",
-     "nb": "GND",
-     "gap": 0.2,
-     "why": "short across a supply"
-    },
-    {
-     "a": "J1.A9",
-     "b": "J1.B1",
-     "na": "VBUS",
-     "nb": "GND",
-     "gap": 0.2,
-     "why": "short across a supply"
-    },
-    {
-     "a": "J1.A12",
-     "b": "J1.B4",
-     "na": "GND",
-     "nb": "VBUS",
-     "gap": 0.2,
-     "why": "short across a supply"
-    },
-    {
-     "a": "J1.B1",
-     "b": "J1.B4",
-     "na": "GND",
-     "nb": "VBUS",
-     "gap": 0.2,
-     "why": "short across a supply"
-    },
-    {
-     "a": "J1.A9",
      "b": "J1.B5",
      "na": "VBUS",
      "nb": "CC2",
@@ -330,14 +466,14 @@
    ],
    "gap": 0.2,
    "sev": 3,
-   "x": 20.5,
-   "y": 13.84,
+   "x": 18.84,
+   "y": 20.5,
    "side": "top",
    "empty": false,
    "pairs": [
     {
-     "a": "U5.23",
-     "b": "U5.24",
+     "a": "U5.35",
+     "b": "U5.36",
      "na": "GND",
      "nb": "+3V3",
      "gap": 0.2,
@@ -352,16 +488,16 @@
      "why": "short across a supply"
     },
     {
-     "a": "U5.35",
-     "b": "U5.36",
+     "a": "U5.47",
+     "b": "U5.48",
      "na": "GND",
      "nb": "+3V3",
      "gap": 0.2,
      "why": "short across a supply"
     },
     {
-     "a": "U5.47",
-     "b": "U5.48",
+     "a": "U5.23",
+     "b": "U5.24",
      "na": "GND",
      "nb": "+3V3",
      "gap": 0.2,

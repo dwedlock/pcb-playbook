@@ -214,7 +214,8 @@ def via_size():
         return d, h
     pro = json.load(open(os.path.join(PRJ, f"{BC.NAME}.kicad_pro"), encoding="utf-8"))
     d = next((c for c in pro["net_settings"]["classes"] if c["name"] == "Default"), {})
-    return d.get("via_diameter", 0.35), d.get("via_drill", 0.2)
+    import vias
+    return vias.fit(d.get("via_diameter", 0.35), d.get("via_drill", 0.2))
 
 
 def setup_pair(b, net, a, c, rnd, zones, strips, cores, vd, vh):

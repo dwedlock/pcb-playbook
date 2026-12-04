@@ -20,18 +20,18 @@
  "far": [],
  "tight": [],
  "congestion": {
-  "p95": 1.818,
-  "max": 2.855,
+  "p95": 1.819,
+  "max": 2.841,
   "hot_spots": [
    {
     "at": [
-     34.99,
-     24.59
+     35.68,
+     25.75
     ],
-    "area_mm2": 589.0,
-    "max_ratio": 2.86,
+    "area_mm2": 639.0,
+    "max_ratio": 2.84,
     "dir": "H",
-    "nets": 54,
+    "nets": 58,
     "some": [
      "BL_PA15",
      "BL_PB6",
@@ -64,30 +64,10 @@
    },
    {
     "at": [
-     43.89,
-     40.33
+     10.52,
+     17.42
     ],
-    "area_mm2": 43.0,
-    "max_ratio": 1.67,
-    "dir": "H",
-    "nets": 14,
-    "some": [
-     "CLRn",
-     "DBG_RX",
-     "DBG_TX",
-     "LED_ON",
-     "LED_RED_DRV",
-     "NRST",
-     "OUT_ARM",
-     "OUT_EN"
-    ]
-   },
-   {
-    "at": [
-     10.46,
-     17.39
-    ],
-    "area_mm2": 4.0,
+    "area_mm2": 3.8,
     "max_ratio": 1.17,
     "dir": "H",
     "nets": 2,
@@ -146,17 +126,6 @@
  },
  "ics": [
   {
-   "ref": "J1",
-   "at": [
-    4.25,
-    22.55
-   ],
-   "pins": {
-    "via": 2
-   },
-   "problems": []
-  },
-  {
    "ref": "U5",
    "at": [
     23.05,
@@ -175,6 +144,17 @@
    ],
    "pins": {
     "via": 3
+   },
+   "problems": []
+  },
+  {
+   "ref": "J1",
+   "at": [
+    4.25,
+    22.55
+   ],
+   "pins": {
+    "via": 2
    },
    "problems": []
   }
@@ -215,22 +195,22 @@
   "route_keepouts": true,
   "default_width": 0.127,
   "signal_via": [
-   0.35,
-   0.2
+   0.45,
+   0.3
   ],
   "rail_via": [
    0.45,
-   0.2
+   0.3
   ],
   "via_pad_margin": 0.05
  },
  "route_keepouts": [],
  "crops": [
-  "routability_J1.png",
   "routability_U5.png",
-  "routability_U8.png"
+  "routability_U8.png",
+  "routability_J1.png"
  ],
- "runtime_s": 4.9,
+ "runtime_s": 6.0,
  "pins": {
   "C18.1": "escape",
   "C19.1": "escape",

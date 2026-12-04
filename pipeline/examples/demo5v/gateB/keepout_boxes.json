@@ -1,6 +1,6 @@
 {
  "board": "demo5v",
- "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
+ "approval_sha256": "8905dccdc9b625751567ad543e16116d794b010492633f65d34c2cdbe9fad4b0",
  "ok": true,
  "boxes": 0,
  "rule_areas": 0,
@@ -12,15 +12,15 @@
  "violations": [],
  "screw_heads": [
   {
-   "hole": "H3",
-   "r_mm": 3.2
-  },
-  {
    "hole": "H4",
    "r_mm": 3.2
   },
   {
    "hole": "H2",
+   "r_mm": 3.2
+  },
+  {
+   "hole": "H3",
    "r_mm": 3.2
   },
   {

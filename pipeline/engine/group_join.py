@@ -121,7 +121,8 @@ def points(items, g, outer):
     return pts
 
 
-VIA_D, VIA_DRILL = 0.45, 0.2
+import vias                                 # noqa: E402  fit(): no via under the board's VIA_MIN_HOLE
+VIA_D, VIA_DRILL = vias.fit(0.45, 0.2)
 
 
 def violations(b, items, net):

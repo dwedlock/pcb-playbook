@@ -2909,3 +2909,61 @@ review rounds.
   `hw_tests.py repo <repo> --branches` writes every report and the index, including boards still on their own branches;
   per-board runs leave the index alone so two board branches never clash on it. The folder name has spaces because the
   owner named it so: quote it in a shell.
+
+## 90. The scope said 0.3 mm vias, the copper had 0.2 mm, and the quote showed it on order day (playbook demo5v rev B, 2026-11-27)
+
+What happened. The demo board had passed every gate and had a fab package. On order day the owner opened the fab's
+quote: 5 boards, 4 layers, 70 x 45 mm. With the via option the board needed (0.2 mm holes) it read about A$75; with
+0.3 mm holes, A$19.68. The small-hole option also forces the 4-wire test and a dearer laminate. The scope sheet had said
+"Signal via tier: 0.3 / 0.45 mm (no extra cost)" from the start. Nothing compared that line with the board: `board.py`
+set no via, so the engine's default (0.35 / 0.2 mm) was used, and the gate sheets stated the default without the
+scope beside it. An independent pre-order review found the scope line the same afternoon, and also that the silk
+labels the scope lists (output polarity, the rating, pin names) had never been drawn.
+
+What the rework cost. The owner's words re-opened gates A, B and R. One line in `board.py`, `VIA_MIN_HOLE = 0.3`, and
+every step that makes a via sized it again (`engine/vias.py` `fit()`). The approved placement was held with
+`pin_placed` (`pipeline/README.md`, "Re-opening a gate"), and no part moved: the fan-out rows went from 0.6 to 0.65 mm
+apart and fitted round the parts as they stood. The worked example in `pipeline/README.md` has the times.
+
+Rules.
+
+- **The via tier is a cost question: ask it at scope, and write the answer as "Signal via tier: hole / pad mm".** Gate A
+  runs `engine/via_tier.py`, which stops when the board's signal via is smaller than the scope's.
+- **Set `VIA_MIN_HOLE` in `board.py` when the tier is the fab's free one.** It raises every via the pipeline makes and
+  the rules file's smallest via hole, so DRC fails a smaller one at every later gate.
+- **Staggered fan-out rows follow the hole size.** Two neighbouring pins' vias sit one pitch apart sideways and one row
+  step apart; their holes need the fab's hole-to-hole distance (`fanout_ic.row_step`).
+- **Via size is approved at gate A, not gate P** (the owner's pick): the gate P comparison leaves a class's via pad and
+  hole out, and gate A's sheet states them.
+- **Labels the scope lists go in `placement.py` `SILK_LABELS`.** `gen_pcb.pin_labels` finds each a clear spot (on the
+  part's own side just outside its courtyard, on the other side of a through-hole part beside the pad) and gate A
+  fails when a label that is not optional has none. Pin names of through-hole connectors fit on the bottom of a
+  one-sided board. A dense board has no room for test pad names: decide at the floorplan whether they get a lane.
+- **Read the quote before the last gate, not after it.** The fab's price page is the only place some costs show. Put
+  the board's size, layers and smallest hole into the quote form at check F.
+- **The quote form's defaults are not the board's.** This one opened on leaded HASL; the board wants lead-free.
+
+What the larger via did to the routing (the same day). Three things the gates did not stop:
+
+- **A fan-out via can give way to a pre-link, and gate B only logs it.** U5 pin 10's 0.45 mm via no longer cleared the
+  fixed +3V3A run beside it by 0.02 mm, so the pin was left with no via and the trial route's "2 open" was that pin
+  every time. Read the gate B log for "gives way" before the owner reviews, and lay that pin's escape as a hand route
+  (`hand_routes.json`, applied before Freerouting): here a via under the chip's body and a run on L3.
+- **Hand routes from the old copper are stale after a re-open.** The 43 captured links of the 0.2 mm board gave the
+  first trial 17 DRC errors, one of them a short. After a gate A or B re-open, delete `hand_routes.json` and capture
+  again from the new board.
+- **`gnd_repair` pours the inner GND fill and the stitching grid only when no link is open.** The last link was closed
+  by script after the route stage, so the first frozen gate R copy had neither: 223 vias where the old board had 564,
+  and L3 at 9 % copper against L2's 93 %. The review sheet's via count and copper balance lines showed it. After
+  closing links by hand run `pcb.py <board> run --kicad gnd_repair`, then `tidy` and `finish`; the finish stage now
+  fails a board whose `INNER_GND_FILL` layer has no fill.
+
+- **Read the DRC warnings before gate R, not only the errors.** A script-laid link kept in `hand_routes.json` joined
+  the router's track of one run; the next run's router joined at the link's via instead, and 0.36 mm of the link was
+  left as a dead end. DRC called it a `track_dangling` warning, the track tidy check did not see it (the link is
+  locked), and it reached the owner's gate R approval. The fab README now lists the warnings by type.
+
+Also: the gate A hash is not the same between two runs on the same inputs (the fan-out groups get new ids each run), so
+never run `gate-a` again between the freeze and the owner's approval. And a route run is not repeatable: each of three
+runs on the same gate B copper left a different link open. Capture what closes a run before running again.
+

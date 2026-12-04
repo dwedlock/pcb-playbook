@@ -1,6 +1,6 @@
 {
  "board": "demo5v.kicad_pcb",
- "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
+ "approval_sha256": "8905dccdc9b625751567ad543e16116d794b010492633f65d34c2cdbe9fad4b0",
  "decoupling": [
   {
    "cap": "C1",
@@ -39,8 +39,8 @@
    "net": "+6V_SW",
    "gap_mm": 0.75,
    "path": "L1",
-   "gnd_vias_1mm": 2,
-   "nearest_gnd_via_mm": 0.33
+   "gnd_vias_1mm": 1,
+   "nearest_gnd_via_mm": 0.43
   },
   {
    "cap": "C5",
@@ -100,7 +100,7 @@
    "gap_mm": 0.82,
    "path": "L1",
    "gnd_vias_1mm": 1,
-   "nearest_gnd_via_mm": 0.33
+   "nearest_gnd_via_mm": 0.73
   },
   {
    "cap": "C12",
@@ -210,7 +210,7 @@
    "gap_mm": 0.74,
    "path": "L1",
    "gnd_vias_1mm": 1,
-   "nearest_gnd_via_mm": 0.43
+   "nearest_gnd_via_mm": 0.32
   },
   {
    "cap": "C33",
@@ -247,186 +247,10 @@
  "power_gnd_vias": [],
  "tht_pads": [
   {
-   "pad": "J2.2",
-   "net": "GND",
-   "pin_amps": 0.55,
-   "layers": [
-    {
-     "layer": "L1_Top_Signal_Parts",
-     "zone": "L1_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    },
-    {
-     "layer": "L4_Bottom_Signal",
-     "zone": "L4_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    },
-    {
-     "layer": "L2_GND",
-     "zone": "L2_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    }
-   ],
-   "ok": true
-  },
-  {
-   "pad": "H3.1",
-   "net": "GND",
-   "pin_amps": null,
-   "layers": [
-    {
-     "layer": "L2_GND",
-     "zone": "L2_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    }
-   ],
-   "ok": true
-  },
-  {
    "pad": "H4.1",
    "net": "GND",
    "pin_amps": null,
    "layers": [
-    {
-     "layer": "L2_GND",
-     "zone": "L2_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    }
-   ],
-   "ok": true
-  },
-  {
-   "pad": "J1.SH",
-   "net": "GND",
-   "pin_amps": 0.18,
-   "layers": [
-    {
-     "layer": "L1_Top_Signal_Parts",
-     "zone": "L1_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    },
-    {
-     "layer": "L4_Bottom_Signal",
-     "zone": "L4_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    },
-    {
-     "layer": "L2_GND",
-     "zone": "L2_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    }
-   ],
-   "ok": true
-  },
-  {
-   "pad": "J1.SH",
-   "net": "GND",
-   "pin_amps": 0.18,
-   "layers": [
-    {
-     "layer": "L1_Top_Signal_Parts",
-     "zone": "L1_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    },
-    {
-     "layer": "L4_Bottom_Signal",
-     "zone": "L4_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    },
-    {
-     "layer": "L2_GND",
-     "zone": "L2_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    }
-   ],
-   "ok": true
-  },
-  {
-   "pad": "J1.SH",
-   "net": "GND",
-   "pin_amps": 0.18,
-   "layers": [
-    {
-     "layer": "L1_Top_Signal_Parts",
-     "zone": "L1_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    },
-    {
-     "layer": "L4_Bottom_Signal",
-     "zone": "L4_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    },
-    {
-     "layer": "L2_GND",
-     "zone": "L2_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    }
-   ],
-   "ok": true
-  },
-  {
-   "pad": "J1.SH",
-   "net": "GND",
-   "pin_amps": 0.18,
-   "layers": [
-    {
-     "layer": "L1_Top_Signal_Parts",
-     "zone": "L1_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    },
-    {
-     "layer": "L4_Bottom_Signal",
-     "zone": "L4_GND_pour",
-     "connection": "solid",
-     "spokes": null,
-     "spoke_mm": null,
-     "spokes_amps": null
-    },
     {
      "layer": "L2_GND",
      "zone": "L2_GND_pour",
@@ -455,9 +279,9 @@
    "ok": true
   },
   {
-   "pad": "TP2.1",
+   "pad": "J2.2",
    "net": "GND",
-   "pin_amps": null,
+   "pin_amps": 0.55,
    "layers": [
     {
      "layer": "L1_Top_Signal_Parts",
@@ -519,6 +343,182 @@
    "ok": true
   },
   {
+   "pad": "H3.1",
+   "net": "GND",
+   "pin_amps": null,
+   "layers": [
+    {
+     "layer": "L2_GND",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "pad": "TP2.1",
+   "net": "GND",
+   "pin_amps": null,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L4_Bottom_Signal",
+     "zone": "L4_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_GND",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "pad": "J1.SH",
+   "net": "GND",
+   "pin_amps": 0.18,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L4_Bottom_Signal",
+     "zone": "L4_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_GND",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "pad": "J1.SH",
+   "net": "GND",
+   "pin_amps": 0.18,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L4_Bottom_Signal",
+     "zone": "L4_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_GND",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "pad": "J1.SH",
+   "net": "GND",
+   "pin_amps": 0.18,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L4_Bottom_Signal",
+     "zone": "L4_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_GND",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "pad": "J1.SH",
+   "net": "GND",
+   "pin_amps": 0.18,
+   "layers": [
+    {
+     "layer": "L1_Top_Signal_Parts",
+     "zone": "L1_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L4_Bottom_Signal",
+     "zone": "L4_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    },
+    {
+     "layer": "L2_GND",
+     "zone": "L2_GND_pour",
+     "connection": "solid",
+     "spokes": null,
+     "spoke_mm": null,
+     "spokes_amps": null
+    }
+   ],
+   "ok": true
+  },
+  {
    "pad": "H1.1",
    "net": "GND",
    "pin_amps": null,
@@ -550,7 +550,7 @@
  ],
  "locked": {
   "track L1_Top_Signal_Parts": {
-   "locked": 357,
+   "locked": 366,
    "unlocked": 0
   },
   "track L3_Power_Signal": {
@@ -558,11 +558,11 @@
    "unlocked": 0
   },
   "track L4_Bottom_Signal": {
-   "locked": 26,
+   "locked": 27,
    "unlocked": 0
   },
   "via": {
-   "locked": 115,
+   "locked": 112,
    "unlocked": 0
   },
   "zone L1_Top_Signal_Parts": {

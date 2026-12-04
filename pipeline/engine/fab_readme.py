@@ -14,8 +14,8 @@ BD = NAME = FAB = CFG = None    # set by main() from the command line (an import
 
 
 def gate(kind):
-    p = os.path.join(BD, "gateA" if kind == "A" else "gateB",
-                     f"{NAME}_placement.sha256" if kind == "A" else f"{NAME}_power.sha256")
+    p = {"A": os.path.join(BD, "gateA", f"{NAME}_placement.sha256"), "B": os.path.join(BD, "gateB", f"{NAME}_power.sha256"),
+         "R": os.path.join(BD, "gateR", "gateR.sha256")}[kind]
     if not os.path.exists(p):
         return "-"
     for ln in open(p, encoding="utf-8"):
@@ -83,7 +83,11 @@ def main():
     out += [f"Only {owner} orders. Nothing here has been uploaded or ordered.", "",
             "## Made from", "",
             f"- Board: `{NAME}.kicad_pcb` (routed), gate A `{ha}`" + (" (approved)" if approved("A", ha) else " (NOT approved)"),
-            f"- Gate B copy: `{hb}`" + (" (approved)" if approved("B", hb) else " (pending)"), ""]
+            f"- Gate B copy: `{hb}`" + (" (approved)" if approved("B", hb) else " (pending)")]
+    hr = gate("R") if os.path.exists(os.path.join(BD, "gateR", "gateR.sha256")) else ""
+    if hr:
+        out.append(f"- Gate R (final copper): `{hr}`" + (" (approved)" if approved("R", hr) else " (NOT approved)"))
+    out.append("")
     try:
         j = json.load(open(os.path.join(FAB, "drc_final.json"), encoding="utf-8"))
         err = collections.Counter(v["type"] for v in j["violations"] if v["severity"] == "error")
@@ -92,7 +96,10 @@ def main():
                 f"- unconnected items: {len(j['unconnected_items'])}",
                 f"- schematic parity: {sum(1 for v in j.get('schematic_parity', []) if v['severity'] == 'error')} error(s), "
                 f"{sum(1 for v in j.get('schematic_parity', []) if v['severity'] != 'error')} warning(s) (footprint fields "
-                f"such as MPN not copied from the symbols, fiducials not in the schematic)", ""]
+                f"such as MPN not copied from the symbols, fiducials not in the schematic)"]
+        warn = collections.Counter(v["type"] for v in j["violations"] if v["severity"] != "error")
+        out += [f"- warnings: {sum(warn.values())}" + (" (" + ", ".join(f"{k} {n}" for k, n in sorted(warn.items())) +
+                "; each one is listed in `drc_final.rpt`)" if warn else ""), ""]
     except OSError:
         out += ["## Final DRC", "", "- not run", ""]
     try:

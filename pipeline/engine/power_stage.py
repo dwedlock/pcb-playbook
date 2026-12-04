@@ -390,7 +390,9 @@ def main():
 # Filled-and-capped vias (VIPPO) are allowed in ONE pad only: the nRF54LM20A exposed pad (the owner, 2026-10-09, "yes I agree
 # with all three"). Order note: the JLC order needs "via-in-pad, epoxy filled and capped". Everywhere else: no via in pad.
 VIPPO_PADS = [("VQFN-52-1EP_6x6mm_P0.4mm_EP4.7x4.7mm", "53")]
-VIPPO_N, VIPPO_PITCH, VIPPO_D, VIPPO_DRILL = 4, 1.1, 0.5, 0.25
+import vias                                 # noqa: E402
+VIPPO_N, VIPPO_PITCH = 4, 1.1
+VIPPO_D, VIPPO_DRILL = vias.fit(0.5, 0.25)
 # board.py VIPPO_ARRAY, for boards whose exposed pads are not the nRF54's (routed gate B: vippo.py); without it the
 # table above applies. Either (n, pitch mm): an n x n array centred in every board.VIPPO_PAD pad (cs_cam's SG2002), or
 # rows (role, pad, n, pitch): one array per pad, e.g. [("u_tmc_pan", "21", 3, 1.0), ("u_buck_5v", "13", 2, 1.2)] (cs_ptz);

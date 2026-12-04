@@ -213,6 +213,8 @@ FANOUT_AT_PLACEMENT = True        # every fine-pitch IC's signal pins get their 
                                   # any other part, power via or pour takes the room (fanout_ic.py; the owner
                                   # 2026-11-01: fan out every IC at placement); gate A's escape check then fails a pin
                                   # with no way out on the top layer
+FANOUT_UNPIN_CAPS = False         # gate A re-open 2026-11-27 (0.3 mm via holes): the decaps stay at their approved spots and
+                                  # the wider via rows are planned round them (scripts/placement.py PINNED)
 # FANOUT_NUDGE = "all"            # first move small parts straight out of every fanned IC's via rows (fanout_ic.nudge)
 # FANOUT_NETS_ADD = [("FAULT_N", "U*")]   # (net, ref) patterns: pins the fan-out's net rules skip whose copper still
 #                                 # has to be routed (an open-drain line on FET drains, a USB mux's pins)
@@ -276,6 +278,9 @@ GATE_B_SCRIPTED = True          # routed recipe: lay RF / crystal / switch-node 
 GATE_B_FR_TRIALS = 8              # gate B: trials per Freerouting pass, a fixed N (default none: one plain run)
 # TEST_SKIP = ()                  # slow scripts/test_*.py that `test` runs only when named
 # SKIP_STEPS = ()                 # recipe step labels this board does not run (also GATE_B_SKIP, ROUTE_SKIP)
+VIA_MIN_HOLE = 0.3                # no via hole under 0.3 mm (pad 0.45): JLC's free via option. The owner, 2026-11-27, with
+#                                 # the quote on screen: "Lets Rework to 0.3 mm and save A$55.68 on this order and on
+#                                 # every order anyone places from the public example" (engine/vias.py fit())
 # SIGNAL_VIA = (0.35, 0.2)        # signal via (pad, hole) mm; default 0.35 / 0.2 (engine/vias.py, docs/02 section 22)
 # FINE_VIA_APPROVED = ""          # the owner's words and date, before SIGNAL_VIA may go down to (0.25, 0.15)
 # POWER_CLASSES = ("Motor",)      # net classes that keep their own via in Freerouting, besides Power and SwitchNode
@@ -301,7 +306,14 @@ IPC_ACCEPT = {"paste": [("Q1.2", "the owner 2026-11-20, card \"Accept it for Q1'
 # ---- fab
 FAB_SETTINGS = ["70 x 45 mm, 4 layers, 1.6 mm, JLC standard stack (engine/stackup4.py), HASL lead-free",
                 "assembly: Economic PCBA, top side only, one reflow (smallest part 0603, finest pitch 0.5 mm)",
-                "J2 (2-way screw terminal) is through-hole: JLC hand-solders it; J3 is not fitted"]
+                "J2 (2-way screw terminal) is through-hole: JLC hand-solders it; J3 is not fitted",
+                "via option: 0.3mm/(0.4/0.45mm), the smallest hole on the board is 0.3 mm (no extra charge; the 0.2 and "
+                "0.25 mm options add a 4-wire test and a dearer laminate)",
+                "quantity: 5 boards, all 5 assembled (the scope's 5 off)",
+                "assembly remark: \"Please solder the 4 USB-C shell legs on J1 (plated slots with no paste opening). J2 "
+                "is a through-hole screw terminal: please hand-solder it with its wire entries facing the board edge. "
+                "J3 is not fitted.\""]
+CONFORMAL_COAT = False            # the scope: no conformal coat, a demo board that people probe (IPC review R2)
 #               + ["vias epoxy filled and capped (JLC: free on 6 layers and up)"] on 6 layers or more (IPC check 1)
 FAB_CONSIGNED = []                # parts the owner supplies to JLC
 # STOCK_WAIVED = {"C123456": "U7 (804 at JLC): waived for 5 boards (owner, date)"}   # the owner's stock-gate waivers

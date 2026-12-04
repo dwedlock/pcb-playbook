@@ -6,7 +6,8 @@ layers of board.COPPER_STYLE), the narrow side is widened to the wide side's wid
 its next pad, via, branch or width change, or else the longest part of it from the step that fits and leaves at most
 (neck - 0.05) mm of narrow track before the stretch's next node (a segment there is split; a side that short passes).
 Each change is checked exactly (pre_links' check: class clearances + margin, holes, rule areas, keep-out boxes) and
-dropped if it fails; a step neither fits stays for copper_style to report. The steps are found again after every fix
+dropped if it fails; then the whole stretch once more with one straight segment moved up to 0.1 mm sideways
+(shift_fix); a step none of these fits stays for copper_style to report. The steps are found again after every fix
 (a widened stretch can meet a third width). Run with KiCad's python:  run.py neck_fix [board.kicad_pcb]"""
 import math
 import os
@@ -147,6 +148,63 @@ def fix(b, step, boxes, neck):
             what = "all of it" if cut >= total - 1e-6 else f"{cut:.2f} of {total:.2f} mm, the rest narrow to {tail}"
             return f"{NN.bare(net)} {TO(w0):.3f} -> {TO(w1):.3f} mm: {what}"
         undo()
+    return shift_fix(b, links, at, stops, w0, w1, net, boxes)
+
+
+SHIFTS = (0.025, -0.025, 0.05, -0.05, 0.075, -0.075, 0.1, -0.1)      # mm sideways, nearest first
+
+
+def shift_fix(b, links, at, stops, w0, w1, net, boxes):
+    """C: the whole stretch at the wide width after one of its horizontal or vertical segments moves sideways by up
+    to 0.1 mm, its two neighbours following along their own lines (demo5v 2026-11-27: the router laid a +3V3 run
+    0.05 mm nearer a resistor's pads than the run before it, so 0.5 mm copper missed the clearance by 0.02 mm and
+    the run stayed 0.375 mm wide for 1.9 mm). A segment that ends at a pad, a via or a branch does not move."""
+    copy = lambda v: pcbnew.VECTOR2I(int(v.x), int(v.y))
+    for t, n, f in links:
+        horiz, vert = abs(n[1] - f[1]) < SNAP, abs(n[0] - f[0]) < SNAP
+        if horiz == vert:                                    # neither, or a dot
+            continue
+        nb = []
+        for e in (n, f):
+            others = [u for u in at[key(*e)] if u is not t]
+            if len(others) != 1 or key(*e) in stops:
+                break
+            u = others[0]
+            a, c = ends(u)
+            o = c if key(*a) == key(*e) else a               # the neighbour's other end stays put
+            ux, uy = e[0] - o[0], e[1] - o[1]
+            if abs(uy if horiz else ux) < SNAP:              # parallel to the segment: nothing to slide along
+                break
+            nb.append((u, e, o, ux, uy))
+        if len(nb) != 2:
+            continue
+        for d in SHIFTS:
+            touched = {id(x): x for x in [t] + [u for u, *_ in nb] + [x for x, _, _ in links]}.values()
+            saved = [(x, copy(x.GetStart()), copy(x.GetEnd()), x.GetWidth()) for x in touched]
+            new_ends = []
+            for u, e, o, ux, uy in nb:
+                if horiz:
+                    y = e[1] + d
+                    pt = (o[0] + ux * (y - o[1]) / uy, y)
+                else:
+                    x = e[0] + d
+                    pt = (x, o[1] + uy * (x - o[0]) / ux)
+                new_ends.append((u, e, pt))
+            if any(math.dist(e, pt) > 0.3 for _, e, pt in new_ends):
+                continue
+            for u, e, pt in new_ends:
+                v = pcbnew.VECTOR2I(MM(pt[0]), MM(pt[1]))
+                a, _ = ends(u)
+                (u.SetStart if key(*a) == key(*e) else u.SetEnd)(v)
+                a, _ = ends(t)
+                (t.SetStart if key(*a) == key(*e) else t.SetEnd)(v)
+            for x, _, _ in links:
+                x.SetWidth(w1)
+            if not _ok(b, list(touched), NN.bare(net), boxes):
+                return (f"{NN.bare(net)} {TO(w0):.3f} -> {TO(w1):.3f} mm: all of it, one segment moved "
+                        f"{abs(d):.3f} mm sideways to fit")
+            for x, s0, e0, w in saved:
+                x.SetStart(s0); x.SetEnd(e0); x.SetWidth(w)
     return None
 
 

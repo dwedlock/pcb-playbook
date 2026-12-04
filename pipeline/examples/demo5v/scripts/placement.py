@@ -15,7 +15,13 @@ PLACE = {
     "u_mcu": (23.0, 27.0, 180, "F"),     # turned so its analogue pins face the output stage and its USB pins face J1       # debug header (not fitted) along the top edge
     "h1": (3.5, 3.5, 0, "F"), "h2": (W - 3.5, 3.5, 0, "F"), "h3": (3.5, H - 3.5, 0, "F"), "h4": (W - 3.5, H - 3.5, 0, "F"),
 }
-PINNED = {}                                # auto-placed parts held where an earlier run put them
+# Gate A re-open (2026-11-27, the owner's words on order day: no via hole under 0.3 mm, for the fab's free via option):
+# every auto-placed part is held at its approved spot (pinned_revB_1aa824c3.json, written by the engine's pin_placed.py
+# from the approved copy 1aa824c3). The wider via rows fit round them, so no part moves.
+import json as _json
+import os as _os
+PINNED = {r: tuple(v) for r, v in _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
+                                                                 "pinned_revB_1aa824c3.json"))).items()}
 GROUP_SEED = {"usb": (11.0, 22.5), "power": (16.0, 10.0), "mcu": (24.0, 27.0), "setpoints": (38.0, 22.0),
               "output": (46.0, 14.0), "latch": (43.0, 33.0), "debug": (25.0, 38.0), "test": (34.0, 22.0)}
 DEFAULT_SIDE = {}                          # group -> "B" for bottom-side groups (default top)
@@ -44,6 +50,23 @@ ANCHOR = {                                 # role -> (role, pad[, max mm]) or (x
     "d_cc": (52.5, 5.5), "d_cc_cl": (56.0, 5.5), "d_gate": (60.5, 9.5),
     "sw_off": (60.0, 36.0), "sw_boot": (12.0, 36.0),
 }
+# Silk labels (the scope: "silk labels on every connector pin and test point", "OUT 0-5 V 0.5 A", polarity at J2 on
+# both sides; an independent review on order day found none of them drawn). J2, J3 and the two wire loops are
+# through-hole, so their pin names are on the bottom, where there are no parts. The top has no room for a name, or even
+# a number, beside each of the 13 test pads (tried 2026-11-27: 6 of 13 found no spot): the printed map in the arrival
+# pack names them, and KNOWN_ISSUES.md lists it. (role, pad or None, text, side[, options]): gen_pcb.pin_labels finds
+# each label's spot and fails gate A when a label that is not optional has none.
+SILK_LABELS = (
+    [("j_out", "1", "+", "F", dict(size=1.5)), ("j_out", "2", "-", "F", dict(size=1.5)),
+     ("j_out", None, "OUT 0-5 V 0.5 A", "F", dict(rots=(90, 0))),
+     ("sw_boot", None, "BOOT", "F", dict(rots=(0, 90))), ("sw_off", None, "OFF", "F", dict(rots=(0, 90))),
+     # the LEDs' names only where one fits right beside its LED (a label further off reads as another part's)
+     ("d_pwr", None, "PWR", "F", dict(optional=True, reach=0.8)), ("d_on", None, "ON", "F", dict(optional=True, reach=0.8)),
+     ("d_red", None, "LIMIT", "F", dict(optional=True, reach=0.8)),
+     ("j_out", "1", "+", "B", dict(size=1.5)), ("j_out", "2", "-", "B", dict(size=1.5)),
+     ("j_out", None, "OUT 0-5 V 0.5 A", "B", dict(rot=90)),
+     ("tl_out", "1", "OUT", "B"), ("tl_gnd", "1", "GND", "B")]
+    + [("j_dbg", str(_i + 1), _t, "B", dict(rot=90)) for _i, _t in enumerate(("3V3", "SWDIO", "SWCLK", "NRST", "GND", "TX", "RX"))])
 ALLOWED_OVERLAP = set()                    # frozenset({role, role}) courtyard overlaps that are intended
 FIDUCIALS = [(8.0, 1.5), (W - 1.5, H - 8.5), (W - 8.0, 1.5)]   # JLC assembly fiducials (top), clear of the M3 pads
 KEEPOUT_BOXES = []                         # (x0, y0, x1, y1, side, why): no auto-placed part inside
@@ -185,15 +208,15 @@ PRE_LINKS = [
     ("+3V3A", [(43.74, 10.35), (43.74, 21.42)], (0.3,), "In2"),
     ("+3V3A", [(43.74, 21.42), (42.71, 22.45)], (0.3,), "F"),
 ]
-PRE_VIAS = [("+3V3", (40.3, 33.0), (0.35, 0.2)), ("VBUS_F", (11.8, 18.66), (0.35, 0.2)),
-            ("+3V3", (46.6, 33.5), (0.35, 0.2)), ("+3V3A", (35.56, 9.85), (0.35, 0.2)),
-            ("+3V3A", (43.74, 10.35), (0.35, 0.2)), ("+3V3", (34.3, 31.3), (0.35, 0.2)),
-            ("+3V3", (19.0, 32.2), (0.35, 0.2)), ("+3V3", (17.75, 24.25), (0.35, 0.2)), ("+3V3", (24.75, 21.4), (0.35, 0.2)),
+PRE_VIAS = [("+3V3", (40.3, 33.0), (0.45, 0.3)), ("VBUS_F", (11.8, 18.66), (0.45, 0.3)),
+            ("+3V3", (46.6, 33.5), (0.45, 0.3)), ("+3V3A", (35.56, 9.85), (0.45, 0.3)),
+            ("+3V3A", (43.74, 10.35), (0.45, 0.3)), ("+3V3", (34.3, 31.3), (0.45, 0.3)),
+            ("+3V3", (19.0, 32.2), (0.45, 0.3)), ("+3V3", (17.75, 24.25), (0.45, 0.3)), ("+3V3", (24.75, 21.4), (0.45, 0.3)),
             ("VBUS_F", (28.4, 39.25), (0.6, 0.3)), ("VBUS_F", (23.62, 35.05), (0.6, 0.3)),
-            ("+3V3A", (47.16, 8.55), (0.35, 0.2)), ("+6V", (18.9, 22.21), (0.6, 0.3)),
+            ("+3V3A", (47.16, 8.55), (0.45, 0.3)), ("+6V", (18.9, 22.21), (0.6, 0.3)),
             ("+6V", (26.35, 10.55), (0.6, 0.3)), ("+6V", (40.6, 10.55), (0.6, 0.3)),
             ("+6V", (41.9, 29.63), (0.6, 0.3)), ("+6V", (34.8, 34.9), (0.6, 0.3)), ("+6V", (28.46, 34.9), (0.6, 0.3)),
-            ("+3V3A", (43.74, 21.42), (0.35, 0.2)), ("+3V3A", (48.6, 3.16), (0.35, 0.2))]
+            ("+3V3A", (43.74, 21.42), (0.45, 0.3)), ("+3V3A", (48.6, 3.16), (0.45, 0.3))]
 # heat copper for Q1's tab (PASS_D, the DPAK drain; engine heat_copper.py at gate B): gate P's heat note says a DPAK
 # manages 1.0 to 1.5 W "and the layout decides which", and the tab had only its own pad. L1 copper round the tab down to
 # D5's anode pad and L4 copper under the tab, kept off R34 and U7 (one rectangle boxed R34.2, FB, in), joined by

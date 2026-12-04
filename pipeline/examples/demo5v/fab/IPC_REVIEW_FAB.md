@@ -2,10 +2,7 @@
 
 Each item needs a person's eye; the board's own figures are filled in. Tick each box in the review reply. Source: playbook docs/11-ipc-rules.md.
 
-**R2. Coating plan** (IPC-CC-830, IPC-HDBK-830; J-STD-001 for cleaning). Every board is coated after testing; mask these before coating, and clean flux off first.
-- Keep bare: J1 (USB-C), J2 (OUT 0-5V), J3 (DEBUG), SW1 (BOOT), SW2 (OFF), TP1 (OUT), TP2 (GND), TP3 (VBUS_F), TP4 (+6V), TP5 (+3V3), TP6 (+3V3A), TP7 (VSET), TP8 (ISET), TP9 (ISENSE), TP10 (DRIVE), TP11 (FB), TP12 (CLRn), TP13 (OUT_EN), TP14 (NRST), TP15 (GND)
-- Sensors that breathe or see (gas, humidity, pressure, light, microphones, cameras) stay bare or get their maker's cover; buttons and connectors stay bare.
-- Spacing: the voltage-spacing check judges bare pads at the uncoated column; a coated pad may use IPC-2221B's coated column (A7) only after the board is coated.
+**R2. Coating plan** (IPC-CC-830, IPC-HDBK-830). The scope says this board is not coated (board.py CONFORMAL_COAT = False), so nothing is masked. The voltage-spacing check judges every pad at the uncoated column.
 - [ ] Reviewed
 
 **R6. Bare-board arrival check** (IPC-A-600 class 2), before any part goes on (docs/10, arrival review):
@@ -13,7 +10,7 @@ Each item needs a person's eye; the board's own figures are filled in. Tick each
 - Annular rings: no breakout at vias that carry current; a breakout of 90 degrees or less elsewhere is class 2 acceptable.
 - Holes plated and clean; no lifted copper; edges routed clean, no delamination (haloing in from the edge at most half the way to the nearest copper, and at most 2.5 mm).
 - Bow and twist at most 0.75 % (a board with SMT parts): lay it on glass, a 100 mm board may lift 0.75 mm.
-- Silkscreen legible and off the pads; the ENIG finish even, no black pads.
+- Silkscreen legible and off the pads; the HASL finish covers every pad with no bare copper, and the fine-pitch pads are flat enough to seat their part (no solder humps or bridges between pads).
 - [ ] Checked on each board of the order
 
 **R7. Solder-joint check** (IPC-A-610 class 2; limits from public training summaries), for the camera inspection of the fab's joints and after hand fitting:

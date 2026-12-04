@@ -1,5 +1,5 @@
 {
- "approval_sha256": "d046f8e3d9f8be6263c1cb58c41dfa17a148d0133b6f79fa3d8f628eb27fbe91",
+ "approval_sha256": "8905dccdc9b625751567ad543e16116d794b010492633f65d34c2cdbe9fad4b0",
  "ok": true,
  "drc_errors": 0,
  "power_open": 0,
@@ -11,8 +11,8 @@
  "warnings_accepted": [],
  "warnings_accepted_count": 0,
  "accepted_ceiling_exceeded": [],
- "drc_power_sha256": "2aaed86c8166f3629276ef37d2310d8d3ee5dbe655f9ddc7cc0cadb6005d2462",
- "drc_power_nets_sha256": "70a98729a61326d1a3a6aa138667ef8af89eee6316c95eb666937c85cb83cc2c",
+ "drc_power_sha256": "671b60356f6df5b3e471a3be066b44c7eed98782fb6cd2df2cf83e996a78c4da",
+ "drc_power_nets_sha256": "b2784492dc987a8c7d1b9caf888103e62faf5644e5c4b01003fbd187c97da57b",
  "warning_items": [],
  "errors": {},
  "power_unconnected": {},

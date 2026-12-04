@@ -3,8 +3,11 @@
 What we already know is imperfect on this revision. Something not on this list is a new finding
 (`boards/FINDINGS.md`).
 
-- No board has been ordered or built: every value is a design value, and the firmware's self-test has not run on
-  copper.
+- Rev B is ordered (2026-11-28) but no board has been built or powered: every value is a design value, and the
+  firmware's self-test has not run on copper.
+- Cost: the order came to about A$36 a board assembled at 5 off, before shipping. The scope asked for US$15. The fee
+  for 17 Extended part types (A$69.56 an order) and the microcontroller (A$5.15 each) are most of it; fewer Extended
+  types is a job for the next revision.
 - The current-sense amplifier's two inputs meet the sense resistor R23 at its pad centres, not the inner edges (gate B
   item 9, the owner's OK). The pad copper adds up to about 0.5 % gain error; the firmware's calibration takes it out.
 - Q1, the output transistor, is limited by heat: the copper under its tab (gate B item 10) and the firmware's TH1 limit
@@ -15,5 +18,9 @@ What we already know is imperfect on this revision. Something not on this list i
   figure shows 10 nF and 1 uF. Found by the datasheet comparison on 2026-11-26, after gate P was approved; nobody had
   recorded a reason (`trace/TRACE_SHEETS.html`, item A3). The owner's call on 2026-11-27: leave rev B as it is and fit
   10 nF at the next revision.
+- The 13 test pads (TP3 to TP15) have no names on the silkscreen. The scope asked for a label on every test point; the
+  top side has no room beside 6 of them, even for a number. Found by the pre-order review on 2026-11-27. The owner's
+  pick that day: keep 70 x 45 mm, name them on the printed map in the arrival pack, and give them room at the next
+  revision. The output polarity, the rating, BOOT, OFF and the debug pin names are on the silk.
 - The router's results move between runs (two to three connections left open, never the same ones): a rerun of the
   route stage may need its last links finished again.

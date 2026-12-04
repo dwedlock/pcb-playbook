@@ -21,7 +21,13 @@ It also shows the parts of the process that are easy to skip:
   thread rather than by hand in KiCad, and they are kept in `hand_routes.json` like any hand routes (section 84).
 
 The recorded paths in `APPROVALS.json` name the folder the gates were built in (`demo5v_revB`); each record's commit
-holds the frozen copy there. Nothing has been ordered or built yet: every value is a design value (`KNOWN_ISSUES.md`).
+holds the frozen copy there. **Status: ordered, not verified.** The owner ordered rev B from JLCPCB on 2026-11-28 (UTC): 5 boards, all 5 assembled
+(Economic PCBA, top side), LeadFree HASL, FR4 TG135, via option 0.3mm/(0.4/0.45mm), from the files in `fab/jlc/` (zip
+sha256 `1b7561c5`, BOM `26119cf1`, CPL `8fd12e8b`; board `988d1459`, gate R `0ac5fcd3`). The quote: boards A$19.66,
+assembly A$160.96 (55 part types A$63.84, the fee for 17 Extended part types A$69.56, hand-soldering J2 A$5.42), A$180.62
+before shipping. Before paying, the settings page, all 55 matched parts and every pin-1 and cathode mark in the fab's
+placement preview were read against this folder; the fab's form had picked FR4 TG155 (A$5.09) and was set back to
+TG135. Nothing has been built or powered yet: every value is a design value (`KNOWN_ISSUES.md`).
 `DISCLAIMER.md` at the top of the repository applies to this board as to everything here: it is not certified, and
 building it is your own responsibility under your local rules. If you are trying the pipeline out, do that on a copy of
 this folder (`pipeline/new_board.py` for a board of your own), never here.

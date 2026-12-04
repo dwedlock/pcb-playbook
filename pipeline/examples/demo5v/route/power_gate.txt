@@ -1,24 +1,24 @@
-POWER GATE demo5v (demo5v.kicad_pcb, approval hash 97ef76e89867581b193954ccfbbad3ff392b8cf789802c4dfc8b02cede906e0e)
+POWER GATE demo5v (demo5v.kicad_pcb, approval hash 0ac5fcd31cfe944717f9bc714d6b06240288179d831147e3dde06372bde7fc0f)
 copper at 70 degC (rho 1.724e-05 ohm*mm x 1.196); stack L1_Top_Signal_Parts 35.0 um, L2_GND 15.2 um, L3_Power_Signal 15.2 um, L4_Bottom_Signal 35.0 um; vias at most 1.5 A per 0.3 mm of drill (18 um plating); each path also solved on its net's whole copper; currents and limits: docs/POWER_BUDGET_revA.md section 8
 path                                                      A  drop mV  limit  R mOhm  loss mW  worst via A/lim   iter  result
-VBUS: USB-C J1 -> fuse F1                              0.90      1.1   50.0    1.27      1.0        0.06/1.50    469  ok
+VBUS: USB-C J1 -> fuse F1                              0.90      2.3   50.0    2.60      2.1        0.19/1.50    628  ok
     whole net: the crop already holds all of the net's copper (no second solve)
-VBUS_F: fuse F1 -> boost inductor L1                   0.90     19.7  100.0   21.88     17.7                -   6698  ok
-    whole net (0.095 mm raster): drop 20.4 mV, worst via -
-+6V_SW: boost diode D2 -> bead FB1                     0.60      0.7   50.0    1.15      0.4                -    404  ok
-    whole net (0.050 mm raster): drop 0.7 mV, worst via -
-+6V: bead FB1 -> sense resistor R23                    0.60     24.6   50.0   41.08     14.8        0.60/1.50   3311  ok
-    whole net (0.097 mm raster): drop 24.7 mV, worst via 0.60/1.50 A
+VBUS_F: fuse F1 -> boost inductor L1                   0.90     25.6  100.0   28.46     23.1        0.90/1.50   8792  ok
+    whole net (0.095 mm raster): drop 26.5 mV, worst via 0.90/1.50 A
++6V_SW: boost diode D2 -> bead FB1                     0.60      0.7   50.0    1.15      0.4                -    412  ok
+    whole net (0.047 mm raster): drop 0.7 mV, worst via -
++6V: bead FB1 -> sense resistor R23                    0.60     24.5   50.0   40.83     14.7        0.60/1.50   3711  ok
+    whole net (0.101 mm raster): drop 24.9 mV, worst via 0.60/1.50 A
 PASS_S: R23 -> Q1 source                               0.55      1.0   30.0    1.81      0.6                -    959  ok
     whole net (0.045 mm raster): drop 1.0 mV, worst via -
-PASS_D: Q1 drain -> blocking diode D5                  0.55      0.2   30.0    0.36      0.1                -   2959  ok
+PASS_D: Q1 drain -> blocking diode D5                  0.55      0.2   30.0    0.36      0.1                -   2660  ok
     whole net: the crop already holds all of the net's copper (no second solve)
-OUT: D5 -> output terminal J2.1                        0.55     12.6   50.0   22.94      6.9                -   4318  ok
-    whole net (0.130 mm raster): drop 13.2 mV, worst via -
-+3V3: regulator U3 -> MCU U5                           0.10      1.4  100.0   13.90      0.1                -   8813  ok
+OUT: D5 -> output terminal J2.1                        0.55     13.1   50.0   23.82      7.2                -   4858  ok
+    whole net (0.134 mm raster): drop 13.9 mV, worst via -
++3V3: regulator U3 -> MCU U5                           0.10      1.4  100.0   13.90      0.1                -   8611  ok
     whole net (0.139 mm raster): drop 1.4 mV, worst via -
-GND: USB-C J1 -> output terminal J2.2                  0.55      1.1   30.0    1.99      0.6        0.10/1.00   7611  ok
-    whole net (0.161 mm raster): drop 0.5 mV, worst via 0.04/1.00 A
-GND: USB-C J1 -> boost U2                              0.90      0.9   30.0    1.03      0.8        0.55/1.00   4852  ok
-    whole net (0.161 mm raster): drop 0.9 mV, worst via 0.55/1.00 A
+GND: USB-C J1 -> output terminal J2.2                  0.55      1.2   30.0    2.14      0.7        0.08/1.50   6767  ok
+    whole net (0.161 mm raster): drop 0.5 mV, worst via 0.03/1.50 A
+GND: USB-C J1 -> boost U2                              0.90      0.8   30.0    0.84      0.7        0.54/1.50   4799  ok
+    whole net (0.161 mm raster): drop 0.8 mV, worst via 0.53/1.50 A
 POWER GATE: PASS (10 paths)

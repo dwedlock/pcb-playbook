@@ -1,26 +1,26 @@
 {
  "board": "demo5v",
- "approval_sha256": "97ef76e89867581b193954ccfbbad3ff392b8cf789802c4dfc8b02cede906e0e",
+ "approval_sha256": "0ac5fcd31cfe944717f9bc714d6b06240288179d831147e3dde06372bde7fc0f",
  "ok": true,
  "boxes": 0,
  "rule_areas": 0,
  "keepout_boxes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
  "holes": 4,
- "pour_rule_areas": 0,
+ "pour_rule_areas": 1,
  "dead_pads": 0,
  "dead_pad_clear_mm": null,
  "violations": [],
  "screw_heads": [
-  {
-   "hole": "H3",
-   "r_mm": 3.2
-  },
   {
    "hole": "H4",
    "r_mm": 3.2
   },
   {
    "hole": "H2",
+   "r_mm": 3.2
+  },
+  {
+   "hole": "H3",
    "r_mm": 3.2
   },
   {

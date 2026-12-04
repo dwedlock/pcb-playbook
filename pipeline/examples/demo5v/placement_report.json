@@ -1,7 +1,7 @@
 {
  "overlaps": [],
  "outside": [],
- "area_used_top": 1678.8725813164363,
+ "area_used_top": 1678.872581317024,
  "area_used_bottom": 0.0,
  "bottom_parts": [],
  "pin_anchor": [
@@ -178,5 +178,6 @@
  "chain": [],
  "keepout": [],
  "side_entry": [],
- "escape": []
+ "escape": [],
+ "silk_labels": []
 }

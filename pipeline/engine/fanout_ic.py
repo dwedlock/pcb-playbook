@@ -63,8 +63,9 @@ GROUP = "FANOUT"
 
 
 def signal_via():
+    import vias
     v = BC.get("SIGNAL_VIA", (0.35, 0.2))
-    return float(v[0]), float(v[1])
+    return vias.fit(float(v[0]), float(v[1]))
 
 
 def _classes():
@@ -163,6 +164,16 @@ def fan_parts(b):
             out.append(fp)
     return out
 
+
+
+def row_step(pt, vdrill):
+    """The distance between two staggered via rows (mm) at pin pitch `pt`: CFG row_step, or more when the board's via
+    hole needs it. Neighbouring pins sit in different rows, one pitch apart sideways, and their holes must be hole_gap
+    apart: a 0.3 mm hole at 0.5 mm pitch needs 0.65 mm where a 0.2 mm hole fits in 0.6 (rounded up to 0.05 mm)."""
+    need = vdrill + CFG["hole_gap"]
+    if need <= pt:
+        return CFG["row_step"]
+    return max(CFG["row_step"], math.ceil(math.sqrt(need * need - pt * pt) * 20 - 1e-6) / 20)
 
 class Planner:
     """Plans fan-out vias against the pads of the footprints in `placed` (refs; None = every footprint on the board)."""
@@ -382,6 +393,7 @@ class Planner:
             sides.setdefault(key, []).append(t)
         pt = pitch(fp)
         stagger = pt < CFG["stagger_below"]
+        step = self.row_step(pt) if stagger else CFG["row_step"]
         rows = []
         for key, lst in sides.items():
             dx, dy = key
@@ -396,7 +408,7 @@ class Planner:
                 order = [pref, 1 - pref] + list(range(2, CFG["max_rows"])) if stagger else list(range(CFG["max_rows"]))
                 got = None
                 for row in order:
-                    d = base + row * CFG["row_step"]
+                    d = base + row * step
                     for sh in CFG["side_shifts"]:
                         vx = px + dx * d - dy * sh
                         vy = py + dy * d + dx * sh
@@ -420,6 +432,9 @@ class Planner:
                 rows.append(r)
         self.plan += rows
         return rows
+
+    def row_step(self, pt):
+        return row_step(pt, self.vdrill)
 
     def lane(self, ic, pin, cap):
         """The spot (KiCad mm box) in front of `ic`'s pad `pin` that its decap `cap` (a footprint) takes: as wide as the
