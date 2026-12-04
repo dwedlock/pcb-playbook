@@ -3,6 +3,10 @@
 This page is for a person (a student, a hobbyist, an engineer) who wants to see what this is before reading anything
 long. If you are an AI agent, read `AGENTS.md` instead.
 
+> **Draft, under construction (December 2026).** This is a work in progress, published early so people can read it and
+> say what is wrong. Files, commands and rules will change without notice, and no board made with the pipeline has been
+> powered yet. Corrections are welcome: see "Taking part" in `README.md`.
+
 ## What you get
 
 You describe a board to an AI coding assistant. It writes two Python files (the parts and their nets, and where they sit).

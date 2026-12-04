@@ -179,7 +179,7 @@ def _figure(ref, i, spec, fig):
             path = alt
         elif spec.get("pdf_url") and os.environ.get("TRACE_NO_FETCH") != "1":
             try:
-                req = urllib.request.Request(spec["pdf_url"], headers={"User-Agent": "Mozilla/5.0 (datasheet fetch)"})
+                req = urllib.request.Request(spec["pdf_url"], headers={"User-Agent": "pcb-playbook-datasheet-fetch/0.1"})
                 data = urllib.request.urlopen(req, timeout=60).read()
             except Exception as e:                           # no network, a moved file: the page says where to look
                 return None, f"could not fetch the datasheet ({type(e).__name__})"

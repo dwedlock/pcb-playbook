@@ -4,6 +4,10 @@
 
 **AI-assisted PCB design, from idea to fab files.**
 
+> **Draft, under construction (December 2026).** This is a work in progress, published early so people can read it and
+> say what is wrong. Files, commands and rules will change without notice, and no board made with the pipeline has been
+> powered yet. Corrections are welcome: see "Taking part" in `README.md`.
+
 How an AI assistant and a human owner design real PCBs together: a **scripted KiCad 10 pipeline** that takes a board from
 its scope to a JLCPCB fab package, the **lessons** every board so far has taught, a small **knowledge base** of verified
 parts, and a **camera-guided placer** for loading the parts by hand, so the next board does not redo finished work.
@@ -19,9 +23,10 @@ New here? Read `START_HERE.md`: it takes you from an empty folder to the worked 
 
 ## Status: read this first
 
-- **No board made with `pipeline/` has been built and tested yet** (2026-11-20). Nine boards have passed the owner's
-  placement and power gates, four have a complete fab package, and the first orders (the worked example among them) go to
-  the fab in November 2026. Treat every rule here as *reviewed*, not *proven on hardware*, unless a lesson says it was
+- **No board made with `pipeline/` has been built and tested yet** (2026-12-05). Nine boards have passed the owner's
+  placement and power gates, and two are ordered and not yet powered: `sense_probe` rev A (ordered 2026-11-20) and the
+  worked example, demo5v rev B (ordered 2026-11-28, due about 2026-12-19). `boards/README.md` and
+  `Hardware Test Reports/` keep each board's state. Treat every rule here as *reviewed*, not *proven on hardware*, unless a lesson says it was
   measured. `skills/pcb-design/READINESS.md` keeps the evidence and the gaps.
 - The steps after the order (arrival inspection, assembly, bring-up) are first drafts, to be rewritten from the first builds.
 - Developed on KiCad 10.0.6 to 10.0.8 with Freerouting 2.5.0 and Java 25, on Windows 11 and Ubuntu 24.04. The automatic

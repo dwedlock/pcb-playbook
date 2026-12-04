@@ -5,6 +5,9 @@ description: Design a PCB with the scripted KiCad pipeline in pcb-ai-playbook, f
 
 # PCB design: scope to fab package, with the owner's gates
 
+**Draft, under construction (December 2026):** the playbook is published early as a work in progress, and this skill
+will change with it.
+
 **Version 1.2, 2026-11-27.** The design stages (scope to fab package) are drawn from nine boards taken through gates A and
 B. Version 1.0 (2026-11-03) added the owner's gate structure: gates S, P, A, B and R in typed words and a one-tap floorplan
 check F, each with a numbered review sheet. Version 1.1 adds the tools that took cs_probe rev A (8 layers, 577 parts) from
