@@ -53,9 +53,18 @@ CFG = dict(min_pads=5, max_pitch=0.65, row_step=0.6, hole_gap=0.5, big_pad=1.5, 
            # pins finer than this get their vias in alternate rows (a staggered pair); a 0.65 mm row cannot hold
            # side-by-side vias when hole_gap + drill is 0.7 mm (cs_satpower, 0.2 mm Default gaps): set 0.66 there
            stagger_below=0.65)
+import density                                   # noqa: E402  the board's density profile (docs/12)
+VIA_GAP = density.via_gap()                      # mm, hole to hole between two vias (0.5 legacy, 0.25 house / compact)
+if density.name() != "legacy":
+    # two vias side by side need pad + clearance between centres and the profile's hole gap; a pitch that holds that
+    # takes one row (0.5 mm pitch with the 0.35 mm via and 0.13 mm gap), a finer one still staggers
+    import vias as _V
+    _vd, _vh = _V.signal_via()
+    CFG.update(clearance=density.get("clearance"),
+               stagger_below=round(max(_vd + density.get("clearance"), _vh + VIA_GAP) + 0.005, 3))
 CFG.update(BC.get("FANOUT", {}) or {})
 _DC = BC.get("DEFAULT_CLASS", {}) or {}          # board.py DEFAULT_CLASS: the Default class's track and gap
-DEFAULT_W = float(_DC.get("track_width", 0.15))
+DEFAULT_W = float(_DC.get("track_width", density.get("track")))
 if "clearance" in _DC:
     CFG["clearance"] = max(CFG["clearance"], float(_DC["clearance"]))
 SKIP_CLASSES = ("HighCurrent", "Power", "SwitchNode", "RF50", "USB90", "MeterHV")
@@ -170,7 +179,7 @@ def row_step(pt, vdrill):
     """The distance between two staggered via rows (mm) at pin pitch `pt`: CFG row_step, or more when the board's via
     hole needs it. Neighbouring pins sit in different rows, one pitch apart sideways, and their holes must be hole_gap
     apart: a 0.3 mm hole at 0.5 mm pitch needs 0.65 mm where a 0.2 mm hole fits in 0.6 (rounded up to 0.05 mm)."""
-    need = vdrill + CFG["hole_gap"]
+    need = vdrill + min(CFG["hole_gap"], VIA_GAP)
     if need <= pt:
         return CFG["row_step"]
     return max(CFG["row_step"], math.ceil(math.sqrt(need * need - pt * pt) * 20 - 1e-6) / 20)
@@ -334,7 +343,7 @@ class Planner:
             if p.IsOnLayer(pcbnew.F_Cu if own.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu) and \
                     any(sh.Collide(sg, c + MM(w / 2)) for sg in segs):
                 return False
-        hole = self.vdrill + CFG["hole_gap"]                       # JLC: 0.5 mm between drilled holes
+        hole = self.vdrill + min(CFG["hole_gap"], VIA_GAP)         # via to via: the profile's gap (0.5 mm legacy)
         for (ox, oy, on) in self.vias:
             d = math.hypot(ox - vx, oy - vy)
             if d < hole - 1e-6 or (on != net and d < self.vd + self.clr(net, on) - 1e-6):

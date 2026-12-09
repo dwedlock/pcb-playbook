@@ -571,6 +571,17 @@ def class_via(cls):
     return SIG_VIA
 
 
+def v2v_rule():
+    """Hole to hole between two vias, mm: the .kicad_dru's "JLC via to via hole" rule, else its one hole-to-hole rule."""
+    r = PP.rules()
+    return r.get("via_to_via", r["hole_to_hole"])
+
+
+def hole_rule(a_is_via, b_is_via):
+    """The hole-to-hole rule (mm) for one pair of drills: via to via, or anything with a pad hole."""
+    return v2v_rule() if a_is_via and b_is_via else PP.rules()["hole_to_hole"]
+
+
 def via_spacing(txt, kept=None):
     """List 9 item 12: JLC's hole-to-hole rule for Freerouting's vias, as a via-to-via copper clearance: centres at least
     hole to hole + drill apart, so copper edge to edge = hole_to_hole + drill - diameter (0.5 + 0.2 - 0.35 = 0.35 mm for
@@ -584,8 +595,9 @@ def via_spacing(txt, kept=None):
 
 
 def via_gap(kept=None):
-    """The via-to-via copper clearance (um) via_spacing asks for."""
-    h2h = PP.rules()["hole_to_hole"]
+    """The via-to-via copper clearance (um) via_spacing asks for: from the board's via-to-via hole rule (the general
+    hole-to-hole rule on a board with one rule for every hole; density.py)."""
+    h2h = v2v_rule()
     if kept:
         sizes = {class_via(c) for c in kept} | {POWER_VIA}
     else:
@@ -619,7 +631,7 @@ def post_check(b, before):
             if t2 is t:
                 continue
             gap = pcbnew.ToMM(int(((pos.x - pos2.x) ** 2 + (pos.y - pos2.y) ** 2) ** 0.5)) - pcbnew.ToMM(dr + dr2) / 2
-            if gap < h2h:
+            if gap < hole_rule(True, t2.GetClass() == "PCB_VIA") - 1e-3:
                 bad.append(f"via at ({pcbnew.ToMM(pos.x):.2f}, {pcbnew.ToMM(pos.y):.2f}) {gap:.3f} mm hole to hole")
                 break
     return bad
@@ -1135,8 +1147,9 @@ def nudge_bad_vias(b, before):
             if uid(o) in me:
                 continue
             gap = pcbnew.ToMM(int(math.hypot(x - q.x, y - q.y))) - pcbnew.ToMM(v.GetDrillValue() + d2) / 2
-            if gap < h2h and (worst is None or h2h - gap > worst[0]):
-                worst = (h2h - gap, q, o)
+            lim = hole_rule(True, o.GetClass() == "PCB_VIA") - 1e-3
+            if gap < lim and (worst is None or lim - gap > worst[0]):
+                worst = (lim - gap, q, o)
         return worst
 
     def ends_of(v, c):
@@ -1213,20 +1226,21 @@ def drop_bad_vias(b, before):
     number of tracks deleted."""
     h2h = PP.rules()["hole_to_hole"] - 1e-3
     key = lambda t: (t.GetClass(), t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y, t.GetNetname())
-    holes = [(t.GetPosition(), t.GetDrillValue()) for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
-    holes += [(p.GetPosition(), max(p.GetDrillSize().x, p.GetDrillSize().y)) for fp in b.GetFootprints()
+    v2v = v2v_rule() - 1e-3
+    holes = [(t.GetPosition(), t.GetDrillValue(), v2v) for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
+    holes += [(p.GetPosition(), max(p.GetDrillSize().x, p.GetDrillSize().y), h2h) for fp in b.GetFootprints()
               for p in fp.Pads() if p.GetDrillSize().x > 0]
     gone = 0
     for v in [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA" and key(t) not in before]:
         pos, dr = v.GetPosition(), v.GetDrillValue()
-        if not any(pcbnew.ToMM(int(((pos.x - q.x) ** 2 + (pos.y - q.y) ** 2) ** 0.5)) - pcbnew.ToMM(dr + d2) / 2 < h2h
-                   for q, d2 in holes if not (q.x == pos.x and q.y == pos.y)):
+        if not any(pcbnew.ToMM(int(((pos.x - q.x) ** 2 + (pos.y - q.y) ** 2) ** 0.5)) - pcbnew.ToMM(dr + d2) / 2 < lim
+                   for q, d2, lim in holes if not (q.x == pos.x and q.y == pos.y)):
             continue
         for t in [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK" and key(t) not in before
                   and t.GetNetname() == v.GetNetname() and (t.GetStart() == pos or t.GetEnd() == pos)]:
             b.Delete(t)
             gone += 1
-        holes = [(q, d2) for q, d2 in holes if not (q.x == pos.x and q.y == pos.y)]
+        holes = [(q, d2, lim) for q, d2, lim in holes if not (q.x == pos.x and q.y == pos.y)]
         b.Delete(v)
     return gone
 

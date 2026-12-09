@@ -96,7 +96,8 @@ template.
 | Assembly | Machine-placed top side, through-hole by hand. On 6-layer boards the bottom side may carry parts too (L6 carries parts; two reflow passes) |
 | Silkscreen | Board name, revision, pin 1 and polarity marks, connector labels |
 | Quantity | Single boards, 5 off, fiducials on the board |
-| Outline growth | Up to 1.5 times the fit area; the connector edges fixed |
+| Outline growth | Up to 1.5 times the fit area; the connector edges fixed (compact boards: about 1.15 times) |
+| Density | House. Compact is the owner's choice at scope, after the warning in `docs/12-compact-boards.md`; the tool never picks it |
 | Leftover links | None: the tools close every link, and hand finishing is only by the human's choice |
 | Connector worst case | IPC-2221B spacing plus a hobbyist margin for the highest voltage a cable can bring, hot-plug included |
 | Debug aids | UART console pads, a status LED, 0 ohm options on boot-mode pins, a 0 ohm link at each rail input |
@@ -198,6 +199,10 @@ Rank: reliability / size / cost / speed to first board
   0.3 / 0.45 mm (no extra, if it routes) / **0.2 / 0.35 mm (default: about A$55 more on 6 layers, A$26 on 8)** /
   0.15 / 0.25 mm (about A$81 more on 6 layers, A$51 on 8; needs your approval)
 - Assembly: machine top side / both sides (6-layer default allows bottom parts) / by hand; Basic parts only? yes / no
+- Density: **house** (default) / compact
+  (house: low cost, one side, room to probe and rework by hand. Compact: a smaller board that costs more to make,
+  cannot be hand-assembled and is hard to rework. Read "Choosing compact" in `docs/12-compact-boards.md` first: it
+  lists every rule that changes. Compact needs your words here, with the date.)
 - Silkscreen extras:
 - Panel and fiducials: yes / no
 

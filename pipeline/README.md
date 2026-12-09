@@ -2,7 +2,7 @@
 
 One board-neutral engine (`engine/`), one entry point (`pcb.py`), one folder per board. The process around it (threads,
 gate windows, effort levels, market review) is `docs/09-multi-board-process.md`; the stages and gates are `docs/01`,
-`docs/06` and `docs/08`; the IPC checks each gate runs are `docs/11`. KiCad only. Generated files are never edited by hand. Only the owner orders.
+`docs/06` and `docs/08`; the IPC checks each gate runs are `docs/11`; the density profiles (house, compact) are `docs/12`. KiCad only. Generated files are never edited by hand. Only the owner orders.
 
 Passing every stage and gate here is not a sign-off by an engineer or an electrician, and it makes no board legal to sell
 or safe to connect to mains, lithium cells or high voltage: read `../DISCLAIMER.md` first.

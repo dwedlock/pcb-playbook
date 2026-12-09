@@ -35,7 +35,10 @@ def fit(d, h):
 
 
 def fine_approved():
-    return bool(BC.get("FINE_VIA_APPROVED"))
+    """The 0.25 / 0.15 mm via is allowed: the owner's FINE_VIA_APPROVED, or a compact board (the owner's
+    COMPACT_APPROVED covers it: the smaller via is part of what they were warned of, density.py)."""
+    import density
+    return bool(BC.get("FINE_VIA_APPROVED")) or bool(density.get("fine_via"))
 
 
 def floor():
@@ -49,5 +52,6 @@ def signal_via():
     v = fit(*v)
     if v[0] < floor()[0] - 1e-9 or v[1] < floor()[1] - 1e-9:
         raise SystemExit(f"SIGNAL_VIA {v} is under {floor()}: a 0.15/0.25 mm via needs FINE_VIA_APPROVED in board.py "
-                         "(the owner's approval, playbook docs/02 'Signal vias 0.2 / 0.35 mm')")
+                         "(the owner's approval, playbook docs/02 'Signal vias 0.2 / 0.35 mm') or a compact board "
+                         "(docs/12-compact-boards.md)")
     return v

@@ -33,10 +33,10 @@ def main():
         check(vias.floor()[1] >= 0.3 - 1e-9, "0.3 mm: the rules file's smallest via hole is 0.3 mm")
     finally:
         vias.min_hole = keep
-    base, gap = fanout_ic.CFG["row_step"], fanout_ic.CFG["hole_gap"]
+    base, gap = fanout_ic.CFG["row_step"], min(fanout_ic.CFG["hole_gap"], fanout_ic.VIA_GAP)   # via to via (density.py)
     check(fanout_ic.row_step(0.5, 0.2) == base, "fan-out rows at 0.5 mm pitch, 0.2 mm hole: the usual row step")
     rs = fanout_ic.row_step(0.5, 0.3)
-    check(rs > base and (rs * rs + 0.25) ** 0.5 >= 0.3 + gap - 1e-9,
+    check((rs > base or 0.3 + gap <= (base * base + 0.25) ** 0.5) and (rs * rs + 0.25) ** 0.5 >= 0.3 + gap - 1e-9,
           f"fan-out rows at 0.5 mm pitch, 0.3 mm hole: {rs} mm, neighbours' holes {gap} mm apart")
     check(fanout_ic.row_step(1.0, 0.3) == base, "a pitch wider than hole + gap needs no more")
     import via_tier

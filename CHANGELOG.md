@@ -4,6 +4,15 @@ Changes a user of the pipeline would notice. Lessons have their own dated record
 
 ## Unreleased
 
+- Density profiles (`board.py` `DENSITY`, `pipeline/engine/density.py`, `docs/12-compact-boards.md`). A new board is
+  `house`: vias may sit 0.25 mm hole to hole (pad holes keep 0.5 mm), the placer keeps a smaller free ring round an IC
+  (by its pin pitch), gives a part with no spot within reach the nearest free one and lists it, and slides small parts
+  toward their anchors. `compact` is the owner's choice at scope (0.25 / 0.15 mm vias, 0.10 mm track and gap, 0.2 mm
+  to the edge, closer packing, both sides); it needs `COMPACT_APPROVED` and a `Density: compact` line in the scope, and
+  the scope template now asks. A board with no `DENSITY` key keeps its old rules exactly. HDI is not supported.
+- The passives lookup knows 0201, and names every resistor or capacitor it cannot look up instead of passing over it.
+  `design_lib` has `R0201` and `C0201`.
+- A round board: `W == H` and `RCORNER = W / 2` in `placement.py`.
 - First public version: the pipeline (`pipeline/`), the lessons and guides (`docs/`), the parts knowledge base (`kb/`),
   the read-only MCP server (`mcp/`), the skill (`skills/pcb-design/`), the placer (`placer/`) and the privacy check
   (`tools/privacy_check.py`).

@@ -48,7 +48,8 @@ def house_default(default):
     signal via, or board.py DEFAULT_CLASS (also what import_board.py checks a board begun elsewhere against)."""
     base = dict(default)
     vd, vh = vias.signal_via()                # 0.35/0.2 mm: every class without its own via size routes with it
-    base.update(track_width=0.15, clearance=0.13, via_diameter=vd, via_drill=vh)
+    import density                            # 0.15 / 0.13 mm; 0.10 / 0.10 on a compact board (density.py)
+    base.update(track_width=density.get("track"), clearance=density.get("clearance"), via_diameter=vd, via_drill=vh)
     base.update(BC.get("DEFAULT_CLASS", {}) or {})   # board.py: e.g. 0.2 / 0.2 mm for 2 oz outer copper (JLC)
     return base
 
