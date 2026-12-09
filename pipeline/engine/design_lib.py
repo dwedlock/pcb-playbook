@@ -5,6 +5,7 @@ PARTS, ROLE, GROUPS = {}, {}, {}
 _cnt = {}
 _group = ["misc"]
 
+R0201, C0201 = "Resistor_SMD:R_0201_0603Metric", "Capacitor_SMD:C_0201_0603Metric"   # JLC Standard assembly only
 R0402, R0603, R0805, R1206 = ("Resistor_SMD:R_0402_1005Metric", "Resistor_SMD:R_0603_1608Metric",
                               "Resistor_SMD:R_0805_2012Metric", "Resistor_SMD:R_1206_3216Metric")
 C0402, C0603, C0805, C1206 = ("Capacitor_SMD:C_0402_1005Metric", "Capacitor_SMD:C_0603_1608Metric",

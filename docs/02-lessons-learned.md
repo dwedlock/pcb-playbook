@@ -2967,3 +2967,25 @@ Also: the gate A hash is not the same between two runs on the same inputs (the f
 never run `gate-a` again between the freeze and the owner's approval. And a route run is not repeatable: each of three
 runs on the same gate B copper left a different link open. Capture what closes a run before running again.
 
+## 91. "It does not do compact boards well": half rules, half tooling (playbook, 2026-12-09)
+
+A reviewer of the public repository said the pipeline does not make very compact boards. The first answer was "that is
+the manufacturing rules". A throwaway smartwatch board (QFN-52 at 0.4 mm, 52 parts of 0201 size, 89 parts) put through
+the placement and a trial route showed that answer was half right. What was found, and what changed:
+
+- **A rule can be tighter than the fab without anyone having chosen it.** The rules file held one 0.5 mm hole-to-hole
+  rule. JLC's 0.45 mm is for pad holes; for via holes it asks 0.2 mm, and section 22 already said so. New boards get a
+  second rule, via to via 0.25 mm, after the general one (the last matching rule wins in KiCad's DRC). When a limit
+  costs room, check which of the fab's figures it came from.
+- **The placer gave up with the board mostly empty.** A part with no free spot within its reach was reported as not
+  placed although courtyards covered 36 % of the board. The house profile now gives it the nearest free spot anywhere
+  and lists it, then slides small parts toward their anchors. The smallest board that placed went from 34 to 32 mm.
+- **0201 parts were passed over by the stock lookup without a word.** The package list stopped at 0402, so a board of
+  0201 parts printed "0 missing". The lookup now knows 0201 and names anything it cannot size.
+- **The small parts were not the problem.** 52 parts of 0201 size were 5 % of the board; two FPC connectors were 15 %.
+- **Density is the owner's decision, with its price stated.** `DENSITY = "compact"` tightens vias, gaps and packing; it
+  needs the owner's words in `COMPACT_APPROVED` and in the scope, after the warning list in `docs/12-compact-boards.md`
+  (dearer fab and assembly, no hand assembly, hard rework). A board with no `DENSITY` key keeps its approved rules
+  byte for byte.
+- **Not solved:** through vias block both sides, so a two-sided compact board runs out of fan-out spots. That needs
+  HDI or vias in pads, which the pipeline does not do yet.

@@ -25,6 +25,14 @@ SHEET_ITEMS = {}                  # {"P": ["Cost: ... Recommended: ...", ...]}: 
 # SCHEMATIC_REVIEW_REQUIRED = True  # approve-p needs gateP/SCHEMATIC_REVIEW.md naming the parts hash
 # GATE_B_TRIAL = True             # approve-b needs a trial route of the copy (default on when GATES holds R)
 
+# ---- density (engine/density.py, docs/12-compact-boards.md)
+DENSITY = "house"                 # "house": low cost, one side, easy to probe and rework. "compact": the owner's choice
+                                  # at scope (smaller vias and gaps, parts packed closer and on both sides; dearer to
+                                  # make, no hand assembly, hard to rework). The scope sheet's "Density:" line must agree
+# COMPACT_APPROVED = ""           # the owner's words and date, after reading the warning: DENSITY = "compact" stops
+#                                 # every stage without it
+# DENSITY_SET = {"moat": 1.0}     # one number of the profile changed for this board, with the reason beside it
+
 # ---- gate A
 GATE_A_SET = []                   # sibling boards approved together with this one (folders relative to this one)
 SCH_STYLE = "pages"               # schematic: "pages" (a page per group, parts wired at their pins; docs/02 section 71)

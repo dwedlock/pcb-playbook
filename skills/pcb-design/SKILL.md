@@ -101,6 +101,7 @@ The owner's standing choices. Use them without asking; at scope, ask only to cha
 | Under IC bodies | No new signal copper under an IC's body on the outer layers (`NO_UNDER_BODY`, on in the board template; the owner, 2026-11-04); an exposed pad's own net and flow-through lines are exempt |
 | Gate B tidy | One pour per pin group, no parallel patch tracks inside a pour, straight power leads with a right angle into the via, no dog-legs on RF lines |
 | Outline | About 1.5 times the placement-fit area, sized for routing, not just fit; connector edges fixed at the floorplan |
+| Density | `house` on every new board. `compact` (smaller vias and gaps, closer packing, both sides) only when the owner chooses it at scope after the warning in `docs/12-compact-boards.md`; never the tool's pick. HDI is not supported |
 | Connector spacing | Net-class clearances from each connector's worst-case voltage, hot-plug included (IPC-2221B plus a hobbyist margin) |
 | IPC checks | Six gate checks (vias in pads, small-chip tombstoning, paste, hand-solder lands, trace heating, impedance lines) and review items R1 to R7 on the gate sheets; an exception needs the owner's words in `IPC_ACCEPT` (`docs/11-ipc-rules.md`) |
 | Leftover links | The tools close every link; hand finishing only by the owner's choice at scope |

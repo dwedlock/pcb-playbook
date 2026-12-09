@@ -3,7 +3,8 @@
 gen_pcb.py places PLACE (fixed: connectors, mounting holes, anything the case fixes) and PINNED parts, then auto-places
 the rest group by group from GROUP_SEED, each part near its ANCHOR (a pad of another part, or a board-frame spot).
 The owner approves the result at gate A; a change afterwards re-opens gate A."""
-W, H, RCORNER = __W__, __H__, 1.0          # board outline (mm) and corner radius
+W, H, RCORNER = __W__, __H__, 1.0          # board outline (mm) and corner radius (a round board: W == H and
+                                           # RCORNER = W / 2)
 COPPER_LAYERS = 2
 STACKUP = "stackup2"                       # engine/stackup2.py: JLC's standard 2-layer 1.6 mm stack
 CUTOUTS = []                               # (x0, y0, x1, y1) slots inside the outline
@@ -22,7 +23,10 @@ MAX_REACH = 5.0                            # mm a small part may sit from its an
 MAX_REACH_BIG = 15.0                       # mm for ICs, connectors, switches
 MAX_REACH_BOTTOM = 8.0
 TOP_ONLY = set()                           # roles that never go to the bottom side
-SINGLE_SIDED = True                        # every part on the top side (one reflow)
+SINGLE_SIDED = True                        # every part on the top side (one reflow); a compact board usually sets
+                                           # False and names its bottom-side groups in DEFAULT_SIDE
+# CAP_RING = 2.0                           # mm kept free round an IC other parts anchor to; default: the density
+#                                          # profile's, by the IC's pin pitch (engine/density.py)
 
 
 def ORDER():

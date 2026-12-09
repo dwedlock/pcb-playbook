@@ -1,0 +1,102 @@
+# Compact boards: the density profiles
+
+The playbook's house rules make boards that are cheap to order, loaded on one side, and easy to probe and rework at
+home. They do not make the smallest board. This page says where the room goes, what the `compact` profile changes, what
+it costs, and what the pipeline still cannot do. The numbers live in `pipeline/engine/density.py`.
+
+This is not engineering advice (`DISCLAIMER.md`). A small board with a lithium cell, worn on the body, needs
+professional review like any other.
+
+## The three profiles
+
+`board.py` names one profile in `DENSITY`. Every script that sizes a via gap, a placement margin or a net class reads
+it, so a board is one profile throughout.
+
+| | legacy | house | compact |
+|---|---|---|---|
+| When | boards begun before 2026-12-09 (no `DENSITY` key) | every new board (`new_board.py` writes it) | the owner's choice at scope |
+| Via hole to via hole | 0.5 mm (one rule for every hole) | 0.25 mm | 0.25 mm |
+| Pad hole to any hole | 0.5 mm | 0.5 mm | 0.5 mm |
+| Signal via, pad / hole | 0.35 / 0.2 mm | 0.35 / 0.2 mm | 0.25 / 0.15 mm allowed |
+| Default track / gap | 0.15 / 0.13 mm | 0.15 / 0.13 mm | 0.10 / 0.10 mm |
+| Copper to board edge | 0.3 mm | 0.3 mm | 0.2 mm |
+| Courtyard to board edge | 0.4 mm | 0.4 mm | 0.25 mm |
+| Room between courtyards | 0.2 mm | 0.2 mm | 0.1 mm |
+| Free ring round an IC parts anchor to | 2.0 mm | 1.2 mm at 0.65 mm pitch or finer, else 0.6 mm | 0.8 mm / 0.3 mm |
+| Second chance and slide passes in the placer | no | yes | yes |
+| Sides | top | top | both expected (`SINGLE_SIDED = False`) |
+| Outline against the fit area | 1.5 times | 1.5 times | about 1.15 times |
+
+A legacy board keeps the numbers its gates were approved with: its rules file is byte for byte what it was, so no
+approved gate re-opens. `DENSITY_SET = {"moat": 1.0}` in `board.py` changes one number for one board; write the reason
+beside it. `python pipeline/pcb.py <board> run density` prints the board's profile.
+
+Limits read from JLCPCB's capability pages on 2026-12-08 (check them again on order day): via hole to via hole 0.2 mm,
+pad hole to pad hole 0.45 mm, track and space 0.09 mm on multilayer boards, via 0.25 / 0.15 mm, copper to a routed edge
+0.2 mm, SMD pad to pad 0.15 mm, filled and capped vias standard on 6 layers and more.
+
+## Choosing compact
+
+Compact is a scope decision and only the owner makes it. Put this list in front of them before they choose (the
+`density` script prints the same list):
+
+1. **Fab cost.** Holes under 0.3 mm put the order on the fab's dearer via option with its 4-wire test, and a compact
+   board usually needs 6 layers with filled and capped vias.
+2. **Assembly cost.** 0201 parts and parts on both sides need JLC Standard assembly, which charges a fee on every part
+   line. A board under 70 x 70 mm has to be ordered as a panel with rails and fiducials.
+3. **No hand assembly.** 0201 parts, close packing and two-sided loading are for a pick-and-place line, not hot air.
+4. **Hard to rework and probe.** Parts sit 0.3 mm apart, test pads shrink, and a fault under a part needs X-ray.
+5. **Rules that change:** the columns of the table above.
+6. **Rules that do not change:** datasheet land patterns, voltage spacing, the power gate, the IPC checks and every
+   approval gate. A check that fails at the tighter numbers is fixed, never switched off.
+7. **Not supported yet:** blind and buried vias (HDI), stack-ups thinner than 1.6 mm, vias inside small pads. A board
+   that needs them is beyond this pipeline today.
+
+When the owner chooses compact:
+
+- the scope sheet's line reads `Density: compact`, in their words, with the date;
+- `board.py` gets `DENSITY = "compact"` and `COMPACT_APPROVED = "<their words, date>"`;
+- the scope's via tier line names 0.15 / 0.25 mm if the board is to use the smaller via, and `SIGNAL_VIA = (0.25, 0.15)`;
+- `placement.py` sets `SINGLE_SIDED = False` and names the bottom-side groups in `DEFAULT_SIDE`;
+- `FAB_SETTINGS` names Standard assembly, the panel, and filled and capped vias where vias sit in pads.
+
+Every stage checks that the scope line and `board.py` agree. `DENSITY = "compact"` without the owner's words stops the
+run. Changing the profile of a board with an approved gate changes its rules file, so it re-opens that gate like any
+other change to approved work.
+
+## Where the room goes
+
+Measured on a throwaway smartwatch board (2026-12-08 and 09: an nRF54 in QFN-52 at 0.4 mm pitch, 52 chip parts of
+0201 size, two 0.5 mm FPC connectors, 89 parts, 4 layers). It was a density test only and was never a design.
+
+| Setup | Smallest square board the placer filled with no part left over |
+|---|---|
+| legacy, one side | 34 mm |
+| house, one side | 32 mm |
+| compact, one side | 28 mm placed, with decoupling parts too far from their pins: needs hand placement |
+| compact, two sides | 24 mm placed, but 14 to 17 chip pins have no fan-out via spot |
+
+What the test showed:
+
+- **The 0201 parts are a small share.** Their courtyards were 5 % of the 34 mm board; the two FPC connectors were
+  15 %. KiCad's 0201 courtyard is already only about 0.2 mm outside the pads, so the land pattern sets the size.
+  Swapping 0201 for 0402 changes the board by about 40 mm2.
+- **The placer was the largest loss.** It takes the first free spot on a coarse spiral and gives up on a part with no
+  spot within its reach, with most of the board still empty. The second chance pass (the nearest free spot anywhere,
+  listed for the owner) and the slide pass (each small part moved toward its anchor) recover about 2 mm of board edge.
+  A dense block still needs hand-typed positions in `PLACE`.
+- **One rule was tighter than the fab.** A single 0.5 mm hole-to-hole rule covered vias, where JLC asks 0.2 mm.
+- **Through vias stop a two-sided board.** A via blocks both sides, so parts under a chip take its fan-out spots. This
+  is where HDI, or vias in pads on a 6-layer filled-via order, would be needed.
+- **Routing ran out before the fab's limits.** At 34 mm the trial route left 21 links open, most of them 1 to 3 mm hops
+  between 0201 parts that sit closer than a 0.35 mm via and a track can pass. Scripted pre-routes for the RF and
+  decoupling links are the fix, as on any board.
+
+## What compact does not fix
+
+- Packages. The house rule against BGA and wafer-level parts stands on a compact board unless the owner names a part
+  at gate P. A QFN-52 takes several times the area of the same chip as a wafer-level part.
+- Connectors, test pads, fiducials and mounting holes. They are fixed by what plugs in and how the board is tested.
+  Fewer or smaller test pads are the owner's call at scope.
+- Round and shaped outlines: a round board is `W == H` and `RCORNER = W / 2` in `placement.py`. Other shapes are still
+  a rectangle with corner radius and rectangular cut-outs.

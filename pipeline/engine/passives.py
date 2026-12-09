@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.environ.get("RESEARCH_DIR") or BC.path(BC.get("RESEARCH_DIR", "research"))
 CACHE = os.path.join(RES, "passives_cache.json")
 API = "https://jlcsearch.tscircuit.com"
-PKG = {"0402": "0402", "0603": "0603", "0805": "0805", "1206": "1206", "1210": "1210", "2512": "2512"}
+PKG = {"0201": "0201", "0402": "0402", "0603": "0603", "0805": "0805", "1206": "1206", "1210": "1210", "2512": "2512"}
 MULT = {"p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "m": 1e-3, "": 1.0, "k": 1e3, "M": 1e6, "R": 1.0}
 
 
@@ -41,8 +41,21 @@ def parse_cap(val):
 
 
 def pkg_of(fp):
-    m = re.search(r"_(0402|0603|0805|1206|1210|2512)_", fp)
+    m = re.search(r"_(" + "|".join(PKG) + r")_", fp)
     return m.group(1) if m else None
+
+
+def skipped(parts):
+    """[(ref, value, footprint)]: resistors and capacitors with no order code that the lookup cannot size (a package
+    outside PKG), so nothing checks their stock. Before 2026-12-09 these were passed over without a word: a board of
+    0201 parts reported "0 missing" with none of them looked up."""
+    out = []
+    for ref, p in parts.items():
+        if p.get("lcsc") or p.get("dnp"):
+            continue
+        if p["lib"].split(":")[1] in ("R", "C") and not pkg_of(p["fp"]):
+            out.append((ref, p["value"], p["fp"].split(":")[-1]))
+    return out
 
 
 STOCK_MIN = 1000          # JLC stock gate (the owner's list 2 item 24)
@@ -181,6 +194,12 @@ def main():
     pref = [r for r, v in out.items() if not v["basic"] and v.get("preferred")]
     print(f"passives: {len(out)} matched ({len(out) - len(ext) - len(pref)} Basic, {len(pref)} Preferred, {len(ext)} Extended), "
           f"{len(miss)} missing")
+    skip = skipped(design.PARTS)
+    if skip:
+        print(f"passives: {len(skip)} resistor(s) / capacitor(s) NOT LOOKED UP (package not one of {', '.join(PKG)}): "
+              "give each an lcsc code in design.py, or add the package to passives.PKG")
+        for m in skip[:40]:
+            print("  NOT LOOKED UP", m)
     for m in miss:
         print("  MISSING", m)
     for r in ext:

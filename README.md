@@ -16,6 +16,11 @@ The AI writes Python (`design.py`, `placement.py`), the pipeline generates every
 power copper, routing, checks, fab files), and the owner approves each gate in typed words before the work moves on. Nothing
 in this repo uploads, orders or approves anything.
 
+**What it is for:** low-cost boards from JLCPCB that one person can probe, rework and partly assemble at home. The
+house rules trade board area for that. Very small boards are not its strength yet: a `compact` profile, chosen by the
+owner at scope, tightens the rules at a cost in price and rework, and HDI boards (blind and buried vias) are not
+supported. `docs/12-compact-boards.md` has the numbers and the test behind them.
+
 New here? Read `START_HERE.md`: it takes you from an empty folder to the worked example in about half an hour.
 
 **Links:** [videos on YouTube](https://www.youtube.com/@PCBPlaybook) ·

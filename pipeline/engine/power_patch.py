@@ -105,6 +105,7 @@ def rules():
     pro = json.load(open(os.path.join(PRJ, f"{BOARD}.kicad_pro"), encoding="utf-8"))
     mins = pro["board"]["design_settings"]["rules"]
     h2h, hcl = mins.get("min_hole_to_hole", 0.0), mins.get("min_hole_clearance", 0.0)
+    v2v = None               # the .kicad_dru's "JLC via to via hole" rule (density.py): two vias may sit closer
     dru = os.path.join(PRJ, f"{BOARD}.kicad_dru")
     named = False
     necks = {}               # ref -> clearance (mm) to that part's own pads for copper inside its courtyard (PIN_NECK)
@@ -116,6 +117,8 @@ def rules():
             m = re.search(r"\(constraint hole_to_hole \(min ([\d.]+)mm\)", line)
             if m and ('"JLC hole to hole"' in line or "(condition" not in line):
                 h2h, named = max(h2h, float(m.group(1))), named or '"JLC hole to hole"' in line
+            if m and '"JLC via to via hole"' in line:
+                v2v = float(m.group(1))
             m = re.search(r"\(constraint hole_clearance \(min ([\d.]+)mm\)", line)
             if m:
                 hcl = max(hcl, float(m.group(1)))
@@ -139,7 +142,7 @@ def rules():
         classes.update({c: d["rules"]["clearance"] for c, d in PL.NETCLASSES.items() if "clearance" in d["rules"]})
         pats = [(NN.bare(n), c) for c, d in PL.NETCLASSES.items() for n in d["nets"]]
     classes.setdefault("Default", mins.get("min_clearance", 0.13))
-    _RULES.update(hole_to_hole=h2h, hole_clearance=hcl, classes=classes, patterns=pats, cross=cross, widths=widths,
+    _RULES.update(hole_to_hole=h2h, via_to_via=min(h2h, v2v) if v2v is not None else h2h, hole_clearance=hcl, classes=classes, patterns=pats, cross=cross, widths=widths,
                   necks=necks)
     return _RULES
 

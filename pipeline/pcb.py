@@ -532,7 +532,7 @@ def floorplan(B, args):
     out = os.path.join(B.bd, "gateF")
     os.makedirs(out, exist_ok=True)
     B.head("placement as it stands (blocks and connectors)")
-    rc, _ = B.script("gen_pcb", kicad=True, fatal=False, show=r"FAIL|NOT PLACED", tail=7)
+    rc, _ = B.script("gen_pcb", kicad=True, fatal=False, show=r"FAIL|NOT PLACED|^second chance", tail=7)
     if rc:
         B.say("gen_pcb.py failed")
         raise StageFail(1)
@@ -594,6 +594,8 @@ def _schematic(B, args):
     B.script("value_codes", show=r"FAIL|NOT CHECKED|^value codes|fix:")
     B.head("via tier (the scope's via option against the board's signal via)")
     B.script("via_tier", show=r"^via tier|fix:")
+    B.head("density (the scope's density line against board.py DENSITY)")
+    B.script("density", "check", show=r"^density")
 
 
 def gate_a(B, args):
@@ -613,7 +615,7 @@ def gate_a(B, args):
                   "REOPEN_GATE_P=1 gate-p and a new approval (pipeline/README.md, Re-opening a gate)")
             raise StageFail(1)
     B.head("placement")
-    rc, out = B.script("gen_pcb", kicad=True, fatal=False, show=r"FAIL|NOT PLACED", tail=7)
+    rc, out = B.script("gen_pcb", kicad=True, fatal=False, show=r"FAIL|NOT PLACED|^second chance", tail=7)
     if rc:
         B.say("gen_pcb.py failed")
         raise StageFail(1)
