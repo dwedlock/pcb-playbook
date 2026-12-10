@@ -2989,3 +2989,22 @@ the placement and a trial route showed that answer was half right. What was foun
   byte for byte.
 - **Not solved:** through vias block both sides, so a two-sided compact board runs out of fan-out spots. That needs
   HDI or vias in pads, which the pipeline does not do yet.
+
+## 92. One chip on the smallest board: plan the pin escape before the parts (playbook, 2026-12-10)
+
+A second compact fixture: an nRF54L15 QFN48 with its reference parts, a 6-bump regulator, a U.FL socket, 32 edge pads
+of 1 x 1 mm and SWD on a break-off tab. The parts fit on 10 x 10 mm. The copper did not, and two faults in the compact
+profile showed on the way. Numbers and the full list are in `docs/12-compact-boards.md`, "The second test".
+
+- **The escape sets the size.** Between a 0.4 mm pitch pin row and a ring of pads the board needs 0.45 mm for a via
+  row and 0.2 mm per lane of sideways track. Count the lanes first; they gave 11 mm where the parts alone gave 10.
+- **Freerouting does not fan a chip out to a pad ring.** Alone it left 43 of about 80 links open at every size tried.
+  With the escapes computed in `placement.py` and laid as `PRE_LINKS`, 23 were left, with the rule check clean.
+- **The router was not on the compact rules.** `route_fr` wrote the house 0.127 mm track and 0.13 mm gap into every
+  Default-class rule, whatever the profile. Check the router's rule file (`route/*.dsn`), not only the board's rules,
+  when a tighter profile routes no better.
+- **A via's ring changes its clearance.** With a 0.05 mm ring and a 0.2 mm hole-to-copper rule, a via needs 0.15 mm to
+  other copper. The router set them at 0.10 mm and the check failed 32 of them. The rule file now carries the wider
+  gap for vias only.
+- **Through vias and bottom parts want the same spots.** Unsolved here: the last 23 links need the via positions and
+  the bottom-face parts planned together by hand, or vias in pads, or HDI.
