@@ -797,8 +797,12 @@ def exact_violations(b, items, net, clearance=None, keep=None, via_pad_margin=No
         for o, n, npth in holes:
             if not bb.Intersects(o.GetBoundingBox()):
                 continue
-            if via and hole(o).Collide(hole(it), h2h):
-                out.append(f"{where}: hole within {rules()['hole_to_hole']} mm of another hole")
+            # two vias keep the via-to-via rule where the board has one (density.py), any other pair the general one
+            both = via and o.GetClass() == "PCB_VIA"
+            v2v = rules().get("via_to_via", rules()["hole_to_hole"])
+            lim = MM(v2v) - 1 if both else h2h
+            if via and hole(o).Collide(hole(it), lim):
+                out.append(f"{where}: hole within {v2v if both else rules()['hole_to_hole']} mm of another hole")
             elif o.GetClass() == "PAD" and (npth or n != net or not n) and \
                     any(shape(it, l).Collide(hole(o), hcl) for l in lays):
                 out.append(f"{where}: copper within {rules()['hole_clearance']} mm of a pad drill")

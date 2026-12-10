@@ -130,6 +130,30 @@ What it showed:
 - **Board thickness is not modelled.** The stack files are 1.6 mm. A 0.8 mm order changes the impedance widths, and
   the owner checks them with the fab's calculator.
 
+## The second go: vias first, 6 layers (2026-12-10)
+
+The owner's question after the second test: why not fan the pins out through vias first and use the inner layers? The
+same fixture on 6 layers (parts, ground, signal, signal, ground, parts), with a ring of through vias scripted 0.21 mm
+outside the pin ends before any routing:
+
+| Step | Result at 11.1 x 11.1 mm |
+|---|---|
+| Scripted vias, lanes to the top pads, links to the bottom pads, supply ring on layer 4 | rule check clean, 13 links open |
+| Freerouting after that | 0 open, 0 rule errors |
+
+- **The first attempts left about 20 links open for one reason.** The scripted lanes sat at the board's 0.10 mm gap
+  and the vias at 0.15 mm. Freerouting's own rule is 0.02 mm wider, so it treated the scripted copper as faulty and
+  would not connect to it. Scripted copper has to clear the rule in `route/*.dsn` (lesson 93). `FR_POLY_MARGIN=0` in
+  the environment drops the 0.02 mm margin for a trial; KiCad's check still judges the result.
+- **The inner layers stayed nearly empty.** Top pads finish on layer 1 and bottom pads on layer 6 through the ring;
+  layer 4 carries the supply ring and layer 3 one track. The gain came from the via ring. The same plan on 4 layers
+  was not tried.
+- **The size is the ring plus the lanes.** No signal via fits under the chip's centre pad, so the ring costs about
+  0.45 mm a side outside the pins and the two lanes about 0.44 mm a side. Under 11 mm needs blind vias or vias in the
+  small pads. No smaller size was tried.
+- **Left as it is:** the regulator's ground bump reaches ground through a 0.1 mm track, which the ground-reach check
+  flags; the antenna match is placed, not tuned.
+
 ## What compact does not fix
 
 - Packages. The house rule against BGA and wafer-level parts stands on a compact board unless the owner names a part

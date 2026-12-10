@@ -489,7 +489,7 @@ def vias_and_rule(txt, names, kept=frozenset(), dropped=frozenset()):
     return txt[:i] + rule + txt[j:], vname
 
 
-POLY_MARGIN = 20           # um more on the default clearance: KiCad's DSN export draws oval and round pads as polygons
+POLY_MARGIN = int(os.environ.get("FR_POLY_MARGIN", 20))   # um more on the default clearance: KiCad's DSN export draws oval and round pads as polygons
                            # inside the true outline (XT1 came 0.18 mm from J3's oval shell tab, 0.2 asked; list 9 F)
 
 
@@ -604,7 +604,8 @@ def via_copper_gap(kept=None):
     0.15 mm where its tracks need only 0.10: without this the router set vias 0.10 mm from tracks and KiCad's check
     failed each one (the nRF54L15 compact fixture, 2026-12-10: 32 hole clearance errors in one pass)."""
     sizes = ({class_via(c) for c in kept} if kept else set()) | {SIG_VIA}
-    return max(round(PP.rules()["hole_clearance"] * 1000) - (d - h) // 2 for d, h in sizes) + MARGIN
+    return max(round(vias.HOLE_CLEARANCE * 1000) - (d - h) // 2 for d, h in sizes) + MARGIN   # the via figure: the
+    # rules file's 0.3 mm is for through-hole pads, and power_patch.rules() reports the larger of the two
 
 
 def via_copper(txt, kept, indent):

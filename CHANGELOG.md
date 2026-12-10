@@ -13,6 +13,10 @@ Changes a user of the pipeline would notice. Lessons have their own dated record
 - Compact boards: the router now gets the compact track and gap (it was still given the house 0.127 / 0.13 mm), and
   keeps a small-ring via far enough from other copper for the hole-to-copper rule. `RCORNER = 0` draws square corners
   instead of stopping. `docs/12-compact-boards.md` has a second test, one QFN48 chip on the smallest board.
+- Compact boards, second go: the router's via gap uses the via hole figure (it used the through-hole pad one and came
+  out at 0.26 mm), the scripted-copper check lets two vias sit at the via-to-via distance, and a corner radius smaller
+  than the pour's inset no longer makes stray zones. `FR_POLY_MARGIN` (um) sets the router's extra clearance for a
+  trial. Lesson 93: scripted copper must clear the router's rule or the router will not connect to it.
 - The passives lookup knows 0201, and names every resistor or capacitor it cannot look up instead of passing over it.
   `design_lib` has `R0201` and `C0201`.
 - A round board: `W == H` and `RCORNER = W / 2` in `placement.py`.
