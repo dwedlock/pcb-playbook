@@ -1058,6 +1058,8 @@ def outline(b):
         s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(MM(0.1)); b.Add(s)
 
     def arc(centre, start, end):
+        if RC <= 0:
+            return                                     # RCORNER = 0: square corners, the four segments meet
         s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_ARC)
         (cx, cy), (sx, sy), (ex, ey) = K(*centre), K(*start), K(*end)
         s.SetArcGeometry(pcbnew.VECTOR2I(MM(sx), MM(sy)),

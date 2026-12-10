@@ -2989,3 +2989,49 @@ the placement and a trial route showed that answer was half right. What was foun
   byte for byte.
 - **Not solved:** through vias block both sides, so a two-sided compact board runs out of fan-out spots. That needs
   HDI or vias in pads, which the pipeline does not do yet.
+
+## 92. One chip on the smallest board: plan the pin escape before the parts (playbook, 2026-12-10)
+
+A second compact fixture: an nRF54L15 QFN48 with its reference parts, a 6-bump regulator, a U.FL socket, 32 edge pads
+of 1 x 1 mm and SWD on a break-off tab. The parts fit on 10 x 10 mm. The copper did not, and two faults in the compact
+profile showed on the way. Numbers and the full list are in `docs/12-compact-boards.md`, "The second test".
+
+- **The escape sets the size.** Between a 0.4 mm pitch pin row and a ring of pads the board needs 0.45 mm for a via
+  row and 0.2 mm per lane of sideways track. Count the lanes first; they gave 11 mm where the parts alone gave 10.
+- **Freerouting does not fan a chip out to a pad ring.** Alone it left 43 of about 80 links open at every size tried.
+  With the escapes computed in `placement.py` and laid as `PRE_LINKS`, 23 were left, with the rule check clean.
+- **The router was not on the compact rules.** `route_fr` wrote the house 0.127 mm track and 0.13 mm gap into every
+  Default-class rule, whatever the profile. Check the router's rule file (`route/*.dsn`), not only the board's rules,
+  when a tighter profile routes no better.
+- **A via's ring changes its clearance.** With a 0.05 mm ring and a 0.2 mm hole-to-copper rule, a via needs 0.15 mm to
+  other copper. The router set them at 0.10 mm and the check failed 32 of them. The rule file now carries the wider
+  gap for vias only.
+- **Through vias and bottom parts want the same spots.** Unsolved here: the last 23 links need the via positions and
+  the bottom-face parts planned together by hand, or vias in pads, or HDI.
+
+## 93. The router ignored the scripted fan-out by 0.01 mm (playbook, 2026-12-10)
+
+The second go at the nRF54L15 fixture (lesson 92), after the owner asked why the pins were not fanned out through vias
+first. On 6 layers at 11.1 x 11.1 mm, with a ring of through vias scripted outside the pin ends, every link closed and
+the rule check had no errors. Numbers are in `docs/12-compact-boards.md`, "The second go".
+
+- **Scripted copper must clear the router's rule, not only the board's.** Freerouting calls fixed copper closer than
+  its own clearance a violation that was there before it started, and will not connect to it: the link stays open with
+  no message. Its rule is the board's gap plus a margin (`route_fr.POLY_MARGIN`, 0.02 mm) for tracks, and the via gap
+  from `route_fr.via_copper_gap` for vias. Lanes at the board's 0.10 mm and vias at 0.15 mm left about 20 links open;
+  lanes at 0.12 mm and vias 0.21 mm from the pin ends left none. When scripted vias stay unconnected, compare
+  `PRE_LINKS` spacing with the rule in `route/*.dsn` first.
+- **Fan out through vias before anything else is routed.** A via beside every pin that leaves the top layer, laid as
+  `PRE_VIAS` with its stub, gives the router a board it can finish. Left to itself it spends the ring round the chip
+  on the first few nets.
+- **The via ring did the work, not the layers.** The two inner signal layers ended nearly empty: one carried the
+  supply ring, the other one track. Count on the ring and the lanes when sizing a board, and add layers for supply
+  and for crossings, not as a way to shrink it.
+- **Power-class vias are larger.** The rules file gives the Power class a 0.075 mm ring, so its via is 0.3 / 0.15 mm.
+  A decoupling-only net (a regulator's capacitor pin) in the Power class takes a via spot the size of two. Keep the
+  class to nets that carry supply current.
+- **Three tool faults showed.** The router's via gap was computed from the through-hole pad figure (0.3 mm) instead of
+  the via figure (0.2 mm), which made it 0.26 mm and closed the ring. The scripted-copper check held two vias to the
+  general hole-to-hole figure where the rules file allows the via-to-via one. A corner radius smaller than the pour's
+  inset made the pour outline cross itself, one stray zone per corner. All three are fixed.
+

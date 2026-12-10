@@ -114,7 +114,10 @@ def ps_poly(pts):
 def board_ps(inset):
     """Board outline (rounded corners approximated) shrunk by inset, as a KiCad SHAPE_POLY_SET."""
     pts = []
-    r = RC
+    # a corner radius smaller than the inset leaves a square corner: with the radius itself the arc's radius went
+    # negative and the outline crossed itself, one stray 0.2 mm zone per corner (the nRF54L15 compact fixture, RCORNER
+    # 0.2 under the pour's 0.4 mm inset: eight "zones intersect" errors)
+    r = max(RC, inset)
     for cx, cy, a0 in ((W - r, r, -90), (W - r, H - r, 0), (r, H - r, 90), (r, r, 180)):
         for k in range(9):
             a = math.radians(a0 + 90 * k / 8)

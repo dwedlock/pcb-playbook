@@ -92,6 +92,68 @@ What the test showed:
   between 0201 parts that sit closer than a 0.35 mm via and a track can pass. Scripted pre-routes for the RF and
   decoupling links are the fix, as on any board.
 
+## The second test: how small one chip can go (2026-12-10)
+
+A second fixture asked the opposite question: one nRF54L15 in QFN48 (6 x 6 mm, 0.4 mm pitch) with Nordic's reference
+parts, both crystals, a 6-bump regulator, a U.FL socket, every spare pin on a 1 x 1 mm pad round the edge (29 GPIO and
+3 power pads), and SWD on a break-off tab. 65 parts, compact profile, both sides, 4 layers, through vias.
+
+| Step | Result |
+|---|---|
+| Auto-placer | stops near 10.4 mm: the regulator group finds no spot |
+| Hand-typed `PLACE` for the bottom face | every part fits at 10 x 10 mm with all placement checks passing |
+| Route at 10 mm | cannot close: 0.4 mm between the chip's pin ends and the pad ring holds one track and no via |
+| Route at 11 mm, Freerouting alone | 43 of about 80 links open: the power pass takes the ring round the chip first |
+| Route at 11 mm, pin escapes scripted as `PRE_LINKS` | rule check clean, 23 links left for hand finishing |
+
+What it showed:
+
+- **The pad ring and the chip's own escape set the size, not the parts.** Going outward from a 0.4 mm pitch QFN the
+  board needs the pin ends, 0.45 mm for one row of 0.25 mm vias, 0.2 mm for each lane of 0.1 mm track that runs
+  sideways to a pad, then the pads. Two lanes and 1.2 mm pad pitch make about 11 mm. Plan the escape as a table before
+  placing anything: which pin goes straight out, which needs a lane, which drops to the other side.
+- **A through via under a pin lands on the bottom parts.** The decoupling parts want the same spot beside the pin that
+  the pin's via comes out at. On a two-sided through-via board the via spots and the bottom parts have to be planned
+  together, by hand. Vias in pads (6 layers, filled) or HDI remove the conflict; the pipeline draws neither.
+- **Script the fan-out.** Freerouting does not fan a ring of pads out of a fine-pitch chip by itself, and the power
+  pass will take the channel if it runs first. `placement.py` can compute the escapes and hand them over as
+  `PRE_LINKS`, which are laid before any router.
+- **A small-ring via needs more room than its tracks.** The 0.25 / 0.15 mm via has a 0.05 mm ring, so a 0.2 mm
+  hole-to-copper rule means 0.15 mm from via pad to other copper while tracks keep 0.10 mm. The router's rule file now
+  says so (`route_fr.via_copper_gap`).
+- **Stock courtyards are for hand assembly.** KiCad's 1 x 1 mm test pad has a 2.1 mm courtyard, its U.FL socket 4.4 x
+  5.1 mm, its 6-bump package 3.1 x 3.6 mm. A compact board needs its own footprint copies with the courtyard about
+  0.1 mm outside the pads and body, checked against the assembler's rules.
+- **Break-off tabs are outside what the tools know.** Mouse-bite holes drawn on `Edge.Cuts` in `annotate()` are checked
+  by KiCad, but the fan-out and pour steps place copper beside them. A rule area along the break line (from
+  `keepouts()`) keeps every step off it.
+- **Board thickness is not modelled.** The stack files are 1.6 mm. A 0.8 mm order changes the impedance widths, and
+  the owner checks them with the fab's calculator.
+
+## The second go: vias first, 6 layers (2026-12-10)
+
+The owner's question after the second test: why not fan the pins out through vias first and use the inner layers? The
+same fixture on 6 layers (parts, ground, signal, signal, ground, parts), with a ring of through vias scripted 0.21 mm
+outside the pin ends before any routing:
+
+| Step | Result at 11.1 x 11.1 mm |
+|---|---|
+| Scripted vias, lanes to the top pads, links to the bottom pads, supply ring on layer 4 | rule check clean, 13 links open |
+| Freerouting after that | 0 open, 0 rule errors |
+
+- **The first attempts left about 20 links open for one reason.** The scripted lanes sat at the board's 0.10 mm gap
+  and the vias at 0.15 mm. Freerouting's own rule is 0.02 mm wider, so it treated the scripted copper as faulty and
+  would not connect to it. Scripted copper has to clear the rule in `route/*.dsn` (lesson 93). `FR_POLY_MARGIN=0` in
+  the environment drops the 0.02 mm margin for a trial; KiCad's check still judges the result.
+- **The inner layers stayed nearly empty.** Top pads finish on layer 1 and bottom pads on layer 6 through the ring;
+  layer 4 carries the supply ring and layer 3 one track. The gain came from the via ring. The same plan on 4 layers
+  was not tried.
+- **The size is the ring plus the lanes.** No signal via fits under the chip's centre pad, so the ring costs about
+  0.45 mm a side outside the pins and the two lanes about 0.44 mm a side. Under 11 mm needs blind vias or vias in the
+  small pads. No smaller size was tried.
+- **Left as it is:** the regulator's ground bump reaches ground through a 0.1 mm track, which the ground-reach check
+  flags; the antenna match is placed, not tuned.
+
 ## What compact does not fix
 
 - Packages. The house rule against BGA and wafer-level parts stands on a compact board unless the owner names a part

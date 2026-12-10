@@ -93,7 +93,10 @@ OWN_CLASS_VIAS = bool(BC.get("KEEP_CLASS_VIAS"))  # board.py: every class with a
 # power classes keep their own via on every board (the owner 2026-10-17: only signal vias go to 0.35 / 0.2); board.py
 # POWER_CLASSES names more (cs_ptz's Motor)
 POWER_CLASSES = {"Power", "SwitchNode"} | set(BC.get("POWER_CLASSES", ()))
-DEFAULT_RULE = (127, 140)   # um: width, clearance for nets without a class (project Default clearance 0.13 mm)
+import density as _DN
+# um: width, clearance (10 um margin included) for nets without a class: 127 / 140 against the house Default class's
+# 0.13 mm clearance; a compact board's Default class is 0.10 / 0.10 mm (density.py), so its router gets 100 / 110
+DEFAULT_RULE = (min(127, round(_DN.get("track") * 1000)), round(_DN.get("clearance") * 1000) + 10)
 OUTER_ONLY = ("HighCurrent", "Power", "SwitchNode")             # supply rails never on L3/L4
 # a board's own rail classes (cs_obd 6 layers: Rail, Rail3 for the narrower rails to fine-pitch pins)
 OUTER_ONLY += tuple(getattr(PL, "OUTER_ONLY_EXTRA", ()))
@@ -486,7 +489,7 @@ def vias_and_rule(txt, names, kept=frozenset(), dropped=frozenset()):
     return txt[:i] + rule + txt[j:], vname
 
 
-POLY_MARGIN = 20           # um more on the default clearance: KiCad's DSN export draws oval and round pads as polygons
+POLY_MARGIN = int(os.environ.get("FR_POLY_MARGIN", 20))   # um more on the default clearance: KiCad's DSN export draws oval and round pads as polygons
                            # inside the true outline (XT1 came 0.18 mm from J3's oval shell tab, 0.2 asked; list 9 F)
 
 
@@ -591,7 +594,30 @@ def via_spacing(txt, kept=None):
     gap = via_gap(kept)
     key = "      (clearance 50 (type smd_smd))\n"
     i = txt.index(key) + len(key)
-    return txt[:i] + f"      (clearance {gap} (type via_via))\n" + txt[i:]
+    return txt[:i] + f"      (clearance {gap} (type via_via))\n" + via_copper(txt, kept, "      ") + txt[i:]
+
+
+def via_copper_gap(kept=None):
+    """The copper clearance (um, margin included) a via needs from other nets' tracks and pads so its HOLE keeps the
+    board's hole-to-copper rule: hole clearance less the via's ring. The house via (0.35 / 0.2 mm, ring 0.075) needs
+    0.125 mm, which every class clearance covers. A compact board's 0.25 / 0.15 mm via has a 0.05 mm ring, so it needs
+    0.15 mm where its tracks need only 0.10: without this the router set vias 0.10 mm from tracks and KiCad's check
+    failed each one (the nRF54L15 compact fixture, 2026-12-10: 32 hole clearance errors in one pass)."""
+    sizes = ({class_via(c) for c in kept} if kept else set()) | {SIG_VIA}
+    return max(round(vias.HOLE_CLEARANCE * 1000) - (d - h) // 2 for d, h in sizes) + MARGIN   # the via figure: the
+    # rules file's 0.3 mm is for through-hole pads, and power_patch.rules() reports the larger of the two
+
+
+def via_copper(txt, kept, indent):
+    """The via-to-track / pad clearance lines for a DSN rule, or '' where the rule's own clearance already covers
+    via_copper_gap() (every board with the house via: its DSN is unchanged)."""
+    if _DN.name() == "legacy":
+        return ""                                      # boards begun before the profiles keep their rule file as it was
+    need = via_copper_gap(kept)
+    m = re.search(r"\(rule\n\s+\(width \d+\)\n\s+\(clearance (\d+)\)", txt)
+    if m and int(m.group(1)) >= need:
+        return ""
+    return "".join(f"{indent}(clearance {need} (type {t}))\n" for t in ("wire_via", "smd_via", "pin_via"))
 
 
 def via_gap(kept=None):
@@ -611,8 +637,9 @@ def class_via_spacing(txt, kept=None):
     structure's, and with the structure line alone cs_cam's first route (2026-10-20) still had 58 new Dflt / FinePitch
     vias under the 0.5 mm hole-to-hole rule (post_check took them out, with the 77 tracks ending on them)."""
     gap = via_gap(kept)
+    extra = via_copper(txt, kept, "        ")
     return re.sub(r"(\n        \(clearance \d+\)\n)(      \)\n    \))",
-                  lambda m: m.group(1) + f"        (clearance {gap} (type via_via))\n" + m.group(2), txt)
+                  lambda m: m.group(1) + f"        (clearance {gap} (type via_via))\n" + extra + m.group(2), txt)
 
 
 def post_check(b, before):
