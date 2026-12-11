@@ -112,8 +112,8 @@ Only after every step 2 check passes. Set the voltage and the current limit **be
 ### 3.1 USB 5 V in, nothing on the output terminal, no firmware loaded
 
 - Supply: a bench supply set to 5.0 V with its current limit at 200 mA, into J1 through a USB-C cable or breakout; or a USB port through a USB power meter, current limit 200 mA
-- I1: supply current after 5 s: pass 3 to 80 mA
-- The idle current is an estimate: nobody has measured this board yet, and the first good board sets it for the rest. A blank microcontroller may start its USB bootloader, which is normal. Stop if any part is warm to the touch.
+- I1: supply current after 5 s: pass 10 to 40 mA
+- Board 1 drew 20 mA here on 2026-12-11 with a blank microcontroller (the first measured board; this range is built around it). Loaded firmware changes the idle current. Stop if any part is warm to the touch.
 
 | Check | Net | Probe at (x, y) | Pass |
 |---|---|---|---|

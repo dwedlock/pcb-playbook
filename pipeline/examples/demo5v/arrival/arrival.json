@@ -255,8 +255,8 @@
     "id": "I1",
     "step": 1,
     "range": [
-     0.003,
-     0.08
+     0.01,
+     0.04
     ]
    },
    "checks": [
@@ -266,7 +266,7 @@
     "V4",
     "V5"
    ],
-   "note": "The idle current is an estimate: nobody has measured this board yet, and the first good board sets it for the rest. A blank microcontroller may start its USB bootloader, which is normal. Stop if any part is warm to the touch.",
+   "note": "Board 1 drew 20 mA here on 2026-12-11 with a blank microcontroller (the first measured board; this range is built around it). Loaded firmware changes the idle current. Stop if any part is warm to the touch.",
    "input": "V1"
   }
  ],

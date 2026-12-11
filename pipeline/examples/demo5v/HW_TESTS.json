@@ -28,6 +28,26 @@
    "summary": "6 readings: 4 PASS, 2 CHECK, 0 FAIL; P3 +3V3 220 ohm and P4 +3V3A 240 ohm, under the 1k the resistors-only model expects",
    "record": "arrival/scores/2026-12-11_readings_step2_board1.md",
    "resolution": "not a fault: board 2 reads 270 ohm on TP5 (within 20 %) and the diode test TP5 reads 0.261 V (no short); the 3.3 V rails' chips load them to about 250 ohm, which the resistors-only model leaves out"
+  },
+  {
+   "date": "2026-12-11",
+   "rev": "B",
+   "unit": "board 1",
+   "kind": "arrival",
+   "test": "Arrival readings scored (2026-12-11_readings_step3_board1.md)",
+   "result": "PASS",
+   "summary": "6 readings: 6 PASS, 0 CHECK, 0 FAIL",
+   "record": "arrival/scores/2026-12-11_readings_step3_board1.md"
+  },
+  {
+   "date": "2026-12-11",
+   "rev": "B",
+   "unit": "board 1",
+   "kind": "power",
+   "test": "First power: touch test after a few minutes at idle (U2, L1, U3, Q1)",
+   "result": "PASS",
+   "summary": "nothing warm at 20 mA idle; says little until the output is loaded",
+   "record": "BRINGUP_demo5v_revB.md"
   }
  ]
 }

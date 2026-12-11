@@ -67,6 +67,25 @@ So the rails' chips load them to about 250 Ω with the board off, which the pack
 would draw only about 15 mA at 3.3 V. The pack now takes these two points' pass range from the measured boards
 (`inspect.json` `measured_ohm`, new in `arrival.py` the same day), so the next board is judged against a good one.
 
-### Step 3: first power, board 1
+### Step 3: first power, board 1: PASS
 
-5.00 V with a 200 mA current limit into J1. Waiting for the readings.
+USB 5 V into J1 through a USB power meter, nothing on the output terminal, microcontroller blank. Scored sheet
+`arrival/scores/2026-12-11_readings_step3_board1.md`.
+
+| Check | Net | Reading | Pass range | Result |
+|---|---|---|---|---|
+| I1 | supply current | 20 mA | 3 to 80 mA (estimate) | PASS |
+| V1 | VBUS | 5.02 V | 4.75 to 5.25 V | PASS |
+| V2 | +6V | 6.02 V | 5.8 to 6.2 V (design 6.05 V) | PASS |
+| V3 | +3V3 | 3.29 V | 3.23 to 3.37 V | PASS |
+| V4 | +3V3A | 3.29 V | 3.20 to 3.37 V | PASS |
+| V5 | OUT | 0 V | off, under 0.3 V | PASS |
+
+The green PWR LED (D3) lights. 20 mA is the first measured idle current of a blank board; the pack's idle range is
+now built around it (10 to 40 mA, `inspect.json`).
+
+Touch test after a few minutes powered (U2, L1, U3, Q1): nothing warm. At 20 mA the board dissipates about 0.1 W, so
+this says little until the output is loaded; Q1's heat is measured with the firmware (KNOWN_ISSUES.md).
+
+**Board 1 passes the arrival check (steps 1 to 3).** Next: the firmware's self-test (not written yet), then the
+output under load.

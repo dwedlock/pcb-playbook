@@ -21,10 +21,10 @@
    "input": "VBUS",
    "limit_ma": 200,
    "idle_ma": [
-    3,
-    80
+    10,
+    40
    ],
-   "note": "The idle current is an estimate: nobody has measured this board yet, and the first good board sets it for the rest. A blank microcontroller may start its USB bootloader, which is normal. Stop if any part is warm to the touch.",
+   "note": "Board 1 drew 20 mA here on 2026-12-11 with a blank microcontroller (the first measured board; this range is built around it). Loaded firmware changes the idle current. Stop if any part is warm to the touch.",
    "expect": {
     "VBUS": [
      4.75,
