@@ -128,7 +128,15 @@ Full output: `test_logs/2026-12-11_selftest_board1_fw0.1.0.txt` (the terminal's 
   out. In use the firmware writes the set points 0 whenever the output is off. `KNOWN_ISSUES.md`, lesson 95.
 - **FAIL, R34 (the test's order):** the next check read 0.130 V, the D10 step's charge still on C24 to C27 (it was
   0.009 V before that step). The self-test now waits for R28 to bleed the output under 0.020 V first, and checks D10
-  by DRIVE as well (`firmware/src/selftest.c`, not yet released).
+  by DRIVE as well.
 - **WARN, CC:** both CC pins read 0.42 V, which is a 56k pull-up on each, the default-USB-power value. A normal cable
   carries one CC line, so this is most likely the USB meter; a CC1-CC2 short on the board would read about 0.22 V
   with an ordinary cable. To recheck plugged straight into a charger or the PC (`raw`: one of cc1 or cc2 near 0).
+
+### Firmware 0.1.1 (2026-12-11, same evening)
+
+The owner's pick on the D10 finding: accept the creep on rev B and test D10 by DRIVE. 0.1.1 changes only the
+self-test: D10 is checked by DRIVE (0.45 V at most; Q2 needs about 0.8 V), the output in that state passes up to
+0.40 V (the known creep; more would mean Q1 or Q2 conducting, or Q3 and D6 not loading the output), R28 must bleed the
+output under 0.020 V within 5 s, and only then does R34's check run. Image `firmware/release/demo5v_fw_0.1.1.bin`,
+sha256 `e84cf1fd...a3fa496`; it boots in the emulator as 0.1.0 did. Not yet run on board 1.

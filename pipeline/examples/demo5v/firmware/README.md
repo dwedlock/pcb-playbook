@@ -1,9 +1,11 @@
 # demo5v firmware
 
 The firmware for the demo5v USB bench supply (rev B): a USB serial console that sets the output, reads it back, keeps
-it inside its limits, and a self-test that prints a pass or fail for each part. Version 0.1.0, written 2026-12-11 for
-the bring-up of board 1. **It has not run on a board yet**: the arithmetic is tested on a PC (`make test`) and the image
-boots in an emulator, but USB, the ADC and the set points are first tried on copper at bring-up.
+it inside its limits, and a self-test that prints a pass or fail for each part. Version 0.1.1, 2026-12-11, for the
+bring-up of board 1. 0.1.0 ran its self-test on board 1 that evening (`../BRINGUP_demo5v_revB.md`): USB, the ADC, the
+set points, the latch and the output at no load work; the load steps, the calibration and the bench trips are not yet
+tried on copper. 0.1.1 changes only the self-test's latch-off checks (below). The arithmetic is tested on a PC
+(`make test`) and the image boots in an emulator.
 
 This board is a worked example, not a certified instrument. It does not replace a qualified engineer or your local
 electrical rules (`DISCLAIMER.md` at the top of the repository); you build and use it at your own risk.
@@ -38,7 +40,7 @@ electrical rules (`DISCLAIMER.md` at the top of the repository); you build and u
 The chip's own ROM bootloader takes the firmware over USB. Nothing on the board can be damaged by a failed flash:
 hold BOOT and plug in again, and flash again.
 
-1. Get the image: `demo5v_fw_0.1.0.bin` (in `release/`, or the one attached in the bring-up thread).
+1. Get the image: `demo5v_fw_0.1.1.bin` (in `release/`, or the one attached in the bring-up thread).
 2. Get **dfu-util**: `dfu-util-0.11-binaries.tar.xz` from <https://dfu-util.sourceforge.net/releases/>. In a terminal,
    `tar -xf dfu-util-0.11-binaries.tar.xz` gives `dfu-util-0.11-binaries\win64\dfu-util.exe`.
 3. Unplug the board from everything, J2 included. **Hold BOOT (SW1), plug the USB-C cable in, let go.** The green light
@@ -48,7 +50,7 @@ hold BOOT and plug in again, and flash again.
 5. In the folder with `dfu-util.exe`:
 
    ```
-   dfu-util -a 0 -d 0483:df11 -s 0x08000000:leave -D demo5v_fw_0.1.0.bin
+   dfu-util -a 0 -d 0483:df11 -s 0x08000000:leave -D demo5v_fw_0.1.1.bin
    ```
 
    It erases and writes about 37 KB, then the chip starts the firmware.
@@ -79,8 +81,11 @@ Type `stop` at any time: the output goes off and the test ends.
 
 1. **Output off, no questions:** the image check-sum (U5), +3V3A against the chip's reference (U3), VBUS and the CC
    pins (J1, U10), +6V (U2, L1, D2), TH1, the sense amplifier at zero (U6), the latch off and the output at 0 V (U8,
-   Q1, D10), both set points read back at their own pins (U5's DACs), the latch holding the output at 0 V while the
-   set point asks 2.5 V (D10), and a latch cycle: set by a clock edge (U8, R57), cleared through D14, stays cleared.
+   Q1, D10), both set points read back at their own pins (U5's DACs), D10 holding DRIVE low while the set point asks
+   2.5 V with the latch off, and the output in that state: up to 0.40 V is a known creep through Q4, D7 and R32
+   (`../KNOWN_ISSUES.md`; the owner accepted it for rev B on 2026-12-11). Then R28 bleeds the output under 0.020 V,
+   R34 keeps it at 0 V with the latch on and both set points 0, and a latch cycle: set by a clock edge (U8, R57),
+   cleared through D14, stays cleared.
 2. **The three lights**, one at a time, by your eye (D3, D4, D12). J2 stays at 0 V throughout.
 3. **The output with nothing on J2** (it asks first): 0.5, 2.5 and 5.0 V read back (Q1, Q2, U7A), the standing load
    (Q3), the fall from 5 V to under 0.5 V after `off` (Q3, D6, 50 ms at most), and the OFF button (SW2).
@@ -127,7 +132,7 @@ repository.
 | `src/main.c`, `src/console.c` | the commands and the USB serial console |
 | `src/usb_descriptors.c` | the USB device (one serial port) |
 
-## Later (not in 0.1.0)
+## Later (not in 0.1.1)
 
 - The watchdog option byte (gate P item 60): one write of the option bytes over the same bootloader. It needs the
   owner's go, as it changes the chip's configuration for good (it can be written back).

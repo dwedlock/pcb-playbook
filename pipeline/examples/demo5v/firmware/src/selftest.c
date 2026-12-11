@@ -145,7 +145,11 @@ static void part_checks_off(void)
     range("U5 DAC2", "ISET_DAC pin, asked 1.000 V", meas.iset_pin, 0.97f, 1.03f, "V", 3);
     range("D10", "DRIVE held low with the latch off while the set point asks 2.5 V (Q2 needs about 0.8 V)", meas.drive,
           0.0f, 0.45f, "V", 2);
-    range("Q4, D7, R32", "output with the latch off while the set point asks 2.5 V", meas.vout, 0.0f, 0.05f, "V", 3);
+    /* up to 0.40 V: the creep above, held near 0.2 V by Q3 and D6 (the owner's call, 2026-12-11: accept it on rev B,
+     * test D10 by DRIVE). More than that means something else feeds J2. */
+    if (range("Q4, D7, R32", "output with the latch off while the set point asks 2.5 V (a known creep, see the "
+              "board's KNOWN_ISSUES)", meas.vout, 0.0f, 0.40f, "V", 3) == false)
+        con_printf("  above the known creep: Q1 or Q2 conducting with the latch off, or Q3/D6 not loading the output\n");
     sup_test_dac(0, 0);
 
     /* the step above leaves its creep on C24 to C27: R28 bleeds it off before the next check reads the output
