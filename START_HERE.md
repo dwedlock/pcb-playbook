@@ -3,9 +3,10 @@
 This page is for a person (a student, a hobbyist, an engineer) who wants to see what this is before reading anything
 long. If you are an AI agent, read `AGENTS.md` instead.
 
-> **Draft, under construction (December 2026).** This is a work in progress, published early so people can read it and
-> say what is wrong. Files, commands and rules will change without notice, and no board made with the pipeline has been
-> powered yet. Corrections are welcome: see "Taking part" in `README.md`.
+> **Early release (December 2026).** This is new and still changing, published so people can use it and say what is
+> wrong. Files, commands and rules may change without notice. The first two boards made with the pipeline arrived on
+> 2026-12-11 and are in bring-up: read "Status" in `README.md` before you rely on anything here. Corrections are
+> welcome: see "Taking part" in `README.md`.
 
 ## What you get
 
@@ -79,6 +80,7 @@ which board folder to work on. It will run `next`, do that step, and stop at eac
 
 ## Honest limits
 
-No board made with this pipeline has been built and tested yet (see Status in `README.md`). It targets KiCad 10 and
+The first boards made with this pipeline are still in bring-up, so treat its rules as reviewed rather than proven (see
+Status in `README.md`). It targets KiCad 10 and
 JLCPCB's rules and parts. It does not design the circuit for you: it holds an AI and a person to a careful process, and
 it catches the mistakes that process has already met.

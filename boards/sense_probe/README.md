@@ -1,7 +1,7 @@
 # Sense bench probe (`cs_probe`) rev A
 
-**Status: ordered, not verified** (ordered 2026-11-20). The files in `fab/jlc/` are the ones sent to the fab. No
-board has arrived or been tested yet. Do not build from this until its status says verified, unless you are ready to find its faults yourself.
+**Status: built, bring-up under way** (ordered 2026-11-20, arrived 2026-12-11). The files in `fab/jlc/` are the ones
+sent to the fab. Do not build from this until its status says verified, unless you are ready to find its faults yourself.
 
 A pocket bench tool that an AI assistant drives from a phone over Bluetooth, for checking other boards:
 
@@ -36,7 +36,7 @@ wiring error; its corrections were made before the order (`DESIGN_NOTES_revA.md`
 - **`KNOWN_ISSUES.md`** lists what is already known to be wrong or untidy on this revision.
 - **[`DISCLAIMER.md`](../../DISCLAIMER.md) applies:** this is not a certified product or professional advice. Follow your
   local electrical and licensing rules and get qualified advice before building or selling anything from it.
-- **Unproven.** Nothing here has been measured. `REV_B_WISHLIST.md` lists known weak spots, for
+- **Unproven until its bring-up is finished.** Measurements so far are in `HW_TESTS.json` and the Hardware Test Reports. `REV_B_WISHLIST.md` lists known weak spots, for
   example a supply above 23 V that makes contact badly at USB-C IN.
 - **It measures up to 50 V and switches power to a device under test.** Treat it as a design to study.
 - **Not everything is published.** The gate folders (frozen copies, review sheets, the approvals record), the run

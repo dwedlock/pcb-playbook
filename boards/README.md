@@ -12,9 +12,9 @@ its status before you copy anything from it.
 
 | Board | What it is | Layers, size | Status | Since |
 |---|---|---|---|---|
-| [`sense_probe`](sense_probe/) | a pocket bench probe an AI drives from a phone: meter, logic analyser, bus tool, SWD, USB-C tester | 8, 184 x 86 mm | ordered, not verified | 2026-11 |
+| [`sense_probe`](sense_probe/) | a pocket bench probe an AI drives from a phone: meter, logic analyser, bus tool, SWD, USB-C tester | 8, 184 x 86 mm | built, bring-up under way (arrived 2026-12-11) | 2026-11 |
 | [`pi_ups_comms`](pi_ups_comms/) | Raspberry Pi UPS and Communications: a Pi 5 HAT+ with a 2S pack charger, 5 A supply, LoRa, Bluetooth, GNSS and a lightning sensor (made with the scripts that came before the pipeline) | 6, 65 x 84 mm | built | 2026-11 |
-| [`demo5v`](../pipeline/examples/demo5v/) | the pipeline's worked example: a USB bench supply, 0 to 5 V, current limit, latched trip | 4, 70 x 45 mm | rev B ordered, not verified (5 boards, all assembled, ordered 2026-11-28; gates S to R approved); rev A (3.3 V supply) replaced before ordering | 2026-11 |
+| [`demo5v`](../pipeline/examples/demo5v/) | the pipeline's worked example: a USB bench supply, 0 to 5 V, current limit, latched trip | 4, 70 x 45 mm | rev B built, bring-up under way (5 boards, all assembled, arrived 2026-12-11; gates S to R approved); rev A (3.3 V supply) replaced before ordering | 2026-11 |
 
 "Verified" covers the functions its bring-up checklist tests, on the boards that were built, at room temperature. It is
 not a certification, and it says nothing about your build. The Safety section of the top-level `README.md` applies to

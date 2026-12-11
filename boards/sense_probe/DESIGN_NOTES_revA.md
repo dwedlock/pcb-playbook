@@ -357,7 +357,7 @@ without vias (DS p.4, p.48). Known compromises:
 The schematic review of 2026-11-13 found no wiring error and listed sixteen corrections, rows C1 to C16 of
 "Corrections before the order" in the review sheet. The owner asked for all of them before he orders (2026-11-13 01:46Z)
 and skipped his gate approvals again (02:05Z: "I will review at the end"). His one change list is
-[RUN_LOG_20261113.md](RUN_LOG_20261113.md). Where a row left the circuit open, the choice below is Claude's
+the run log of that day (not published). Where a row left the circuit open, the choice below is Claude's
 **(call)**. The board has 660 parts (615 before): 45 new ones, numbered after every existing part so that no
 designator moved, and 28 changed in place. Gates A and B re-open. Datasheet pages and sections are in
 `scripts/design.py` beside each part.
