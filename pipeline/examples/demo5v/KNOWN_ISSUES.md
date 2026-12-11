@@ -24,8 +24,14 @@ What we already know is imperfect on this revision. Something not on this list i
 - Cost: the order came to about A$36 a board assembled at 5 off, before shipping. The scope asked for US$15. The fee
   for 17 Extended part types (A$69.56 an order) and the microcontroller (A$5.15 each) are most of it; fewer Extended
   types is a job for the next revision.
-- The current-sense amplifier's two inputs meet the sense resistor R23 at its pad centres, not the inner edges (gate B
-  item 9, the owner's OK). The pad copper adds up to about 0.5 % gain error; the firmware's calibration takes it out.
+- The current reads high before calibration (board 1, 2026-12-12: about 8 %; the self-test read 0.135 A where the
+  owner's meter, in `cal i`, read 0.120 A). Part of it is the layout: U6's IN+ meets R23 at its pad centre (gate B item
+  9, the owner's OK), but IN- (`PASS_S`) meets the power path at Q1's source pad, not at R23.2, so about 3.6 mm of
+  0.5 mm track (7 squares, about 3.5 mOhm, 3.5 % of R23) sits inside the measurement. The rest is the standing-load
+  model (about 1.7 mA low at 5 V) and part tolerances. Found by the bring-up, not by gate B or gate R: the old note
+  here said both inputs met R23 and put the error at 0.5 %. `cal i` takes it out (its gain about 0.92, inside the 0.9
+  to 1.1 it accepts). A next revision runs the `PASS_S` tap from R23.2 itself, and a finish check should prove each
+  Kelvin tap ends on the shunt's own pad.
 - Q1, the output transistor, is limited by heat: the copper under its tab (gate B item 10) and the firmware's TH1 limit
   set the continuous power, which has to be measured at bring-up.
 - Q1's tab paste is KiCad's stock four-window pattern (90 %), accepted by the owner at gate A (`board.py` IPC_ACCEPT).

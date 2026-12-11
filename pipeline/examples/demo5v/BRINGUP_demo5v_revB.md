@@ -187,3 +187,14 @@ the old limit was allowed a moment ago); a raised limit counts at once. A dead l
 0.2 A under a limit lowered to 0.1 A (PC test). The self-test now prints why the output went off when a load step finds
 it off. Image `firmware/release/demo5v_fw_0.1.4.bin`, sha256 `7906c518...9c244c549`; `make test` 346 checks; boots in
 the emulator. Not yet run on board 1.
+
+### Calibration, first pass (2026-12-12)
+
+`cal v` saved (`test_logs/2026-12-12_cal_board1_fw0.1.4.txt`): asked 1.000 V, meter 0.99 V; asked 4.500 V, meter
+4.46 V; the voltage made is 0.99143 x asked - 1.4 mV. `cal i` with 33 ohm and the meter in series read 48.6 mA and
+120 mA at its two voltage-loop points, then found 2.8 mA at its first limit point and stopped; the owner's meter was
+not conducting reliably then. A simulation of that step (the limit lowered from 0.3 A to 0.05 A under 33 ohm, ISET's
+1 ms filter added to `output_stage.cir`) settles at 51 mA in about 8 ms, so the step is sound; rerun with the meter
+left alone. The 120 mA against the self-test's 0.135 A shows the board reading about 8 % high: partly U6's IN- tap at
+Q1's source instead of R23.2 (KNOWN_ISSUES). The self-test on 0.1.4 passed 27 of 27 with the load steps skipped (the
+resistor question got "y", not the value).
