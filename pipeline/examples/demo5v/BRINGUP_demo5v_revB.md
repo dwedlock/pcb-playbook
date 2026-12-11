@@ -198,3 +198,13 @@ not conducting reliably then. A simulation of that step (the limit lowered from 
 left alone. The 120 mA against the self-test's 0.135 A shows the board reading about 8 % high: partly U6's IN- tap at
 Q1's source instead of R23.2 (KNOWN_ISSUES). The self-test on 0.1.4 passed 27 of 27 with the load steps skipped (the
 resistor question got "y", not the value).
+
+### Calibrated, and the whole self-test passes (2026-12-12)
+
+`cal i` again with the meter left in series: 49 and 121 mA at the voltage-loop points, 45 and 104 mA at limits of
+0.050 and 0.114 A (the read-back gain predicted 45 and 105). Saved: current read 0.95181 x read - 4.6 mA, limit
+0.92714 x asked - 1.4 mA. Then the self-test on 0.1.4 with 33 ohm (`test_logs/2026-12-12_selftest_board1_fw0.1.4_33ohm.txt`):
+34 PASS, 0 FAIL, 0 WARN. Read-back 0.1254 A against 0.1231 A; 4.062 V held at 4.062 V asked; the 0.100 A limit held at
+0.0998 A (lowered under load, as 0.1.4 now allows); the timed trip in 43 ms of 50; the voltages within 3 mV of 0.5,
+2.5 and 5 V. What is left is the bench work the self-test lists as INFO (U9's trips, Q6, D5, D11, the overshoot, the
+full-load drops).

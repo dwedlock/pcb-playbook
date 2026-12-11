@@ -5,13 +5,13 @@
 | Report date | 2026-12-11 |
 | Board state | built (2026-12-11): 5 boards arrived assembled by the fab (top side, J2 hand-soldered, J3 not fitted); board 1 under bring-up |
 | Board folder | `pipeline/examples/demo5v` |
-| Hardware tests | 11 recorded, the latest on 2026-12-12 |
+| Hardware tests | 12 recorded, the latest on 2026-12-12 |
 
 ## Latest result per unit
 
 | Unit | Tests | Last test | Last result | Faults found (FAIL) |
 |---|---|---|---|---|
-| board 1 | 11 | 2026-12-12 | PASS | 2 (1 fixed) |
+| board 1 | 12 | 2026-12-12 | PASS | 2 (1 fixed) |
 
 ## Every test
 
@@ -28,6 +28,7 @@
 | T9 | 2026-12-12 | board 1 | cal v: voltage calibration against the owner's multimeter | PASS | 1.000 V asked: meter 0.99 V; 4.500 V asked: meter 4.46 V. Saved: made = 0.99143 x asked - 0.0014 V, read = 0.99999 x read - 0.0050 V (inside the 0.9 to 1.1 sanity range) | [test_logs/2026-12-12_cal_board1_fw0.1.4.txt](../pipeline/examples/demo5v/test_logs/2026-12-12_cal_board1_fw0.1.4.txt) |
 | T10 | 2026-12-12 | board 1 | cal i: current calibration, 33 ohm with the meter in series (first try) | CHECK | the two voltage-loop points read 48.6 mA (about 50 asked) and 120 mA (about 123); at the first limit point only 2.8 mA flowed, so it stopped and kept nothing. The owner's meter was not conducting reliably at the time; a simulation of that step (limit lowered from 0.3 to 0.05 A under 33 ohm) settles at 51 mA in about 8 ms. Manual on/off afterwards measured close. The board's current reads about 8 % high before calibration (meter 120 mA where the self-test read 0.135 A): partly the U6 IN- tap at Q1's source, about 3.6 mm of 0.5 mm track past R23 (KNOWN_ISSUES) | [test_logs/2026-12-12_cal_board1_fw0.1.4.txt](../pipeline/examples/demo5v/test_logs/2026-12-12_cal_board1_fw0.1.4.txt) |
 | T11 | 2026-12-12 | board 1 | cal i: current calibration, 33 ohm with the meter in series (second try) | PASS | meter 49 and 121 mA at the voltage-loop points; 45 and 104 mA at limits asked 0.050 and 0.114 A (predicted 45 and 105 from the read-back gain). Saved: current read = 0.95181 x read - 4.6 mA, limit = 0.92714 x asked - 1.4 mA, inside the 0.9 to 1.1 sanity range. The confirmation shows '(not calibrated)' beside the current line because the flag is set after the display (cosmetic) | [test_logs/2026-12-12_cal_board1_fw0.1.4.txt](../pipeline/examples/demo5v/test_logs/2026-12-12_cal_board1_fw0.1.4.txt) |
+| T12 | 2026-12-12 | board 1 | Firmware 0.1.4 self-test (selftest), calibrated, 33 ohm on J2 | PASS | 34 PASS, 0 FAIL, 0 WARN: the whole self-test, load steps included. Current read-back 0.1254 A against 4.062 V / 33 ohm = 0.1231 A; holds 4.062 V asked 4.062 V; limit 0.100 A held at 0.0998 A (3.244 V); timed trip off after 43 ms of 50; voltages after cal v within 3 mV at 0.5, 2.5 and 5 V. Left: the bench-only tests the self-test lists as INFO | [test_logs/2026-12-12_selftest_board1_fw0.1.4_33ohm.txt](../pipeline/examples/demo5v/test_logs/2026-12-12_selftest_board1_fw0.1.4_33ohm.txt) |
 
 ## Faults without a recorded fix
 
@@ -35,8 +36,7 @@
 
 ## Still to test
 
-- Self-test load steps on board 1 on firmware 0.1.4 (the limit step tripped on 0.1.3: a firmware check, fixed); then 'cal i' with the 33 ohm resistor and the meter in series
-- Calibration against a multimeter ('cal v', 'cal i')
+- D11: a reset with the output on switches it off (type 'on', then 'reset'; the yellow light goes out)
 - Bench tests the self-test cannot do: U9 over-current and over-temperature trips, Q6 reverse voltage, D5 back-feed, Q4/Q5 overshoot after a short
 - Boards 2 to 5 (one board at a time, by the owner's choice)
 
