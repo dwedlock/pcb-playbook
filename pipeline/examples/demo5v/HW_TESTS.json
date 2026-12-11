@@ -9,7 +9,6 @@
     "firmware/README.md"
    ],
    "open": [
-    "D11: a reset with the output on switches it off (type 'on', then 'reset'; the yellow light goes out)",
     "Bench tests the self-test cannot do: U9 over-current and over-temperature trips, Q6 reverse voltage, D5 back-feed, Q4/Q5 overshoot after a short",
     "Boards 2 to 5 (one board at a time, by the owner's choice)"
    ]
@@ -138,6 +137,16 @@
    "result": "PASS",
    "summary": "34 PASS, 0 FAIL, 0 WARN: the whole self-test, load steps included. Current read-back 0.1254 A against 4.062 V / 33 ohm = 0.1231 A; holds 4.062 V asked 4.062 V; limit 0.100 A held at 0.0998 A (3.244 V); timed trip off after 43 ms of 50; voltages after cal v within 3 mV at 0.5, 2.5 and 5 V. Left: the bench-only tests the self-test lists as INFO",
    "record": "test_logs/2026-12-12_selftest_board1_fw0.1.4_33ohm.txt"
+  },
+  {
+   "date": "2026-12-12",
+   "rev": "B",
+   "unit": "board 1",
+   "kind": "function",
+   "test": "D11: a reset with the output on switches it off",
+   "result": "PASS",
+   "summary": "'on' then 'reset' on firmware 0.1.4: the yellow ON light went out at the reset (the owner saw it) and the control page reconnected by itself",
+   "record": "BRINGUP_demo5v_revB.md"
   }
  ]
 }

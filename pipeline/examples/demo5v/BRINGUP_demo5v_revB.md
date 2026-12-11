@@ -208,3 +208,6 @@ resistor question got "y", not the value).
 0.0998 A (lowered under load, as 0.1.4 now allows); the timed trip in 43 ms of 50; the voltages within 3 mV of 0.5,
 2.5 and 5 V. What is left is the bench work the self-test lists as INFO (U9's trips, Q6, D5, D11, the overshoot, the
 full-load drops).
+
+D11, the reset test (2026-12-12): `on`, then `reset`: the yellow ON light went out at the reset and the control page
+reconnected by itself. PASS.
