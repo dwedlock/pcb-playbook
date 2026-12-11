@@ -155,10 +155,11 @@ static void cal_amps(void)
 {
     char a[16];
     sup_off();
-    const char *ans = con_ask("Current calibration. Put a resistor (10 ohm, 1 W or more) in series with your meter "
-                              "(DC amps) across J2, and type the resistor's value in ohms (5 to 20): ", 300000u);
+    const char *ans = con_ask("Current calibration. Put a resistor (2 to 20 ohm, 1 W or more; 10 ohm is best) in "
+                              "series with your meter (DC amps, its 10 A socket) across J2, and type the resistor's "
+                              "value in ohms: ", 300000u);
     float rl;
-    if (!parse_f(ans, &rl) || rl < 5.0f || rl > 20.0f) {
+    if (!parse_f(ans, &rl) || rl < 2.0f || rl > 20.0f) {
         con_puts("not started\r\n");
         return;
     }
@@ -185,12 +186,13 @@ static void cal_amps(void)
         m[k] = meter("Type the meter's reading in amps (0.0503, or 50.3m): ", 0.005f, 0.6f);
         ok = !isnan(m[k]) && sup_mode() == M_ON;
     }
-    /* two limits, each with the voltage asked at twice what the limit allows: the limit itself */
+    /* two limits, each with the voltage asked at twice what the limit allows, plus 0.25 V so that a low resistor
+     * with the meter's own resistance in series still reaches the limit: the limit itself */
     static const float lims[2] = {0.050f, 0.150f};
     sup_hold_limit_trip(true);
     for (int k = 0; k < 2 && ok; k++) {
         sup_set_i(lims[k]);
-        float v = 2.0f * lims[k] * rl;
+        float v = 2.0f * lims[k] * rl + 0.25f;
         sup_set_v(v > 5.0f ? 5.0f : v);
         ok = settle(800);
         if (!ok) break;

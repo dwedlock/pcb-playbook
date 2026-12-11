@@ -140,3 +140,13 @@ self-test: D10 is checked by DRIVE (0.45 V at most; Q2 needs about 0.8 V), the o
 0.40 V (the known creep; more would mean Q1 or Q2 conducting, or Q3 and D6 not loading the output), R28 must bleed the
 output under 0.020 V within 5 s, and only then does R34's check run. Image `firmware/release/demo5v_fw_0.1.1.bin`,
 sha256 `e84cf1fd...a3fa496`; it boots in the emulator as 0.1.0 did. Not yet run on board 1.
+
+### Firmware 0.1.2 (2026-12-12)
+
+The owner had a 2 ohm resistor to hand, not a 10 ohm. 0.1.2 lets the self-test's load steps and `cal i` take 2 to
+20 ohm (5 to 20 before). At 2 ohm the leads and J2's screws add a few per cent to V / R, inside the tolerance before
+calibration, and Q1 carries about 1 W: under a second in the self-test, for as long as a meter reading takes in
+`cal i`. If Q1 passes 60 C during that, the heat limit comes down, the output trips and the step says so; nothing is
+harmed. `cal i`'s two limit points now ask 0.25 V more than twice the limit's voltage, so a low resistor plus the
+meter's own resistance still reaches the limit. Image `firmware/release/demo5v_fw_0.1.2.bin`, sha256 `ef3ab7af...52ce9f15`;
+boots in the emulator. Not yet run on board 1.

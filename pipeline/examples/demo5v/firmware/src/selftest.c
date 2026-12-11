@@ -149,7 +149,8 @@ static void part_checks_off(void)
      * test D10 by DRIVE). More than that means something else feeds J2. */
     if (range("Q4, D7, R32", "output with the latch off while the set point asks 2.5 V (a known creep, see the "
               "board's KNOWN_ISSUES)", meas.vout, 0.0f, 0.40f, "V", 3) == false)
-        con_printf("  above the known creep: Q1 or Q2 conducting with the latch off, or Q3/D6 not loading the output\n");
+        con_printf("  above the known creep: Q1 or Q2 conducting with the latch off, or Q3/D6 not loading "
+                   "the output\n");
     sup_test_dac(0, 0);
 
     /* the step above leaves its creep on C24 to C27: R28 bleeds it off before the next check reads the output
@@ -288,11 +289,13 @@ static void output_no_load(void)
 static void output_load(void)
 {
     char a[16], b[16], c[16], d[16];
-    const char *ans = ask("Next a resistor across J2: 5 to 20 ohm, 1 W or more (10 ohm is right). Connect it and "
+    const char *ans = ask("Next a resistor across J2: 2 to 20 ohm, 1 W or more (10 ohm is best). Connect it and "
                           "type its value in ohms (measured, if you can), or skip: ");
     if (stopped) return;
     float r;
-    if (!parse_f(ans, &r) || r < 5.0f || r > 20.0f) {
+    /* 2 ohm works too (board 1 had one): the leads and J2's screws then add a few per cent to V / R, inside the
+     * pre-calibration tolerance, and Q1 carries about 1 W for under a second */
+    if (!parse_f(ans, &r) || r < 2.0f || r > 20.0f) {
         tag("SKIP", "U6, U7B, D8, U8");
         con_printf("load steps not run\n");
         return;

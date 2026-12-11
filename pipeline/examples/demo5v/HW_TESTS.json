@@ -9,7 +9,7 @@
     "firmware/README.md"
    ],
    "open": [
-    "Self-test load steps on board 1 (a 5 to 20 ohm 1 W resistor on J2); rerun the whole self-test on the next firmware (R34 after the bleed-down, D10 read by DRIVE)",
+    "Self-test load steps on board 1 (a 2 to 20 ohm resistor on J2); rerun the whole self-test on the next firmware (R34 after the bleed-down, D10 read by DRIVE)",
     "Calibration against a multimeter ('cal v', 'cal i')",
     "Bench tests the self-test cannot do: U9 over-current and over-temperature trips, Q6 reverse voltage, D5 back-feed, Q4/Q5 overshoot after a short",
     "Boards 2 to 5 (one board at a time, by the owner's choice)"
