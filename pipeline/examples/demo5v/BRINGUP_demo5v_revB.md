@@ -17,6 +17,10 @@ at the order check: the last change before the order (one dead-end USB_DP stub) 
 
 ### Step 1: under the camera, board 1: PASS
 
+![Board 1 as it arrived, top side](photos/board1_top_as_received.jpg)
+
+Photos (phone data stripped): [top](photos/board1_top_as_received.jpg), [top squared onto the drawing](photos/board1_top_straightened.jpg), [output end](photos/board1_closeup_output_end.jpg), [USB end](photos/board1_closeup_usb_end.jpg), [underside](photos/board1_underside.jpg), [probe points and test pad names on the photo](photos/board1_probe_map_on_photo.jpg).
+
 Photos: one phone photo of the whole top side, two close-ups (the output end and the USB end) and one of the underside.
 The whole-board photo was straightened onto the board drawing from its four mounting holes and compared window by window
 (W1 to W9) with `arrival/windows/`.
