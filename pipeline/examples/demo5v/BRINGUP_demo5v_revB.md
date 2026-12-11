@@ -41,6 +41,32 @@ another angle.
 The probe points on the owner's own photo, with every test pad named (the silkscreen has no room for the names, a known
 issue of this revision), were made for this session from the straightened photo.
 
-### Step 2: power off, resistance to GND, board 1
+### Step 2: power off, resistance to GND, board 1: PASS after one CHECK
 
-Waiting for the readings.
+Black lead on TP2 (GND) for every reading; scored sheet `arrival/scores/2026-12-11_readings_step2_board1.md`.
+
+| Check | Net | Reading | Pack's range then | Result |
+|---|---|---|---|---|
+| P1 | VBUS | 15k | 1k to 22k | PASS |
+| P2 | +6V | 24k | 1k to 30.8k | PASS |
+| P3 | +3V3 | 220 | 1k to 2.81k | CHECK, then cleared |
+| P4 | +3V3A | 240 | 1k to 2.81k | CHECK, then cleared |
+| P5 | OUT | 6.7k | 1k to 7.49k | PASS |
+| P6 | PASS_D | OL | over 1k | PASS |
+
+The two 3.3 V rails read about a tenth of what their resistors alone give (2.56k). Two checks cleared it before any
+power:
+
+- Diode test on TP5, red on GND, black on TP5: 0.261 V. A short reads under 0.15 V. At the meter's ~1 mA, 0.26 V is
+  a plain ~250 Ω path, not a chip's diode turned round (that needs about 0.5 V).
+- The same point on board 2: 270 Ω, within 20 % of board 1. Two boards with the same reading point at the design,
+  not at one board's fault.
+
+So the rails' chips load them to about 250 Ω with the board off, which the pack's resistor-only model cannot know
+(the AMS1117 regulator's own feedback resistors are the likely main part; not confirmed). Even as a real load it
+would draw only about 15 mA at 3.3 V. The pack now takes these two points' pass range from the measured boards
+(`inspect.json` `measured_ohm`, new in `arrival.py` the same day), so the next board is judged against a good one.
+
+### Step 3: first power, board 1
+
+5.00 V with a 200 mA current limit into J1. Waiting for the readings.

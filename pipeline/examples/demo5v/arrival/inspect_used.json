@@ -46,5 +46,21 @@
    }
   }
  ],
- "test_code": "the firmware's self-test command (not written yet: KNOWN_ISSUES.md); until then these readings are the whole check"
+ "test_code": "the firmware's self-test command (not written yet: KNOWN_ISSUES.md); until then these readings are the whole check",
+ "measured_ohm": {
+  "+3V3": {
+   "ohm": [
+    220,
+    270
+   ],
+   "note": "boards 1 and 2, 2026-12-11; the rail's chips load it below its resistors (diode test 0.26 V: no short)"
+  },
+  "+3V3A": {
+   "ohm": [
+    240,
+    240
+   ],
+   "note": "board 1, 2026-12-11; joined to +3V3 by R5 2.2 ohm"
+  }
+ }
 }

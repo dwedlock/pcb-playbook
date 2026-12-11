@@ -42,6 +42,7 @@ POWER_NAME = re.compile(r"^(\+|-)|^(V(CC|DD|IN|SYS|BAT|BUS|IO|OUT|CORE|REF)\w*)$
                         re.I)
 SHORT_OHM = 5.0          # a reading under this is a short: stop, no power
 LOW_OHM = 1000.0         # under this (and well under the resistor-only value) needs the second board to compare
+MEASURED_TOL = 0.3      # a reading this far outside the range good boards gave is a CHECK
 WINDOW_MM = (24.0, 18.0)  # a close-up photo window: a phone macro shot or a USB microscope at its lowest zoom
 
 
@@ -818,7 +819,7 @@ def resolve_names(cfg, nets):
     cfg["pairs"] = [[fix(a), fix(b)] for a, b in cfg.get("pairs", [])]
     cfg["rails"] = [fix(n) for n in cfg.get("rails", [])]
     cfg["not_power"] = [fix(n) for n in cfg.get("not_power", [])]
-    for key in ("net_notes", "min_ohm"):
+    for key in ("net_notes", "min_ohm", "measured_ohm"):
         cfg[key] = {fix(k): v for k, v in cfg.get(key, {}).items()}
     for st in cfg.get("power", []):
         st["expect"] = {fix(k): v for k, v in st.get("expect", {}).items()}
@@ -909,8 +910,13 @@ def build(board_dir, pcb=None, cfg_path=None, out=None, render=True):
         g = nearest(gpts, pt["x"], pt["y"])
         same = [m for m in groups[U.find(n)] if m != n]
         lo = cfg.get("min_ohm", {}).get(n, SHORT_OHM)
+        meas = cfg.get("measured_ohm", {}).get(n)
+        if meas:
+            mo = meas.get("ohm", meas) if isinstance(meas, dict) else meas
+            mo = [float(v) for v in (mo if isinstance(mo, (list, tuple)) else [mo])]
+            meas = dict(ohm=[min(mo), max(mo)], note=meas.get("note", "") if isinstance(meas, dict) else "")
         probes.append(dict(id=f"P{len(probes) + 1}", net=n, point=pt, gnd=g["id"] if g else None, r_expect=r,
-                           r_full=rf, short_below=lo, same_node=same,
+                           r_full=rf, short_below=lo, same_node=same, measured=meas or None,
                            via=sorted({x for m in [n] + same for x in joined_by.get(m, [])}, key=natural),
                            sets=resistor_path(U, edges, n, gnd), note=cfg.get("net_notes", {}).get(n, "")))
     # rail-to-rail pairs: given ones, plus every pair of supplies with pads close enough to bridge
@@ -1223,6 +1229,10 @@ def write_md(model, cfg, data, out, board):
                 (not math.isinf(p["r_full"]) and not math.isinf(p["r_expect"]) and
                  abs(p["r_full"] - p["r_expect"]) < 0.01 * max(p["r_expect"], 1))):
             extra.append(f"once every part is fitted: {fmt_ohm(p['r_full'])}")
+        if p.get("measured"):
+            m = p["measured"]
+            extra.append(f"measured {fmt_ohm(m['ohm'][0])}" + (f" to {fmt_ohm(m['ohm'][1])}" if m["ohm"][1] != m["ohm"][0] else "")
+                         + (f": {m['note']}" if m.get("note") else ""))
         if p["note"]:
             extra.append(p["note"])
         side = "" if q["side"] == "top" else " (bottom)"
@@ -1275,8 +1285,21 @@ def write_md(model, cfg, data, out, board):
         f.write("\n".join(L) + "\n")
 
 
+def measured_band(p):
+    """(low, high) a healthy board reads at a point that good boards have been measured at (inspect.json
+    'measured_ohm'), or None. The chips on a rail load it below the resistors alone, by an amount only a
+    measurement gives: the first good boards set the range for the rest, as they set the idle current."""
+    m = p.get("measured")
+    if not m or not m.get("ohm"):
+        return None
+    return m["ohm"][0] * (1 - MEASURED_TOL), m["ohm"][1] * (1 + MEASURED_TOL)
+
+
 def pass_text(p):
     r, lo = p["r_expect"], p["short_below"]
+    band = measured_band(p)
+    if band:
+        return f"{fmt_ohm(band[0])} to {fmt_ohm(band[1])} (measured on good boards); under {fmt_ohm(lo)} = short"
     if r is None or math.isinf(r):
         return f"over {fmt_ohm(LOW_OHM)} (often climbing to open); under {fmt_ohm(lo)} = short"
     hi = r * 1.1 + 2
@@ -1301,6 +1324,13 @@ def verdict_r(p, val):
     r = math.inf if r is None else r
     if val < lo:
         return "FAIL", "short: stop, no power"
+    band = measured_band(p)
+    if band:
+        if val < band[0]:
+            return "CHECK", f"lower than good boards measured ({fmt_ohm(p['measured']['ohm'][0])}): something extra loads the rail"
+        if val > band[1]:
+            return "CHECK", f"higher than good boards measured ({fmt_ohm(p['measured']['ohm'][1])}): a part on the rail may be missing or open"
+        return "PASS", ""
     if not math.isinf(r) and val > r * 1.1 + 2:
         return "CHECK", f"higher than the resistors alone ({fmt_ohm(r)}): one of them is missing or open"
     if val < min(LOW_OHM, 0.5 * r if not math.isinf(r) else LOW_OHM):

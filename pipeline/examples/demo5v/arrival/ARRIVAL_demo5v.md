@@ -98,8 +98,8 @@ The expected value is what the board's resistors alone give (ICs, diodes and cap
 |---|---|---|---|---|---|---|
 | P1 | VBUS | F1 pad 1 (PTC 1.5A 24V, 1812) (11.8, 20.9) | G1 | 20 k | 1 k to 22 k; under 5 = short | also VBUS_F (through F1, L1). set by R11 10 k to VBUS_ADC |
 | P2 | +6V | test pad TP4 (33.6, 10.3) | G2 | 28 k | 1 k to 30.8 k; under 5 = short | also PASS_S, +6V_SW (through FB1, R23). set by R13 22 k to VRAIL_ADC; R3 200 k to BOOST_FB; R24 1 k to PASS_G. set by R3 200k and R4 22k: 0.6 V x (1 + 200k / 22k) = 6.05 V |
-| P3 | +3V3 | test pad TP5 (33.5, 12.6) | G2 | 2.56 k | 1 k to 2.81 k; under 5 = short | set by R6 1 k to LED_PWR; R55 100 k to BL_PB6; R7 10 k to NRST; R54 100 k to BL_PA15; +4 more |
-| P4 | +3V3A | test pad TP6 (33.4, 14.8) | G2 | 2.55 k | 1 k to 2.81 k; under 5 = short | set by R30 2.2 k to SINK_B; R34 1 M to FB; R48 33 k to OC_REF; R5 2.2 to +3V3; +2 more |
+| P3 | +3V3 | test pad TP5 (33.5, 12.6) | G2 | 2.56 k | 154 to 351 (measured on good boards); under 5 = short | set by R6 1 k to LED_PWR; R55 100 k to BL_PB6; R7 10 k to NRST; R54 100 k to BL_PA15; +4 more. measured 220 to 270: boards 1 and 2, 2026-12-11; the rail's chips load it below its resistors (diode test 0.26 V: no short) |
+| P4 | +3V3A | test pad TP6 (33.4, 14.8) | G2 | 2.55 k | 168 to 312 (measured on good boards); under 5 = short | set by R30 2.2 k to SINK_B; R34 1 M to FB; R48 33 k to OC_REF; R5 2.2 to +3V3; +2 more. measured 240: board 1, 2026-12-11; joined to +3V3 by R5 2.2 ohm |
 | P5 | OUT | test pad TP1 (57.0, 14.0) | G2 | 6.8 k | 1 k to 7.49 k; under 5 = short | set by R15 100 k to VOUT_ADC; R53 4.7 k to REV_K; R32 15 k to FB; R28 10 k to GND. stays off until the firmware is loaded and an 'on' command or the button turns it on |
 | P6 | PASS_D | D5 pad 2 (SS14, SMA) (50.3, 36.6) | G5 | open | over 1 k (often climbing to open); under 5 = short |  |
 

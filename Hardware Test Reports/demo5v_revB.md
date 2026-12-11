@@ -5,19 +5,20 @@
 | Report date | 2026-12-11 |
 | Board state | built (2026-12-11): 5 boards arrived assembled by the fab (top side, J2 hand-soldered, J3 not fitted); board 1 under bring-up |
 | Board folder | `pipeline/examples/demo5v` |
-| Hardware tests | 1 recorded, the latest on 2026-12-11 |
+| Hardware tests | 2 recorded, the latest on 2026-12-11 |
 
 ## Latest result per unit
 
 | Unit | Tests | Last test | Last result | Faults found (FAIL) |
 |---|---|---|---|---|
-| board 1 | 1 | 2026-12-11 | PASS | 0 |
+| board 1 | 2 | 2026-12-11 | CHECK | 0 |
 
 ## Every test
 
 | # | Date | Unit | Test | Result | What it showed | Record |
 |---|---|---|---|---|---|---|
 | T1 | 2026-12-11 | board 1 | Arrival step 1: camera check (top, close-ups, underside) | PASS | all 131 top-side parts present, underside empty, no bridges or tombstones; readable pin 1 marks and diode bands match; small SOT-23s and LEDs left to the meter and first power | [BRINGUP_demo5v_revB.md](../pipeline/examples/demo5v/BRINGUP_demo5v_revB.md) |
+| T2 | 2026-12-11 | board 1 | Arrival readings scored (2026-12-11_readings_step2_board1.md) | CHECK | 6 readings: 4 PASS, 2 CHECK, 0 FAIL; P3 +3V3 220 ohm and P4 +3V3A 240 ohm, under the 1k the resistors-only model expects **Resolved:** not a fault: board 2 reads 270 ohm on TP5 (within 20 %) and the diode test TP5 reads 0.261 V (no short); the 3.3 V rails' chips load them to about 250 ohm, which the resistors-only model leaves out | [arrival/scores/2026-12-11_readings_step2_board1.md](../pipeline/examples/demo5v/arrival/scores/2026-12-11_readings_step2_board1.md) |
 
 ## Test procedures and code
 

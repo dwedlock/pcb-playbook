@@ -78,6 +78,7 @@
    "same_node": [
     "VBUS_F"
    ],
+   "measured": null,
    "via": [
     "F1",
     "L1"
@@ -108,6 +109,7 @@
     "/output/PASS_S",
     "/power/+6V_SW"
    ],
+   "measured": null,
    "via": [
     "FB1",
     "R23"
@@ -137,6 +139,13 @@
    "r_full": 2556.792969715968,
    "short_below": 5.0,
    "same_node": [],
+   "measured": {
+    "ohm": [
+     220.0,
+     270.0
+    ],
+    "note": "boards 1 and 2, 2026-12-11; the rail's chips load it below its resistors (diode test 0.26 V: no short)"
+   },
    "via": [],
    "sets": [
     "R6 1 k to LED_PWR",
@@ -165,6 +174,13 @@
    "r_full": 2554.592969715969,
    "short_below": 5.0,
    "same_node": [],
+   "measured": {
+    "ohm": [
+     240.0,
+     240.0
+    ],
+    "note": "board 1, 2026-12-11; joined to +3V3 by R5 2.2 ohm"
+   },
    "via": [],
    "sets": [
     "R30 2.2 k to SINK_B",
@@ -193,6 +209,7 @@
    "r_full": 6804.509566226193,
    "short_below": 5.0,
    "same_node": [],
+   "measured": null,
    "via": [],
    "sets": [
     "R15 100 k to VOUT_ADC",
@@ -220,6 +237,7 @@
    "r_full": Infinity,
    "short_below": 5.0,
    "same_node": [],
+   "measured": null,
    "via": [],
    "sets": [],
    "note": ""

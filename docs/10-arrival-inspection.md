@@ -67,6 +67,12 @@ see 12 V. Found three days after the order, before the boards arrived; the owner
 - Power nets come from the board's net classes (Power, HighCurrent, Supply) and the nets named in `power`; a board without
   power net classes falls back to names (`+5V`, `3V3_*`, `VBAT`, ...).
 - Net names may be written bare: `BAT_CONN` finds Eeschema's local `/BAT_CONN`.
+- `measured_ohm`: `{"+3V3": {"ohm": [220, 270], "note": "boards 1 and 2, date"}}`, what good boards read at a P
+  point. The chips on a rail can load it far below its resistors (demo5v rev B's 3.3 V rails: 2.56 kΩ from the
+  resistors, 220 and 270 Ω on two boards that were then confirmed good), and only a measurement gives that number.
+  Once set, the pass range is the measured range ±30 % and replaces the resistor model's; record it after the
+  first two boards agree and the diode test rules out a short, the same way the first good board sets the idle
+  current.
 - `input` (in a `power` step): the net the supply feeds. `score` moves that net's range, and every range in the step
   with the same upper bound, to follow the measured input when it is within 5 % of the range's centre (a 12.19 V
   brick on a 12.0 V range). Regulated rails keep their ranges. `docs/02` section 60.
