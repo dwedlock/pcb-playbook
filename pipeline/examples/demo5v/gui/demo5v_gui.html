@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demo5v bench supply</title>
+<!--
+  demo5v USB bench supply: a control page for the board's USB serial console (firmware 0.1.0 and later).
+  One file, nothing to install, nothing fetched from the internet. Open it in Chrome or Edge (they have Web Serial),
+  press Connect and pick "demo5v". "Try without a board" runs a simulated board in the page.
+  It only sends the commands the console already has (see ../firmware/README.md); the board's own limits, trips and
+  hardware latch protect the output whatever this page does.
+-->
+<style>
+:root {
+  --bg: #f3f4f6; --panel: #ffffff; --ink: #1c2230; --muted: #667085; --line: #d8dce3; --soft: #eef1f5;
+  --accent: #2463eb; --on: #15803d; --onbg: #dcfce7; --off: #4b5563; --offbg: #e5e7eb;
+  --warn: #b45309; --warnbg: #fef3c7; --bad: #b91c1c; --badbg: #fee2e2;
+  --v: #2463eb; --i: #c2410c; --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1216; --panel: #181c22; --ink: #e5e8ee; --muted: #98a2b3; --line: #2a313b; --soft: #20262e;
+    --accent: #6ea0ff; --on: #4ade80; --onbg: #12301d; --off: #9ca3af; --offbg: #262b33;
+    --warn: #fbbf24; --warnbg: #3a2c0b; --bad: #f87171; --badbg: #3b1414; --v: #6ea0ff; --i: #fb923c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; background: var(--panel);
+  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 17px; margin: 0 8px 0 0; font-weight: 650; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--off); display: inline-block; }
+.dot.ok { background: var(--on); } .dot.demo { background: var(--warn); }
+#linkText { color: var(--muted); }
+.spacer { flex: 1; }
+button { font: inherit; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--soft);
+  color: var(--ink); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+main { display: grid; grid-template-columns: minmax(330px, 420px) 1fr; gap: 14px; padding: 14px 16px; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+.col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.panel h2 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px;
+  font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.panel h2 .right { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.state { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 13px;
+  background: var(--offbg); color: var(--off); }
+.state.on { background: var(--onbg); color: var(--on); }
+.state.tripped { background: var(--badbg); color: var(--bad); }
+.state.test { background: var(--warnbg); color: var(--warn); }
+.big { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 10px 0 6px; }
+.big .val { font: 600 40px/1.05 var(--mono); font-variant-numeric: tabular-nums; }
+.big .unit { font-size: 18px; color: var(--muted); margin-left: 3px; }
+.big .lbl { font-size: 12px; color: var(--muted); }
+#bigV { color: var(--v); } #bigI { color: var(--i); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--soft); color: var(--muted); }
+.chip.warn { background: var(--warnbg); color: var(--warn); font-weight: 650; }
+.chip.bad { background: var(--badbg); color: var(--bad); font-weight: 650; }
+#lastOff { margin-top: 8px; font-size: 13px; color: var(--bad); min-height: 1em; }
+.onoff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.onoff button { padding: 12px; font-size: 17px; font-weight: 700; }
+#btnOn { background: var(--onbg); color: var(--on); border-color: var(--on); }
+#btnOff { background: var(--badbg); color: var(--bad); border-color: var(--bad); }
+.ctl { display: grid; grid-template-columns: 96px 1fr; gap: 4px 10px; align-items: center; margin: 10px 0; }
+.ctl label { color: var(--muted); font-size: 13px; }
+.ctl .row { display: flex; gap: 6px; align-items: center; }
+.ctl input[type=number] { width: 92px; font: 15px var(--mono); padding: 5px 6px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.ctl input[type=range] { width: 100%; grid-column: 2; }
+.ctl .presets { grid-column: 2; display: flex; gap: 5px; flex-wrap: wrap; }
+.ctl .presets button { padding: 2px 8px; font-size: 12px; }
+.ctl .now { font: 12px var(--mono); color: var(--muted); }
+.hint { font-size: 12px; color: var(--muted); }
+table.kv { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.kv td { padding: 4px 2px; border-bottom: 1px solid var(--line); }
+table.kv td:last-child { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+table.kv tr:last-child td { border-bottom: 0; }
+#raw { display: none; margin-top: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 14px;
+  font: 12px var(--mono); color: var(--muted); }
+#raw.show { display: grid; } #raw b { color: var(--ink); font-weight: 600; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+#chartWrap { position: relative; height: 240px; }
+#chart { width: 100%; height: 100%; display: block; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 5px;
+  vertical-align: middle; background: currentColor; }
+#legV { color: var(--v); } #legI { color: var(--i); }
+#console { height: 280px; overflow-y: auto; font: 12.5px/1.45 var(--mono); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; }
+#console .tx { color: var(--accent); }
+#console .sys { color: var(--muted); font-style: italic; }
+#console .pass { color: var(--on); } #console .fail { color: var(--bad); font-weight: 700; }
+#console .warnl { color: var(--warn); font-weight: 650; } #console .pending { opacity: .85; }
+.cmdline { display: flex; gap: 6px; margin-top: 8px; }
+.cmdline input { flex: 1; font: 13px var(--mono); padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); }
+#answerBar { display: none; gap: 6px; align-items: center; margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+  background: var(--warnbg); color: var(--warn); font-size: 13px; flex-wrap: wrap; }
+#answerBar.show { display: flex; }
+#answerBar b { margin-right: 6px; }
+#demoPanel { display: none; }
+#demoPanel.show { display: block; }
+#toast { position: fixed; right: 16px; bottom: 16px; max-width: 420px; display: flex; flex-direction: column; gap: 8px; z-index: 20; }
+#toast div { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  padding: 8px 12px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.15); font-size: 13px; }
+#toast div.bad { border-left-color: var(--bad); } #toast div.warn { border-left-color: var(--warn); }
+footer { padding: 4px 16px 18px; font-size: 12px; color: var(--muted); }
+.noserial { display: none; margin: 14px 16px 0; padding: 10px 14px; border-radius: 8px; background: var(--warnbg); color: var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <h1>demo5v bench supply</h1>
+  <span class="dot" id="dot"></span><span id="linkText">not connected</span>
+  <span class="spacer"></span>
+  <span class="hint" id="fwText"></span>
+  <button class="primary" id="btnConnect">Connect</button>
+  <button id="btnDemo" title="A simulated board inside this page, to try the controls">Try without a board</button>
+  <button id="btnDisconnect" disabled>Disconnect</button>
+</header>
+<div class="noserial" id="noSerial">This browser has no Web Serial. Open this file in Chrome or Edge on a PC (or use "Try without a board").</div>
+
+<main>
+  <div class="col">
+    <section class="panel">
+      <h2>Output <span class="right"><span class="state" id="state">-</span></span></h2>
+      <div class="big">
+        <div><div class="lbl">Voltage</div><span class="val" id="bigV">-.---</span><span class="unit">V</span></div>
+        <div><div class="lbl">Current</div><span class="val" id="bigI">---.-</span><span class="unit">mA</span></div>
+      </div>
+      <div class="chips">
+        <span class="chip" id="chipP">- W</span>
+        <span class="chip" id="chipMode">-</span>
+        <span class="chip" id="chipLim">limit -</span>
+        <span class="chip" id="chipTemp">Q1 - °C</span>
+      </div>
+      <div id="lastOff"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Controls <span class="right hint">Esc switches the output off</span></h2>
+      <div class="onoff">
+        <button id="btnOn" disabled>ON</button>
+        <button id="btnOff" disabled>OFF</button>
+      </div>
+      <div class="ctl">
+        <label for="inV">Voltage</label>
+        <div class="row"><input type="number" id="inV" min="0" max="5" step="0.01" value="3.30"><span>V</span>
+          <button id="setV" disabled>Set</button><span class="now" id="nowV"></span></div>
+        <input type="range" id="slV" min="0" max="5" step="0.01" value="3.3">
+        <div class="presets" data-for="V"><button>1.80</button><button>2.50</button><button>3.30</button><button>5.00</button></div>
+      </div>
+      <div class="ctl">
+        <label for="inI">Current limit</label>
+        <div class="row"><input type="number" id="inI" min="5" max="500" step="1" value="100"><span>mA</span>
+          <button id="setI" disabled>Set</button><span class="now" id="nowI"></span></div>
+        <input type="range" id="slI" min="5" max="500" step="1" value="100">
+        <div class="presets" data-for="I"><button>20</button><button>50</button><button>100</button><button>250</button><button>500</button></div>
+      </div>
+      <div class="ctl">
+        <label for="inT">Trip time</label>
+        <div class="row"><input type="number" id="inT" min="5" max="5000" step="1" value="30"><span>ms</span>
+          <button id="setT" disabled>Set</button></div>
+        <div class="hint" style="grid-column:2">How long the output may sit at its current limit before it switches off (5 to 5000 ms; 30 at reset).</div>
+      </div>
+      <div class="hint">Set points take effect at once, also with the output on. After every reset the board starts with the
+        output off and both set points at 0; ON then sends the values in these boxes first.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Board</h2>
+      <table class="kv">
+        <tr><td>USB input (VBUS)</td><td id="kVbus">-</td></tr>
+        <tr><td>+6V rail (boost)</td><td id="kV6">-</td></tr>
+        <tr><td>+3V3A (analogue supply)</td><td id="kV3">-</td></tr>
+        <tr><td>USB port offers</td><td id="kPort">-</td></tr>
+        <tr><td>Output transistor Q1 (TH1)</td><td id="kTemp">-</td></tr>
+        <tr><td>Set point: voltage / limit</td><td id="kSet">-</td></tr>
+        <tr><td>Limit in force (and why)</td><td id="kIlim">-</td></tr>
+      </table>
+    </section>
+
+    <section class="panel" id="demoPanel">
+      <h2>Simulated board</h2>
+      <div class="ctl">
+        <label for="demoLoad">Load on J2</label>
+        <select id="demoLoad">
+          <option value="Infinity">nothing</option><option value="1000">1 kΩ</option><option value="100">100 Ω</option>
+          <option value="47">47 Ω</option><option value="22">22 Ω</option><option value="10">10 Ω</option>
+          <option value="5">5 Ω</option><option value="0.05">a short</option>
+        </select>
+      </div>
+      <div class="hint">Only in "Try without a board". The numbers are made up from the design's values.</div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="panel">
+      <h2>Last <span id="winText">60</span> s
+        <span class="right legend"><span id="legV">voltage</span><span id="legI">current</span>
+          <select id="win"><option value="30">30 s</option><option value="60" selected>60 s</option><option value="300">5 min</option></select>
+          <button id="btnPause">Pause</button></span></h2>
+      <div id="chartWrap"><canvas id="chart"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>Tools <span class="right hint" id="busyText"></span></h2>
+      <div class="tools">
+        <button data-cmd="selftest" class="needlink">Self-test</button>
+        <button data-cmd="selftest quick" class="needlink" title="No questions: skips the lights, the button and the load steps">Quick self-test</button>
+        <button data-cmd="cal v" class="needlink" title="Needs a multimeter on J2">Calibrate voltage</button>
+        <button data-cmd="cal i" class="needlink" title="Needs a 5 to 20 ohm resistor and a multimeter">Calibrate current</button>
+        <button data-cmd="cal show" class="needlink">Show calibration</button>
+        <button id="btnCalClear" class="needlink">Clear calibration</button>
+        <button data-cmd="raw" class="needlink">ADC codes</button>
+        <button data-cmd="help" class="needlink">Help</button>
+        <button id="btnReset" class="needlink">Restart the chip</button>
+      </div>
+      <div class="tools" style="margin-top:10px">
+        <button id="btnLog" class="needlink">Start logging</button>
+        <button id="btnLogSave" disabled>Save log (.csv)</button>
+        <button id="btnTestSave" disabled title="The text of the last self-test or calibration, for the test report">Save last test output</button>
+        <label class="hint" style="display:flex;align-items:center;gap:6px">Read every
+          <select id="pollMs"><option value="200">0.2 s</option><option value="500" selected>0.5 s</option><option value="1000">1 s</option><option value="2000">2 s</option></select></label>
+      </div>
+      <div id="raw" title="ADC codes from 'raw' (0 to 4095), and the voltage at the chip's pin"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Console <span class="right"><label class="hint"><input type="checkbox" id="showPoll"> show the regular reads</label>
+        <button id="btnClear">Clear</button></span></h2>
+      <div id="console" aria-live="polite"></div>
+      <div id="answerBar"><b>The board is asking:</b>
+        <button data-ans="y">y (yes)</button><button data-ans="n">n (no)</button><button data-ans="skip">skip</button>
+        <button data-ans="stop">stop</button><span>or type the answer below</span></div>
+      <div class="cmdline"><input id="cmd" placeholder="Type a command (help lists them) or an answer, then Enter" autocomplete="off" disabled>
+        <button id="btnSend" disabled>Send</button></div>
+    </section>
+  </div>
+</main>
+<footer>
+  This board and page are a worked example, not a certified instrument. They do not replace a qualified engineer or your
+  local electrical rules; you build and use them at your own risk. The output is protected by the board itself (its
+  current limit, trip time, temperature limit and hardware trips), not by this page.
+</footer>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const VID = 0xCAFE, PID = 0x4D35;               /* the firmware's USB IDs (usb_descriptors.c) */
+const INTERACTIVE = /^(selftest(\s+quick)?|cal\s+[vi])$/;
+
+/* ------------------------------------------------------------------ state */
+const S = {
+  link: null, demo: false, inflight: [], queue: [], partial: "", lastRx: 0, lastPoll: 0, pollMs: 500,
+  rd: null, lastOff: "", fw: "", hist: [], paused: false, logging: false, log: [], transcript: null,
+  lastTranscript: "", pendingEl: null, editing: { V: false, I: false, T: false }, wantReconnect: false, port: null,
+};
+
+/* ------------------------------------------------------------------ links: a real port, or the simulated board */
+class SerialLink {
+  constructor(port, onText, onClose) { this.port = port; this.onText = onText; this.onClose = onClose; this.alive = true; }
+  async open() {
+    await this.port.open({ baudRate: 115200 });
+    try { await this.port.setSignals({ dataTerminalReady: true, requestToSend: true }); } catch (e) { /* some drivers refuse RTS */ }
+    this.writer = this.port.writable.getWriter();
+    this.loop();
+  }
+  async loop() {
+    const dec = new TextDecoder();
+    try {
+      while (this.alive && this.port.readable) {
+        this.reader = this.port.readable.getReader();
+        try {
+          for (;;) {
+            const { value, done } = await this.reader.read();
+            if (done) break;
+            if (value) this.onText(dec.decode(value, { stream: true }));
+          }
+        } finally { this.reader.releaseLock(); }
+      }
+    } catch (e) { /* unplugged or reset */ }
+    if (this.alive) { this.alive = false; this.onClose(); }
+  }
+  write(text) { if (this.writer) return this.writer.write(new TextEncoder().encode(text)).catch(() => {}); }
+  async close() {
+    this.alive = false;
+    try { if (this.reader) await this.reader.cancel(); } catch (e) {}
+    try { if (this.writer) this.writer.releaseLock(); } catch (e) {}
+    try { await this.port.close(); } catch (e) {}
+  }
+}
+
+/* A simulated demo5v: the same text console as firmware 0.1.1, with made-up but design-shaped numbers. */
+class DemoLink {
+  constructor(onText, onClose) {
+    this.onText = onText; this.onClose = onClose; this.alive = true; this.inbuf = "";
+    this.st = { mode: "off", vset: 0, iset: 0, trip: 30, v: 0, temp: 24.5, limT: 0, lastOff: "", limiting: 0 };
+    this.asker = null; this.busy = false;
+    this.timer = setInterval(() => this.tick(), 10);
+    setTimeout(() => this.out("\r\ndemo5v USB bench supply, firmware 0.1.1 (simulated). Type help.\r\n"), 150);
+  }
+  async open() {}
+  async close() { this.alive = false; clearInterval(this.timer); }
+  load() { return parseFloat($("demoLoad").value); }
+  out(t) { if (this.alive) setTimeout(() => this.onText(t), 2); }
+  write(text) {
+    for (const ch of text) {
+      if (ch === "\r" || ch === "\n") {
+        if (!this.inbuf) continue;
+        const line = this.inbuf; this.inbuf = ""; this.out(line + "\r\n");
+        if (this.asker) { const a = this.asker; this.asker = null; a(line.trim().toLowerCase()); }
+        else if (this.busy) { if (/^(stop|off|q)$/.test(line.trim())) this.stopFlag = true; else this.out("(busy: type stop to end it)\r\n"); }
+        else this.run(line.trim().toLowerCase());
+      } else this.inbuf += ch;
+    }
+  }
+  ilim() { const s = this.st, cap = 0.300; return { i: Math.min(s.iset, cap), why: s.iset > cap ? "port" : "user" }; }
+  standing(v) { return v > 0.4 ? 0.0115 + 0.00036 * v : v / 9360; }      /* board 1: 13.3 mA at 5 V */
+  tick() {
+    const s = this.st, R = this.load();
+    if (s.mode === "on") {
+      const lim = this.ilim().i;
+      let v = s.v + (s.vset - s.v) * 0.18;                       /* the 10 ms set-point filter */
+      const want = (R === Infinity ? 0 : v / R) + this.standing(v);
+      if (want > lim) {
+        s.limiting = 1;
+        v = R === Infinity ? v : Math.max(0, (lim - this.standing(v)) * R);
+        s.limT += 10;
+        if (s.limT > s.trip) this.off("tripped", "held at the current limit for longer than the trip time");
+      } else { s.limiting = 0; s.limT = 0; }
+      s.v = v;
+    } else { s.v *= 0.93; s.limiting = 0; }
+    const i = this.cur(), p = Math.max(0, 6.0 - 0.3 - s.v) * i;
+    s.temp += ((24.5 + 38 * p) - s.temp) * 0.0015;
+    if (s.mode === "on" && s.temp > 82) this.off("tripped", "too hot at the output transistor (TH1), or TH1 reads open or shorted");
+  }
+  cur() { const s = this.st, R = this.load(); return s.v < 0.003 ? 0 : (R === Infinity ? 0 : s.v / R) + (s.mode === "on" ? this.standing(s.v) : 0); }
+  off(mode, why) { this.st.mode = mode; this.st.lastOff = why; this.st.limT = 0; }
+  read() {
+    const s = this.st, l = this.ilim(), f = (x, n) => x.toFixed(n);
+    let t = `state=${s.mode} v=${f(Math.max(0, s.v + (s.mode === "on" ? 0.002 : 0)), 3)} i=${f(this.cur(), 4)} vset=${f(s.vset, 3)} ` +
+      `iset=${f(s.iset, 3)} ilim=${f(l.i, 3)} lim=${l.why} limiting=${s.limiting} temp=${f(s.temp, 1)} vbus=5.04 v6=${f(6.02 - 0.15 * this.cur(), 2)} ` +
+      `v3v3a=3.296 port=500\r\n`;
+    if (s.mode !== "on" && s.lastOff) t += `last off: ${s.lastOff}\r\n`;
+    return t;
+  }
+  ask(prompt) { this.out(prompt); return new Promise((res) => { this.asker = res; }); }
+  run(line) {
+    const a = line.split(/\s+/), s = this.st;
+    const done = () => this.out("> ");
+    const say = (t) => this.out(t);
+    switch (a[0]) {
+      case "": break;
+      case "help": case "?":
+        say("demo5v USB bench supply, firmware 0.1.1 (simulated)\r\n  set v <volts> | set i <amps> | set t <ms> | on | off | read | selftest [quick] | cal v|i|show|clear | raw | reset\r\n"); break;
+      case "read": case "r": say(this.read()); break;
+      case "ver": case "version": say("demo5v firmware 0.1.1 (simulated)\r\n"); break;
+      case "set": {
+        const x = parseFloat(a[2]);
+        if (a[1] === "v" && x >= 0 && x <= 5) { s.vset = x; say(`vset=${x.toFixed(3)}\r\n`); }
+        else if (a[1] === "i" && x >= 0.005 && x <= 0.5) { s.iset = x; say(`iset=${x.toFixed(3)}\r\n`); }
+        else if (a[1] === "t" && x >= 5 && x <= 5000) { s.trip = Math.round(x); say(`trip=${s.trip} ms\r\n`); }
+        else say("out of range, or set v <volts> | set i <amps> | set t <ms>\r\n");
+        break;
+      }
+      case "on":
+        if (!(s.vset > 0)) say("on refused: set a voltage first (set v 3.30)\r\n");
+        else if (!(s.iset >= 0.005)) say("on refused: set a current limit first (set i 0.100)\r\n");
+        else { s.mode = "on"; s.lastOff = ""; s.limT = 0; say("on\r\n"); if (s.iset > 0.3) say("note: limit 0.300 A (the USB port offers default power only)\r\n"); }
+        break;
+      case "off": this.off("off", ""); say("off\r\n"); break;
+      case "raw": say("cc1=521 cc2=3 vbus=3127 v6=2389 vset_dac=0 iset_dac=0 vout=12 isense=4 ntc=2121 drive=40 vref=1503 \r\nvrefint_cal=1530 latch=0 mode=off\r\n"); break;
+      case "cal":
+        if (a[1] === "show" || !a[1]) say("calibration: none stored (the design's values)\r\n  (simulated board)\r\n");
+        else if (a[1] === "clear") say("calibration cleared: the design's values again\r\n");
+        else if (a[1] === "v" || a[1] === "i") { this.calDemo(); return; }
+        else say("cal v | cal i | cal show | cal clear\r\n");
+        break;
+      case "selftest": this.selftestDemo(a[1] === "quick"); return;
+      case "reset": say("resetting\r\n"); setTimeout(() => { if (this.alive) { this.st = { mode: "off", vset: 0, iset: 0, trip: 30, v: 0, temp: this.st.temp, limT: 0, lastOff: "", limiting: 0 }; this.out("\r\ndemo5v USB bench supply, firmware 0.1.1 (simulated). Type help.\r\n"); } }, 400); return;
+      default: say(`unknown command '${a[0]}' (help lists them)\r\n`);
+    }
+    done();
+  }
+  async calDemo() {
+    this.busy = true;
+    const a = await this.ask("Calibration needs a real board and a meter. Pretend anyway? y/n: ");
+    this.out(a === "y" ? "(simulated board: nothing to calibrate)\r\n" : "not started\r\n");
+    this.busy = false; this.out("> ");
+  }
+  async selftestDemo(quick) {
+    this.busy = true; this.stopFlag = false;
+    const st = this.st; st.mode = "test";
+    const L = (t) => this.out(t + "\r\n");
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    L("demo5v self-test, firmware 0.1.1 (simulated). Type stop at any time: the output goes off and the test ends.");
+    const lines = [
+      "[PASS] U5: firmware 0.1.1 answers; image check-sum matches", "[PASS] U3: +3V3A 3.296 V (3.230 to 3.370)",
+      "[PASS] J1: VBUS 5.04 V (4.40 to 5.50)", "[PASS] J1, U10: CC1 0.42 V, CC2 0.00 V: one CC pin sees the source, which offers default USB power",
+      "[PASS] U2, L1, D2: +6V 6.01 V (5.80 to 6.20)", "[PASS] TH1: temperature at the output transistor 24.6 C (15.0 to 35.0)",
+      "[PASS] U8: the output latch is off at the start (OUT_EN read through R57)", "[PASS] D10: DRIVE held low with the latch off 0.27 V (0.00 to 0.45)",
+      "[PASS] Q4, D7, R32: output with the latch off while the set point asks 2.5 V 0.152 V (0.000 to 0.400)",
+      "[PASS] R28: the output bleeds down to 0.019 V in 1840 ms", "[PASS] R34: output with the latch on and both set points 0 0.012 V (0.000 to 0.050)"];
+    for (const t of lines) { if (this.stopFlag) break; L(t); await wait(120); }
+    if (!quick && !this.stopFlag) {
+      const a = await this.ask("Is the green light D3 (PWR) on? y/n: ");
+      if (a === "stop" || a === "off" || a === "q") this.stopFlag = true;
+      else L(a === "y" ? "[PASS] D3: green PWR light (you saw it)" : "[FAIL] D3: green PWR light: you did not see it");
+      if (!this.stopFlag) {
+        const r = await this.ask("Next a resistor across J2: 5 to 20 ohm, 1 W or more (10 ohm is right). Connect it and type its value in ohms (measured, if you can), or skip: ");
+        if (r === "stop" || r === "off" || r === "q") this.stopFlag = true;
+        else if (r === "skip" || !r) L("[SKIP] U6, U7B, D8, U8: load steps not run");
+        else L(`[PASS] U6, R23: current read-back at about 0.200 A into ${r} ohm (simulated)`);
+      }
+    }
+    st.mode = "off";
+    L(this.stopFlag ? "self-test stopped: the output is off" : "self-test finished (simulated): every line above is made up");
+    this.busy = false; this.out("> ");
+  }
+}
+
+/* ------------------------------------------------------------------ connect / disconnect */
+const hasSerial = "serial" in navigator;
+if (!hasSerial) { $("noSerial").style.display = "block"; $("btnConnect").disabled = true; }
+
+async function connectPort(port) {
+  const link = new SerialLink(port, onText, () => linkLost());
+  try { await link.open(); }
+  catch (e) { toast("Could not open the port: " + e.message + ". Is PuTTY (or another program) still holding it?", "bad"); return; }
+  S.port = port; S.demo = false; startLink(link, "connected");
+}
+
+$("btnConnect").onclick = async () => {
+  try {
+    const port = await navigator.serial.requestPort({ filters: [{ usbVendorId: VID, usbProductId: PID }] });
+    await connectPort(port);
+  } catch (e) { if (e.name !== "NotFoundError") toast("No port: " + e.message, "warn"); }
+};
+$("btnDemo").onclick = () => {
+  if (S.link) return;
+  S.demo = true; S.port = null; $("demoPanel").classList.add("show");
+  startLink(new DemoLink(onText, () => linkLost()), "simulated board");
+};
+$("btnDisconnect").onclick = () => endLink(true);
+
+function startLink(link, text) {
+  S.link = link; S.inflight = []; S.queue = []; S.partial = ""; S.rd = null; S.lastOff = ""; S.fw = "";
+  S.wantReconnect = !S.demo;
+  setLinkUi(true, text);
+  sys(S.demo ? "Simulated board started. Nothing here talks to real hardware." : "Port open. Asking the board for its version.");
+  enqueue("ver", { visible: false });
+}
+async function endLink(byUser) {
+  const l = S.link; S.link = null; S.wantReconnect = !byUser && !S.demo;
+  if (l) await l.close();
+  $("demoPanel").classList.remove("show");
+  setLinkUi(false, byUser ? "not connected" : "board gone: waiting for it to come back");
+  showAnswerBar(false); S.inflight = []; S.queue = [];
+  if (byUser) sys("Disconnected. The board keeps its output as it was: press OFF first if you want it off.");
+}
+function linkLost() {
+  if (!S.link) return;
+  sys("The board went away (unplugged, or restarting). It reconnects by itself when it comes back.");
+  endLink(false);
+}
+if (hasSerial) {
+  navigator.serial.addEventListener("connect", async (e) => {
+    if (S.link || !S.wantReconnect) return;
+    const info = e.target.getInfo ? e.target.getInfo() : {};
+    if (info.usbVendorId !== VID || info.usbProductId !== PID) return;
+    setTimeout(() => { if (!S.link) connectPort(e.target); }, 300);
+  });
+}
+function setLinkUi(on, text) {
+  $("dot").className = "dot" + (on ? (S.demo ? " demo" : " ok") : "");
+  $("linkText").textContent = text;
+  $("btnConnect").disabled = on || !hasSerial; $("btnDemo").disabled = on; $("btnDisconnect").disabled = !on;
+  for (const b of document.querySelectorAll(".needlink, #btnOn, #btnOff, #setV, #setI, #setT, #cmd, #btnSend")) b.disabled = !on;
+  if (!on) { $("fwText").textContent = ""; renderRead(null); }
+}
+
+/* ------------------------------------------------------------------ the command pipe: one command at a time */
+function enqueue(cmd, opt = {}) {
+  if (!S.link) return;
+  S.queue.push({ cmd, visible: opt.visible !== false, interactive: INTERACTIVE.test(cmd.trim().toLowerCase()) });
+  pump();
+}
+function busyInteractive() { return S.inflight.length && S.inflight[0].interactive; }
+function sendNow(c) {
+  c.t0 = performance.now(); c.echoSeen = false;
+  S.inflight.push(c);
+  if (c.visible) addLine("> " + c.cmd, "tx");
+  if (c.interactive) { S.transcript = []; $("busyText").textContent = "a test is running: answer in the console, or press OFF to stop it"; }
+  S.link.write(c.cmd + "\r");
+}
+function pump() {
+  if (!S.link || S.inflight.length || !S.queue.length) return;
+  sendNow(S.queue.shift());
+}
+function answer(text) {                           /* an answer to a question the board asked */
+  if (!S.link) return;
+  S.link.write(text + "\r");                      /* the board echoes it onto the end of its question's line */
+  showAnswerBar(false);
+}
+function offNow() {                               /* OFF never waits behind anything: during a test it also stops it */
+  if (!S.link) return;
+  if (busyInteractive()) { answer("stop"); enqueue("off"); return; }
+  S.queue = S.queue.filter((q) => q.cmd !== "on");
+  sendNow({ cmd: "off", visible: true, interactive: false });
+}
+
+setInterval(() => {
+  if (!S.link) return;
+  const now = performance.now();
+  if (S.inflight.length) {
+    const c = S.inflight[0];
+    if (!c.interactive && now - c.t0 > 2500 && now - S.lastRx > 1200) {    /* no prompt came back: carry on */
+      S.inflight.shift();
+      if (c.visible) sys(`(no reply to '${c.cmd}')`);
+    }
+  }
+  pump();
+  if (!S.inflight.length && !S.queue.length && now - S.lastPoll >= S.pollMs) {
+    S.lastPoll = now;
+    sendNow({ cmd: "read", visible: false, interactive: false, poll: true });
+  }
+}, 50);
+
+/* ------------------------------------------------------------------ what comes back */
+function onText(t) {
+  S.lastRx = performance.now();
+  S.partial += t.replace(/\r/g, "");
+  let k;
+  while ((k = S.partial.indexOf("\n")) >= 0) {
+    let line = S.partial.slice(0, k); S.partial = S.partial.slice(k + 1);
+    if (S.pendingEl) { S.pendingEl.remove(); S.pendingEl = null; }
+    while (line.startsWith("> ")) { prompt(); line = line.slice(2); }
+    if (line === ">") { prompt(); continue; }
+    onLine(line);
+  }
+  if (S.partial === "> ") { S.partial = ""; prompt(); }
+  else if (S.partial) showPending(S.partial);
+}
+function prompt() {
+  const c = S.inflight.shift();
+  if (c && c.interactive) {
+    $("busyText").textContent = ""; showAnswerBar(false);
+    if (S.transcript) { S.lastTranscript = S.transcript.join("\n") + "\n"; S.transcript = null; $("btnTestSave").disabled = false; }
+  }
+  pump();
+}
+function onLine(line) {
+  const c = S.inflight[0];
+  if (S.transcript) S.transcript.push(line);
+  if (c && !c.echoSeen && line.trim() === c.cmd) { c.echoSeen = true; return; }    /* the board's echo of our command */
+  const quiet = c && !c.visible && !$("showPoll").checked;
+  const si = line.indexOf("state=");
+  if (si >= 0) { parseRead(line.slice(si)); if (!quiet) addLine(line); return; }
+  if (line.startsWith("last off: ")) { S.lastOff = line.slice(10); renderRead(S.rd); if (!quiet) addLine(line); return; }
+  let m;
+  if ((m = line.match(/firmware (\d+\.\d+\.\d+)/))) { S.fw = m[1]; $("fwText").textContent = "firmware " + S.fw + (S.demo ? " (simulated)" : ""); }
+  if (/^cc1=/.test(line) || /^vrefint_cal=/.test(line)) showRaw(line);
+  if (line.startsWith("on refused:")) toast(line, "bad");
+  else if (line.startsWith("note: ")) toast(line.slice(6), "warn");
+  else if (line.startsWith("out of range")) toast(line, "warn");
+  else if (line.startsWith("self-test finished") || line.startsWith("self-test stopped")) toast(line, /\b0 failed/.test(line) ? "" : "warn");
+  if (quiet || (!line.trim() && !S.transcript)) return;
+  addLine(line, /^\[PASS\]/.test(line) ? "pass" : /^\[FAIL\]/.test(line) ? "fail" : /^\[WARN\]/.test(line) ? "warnl" : "");
+}
+
+function parseRead(s) {
+  const r = {};
+  for (const tok of s.trim().split(/\s+/)) {
+    const k = tok.indexOf("=");
+    if (k > 0) { const key = tok.slice(0, k), v = tok.slice(k + 1); r[key] = /^-?[\d.]+$/.test(v) ? parseFloat(v) : v; }
+  }
+  if (r.state === undefined || typeof r.v !== "number") return;
+  if (r.state === "on") S.lastOff = "";
+  S.rd = r; renderRead(r);
+  const t = Date.now();
+  if (!S.paused) { S.hist.push({ t, v: r.v, i: r.i }); trimHist(); drawChart(); }
+  if (S.logging) S.log.push([new Date(t).toISOString(), r.state, r.v, r.i, (r.v * r.i).toFixed(4), r.vset, r.iset, r.ilim, r.lim,
+    r.limiting, r.temp, r.vbus, r.v6, r.v3v3a, r.port].join(","));
+}
+
+/* ------------------------------------------------------------------ showing it */
+const fx = (x, n, scale = 1) => (typeof x === "number" && isFinite(x) ? (x * scale).toFixed(n) : "-");
+const portText = (ma) => ma >= 3000 ? "3 A (USB-C)" : ma >= 1500 ? "1.5 A (USB-C)" : ma >= 500 ? "default USB power" : "nothing readable";
+const limText = { user: "your limit", port: "the USB port", heat: "Q1's heat" };
+function renderRead(r) {
+  const st = $("state");
+  if (!r) {
+    st.textContent = "-"; st.className = "state";
+    for (const id of ["bigV", "bigI"]) $(id).textContent = id === "bigV" ? "-.---" : "---.-";
+    for (const id of ["kVbus", "kV6", "kV3", "kPort", "kTemp", "kSet", "kIlim", "nowV", "nowI"]) $(id).textContent = id.startsWith("now") ? "" : "-";
+    $("chipP").textContent = "- W"; $("chipMode").textContent = "-"; $("chipMode").className = "chip";
+    $("chipLim").textContent = "limit -"; $("chipTemp").textContent = "Q1 - °C"; $("chipTemp").className = "chip"; $("lastOff").textContent = "";
+    return;
+  }
+  st.textContent = String(r.state).toUpperCase(); st.className = "state " + r.state;
+  $("bigV").textContent = fx(r.v, 3);
+  $("bigI").textContent = fx(r.i, 1, 1000);
+  $("chipP").textContent = fx(r.v * r.i, 3) + " W";
+  const mode = $("chipMode");
+  if (r.state !== "on") { mode.textContent = "output off"; mode.className = "chip"; }
+  else if (r.limiting) { mode.textContent = "AT THE CURRENT LIMIT"; mode.className = "chip bad"; }
+  else { mode.textContent = "holding the voltage"; mode.className = "chip"; }
+  $("chipLim").textContent = `limit ${fx(r.ilim, 0, 1000)} mA (${limText[r.lim] || r.lim})`;
+  $("chipLim").className = "chip" + (r.lim !== "user" ? " warn" : "");
+  const tc = $("chipTemp"), hot = typeof r.temp === "number" ? r.temp : NaN;
+  tc.textContent = `Q1 ${fx(hot, 1)} °C`;
+  tc.className = "chip" + (!isFinite(hot) || hot >= 70 ? " bad" : hot >= 55 ? " warn" : "");
+  $("kVbus").textContent = fx(r.vbus, 2) + " V";
+  $("kV6").textContent = fx(r.v6, 2) + " V";
+  $("kV3").textContent = fx(r.v3v3a, 3) + " V";
+  $("kPort").textContent = portText(r.port);
+  $("kTemp").textContent = !isFinite(hot) ? "TH1 reads open or shorted" : fx(hot, 1) + " °C" + (hot >= 60 ? " (the limit comes down above 60)" : "");
+  $("kSet").textContent = `${fx(r.vset, 3)} V / ${fx(r.iset, 0, 1000)} mA`;
+  $("kIlim").textContent = `${fx(r.ilim, 0, 1000)} mA, ${limText[r.lim] || r.lim}`;
+  $("nowV").textContent = "board: " + fx(r.vset, 2);
+  $("nowI").textContent = "board: " + fx(r.iset, 0, 1000);
+  $("lastOff").textContent = r.state !== "on" && S.lastOff ? "Last off: " + S.lastOff : "";
+  if (!S.editing.V && document.activeElement !== $("inV") && r.vset > 0) syncInput("V", r.vset.toFixed(2));
+  if (!S.editing.I && document.activeElement !== $("inI") && r.iset > 0) syncInput("I", Math.round(r.iset * 1000));
+}
+function syncInput(w, v) { $("in" + w).value = v; $("sl" + w).value = v; }
+
+function addLine(text, cls) {
+  const box = $("console"), stick = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+  const d = document.createElement("div"); d.textContent = text; if (cls) d.className = cls;
+  box.appendChild(d);
+  while (box.childNodes.length > 3000) box.removeChild(box.firstChild);
+  if (stick) box.scrollTop = box.scrollHeight;
+  return d;
+}
+function sys(t) { addLine(t, "sys"); }
+function showPending(text) {                      /* a question the board asked, with no newline yet */
+  if (S.pendingEl) S.pendingEl.textContent = text; else S.pendingEl = addLine(text, "pending");
+  if (busyInteractive() && /(\? y\/n: |: )$/.test(text)) { showAnswerBar(true); $("cmd").focus(); }
+}
+function showAnswerBar(on) { $("answerBar").classList.toggle("show", !!on); }
+function toast(t, cls) {
+  const d = document.createElement("div"); d.textContent = t; if (cls) d.className = cls;
+  $("toast").appendChild(d); setTimeout(() => d.remove(), 6000);
+}
+function showRaw(line) {
+  const box = $("raw"); box.classList.add("show");
+  if (/^cc1=/.test(line)) box.innerHTML = "";
+  const vdda = S.rd && isFinite(S.rd.v3v3a) ? S.rd.v3v3a : 3.3;
+  for (const tok of line.trim().split(/\s+/)) {
+    const [k, v] = tok.split("="); if (v === undefined) continue;
+    const d = document.createElement("div"), pin = /^\d+$/.test(v) && !/vrefint_cal|latch/.test(k);
+    d.innerHTML = "<span></span> <b></b> <span></span>";
+    d.children[0].textContent = k; d.children[1].textContent = v;
+    d.children[2].textContent = pin ? `(${(parseInt(v, 10) / 4095 * vdda).toFixed(3)} V)` : "";
+    box.appendChild(d);
+  }
+}
+
+/* ------------------------------------------------------------------ the chart */
+function trimHist() {
+  const keep = Date.now() - 300000;
+  while (S.hist.length && S.hist[0].t < keep) S.hist.shift();
+}
+function niceMax(x) { const e = Math.pow(10, Math.floor(Math.log10(x))); for (const m of [1, 2, 2.5, 5, 10]) if (m * e >= x) return m * e; return 10 * e; }
+function drawChart() {
+  const cv = $("chart"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const css = getComputedStyle(document.documentElement), col = (n) => css.getPropertyValue(n).trim();
+  const L = 46, R = 56, T = 8, B = 22, pw = W - L - R, ph = H - T - B;
+  const win = parseInt($("win").value, 10) * 1000, t1 = S.paused && S.hist.length ? S.hist[S.hist.length - 1].t : Date.now(), t0 = t1 - win;
+  const pts = S.hist.filter((p) => p.t >= t0);
+  const vMax = 5.5, iMax = niceMax(Math.max(0.02, ...pts.map((p) => p.i)) * 1.15);
+  g.font = "11px system-ui, sans-serif"; g.lineWidth = 1;
+  for (let k = 0; k <= 5; k++) {                   /* grid and both axes */
+    const y = T + ph - (k / 5) * ph;
+    g.strokeStyle = col("--line"); g.beginPath(); g.moveTo(L, y); g.lineTo(L + pw, y); g.stroke();
+    g.fillStyle = col("--v"); g.textAlign = "right"; g.fillText((vMax * k / 5).toFixed(1) + " V", L - 5, y + 4);
+    g.fillStyle = col("--i"); g.textAlign = "left";
+    const ia = iMax * k / 5; g.fillText(iMax >= 0.2 ? (ia * 1000).toFixed(0) + " mA" : (ia * 1000).toFixed(1) + " mA", L + pw + 5, y + 4);
+  }
+  g.fillStyle = col("--muted"); g.textAlign = "center";
+  for (let k = 0; k <= 4; k++) g.fillText(k === 4 ? "now" : "-" + Math.round((win / 1000) * (1 - k / 4)) + " s", L + pw * k / 4, H - 5);
+  const line = (key, max, c) => {
+    g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); let first = true;
+    for (const p of pts) {
+      const x = L + ((p.t - t0) / win) * pw, y = T + ph - Math.min(1, p[key] / max) * ph;
+      if (first) { g.moveTo(x, y); first = false; } else g.lineTo(x, y);
+    }
+    g.stroke();
+  };
+  line("v", vMax, col("--v")); line("i", iMax, col("--i"));
+  if (!pts.length) { g.fillStyle = col("--muted"); g.fillText("No readings yet", L + pw / 2, T + ph / 2); }
+}
+window.addEventListener("resize", drawChart);
+$("win").onchange = () => { $("winText").textContent = $("win").value; drawChart(); };
+$("btnPause").onclick = () => { S.paused = !S.paused; $("btnPause").textContent = S.paused ? "Resume" : "Pause"; drawChart(); };
+
+/* ------------------------------------------------------------------ controls */
+function applyV() {
+  const v = parseFloat($("inV").value);
+  if (!(v >= 0 && v <= 5)) { toast("Voltage: 0 to 5.00 V", "warn"); return; }
+  S.editing.V = false; enqueue("set v " + v.toFixed(3));
+}
+function applyI() {
+  const ma = parseFloat($("inI").value);
+  if (!(ma >= 5 && ma <= 500)) { toast("Current limit: 5 to 500 mA", "warn"); return; }
+  S.editing.I = false; enqueue("set i " + (ma / 1000).toFixed(3));
+}
+function applyT() {
+  const ms = parseFloat($("inT").value);
+  if (!(ms >= 5 && ms <= 5000)) { toast("Trip time: 5 to 5000 ms", "warn"); return; }
+  enqueue("set t " + Math.round(ms));
+}
+for (const [w, fn] of [["V", applyV], ["I", applyI]]) {
+  const inp = $("in" + w), sl = $("sl" + w);
+  inp.addEventListener("input", () => { S.editing[w] = true; sl.value = inp.value; });
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") fn(); });
+  sl.addEventListener("input", () => { S.editing[w] = true; inp.value = w === "V" ? parseFloat(sl.value).toFixed(2) : sl.value; });
+  sl.addEventListener("change", () => { if (S.link) fn(); });
+  $("set" + w).onclick = fn;
+}
+$("inT").addEventListener("keydown", (e) => { if (e.key === "Enter") applyT(); });
+$("setT").onclick = applyT;
+for (const box of document.querySelectorAll(".presets")) {
+  const w = box.dataset.for;
+  for (const b of box.querySelectorAll("button")) b.onclick = () => { syncInput(w, b.textContent); if (S.link) (w === "V" ? applyV : applyI)(); };
+}
+$("btnOn").onclick = () => {
+  if (!S.rd || !(S.rd.vset > 0) || !(S.rd.iset >= 0.005)) {   /* after a reset both set points are 0: send what is in the boxes */
+    applyV(); applyI();
+  }
+  enqueue("on");
+};
+$("btnOff").onclick = offNow;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.link) { e.preventDefault(); offNow(); } });
+
+/* ------------------------------------------------------------------ tools and console */
+for (const b of document.querySelectorAll("[data-cmd]")) b.onclick = () => enqueue(b.dataset.cmd);
+$("btnCalClear").onclick = () => { if (confirm("Clear the calibration stored in the chip? The design's values are used again.")) enqueue("cal clear"); };
+$("btnReset").onclick = () => { if (confirm("Restart the board's microcontroller? The output goes off and the set points go back to 0.")) enqueue("reset"); };
+for (const b of document.querySelectorAll("[data-ans]")) b.onclick = () => answer(b.dataset.ans);
+function sendTyped() {
+  const t = $("cmd").value.trim(); if (!t) return; $("cmd").value = "";
+  if (busyInteractive()) answer(t); else enqueue(t);
+}
+$("cmd").addEventListener("keydown", (e) => { if (e.key === "Enter") sendTyped(); });
+$("btnSend").onclick = sendTyped;
+$("btnClear").onclick = () => { $("console").innerHTML = ""; S.pendingEl = null; };
+$("pollMs").onchange = () => { S.pollMs = parseInt($("pollMs").value, 10); };
+
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const stamp = () => new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+$("btnLog").onclick = () => {
+  S.logging = !S.logging;
+  if (S.logging) S.log = ["time,state,volts,amps,watts,vset,iset,ilim,lim_by,limiting,temp_c,vbus,v6,v3v3a,port_ma"];
+  $("btnLog").textContent = S.logging ? "Stop logging" : "Start logging";
+  $("btnLogSave").disabled = S.log.length < 2 && !S.logging;
+};
+$("btnLogSave").onclick = () => download(`demo5v_log_${stamp()}.csv`, S.log.join("\n") + "\n", "text/csv");
+$("btnTestSave").onclick = () => download(`demo5v_test_${stamp()}.txt`, S.lastTranscript, "text/plain");
+
+renderRead(null); drawChart();
+setInterval(() => { if (!S.paused && S.link) drawChart(); }, 1000);
+</script>
+</body>
+</html>

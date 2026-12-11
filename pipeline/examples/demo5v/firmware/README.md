@@ -14,7 +14,8 @@ electrical rules (`DISCLAIMER.md` at the top of the repository); you build and u
 
 - **Commands** (USB serial, plain text, any baud rate): `set v 3.30`, `set i 0.100`, `on`, `off`, `read`, `selftest`,
   as the scope asks; also `set t <ms>` (the trip time), `cal v` / `cal i` / `cal show` / `cal clear`, `raw`, `reset`,
-  `help`. `read` answers on one line of `key=value` pairs, for a script or a web page to parse.
+  `help`. `read` answers on one line of `key=value` pairs, for a script or a web page to parse. `../gui/` is such a
+  page: every command on buttons, with live readings and a chart.
 - **At reset** both set points are 0 and the output is off. Only `on` switches it on. Every way off (`off`, the OFF
   button, a trip, a reset) clears the hardware latch U8, which then holds the output off.
 - **Limits, worked out every 10 ms:**
@@ -140,7 +141,6 @@ repository.
   ID from <https://pid.codes>.
 - The bench tests the self-test lists as `[INFO]`: the hardware over-current and over-temperature trips (U9), the
   reverse-voltage trip (Q6), back-feed into J2 (D5), overshoot after a short (Q4, Q5).
-- The web page (Web Serial) that drives the same commands.
 - The OFF button cannot clear a steady red light: the firmware cannot read CLRn (U8's own note), so it cannot see a
   press while the output is already off. `off` or `on` clears it. When the output is on, a press is told from a
   hardware trip by what the current and TH1 read just before, and only a trip lights the red light.

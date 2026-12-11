@@ -28,7 +28,8 @@ assembly A$160.96 (55 part types A$63.84, the fee for 17 Extended part types A$6
 before shipping. Before paying, the settings page, all 55 matched parts and every pin-1 and cathode mark in the fab's
 placement preview were read against this folder; the fab's form had picked FR4 TG155 (A$5.09) and was set back to
 TG135. The boards arrived on 2026-12-11 and board 1 passed the arrival check that day (`BRINGUP_demo5v_revB.md`); its
-firmware is in `firmware/`, not yet run on a board (`KNOWN_ISSUES.md`).
+firmware is in `firmware/` (0.1.0 ran its self-test on board 1 the same evening; `KNOWN_ISSUES.md`), and `gui/` is a
+page that drives it from Chrome or Edge.
 `DISCLAIMER.md` at the top of the repository applies to this board as to everything here: it is not certified, and
 building it is your own responsibility under your local rules. If you are trying the pipeline out, do that on a copy of
 this folder (`pipeline/new_board.py` for a board of your own), never here.
@@ -47,6 +48,7 @@ source or the engine and rerun).
 | `scripts/placement.py` | outline, fixed parts, groups, anchors, net classes |
 | `scripts/symbols_demo5v.py` | the board's own symbols from the datasheets' pin tables |
 | `firmware/` | the microcontroller's firmware: USB console, limits, trips, self-test, calibration (its own README) |
+| `gui/` | a one-file control page for the board (Web Serial in Chrome or Edge; a simulated board to try it) |
 
 | Stage | Writes | Then |
 | --- | --- | --- |
