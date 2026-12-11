@@ -119,6 +119,16 @@
    "result": "CHECK",
    "summary": "the two voltage-loop points read 48.6 mA (about 50 asked) and 120 mA (about 123); at the first limit point only 2.8 mA flowed, so it stopped and kept nothing. The owner's meter was not conducting reliably at the time; a simulation of that step (limit lowered from 0.3 to 0.05 A under 33 ohm) settles at 51 mA in about 8 ms. Manual on/off afterwards measured close. The board's current reads about 8 % high before calibration (meter 120 mA where the self-test read 0.135 A): partly the U6 IN- tap at Q1's source, about 3.6 mm of 0.5 mm track past R23 (KNOWN_ISSUES)",
    "record": "test_logs/2026-12-12_cal_board1_fw0.1.4.txt"
+  },
+  {
+   "date": "2026-12-12",
+   "rev": "B",
+   "unit": "board 1",
+   "kind": "function",
+   "test": "cal i: current calibration, 33 ohm with the meter in series (second try)",
+   "result": "PASS",
+   "summary": "meter 49 and 121 mA at the voltage-loop points; 45 and 104 mA at limits asked 0.050 and 0.114 A (predicted 45 and 105 from the read-back gain). Saved: current read = 0.95181 x read - 4.6 mA, limit = 0.92714 x asked - 1.4 mA, inside the 0.9 to 1.1 sanity range. The confirmation shows '(not calibrated)' beside the current line because the flag is set after the display (cosmetic)",
+   "record": "test_logs/2026-12-12_cal_board1_fw0.1.4.txt"
   }
  ]
 }

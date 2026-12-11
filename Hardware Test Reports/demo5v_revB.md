@@ -5,13 +5,13 @@
 | Report date | 2026-12-11 |
 | Board state | built (2026-12-11): 5 boards arrived assembled by the fab (top side, J2 hand-soldered, J3 not fitted); board 1 under bring-up |
 | Board folder | `pipeline/examples/demo5v` |
-| Hardware tests | 10 recorded, the latest on 2026-12-12 |
+| Hardware tests | 11 recorded, the latest on 2026-12-12 |
 
 ## Latest result per unit
 
 | Unit | Tests | Last test | Last result | Faults found (FAIL) |
 |---|---|---|---|---|
-| board 1 | 10 | 2026-12-12 | CHECK | 2 (1 fixed) |
+| board 1 | 11 | 2026-12-12 | PASS | 2 (1 fixed) |
 
 ## Every test
 
@@ -27,6 +27,7 @@
 | T8 | 2026-12-12 | board 1 | Firmware 0.1.4 self-test (selftest), load steps skipped | PASS | 27 PASS, 0 FAIL, 0 WARN: every step before the resistor passed (same readings as the 0.1.3 run). The resistor question got 'y' instead of a value, so the load steps did not run; rerun with 33 typed | [test_logs/2026-12-12_selftest_board1_fw0.1.4_noload.txt](../pipeline/examples/demo5v/test_logs/2026-12-12_selftest_board1_fw0.1.4_noload.txt) |
 | T9 | 2026-12-12 | board 1 | cal v: voltage calibration against the owner's multimeter | PASS | 1.000 V asked: meter 0.99 V; 4.500 V asked: meter 4.46 V. Saved: made = 0.99143 x asked - 0.0014 V, read = 0.99999 x read - 0.0050 V (inside the 0.9 to 1.1 sanity range) | [test_logs/2026-12-12_cal_board1_fw0.1.4.txt](../pipeline/examples/demo5v/test_logs/2026-12-12_cal_board1_fw0.1.4.txt) |
 | T10 | 2026-12-12 | board 1 | cal i: current calibration, 33 ohm with the meter in series (first try) | CHECK | the two voltage-loop points read 48.6 mA (about 50 asked) and 120 mA (about 123); at the first limit point only 2.8 mA flowed, so it stopped and kept nothing. The owner's meter was not conducting reliably at the time; a simulation of that step (limit lowered from 0.3 to 0.05 A under 33 ohm) settles at 51 mA in about 8 ms. Manual on/off afterwards measured close. The board's current reads about 8 % high before calibration (meter 120 mA where the self-test read 0.135 A): partly the U6 IN- tap at Q1's source, about 3.6 mm of 0.5 mm track past R23 (KNOWN_ISSUES) | [test_logs/2026-12-12_cal_board1_fw0.1.4.txt](../pipeline/examples/demo5v/test_logs/2026-12-12_cal_board1_fw0.1.4.txt) |
+| T11 | 2026-12-12 | board 1 | cal i: current calibration, 33 ohm with the meter in series (second try) | PASS | meter 49 and 121 mA at the voltage-loop points; 45 and 104 mA at limits asked 0.050 and 0.114 A (predicted 45 and 105 from the read-back gain). Saved: current read = 0.95181 x read - 4.6 mA, limit = 0.92714 x asked - 1.4 mA, inside the 0.9 to 1.1 sanity range. The confirmation shows '(not calibrated)' beside the current line because the flag is set after the display (cosmetic) | [test_logs/2026-12-12_cal_board1_fw0.1.4.txt](../pipeline/examples/demo5v/test_logs/2026-12-12_cal_board1_fw0.1.4.txt) |
 
 ## Faults without a recorded fix
 
