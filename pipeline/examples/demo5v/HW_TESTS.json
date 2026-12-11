@@ -9,7 +9,7 @@
     "firmware/README.md"
    ],
    "open": [
-    "Firmware 0.1.0 self-test on board 1 (flash over USB DFU, then 'selftest')",
+    "Self-test load steps on board 1 (a 5 to 20 ohm 1 W resistor on J2); rerun the whole self-test on the next firmware (R34 after the bleed-down, D10 read by DRIVE)",
     "Calibration against a multimeter ('cal v', 'cal i')",
     "Bench tests the self-test cannot do: U9 over-current and over-temperature trips, Q6 reverse voltage, D5 back-feed, Q4/Q5 overshoot after a short",
     "Boards 2 to 5 (one board at a time, by the owner's choice)"
@@ -57,6 +57,16 @@
    "result": "PASS",
    "summary": "nothing warm at 20 mA idle; says little until the output is loaded",
    "record": "BRINGUP_demo5v_revB.md"
+  },
+  {
+   "date": "2026-12-11",
+   "rev": "B",
+   "unit": "board 1",
+   "kind": "code",
+   "test": "Firmware 0.1.0 self-test (selftest)",
+   "result": "FAIL",
+   "summary": "no part fault found; both FAILs come from the test: D10 step: with the latch off and a 2.5 V set point the output crept to 0.153 V through U7A's anti-wind-up (Q4, D7, R32) while D10 held DRIVE low as designed (known issue, lesson 95, simulated); R34: read that step's leftover charge (test order, fixed for the next firmware); WARN: both CC pins 0.42 V (a 56k pull-up on each, likely the USB meter, to recheck); load steps skipped (no resistor yet); 22 PASS, 2 FAIL, 1 WARN; first FAIL: [FAIL] D10: output with the latch off while the set point asks 2.5 V 0.153 V (0. / [FAIL] R34: output with the latch on and both set points 0 0.130 V (0.000 to 0.0",
+   "record": "test_logs/2026-12-11_selftest_board1_fw0.1.0.txt"
   }
  ]
 }

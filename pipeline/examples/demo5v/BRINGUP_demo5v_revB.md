@@ -96,7 +96,7 @@ this says little until the output is loaded; Q1's heat is measured with the firm
 ## Firmware 0.1.0 (2026-12-11)
 
 Written the same day, in `firmware/` (`firmware/README.md`: what it does, how to flash it from Windows, the self-test,
-the calibration). Not yet run on board 1. Before copper it was checked two ways: the board arithmetic (set points,
+the calibration). First run on board 1 the same evening (below). Before copper it was checked two ways: the board arithmetic (set points,
 read-back, limits, the timed trip) by 108 checks on a PC (`make test`), and the image boots in an emulator (Renode
 1.15.3, STM32F072 model with a stand-in clock controller) to its main loop with the 1 ms tick running. USB, the ADC, the
 DACs and the latch are first tried on the board.
@@ -110,3 +110,25 @@ Two choices made in it that differ from the papers, for the owner to overrule:
   linear stage takes its current from +6V whatever the output voltage.
 - The watchdog is started by the firmware at reset, not yet by the option byte gate P item 60 names (a separate
   one-time step).
+
+### Board 1: flash and first self-test (2026-12-11, evening)
+
+The owner flashed `demo5v_fw_0.1.0.bin` over USB DFU (the ROM bootloader, `dfu-util`), through a USB power meter.
+It worked but took about ten minutes; a straight cable to the PC should be much quicker. The console came up on the
+first try and `selftest` ran to the end: **22 PASS, 2 FAIL, 1 WARN**, the load steps skipped (no resistor yet).
+Full output: `test_logs/2026-12-11_selftest_board1_fw0.1.0.txt` (the terminal's line wraps joined).
+
+- Everything with the output off passed: the image check-sum, +3V3A 3.296 V, VBUS 5.04 V, +6V 6.01 V, TH1 29.7 C, U6
+  0.0 mV, the latch (sets on a clock edge, clears through D14, stays clear), both DAC pins 0.991 and 0.992 V asked 1.000.
+- The three lights, the output at 0.5, 2.5 and 5.0 V (0.502, 2.482, 4.959 V before calibration), the standing load
+  13.3 mA, the fall to 0.5 V in 46 ms (50 allowed: close, watch it on boards 2 to 5) and the OFF button all passed.
+- **FAIL, D10 step (not a part fault):** with the latch off and the set point at 2.5 V the output read 0.153 V. D10
+  held DRIVE low, so Q1 stayed off; the creep comes from U7A's anti-wind-up path (Q4, D7) lifting FB, which reaches
+  J2 through R32. The simulation (`research/sim/latch_off.cir`) gives 0.127 V the same way, and 0.017 V with D7 taken
+  out. In use the firmware writes the set points 0 whenever the output is off. `KNOWN_ISSUES.md`, lesson 95.
+- **FAIL, R34 (the test's order):** the next check read 0.130 V, the D10 step's charge still on C24 to C27 (it was
+  0.009 V before that step). The self-test now waits for R28 to bleed the output under 0.020 V first, and checks D10
+  by DRIVE as well (`firmware/src/selftest.c`, not yet released).
+- **WARN, CC:** both CC pins read 0.42 V, which is a 56k pull-up on each, the default-USB-power value. A normal cable
+  carries one CC line, so this is most likely the USB meter; a CC1-CC2 short on the board would read about 0.22 V
+  with an ordinary cable. To recheck plugged straight into a charger or the PC (`raw`: one of cc1 or cc2 near 0).

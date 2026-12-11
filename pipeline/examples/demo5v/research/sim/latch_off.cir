@@ -1,0 +1,72 @@
+* demo5v rev B: the self-test's latch-off step (firmware 0.1.0, board 1, 2026-12-11), on output_stage.cir's models
+* latch off (en = 0) and the set point at 1.0 V (2.5 V out) for 300 ms, then set points 0, latch on at 400 ms
+* R28 (10k bleed) and R15 + R16 (147k read-back) added on OUT; 88 uF: C24-C27 at almost 0 V
+* board 1 read 0.153 V at 300 ms; rename D7's cathode (Da1 ca1 fb -> ca1 fbx) to see the output stay near 0
+.include models.inc
+.param kp=25.6 cgs=3.3n cvs=1u vset=2.0 iset=1.0 cload=1n rgs=1k re=150 rf1=3.3k cf1=1u rf2=100 cf2=100n cout=88u ro1=2.2k vto=-1.9 cgd=0.3n rload=12.5 rin2=4.7k
+Vrail rail0 0 6.0
+Rrail rail0 rail 0.05
+Crail rail 0 44u
+Rs rail s 0.1
+M1 d g s s PFET W=1 L=1
+Cgs g s {cgs}
+Cgd g d {cgd}
+Rgs s g {rgs}
+Q1 g b e Q3904
+Rb1 drive b 10k
+Rb2 b 0 22k
+Re e 0 {re}
+Dser d out DSS
+Cout out co {cout}
+Resr co 0 5m
+Rfa out fb 15k
+Rfb fb 0 10k
+Rbias fb vb 1meg
+Vb vb 0 3.3
+Dsk out cs DSCH
+Qs cs bs es Q3904
+Res es 0 33
+Rsb1 vb bs 2.2k
+Rsb2 bs 0 1k
+* enable clamp (flip-flop Q through a Schottky)
+Ven en 0 PWL(0 0 400m 0 400.1m 3.3)
+Den drive en DSCH
+* CV amp
+Vdac dac 0 PWL(0 1.0 300m 1.0 300.1m 0)
+Rvs dac vset 10k
+Cvs vset 0 {cvs}
+XU1 vset fb o1 0 OPA
+Ro1 o1 drive {ro1}
+Qa1 ca1 ba1 o1 Q3906
+Da1 ca1 fb D4148
+Rba1 ba1 drive 10k
+Rf1 drive f1 {rf1}
+Cf1 f1 fb {cf1}
+* CC amp
+Viset isetn 0 PWL(0 1.0 300m 1.0 300.1m 0)
+XI rail s isense INA
+Rin2 isense n2 {rin2}
+XU2 isetn n2 o2 0 OPA
+Do2 drive o2 DSCH
+Qa2 ca2 ba2 o2 Q3906
+Da2 ca2 n2 D4148
+Rba2 ba2 drive 10k
+Rf2 drive f2 {rf2}
+Cf2 f2 n2 {cf2}
+Rbleed out 0 10k
+Rrb out 0 147k
+Cl out 0 {cload}
+.tran 100u 470m 0 100u
+.control
+set noaskquit
+run
+meas tran v_d10 find v(out) at=300m
+meas tran fb_d10 find v(fb) at=300m
+meas tran drv_d10 find v(drive) at=300m
+meas tran o1_d10 find v(o1) at=300m
+meas tran v_r34 find v(out) at=463m
+meas tran v_end find v(out) at=470m
+meas tran vfinal find v(out) at=299m
+quit
+.endc
+.end

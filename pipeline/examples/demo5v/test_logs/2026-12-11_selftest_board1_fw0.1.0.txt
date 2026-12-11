@@ -1,0 +1,43 @@
+demo5v USB bench supply, firmware 0.1.0. Type help.
+selftest
+demo5v self-test, firmware 0.1.0. Type stop at any time: the output goes off and the test ends.
+[PASS] U5: firmware 0.1.0 answers; image check-sum 11b4f4fa over 37056 bytes matches
+[PASS] U3: +3V3A (U5's own supply, against its internal reference) 3.296 V (3.230 to 3.370)
+[PASS] J1: VBUS 5.04 V (4.40 to 5.50)
+[WARN] J1, U10: both CC pins see the source (CC1 0.42 V, CC2 0.42 V): a CC short, or an unusual cable
+[PASS] U2, L1, D2: +6V 6.01 V (5.80 to 6.20)
+[PASS] TH1: temperature at the output transistor 29.7 C (15.0 to 35.0)
+[PASS] U6: sense amplifier with the output off 0.0 mV (0.0 to 20.0)
+[PASS] U8: the output latch is off at the start (OUT_EN read through R57)
+[PASS] Q1, D10: output while off (nothing should feed J2) 0.009 V (0.000 to 0.050)
+[PASS] U5 DAC1: VSET_DAC pin, asked 1.000 V 0.991 V (0.970 to 1.030)
+[PASS] U5 DAC2: ISET_DAC pin, asked 1.000 V 0.992 V (0.970 to 1.030)
+[FAIL] D10: output with the latch off while the set point asks 2.5 V 0.153 V (0.000 to 0.050)
+[PASS] U8, R57: a clock edge on OUT_ARM sets the latch (OUT_EN reads high)
+[FAIL] R34: output with the latch on and both set points 0 0.130 V (0.000 to 0.050)
+[PASS] D14: the firmware clears the latch through D14
+[PASS] U8: the latch stays off once cleared
+Is the green light D3 (PWR) on? y/n: y
+[PASS] D3: green PWR light (you saw it)
+Is the red light D4 on now? y/n: y
+[PASS] D4: red light, from the firmware (you saw it)
+Is the yellow light D12 (ON) on now? y/n: y
+[PASS] D12: yellow ON light, driven by the latch (you saw it)
+Next the output goes on, up to 5.0 V. Is J2 empty (nothing connected)? y/n: y
+[PASS] Q1, Q2, U7A: asked 0.500 V, reads 0.502 V (within 0.025 V; 'cal v' brings it to 1 % + 10 mV)
+[PASS] Q1, Q2, U7A: asked 2.500 V, reads 2.482 V (within 0.065 V; 'cal v' brings it to 1 % + 10 mV)
+[PASS] Q1, Q2, U7A: asked 5.000 V, reads 4.959 V (within 0.115 V; 'cal v' brings it to 1 % + 10 mV)
+[PASS] Q3, R29: standing load at 5 V (what the board itself draws from OUT) 13.3 mA (5.0 to 16.0)
+[INFO] U7: DRIVE 1.54 V at 5.0 V with no load; +6V 6.02 V
+[PASS] Q3, D6: 'off' from 5 V: the output is under 0.5 V after 46 ms (50 at most)
+The output is on at 1.0 V. Press the OFF button (SW2) now, or type skip:
+[PASS] SW2: the button switched the output off through the latch, and it stays off
+Next a resistor across J2: 5 to 20 ohm, 1 W or more (10 ohm is right). Connect it and type its value in ohms (measured, if you can), or skip: skip
+[SKIP] U6, U7B, D8, U8: load steps not run
+[INFO] U9: the hardware over-current (0.62 A) and over-temperature (about 88 C) trips: bench tests, once a board
+[INFO] Q6, D13: -3 V through 100 ohm on J2 with the output on switches it off: bench test
+[INFO] D5: 5 V fed into J2 with the output off draws under 15 mA from it: bench test
+[INFO] D11: a reset with the output on switches it off: type 'on', then 'reset', and watch the yellow light
+[INFO] Q4, Q5, D7, D9: overshoot when a short at 5 V is released, under 0.3 V: bench test (a scope)
+[INFO] F1, FB1: VBUS_F and +6V drops at full load: a meter on TP3 and TP4
+self-test finished: 22 passed, 2 failed, 1 to look at

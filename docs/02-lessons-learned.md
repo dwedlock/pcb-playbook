@@ -3062,3 +3062,25 @@ the rule check had no errors. Numbers are in `docs/12-compact-boards.md`, "The s
   108 checks). Say in the bring-up log which choices differ from the papers, for the owner to overrule. Put a
   check-sum in the image and have the self-test check it, so a part-flashed chip shows as a FAIL on U5, not as odd
   readings.
+
+## 95. "Off" read 0.15 V: an anti-wind-up clamp fed the output through its feedback divider (playbook demo5v rev B, 2026-12-11)
+
+- **What happened.** Board 1's first self-test held the output latch off (D10 then clamps the loop's DRIVE line low)
+  and raised the voltage set point to 1.0 V (2.5 V out) for 300 ms. The output, 0.009 V a moment before with the set
+  point at 0, read 0.153 V. The board was built right; the design let it happen. The voltage amplifier U7A, finding FB
+  below its set point, turned on its anti-wind-up transistor Q4, which feeds FB through D7 so that the amplifier does
+  not run to its rail while something else holds DRIVE. With DRIVE held for good, U7A pushed FB all the way to the set
+  point through Q4 and D7, and FB reaches the output through R32 (15k). The standing load (Q3, D6) stopped it near
+  0.2 V. A simulation of that state (`pipeline/examples/demo5v/research/sim/latch_off.cir`) shows FB at the set point
+  with DRIVE at 0.16 V; with D7 taken out the output stays at 0.017 V. The gate P simulation covered the loop switched
+  on, a load step and a short, never "held off with a set point up". The next check (R34, the latch on with both set
+  points 0) then read 0.130 V: the creep from the step before, still on the output capacitors.
+- **Rule now.** Current fed into a feedback node (an anti-wind-up clamp, a bias, a soft-start) comes out at the output
+  through the divider whenever something overrides the loop. At gate P, simulate each state in which something other
+  than the loop holds the drive (a latch, a supervisor, the other loop) with the set point at its highest, and read
+  the output. Where it is not 0, either the signal that holds the drive also holds the set point at 0, or the papers
+  say that "off" relies on the firmware writing 0.
+- **How to apply.** In a self-test, a check that reads a slow node (an output with tens of microfarads on it) first
+  waits for that node to settle from the step before, and a step that leaves charge behind is followed by a
+  bleed-down wait. Test a clamp by the line it clamps (here DRIVE, read through DRIVE_MON), not only by what is
+  downstream of it.

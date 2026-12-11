@@ -132,16 +132,34 @@ static void part_checks_off(void)
     con_printf("the output latch is %s at the start (OUT_EN read through R57)\n", hw_latch_on() ? "ON" : "off");
     range("Q1, D10", "output while off (nothing should feed J2)", meas.vout, 0.0f, 0.05f, "V", 3);
 
-    /* the set points' own pins, read back, with the latch off: nothing reaches J2 */
+    /* the set points' own pins, read back, with the latch off. D10 holds DRIVE low, so Q2 and Q1 stay off whatever
+     * the set point asks. The output still creeps up a little (board 1, 2026-12-11: 0.153 V): U7A's anti-wind-up
+     * (Q4, D7) lifts FB to the set point while DRIVE is held, and FB reaches J2 through R32 (15k); the standing load
+     * (Q3, D6) holds it near 0.2 V. In use the firmware writes both set points 0 whenever the output is off, so this
+     * step is the only time it shows (KNOWN_ISSUES.md). */
     sup_test_begin();
     uint16_t code = (uint16_t)(1.0f / meas.vdda * ADC_FULL + 0.5f);
     sup_test_dac(code, code);
     if (!wait(300)) return;
     range("U5 DAC1", "VSET_DAC pin, asked 1.000 V", meas.vset_pin, 0.97f, 1.03f, "V", 3);
     range("U5 DAC2", "ISET_DAC pin, asked 1.000 V", meas.iset_pin, 0.97f, 1.03f, "V", 3);
-    range("D10", "output with the latch off while the set point asks 2.5 V", meas.vout, 0.0f, 0.05f, "V", 3);
+    range("D10", "DRIVE held low with the latch off while the set point asks 2.5 V (Q2 needs about 0.8 V)", meas.drive,
+          0.0f, 0.45f, "V", 2);
+    range("Q4, D7, R32", "output with the latch off while the set point asks 2.5 V", meas.vout, 0.0f, 0.05f, "V", 3);
     sup_test_dac(0, 0);
-    if (!wait(100)) return;
+
+    /* the step above leaves its creep on C24 to C27: R28 bleeds it off before the next check reads the output
+     * (0.1.0 read the leftover as an R34 FAIL) */
+    uint32_t t0 = hw_ms();
+    while (meas.vout > 0.02f && hw_ms() - t0 < 5000u)
+        if (!wait(20)) return;
+    {
+        char a[16];
+        bool bled = meas.vout <= 0.02f;
+        tag(bled ? "PASS" : "WARN", "R28");
+        con_printf("the output bleeds down to %s V in %u ms (0.020 V within 5000 ms)\n", fmt_f(a, meas.vout, 3),
+                   (unsigned)(hw_ms() - t0));
+    }
 
     /* the latch: set by a clock edge, cleared through D14, and it stays cleared. Set points 0: J2 stays at 0 V. */
     hw_latch_arm();

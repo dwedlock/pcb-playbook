@@ -25,7 +25,7 @@ STAGES = [
     ("Parts, datasheets and footprints", "before gate P, and whenever a part or an order code changes",
      ["1", "6b", "6c", "6d", "39", "40", "43", "72", "76", "77", "85"]),
     ("Schematic", "before gate P",
-     ["2", "40", "43", "71", "76", "78", "85", "94"]),
+     ["2", "40", "43", "71", "76", "78", "85", "94", "95"]),
     ("Placement", "before the floorplan check and gate A",
      ["3", "9", "13", "14", "15", "18", "24", "34", "36", "47", "7", "79", "81", "90", "91", "92", "93"]),
     ("Power copper", "before gate B",
@@ -40,7 +40,7 @@ STAGES = [
     ("Fab package and the order", "before the fab stage, and again on order day",
      ["6g", "58", "59", "69", "80", "54", "43", "5", "5b", "86"]),
     ("Arrival and assembly", "when the boards come back",
-     ["8", "54", "60", "61", "89", "94"]),
+     ["8", "54", "60", "61", "89", "94", "95"]),
 ]
 
 HEAD = re.compile(r"^## (\d+[a-z]?)\. (.+?)\s*$")
