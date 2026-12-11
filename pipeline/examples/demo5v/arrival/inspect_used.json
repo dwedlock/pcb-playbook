@@ -1,0 +1,50 @@
+{
+ "board": "demo5v",
+ "rev": "B",
+ "pcb": "demo5v.kicad_pcb",
+ "fab_bom": "fab/jlc/bom.csv",
+ "gnd": [
+  "GND"
+ ],
+ "arrival_state": "The fab fitted every part on the top side of each assembled board, J2 by hand. J3 (the debug header) is not fitted. The microcontroller is blank.",
+ "not_fitted": {
+  "J3": "the debug header is not fitted; solder one on only if SWD or the UART is needed"
+ },
+ "net_notes": {
+  "OUT": "stays off until the firmware is loaded and an 'on' command or the button turns it on",
+  "+6V": "set by R3 200k and R4 22k: 0.6 V x (1 + 200k / 22k) = 6.05 V"
+ },
+ "power": [
+  {
+   "title": "USB 5 V in, nothing on the output terminal, no firmware loaded",
+   "supply": "a bench supply set to 5.0 V with its current limit at 200 mA, into J1 through a USB-C cable or breakout; or a USB port through a USB power meter",
+   "input": "VBUS",
+   "limit_ma": 200,
+   "idle_ma": [
+    3,
+    80
+   ],
+   "note": "The idle current is an estimate: nobody has measured this board yet, and the first good board sets it for the rest. A blank microcontroller may start its USB bootloader, which is normal. Stop if any part is warm to the touch.",
+   "expect": {
+    "VBUS": [
+     4.75,
+     5.25
+    ],
+    "+6V": [
+     5.8,
+     6.2
+    ],
+    "+3V3": [
+     3.23,
+     3.37
+    ],
+    "+3V3A": [
+     3.2,
+     3.37
+    ],
+    "OUT": "off"
+   }
+  }
+ ],
+ "test_code": "the firmware's self-test command (not written yet: KNOWN_ISSUES.md); until then these readings are the whole check"
+}

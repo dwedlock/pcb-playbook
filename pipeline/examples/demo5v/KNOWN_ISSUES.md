@@ -3,8 +3,9 @@
 What we already know is imperfect on this revision. Something not on this list is a new finding
 (`boards/FINDINGS.md`).
 
-- Rev B is ordered (2026-11-28) but no board has been built or powered: every value is a design value, and the
-  firmware's self-test has not run on copper.
+- Rev B arrived on 2026-12-11, five boards assembled by the fab; bring-up of board 1 is under way
+  (`BRINGUP_demo5v_revB.md`). Until it is powered, every value is a design value and the firmware's self-test has
+  not run on copper.
 - Cost: the order came to about A$36 a board assembled at 5 off, before shipping. The scope asked for US$15. The fee
   for 17 Extended part types (A$69.56 an order) and the microcontroller (A$5.15 each) are most of it; fewer Extended
   types is a job for the next revision.

@@ -1,0 +1,1320 @@
+{
+ "board": "demo5v",
+ "rev": "B",
+ "pcb": "demo5v.kicad_pcb",
+ "size_mm": [
+  70.0,
+  45.0
+ ],
+ "origin_note": "x from the left edge, y down from the top edge, board seen from the top",
+ "gnd_points": [
+  {
+   "id": "G1",
+   "ref": "H3",
+   "pad": "1",
+   "what": "mounting hole H3",
+   "x": 3.5,
+   "y": 3.5
+  },
+  {
+   "id": "G2",
+   "ref": "TP2",
+   "pad": "1",
+   "what": "test pad TP2",
+   "x": 53.61,
+   "y": 9.13
+  },
+  {
+   "id": "G3",
+   "ref": "H4",
+   "pad": "1",
+   "what": "mounting hole H4",
+   "x": 66.5,
+   "y": 3.5
+  },
+  {
+   "id": "G4",
+   "ref": "H1",
+   "pad": "1",
+   "what": "mounting hole H1",
+   "x": 3.5,
+   "y": 41.5
+  },
+  {
+   "id": "G5",
+   "ref": "TP15",
+   "pad": "1",
+   "what": "test pad TP15",
+   "x": 33.5,
+   "y": 37.2
+  },
+  {
+   "id": "G6",
+   "ref": "H2",
+   "pad": "1",
+   "what": "mounting hole H2",
+   "x": 66.5,
+   "y": 41.5
+  }
+ ],
+ "probes": [
+  {
+   "id": "P1",
+   "net": "VBUS",
+   "point": {
+    "net": "VBUS",
+    "ref": "F1",
+    "pad": "1",
+    "what": "F1 pad 1 (PTC 1.5A 24V, 1812)",
+    "x": 11.77,
+    "y": 20.9,
+    "side": "top",
+    "score": 70.0
+   },
+   "gnd": "G1",
+   "r_expect": 19999.99999999998,
+   "r_full": 19999.99999999998,
+   "short_below": 5.0,
+   "same_node": [
+    "VBUS_F"
+   ],
+   "via": [
+    "F1",
+    "L1"
+   ],
+   "sets": [
+    "R11 10 k to VBUS_ADC"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P2",
+   "net": "+6V",
+   "point": {
+    "net": "+6V",
+    "ref": "TP4",
+    "pad": "1",
+    "what": "test pad TP4",
+    "x": 33.61,
+    "y": 10.35,
+    "side": "top",
+    "score": 100
+   },
+   "gnd": "G2",
+   "r_expect": 27968.503937008303,
+   "r_full": 27968.503937008303,
+   "short_below": 5.0,
+   "same_node": [
+    "/output/PASS_S",
+    "/power/+6V_SW"
+   ],
+   "via": [
+    "FB1",
+    "R23"
+   ],
+   "sets": [
+    "R13 22 k to VRAIL_ADC",
+    "R3 200 k to BOOST_FB",
+    "R24 1 k to PASS_G"
+   ],
+   "note": "set by R3 200k and R4 22k: 0.6 V x (1 + 200k / 22k) = 6.05 V"
+  },
+  {
+   "id": "P3",
+   "net": "+3V3",
+   "point": {
+    "net": "+3V3",
+    "ref": "TP5",
+    "pad": "1",
+    "what": "test pad TP5",
+    "x": 33.5,
+    "y": 12.6,
+    "side": "top",
+    "score": 100
+   },
+   "gnd": "G2",
+   "r_expect": 2556.792969715968,
+   "r_full": 2556.792969715968,
+   "short_below": 5.0,
+   "same_node": [],
+   "via": [],
+   "sets": [
+    "R6 1 k to LED_PWR",
+    "R55 100 k to BL_PB6",
+    "R7 10 k to NRST",
+    "R54 100 k to BL_PA15",
+    "+4 more"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P4",
+   "net": "+3V3A",
+   "point": {
+    "net": "+3V3A",
+    "ref": "TP6",
+    "pad": "1",
+    "what": "test pad TP6",
+    "x": 33.39,
+    "y": 14.84,
+    "side": "top",
+    "score": 100
+   },
+   "gnd": "G2",
+   "r_expect": 2554.592969715969,
+   "r_full": 2554.592969715969,
+   "short_below": 5.0,
+   "same_node": [],
+   "via": [],
+   "sets": [
+    "R30 2.2 k to SINK_B",
+    "R34 1 M to FB",
+    "R48 33 k to OC_REF",
+    "R5 2.2 to +3V3",
+    "+2 more"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P5",
+   "net": "OUT",
+   "point": {
+    "net": "OUT",
+    "ref": "TP1",
+    "pad": "1",
+    "what": "test pad TP1",
+    "x": 57.0,
+    "y": 14.0,
+    "side": "top",
+    "score": 100
+   },
+   "gnd": "G2",
+   "r_expect": 6804.509566226193,
+   "r_full": 6804.509566226193,
+   "short_below": 5.0,
+   "same_node": [],
+   "via": [],
+   "sets": [
+    "R15 100 k to VOUT_ADC",
+    "R53 4.7 k to REV_K",
+    "R32 15 k to FB",
+    "R28 10 k to GND"
+   ],
+   "note": "stays off until the firmware is loaded and an 'on' command or the button turns it on"
+  },
+  {
+   "id": "P6",
+   "net": "/output/PASS_D",
+   "point": {
+    "net": "/output/PASS_D",
+    "ref": "D5",
+    "pad": "2",
+    "what": "D5 pad 2 (SS14, SMA)",
+    "x": 50.28,
+    "y": 36.57,
+    "side": "top",
+    "score": 70.0
+   },
+   "gnd": "G5",
+   "r_expect": Infinity,
+   "r_full": Infinity,
+   "short_below": 5.0,
+   "same_node": [],
+   "via": [],
+   "sets": [],
+   "note": ""
+  }
+ ],
+ "pairs": [],
+ "power_steps": [
+  {
+   "n": 1,
+   "title": "USB 5 V in, nothing on the output terminal, no firmware loaded",
+   "how": "",
+   "supply": "a bench supply set to 5.0 V with its current limit at 200 mA, into J1 through a USB-C cable or breakout; or a USB port through a USB power meter",
+   "limit_ma": 200,
+   "idle": {
+    "id": "I1",
+    "step": 1,
+    "range": [
+     0.003,
+     0.08
+    ]
+   },
+   "checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5"
+   ],
+   "note": "The idle current is an estimate: nobody has measured this board yet, and the first good board sets it for the rest. A blank microcontroller may start its USB bootloader, which is normal. Stop if any part is warm to the touch.",
+   "input": "V1"
+  }
+ ],
+ "vchecks": [
+  {
+   "id": "V1",
+   "step": 1,
+   "net": "VBUS",
+   "kind": "range",
+   "range": [
+    4.75,
+    5.25
+   ],
+   "note": "",
+   "point": {
+    "net": "VBUS",
+    "ref": "F1",
+    "pad": "1",
+    "what": "F1 pad 1 (PTC 1.5A 24V, 1812)",
+    "x": 11.77,
+    "y": 20.9,
+    "side": "top",
+    "score": 70.0
+   },
+   "probe": "P1"
+  },
+  {
+   "id": "V2",
+   "step": 1,
+   "net": "+6V",
+   "kind": "range",
+   "range": [
+    5.8,
+    6.2
+   ],
+   "note": "",
+   "point": {
+    "net": "+6V",
+    "ref": "TP4",
+    "pad": "1",
+    "what": "test pad TP4",
+    "x": 33.61,
+    "y": 10.35,
+    "side": "top",
+    "score": 100
+   },
+   "probe": "P2"
+  },
+  {
+   "id": "V3",
+   "step": 1,
+   "net": "+3V3",
+   "kind": "range",
+   "range": [
+    3.23,
+    3.37
+   ],
+   "note": "",
+   "point": {
+    "net": "+3V3",
+    "ref": "TP5",
+    "pad": "1",
+    "what": "test pad TP5",
+    "x": 33.5,
+    "y": 12.6,
+    "side": "top",
+    "score": 100
+   },
+   "probe": "P3"
+  },
+  {
+   "id": "V4",
+   "step": 1,
+   "net": "+3V3A",
+   "kind": "range",
+   "range": [
+    3.2,
+    3.37
+   ],
+   "note": "",
+   "point": {
+    "net": "+3V3A",
+    "ref": "TP6",
+    "pad": "1",
+    "what": "test pad TP6",
+    "x": 33.39,
+    "y": 14.84,
+    "side": "top",
+    "score": 100
+   },
+   "probe": "P4"
+  },
+  {
+   "id": "V5",
+   "step": 1,
+   "net": "OUT",
+   "kind": "off",
+   "range": [
+    null,
+    0.3
+   ],
+   "note": "",
+   "point": {
+    "net": "OUT",
+    "ref": "TP1",
+    "pad": "1",
+    "what": "test pad TP1",
+    "x": 57.0,
+    "y": 14.0,
+    "side": "top",
+    "score": 100
+   },
+   "probe": "P5"
+  }
+ ],
+ "bridge_spots": [
+  {
+   "id": "B1",
+   "refs": [
+    "J1"
+   ],
+   "gap": 0.2,
+   "sev": 3,
+   "x": 8.25,
+   "y": 25.35,
+   "side": "top",
+   "empty": false,
+   "pairs": [
+    {
+     "a": "J1.A9",
+     "b": "J1.A12",
+     "na": "VBUS",
+     "nb": "GND",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A9",
+     "b": "J1.B1",
+     "na": "VBUS",
+     "nb": "GND",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A12",
+     "b": "J1.B4",
+     "na": "GND",
+     "nb": "VBUS",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.B1",
+     "b": "J1.B4",
+     "na": "GND",
+     "nb": "VBUS",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A1",
+     "b": "J1.A4",
+     "na": "GND",
+     "nb": "VBUS",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A1",
+     "b": "J1.B9",
+     "na": "GND",
+     "nb": "VBUS",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A4",
+     "b": "J1.B12",
+     "na": "VBUS",
+     "nb": "GND",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.B9",
+     "b": "J1.B12",
+     "na": "VBUS",
+     "nb": "GND",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "J1.A9",
+     "b": "J1.B5",
+     "na": "VBUS",
+     "nb": "CC2",
+     "gap": 0.25,
+     "why": "supply onto a pin"
+    },
+    {
+     "a": "J1.B4",
+     "b": "J1.B5",
+     "na": "VBUS",
+     "nb": "CC2",
+     "gap": 0.25,
+     "why": "supply onto a pin"
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "refs": [
+    "U5"
+   ],
+   "gap": 0.2,
+   "sev": 3,
+   "x": 18.84,
+   "y": 20.5,
+   "side": "top",
+   "empty": false,
+   "pairs": [
+    {
+     "a": "U5.35",
+     "b": "U5.36",
+     "na": "GND",
+     "nb": "+3V3",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "U5.8",
+     "b": "U5.9",
+     "na": "GND",
+     "nb": "+3V3A",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "U5.47",
+     "b": "U5.48",
+     "na": "GND",
+     "nb": "+3V3",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "U5.23",
+     "b": "U5.24",
+     "na": "GND",
+     "nb": "+3V3",
+     "gap": 0.2,
+     "why": "short across a supply"
+    },
+    {
+     "a": "U5.9",
+     "b": "U5.10",
+     "na": "+3V3A",
+     "nb": "/mcu_1/CC1_ADC",
+     "gap": 0.2,
+     "why": "supply onto a pin"
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "refs": [
+    "U6"
+   ],
+   "gap": 0.35,
+   "sev": 3,
+   "x": 36.99,
+   "y": 38.54,
+   "side": "top",
+   "empty": false,
+   "pairs": [
+    {
+     "a": "U6.2",
+     "b": "U6.3",
+     "na": "GND",
+     "nb": "+6V",
+     "gap": 0.35,
+     "why": "short across a supply"
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "refs": [
+    "U2"
+   ],
+   "gap": 0.35,
+   "sev": 3,
+   "x": 14.86,
+   "y": 34.52,
+   "side": "top",
+   "empty": false,
+   "pairs": [
+    {
+     "a": "U2.1",
+     "b": "U2.2",
+     "na": "/power/BOOST_SW",
+     "nb": "GND",
+     "gap": 0.35,
+     "why": "short across a supply"
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "refs": [
+    "U8"
+   ],
+   "gap": 0.2,
+   "sev": 2,
+   "x": 41.45,
+   "y": 11.5,
+   "side": "top",
+   "empty": false,
+   "pairs": [
+    {
+     "a": "U8.1",
+     "b": "U8.2",
+     "na": "OUT_ARM",
+     "nb": "+3V3",
+     "gap": 0.2,
+     "why": "supply onto a pin"
+    },
+    {
+     "a": "U8.6",
+     "b": "U8.7",
+     "na": "CLRn",
+     "nb": "+3V3",
+     "gap": 0.2,
+     "why": "supply onto a pin"
+    }
+   ]
+  }
+ ],
+ "bridge_spots_total": 5,
+ "polarity": [
+  {
+   "ref": "D1",
+   "value": "SMF6.0A",
+   "fp": "D_SOD-123F",
+   "side": "top",
+   "x": 14.2,
+   "y": 14.5,
+   "pin1": {
+    "x": 12.8,
+    "y": 14.47
+   },
+   "where": "left",
+   "mark": "cathode (band / K mark) at the left end",
+   "pins": 2,
+   "pitch": 2.8,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "D2",
+   "value": "SS14",
+   "fp": "D_SMA",
+   "side": "top",
+   "x": 16.9,
+   "y": 29.5,
+   "pin1": {
+    "x": 16.9,
+    "y": 27.48
+   },
+   "where": "top",
+   "mark": "cathode (band / K mark) at the top end",
+   "pins": 2,
+   "pitch": 4.0,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "D3",
+   "value": "green",
+   "fp": "LED_0603_1608Metric",
+   "side": "top",
+   "x": 14.0,
+   "y": 3.5,
+   "pin1": {
+    "x": 13.21,
+    "y": 3.5
+   },
+   "where": "left",
+   "mark": "cathode (band / K mark) at the left end",
+   "pins": 2,
+   "pitch": 1.58,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "D4",
+   "value": "red",
+   "fp": "LED_0603_1608Metric",
+   "side": "top",
+   "x": 50.0,
+   "y": 3.5,
+   "pin1": {
+    "x": 49.21,
+    "y": 3.5
+   },
+   "where": "left",
+   "mark": "cathode (band / K mark) at the left end",
+   "pins": 2,
+   "pitch": 1.57,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "D5",
+   "value": "SS14",
+   "fp": "D_SMA",
+   "side": "top",
+   "x": 52.3,
+   "y": 36.6,
+   "pin1": {
+    "x": 54.28,
+    "y": 36.57
+   },
+   "where": "right",
+   "mark": "cathode (band / K mark) at the right end",
+   "pins": 2,
+   "pitch": 4.0,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "D6",
+   "value": "BAT54A",
+   "fp": "SOT-23",
+   "side": "top",
+   "x": 50.5,
+   "y": 23.9,
+   "pin1": {
+    "x": 51.45,
+    "y": 24.86
+   },
+   "where": "bottom-right",
+   "mark": "pin 1 bottom-right; a 3-pin part turned round shows a pad with no lead",
+   "pins": 3,
+   "pitch": 1.9,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "D7",
+   "value": "1N4148W",
+   "fp": "D_SOD-123",
+   "side": "top",
+   "x": 58.1,
+   "y": 30.2,
+   "pin1": {
+    "x": 58.07,
+    "y": 28.58
+   },
+   "where": "top",
+   "mark": "cathode (band / K mark) at the top end",
+   "pins": 2,
+   "pitch": 3.3,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "D8",
+   "value": "BAT54A",
+   "fp": "SOT-23",
+   "side": "top",
+   "x": 54.5,
+   "y": 42.8,
+   "pin1": {
+    "x": 53.55,
+    "y": 41.85
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left; a 3-pin part turned round shows a pad with no lead",
+   "pins": 3,
+   "pitch": 1.9,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "D9",
+   "value": "1N4148W",
+   "fp": "D_SOD-123",
+   "side": "top",
+   "x": 59.8,
+   "y": 37.8,
+   "pin1": {
+    "x": 59.84,
+    "y": 39.44
+   },
+   "where": "bottom",
+   "mark": "cathode (band / K mark) at the bottom end",
+   "pins": 2,
+   "pitch": 3.3,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "D10",
+   "value": "BAT54A",
+   "fp": "SOT-23",
+   "side": "top",
+   "x": 61.8,
+   "y": 34.3,
+   "pin1": {
+    "x": 62.73,
+    "y": 33.36
+   },
+   "where": "top-right",
+   "mark": "pin 1 top-right; a 3-pin part turned round shows a pad with no lead",
+   "pins": 3,
+   "pitch": 1.9,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "D11",
+   "value": "BAT54A",
+   "fp": "SOT-23",
+   "side": "top",
+   "x": 59.8,
+   "y": 3.2,
+   "pin1": {
+    "x": 60.76,
+    "y": 4.12
+   },
+   "where": "bottom-right",
+   "mark": "pin 1 bottom-right; a 3-pin part turned round shows a pad with no lead",
+   "pins": 3,
+   "pitch": 1.9,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "D12",
+   "value": "yellow",
+   "fp": "LED_0603_1608Metric",
+   "side": "top",
+   "x": 54.2,
+   "y": 2.8,
+   "pin1": {
+    "x": 53.43,
+    "y": 2.83
+   },
+   "where": "left",
+   "mark": "cathode (band / K mark) at the left end",
+   "pins": 2,
+   "pitch": 1.58,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "D13",
+   "value": "1N4148W",
+   "fp": "D_SOD-123",
+   "side": "top",
+   "x": 45.0,
+   "y": 5.4,
+   "pin1": {
+    "x": 43.31,
+    "y": 5.45
+   },
+   "where": "left",
+   "mark": "cathode (band / K mark) at the left end",
+   "pins": 2,
+   "pitch": 3.3,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "D14",
+   "value": "B5819W",
+   "fp": "D_SOD-123",
+   "side": "top",
+   "x": 48.7,
+   "y": 13.3,
+   "pin1": {
+    "x": 50.32,
+    "y": 13.29
+   },
+   "where": "right",
+   "mark": "cathode (band / K mark) at the right end",
+   "pins": 2,
+   "pitch": 3.3,
+   "diode": true,
+   "rotated": false
+  },
+  {
+   "ref": "J1",
+   "value": "USB-C",
+   "fp": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "side": "top",
+   "x": 4.2,
+   "y": 22.5,
+   "pin1": {
+    "x": 8.25,
+    "y": 19.25
+   },
+   "where": "top",
+   "mark": "pin 1 top (dot, bevel or notch on that corner)",
+   "pins": 17,
+   "pitch": 0.5,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "J2",
+   "value": "OUT 0-5V",
+   "fp": "TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm",
+   "side": "top",
+   "x": 65.7,
+   "y": 20.0,
+   "pin1": {
+    "x": 65.7,
+    "y": 20.0
+   },
+   "where": "bottom",
+   "mark": "pin 1 bottom (dot, bevel or notch on that corner)",
+   "pins": 2,
+   "pitch": 5.0,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "Q1",
+   "value": "AOD409",
+   "fp": "TO-252-2",
+   "side": "top",
+   "x": 46.0,
+   "y": 31.0,
+   "pin1": {
+    "x": 40.96,
+    "y": 28.72
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left; a 3-pin part turned round shows a pad with no lead",
+   "pins": 3,
+   "pitch": 4.56,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "Q2",
+   "value": "MMBT3904",
+   "fp": "SOT-23",
+   "side": "top",
+   "x": 37.5,
+   "y": 28.5,
+   "pin1": {
+    "x": 36.53,
+    "y": 27.51
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left; a 3-pin part turned round shows a pad with no lead",
+   "pins": 3,
+   "pitch": 1.9,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "Q3",
+   "value": "MMBT3904",
+   "fp": "SOT-23",
+   "side": "top",
+   "x": 47.3,
+   "y": 25.6,
+   "pin1": {
+    "x": 46.37,
+    "y": 24.6
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left; a 3-pin part turned round shows a pad with no lead",
+   "pins": 3,
+   "pitch": 1.9,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "Q4",
+   "value": "SS8550",
+   "fp": "SOT-23",
+   "side": "top",
+   "x": 54.8,
+   "y": 31.0,
+   "pin1": {
+    "x": 53.81,
+    "y": 30.05
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left; a 3-pin part turned round shows a pad with no lead",
+   "pins": 3,
+   "pitch": 1.9,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "Q5",
+   "value": "SS8550",
+   "fp": "SOT-23",
+   "side": "top",
+   "x": 43.2,
+   "y": 25.3,
+   "pin1": {
+    "x": 42.3,
+    "y": 24.39
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left; a 3-pin part turned round shows a pad with no lead",
+   "pins": 3,
+   "pitch": 1.9,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "Q6",
+   "value": "MMBT3904",
+   "fp": "SOT-23",
+   "side": "top",
+   "x": 44.1,
+   "y": 8.7,
+   "pin1": {
+    "x": 43.14,
+    "y": 7.72
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left; a 3-pin part turned round shows a pad with no lead",
+   "pins": 3,
+   "pitch": 1.9,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U1",
+   "value": "USBLC6-2SC6",
+   "fp": "SOT-23-6",
+   "side": "top",
+   "x": 11.6,
+   "y": 24.0,
+   "pin1": {
+    "x": 12.51,
+    "y": 22.87
+   },
+   "where": "top-right",
+   "mark": "pin 1 top-right (dot, bevel or notch on that corner)",
+   "pins": 6,
+   "pitch": 0.95,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U2",
+   "value": "MT3608",
+   "fp": "SOT-23-6",
+   "side": "top",
+   "x": 16.0,
+   "y": 35.0,
+   "pin1": {
+    "x": 14.86,
+    "y": 34.05
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left (dot, bevel or notch on that corner)",
+   "pins": 6,
+   "pitch": 0.95,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U3",
+   "value": "AMS1117-3.3",
+   "fp": "SOT-223-3_TabPin2",
+   "side": "top",
+   "x": 24.0,
+   "y": 35.0,
+   "pin1": {
+    "x": 21.75,
+    "y": 38.15
+   },
+   "where": "bottom-left",
+   "mark": "pin 1 bottom-left (dot, bevel or notch on that corner)",
+   "pins": 3,
+   "pitch": 2.3,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U4",
+   "value": "MAX809S",
+   "fp": "SOT-23",
+   "side": "top",
+   "x": 15.1,
+   "y": 40.5,
+   "pin1": {
+    "x": 14.19,
+    "y": 39.58
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left (dot, bevel or notch on that corner)",
+   "pins": 3,
+   "pitch": 1.9,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U5",
+   "value": "STM32F072CBT6",
+   "fp": "LQFP-48_7x7mm_P0.5mm",
+   "side": "top",
+   "x": 23.0,
+   "y": 18.0,
+   "pin1": {
+    "x": 27.16,
+    "y": 20.75
+   },
+   "where": "bottom-right",
+   "mark": "pin 1 bottom-right (dot, bevel or notch on that corner)",
+   "pins": 48,
+   "pitch": 0.5,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U6",
+   "value": "INA180A1",
+   "fp": "SOT-23-5",
+   "side": "top",
+   "x": 36.5,
+   "y": 37.4,
+   "pin1": {
+    "x": 35.56,
+    "y": 38.54
+   },
+   "where": "bottom-left",
+   "mark": "pin 1 bottom-left (dot, bevel or notch on that corner)",
+   "pins": 5,
+   "pitch": 0.95,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U7",
+   "value": "MCP6002",
+   "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "side": "top",
+   "x": 44.7,
+   "y": 39.3,
+   "pin1": {
+    "x": 42.21,
+    "y": 37.39
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left (dot, bevel or notch on that corner)",
+   "pins": 8,
+   "pitch": 1.27,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U8",
+   "value": "SN74LVC1G74",
+   "fp": "VSSOP-8_2.3x2mm_P0.5mm_TI_DCU0008A",
+   "side": "top",
+   "x": 43.0,
+   "y": 12.0,
+   "pin1": {
+    "x": 41.45,
+    "y": 11.25
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left (dot, bevel or notch on that corner)",
+   "pins": 8,
+   "pitch": 0.5,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U9",
+   "value": "LM393",
+   "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "side": "top",
+   "x": 41.9,
+   "y": 18.2,
+   "pin1": {
+    "x": 39.43,
+    "y": 16.3
+   },
+   "where": "top-left",
+   "mark": "pin 1 top-left (dot, bevel or notch on that corner)",
+   "pins": 8,
+   "pitch": 1.27,
+   "diode": false,
+   "rotated": false
+  },
+  {
+   "ref": "U10",
+   "value": "USBLC6-2SC6",
+   "fp": "SOT-23-6",
+   "side": "top",
+   "x": 11.9,
+   "y": 28.0,
+   "pin1": {
+    "x": 13.05,
+    "y": 28.96
+   },
+   "where": "bottom-right",
+   "mark": "pin 1 bottom-right (dot, bevel or notch on that corner)",
+   "pins": 6,
+   "pitch": 0.95,
+   "diode": false,
+   "rotated": false
+  }
+ ],
+ "windows": [
+  {
+   "id": "W1",
+   "side": "top",
+   "box": [
+    10.8,
+    1.0,
+    34.8,
+    19.0
+   ],
+   "refs": [
+    "D1",
+    "D3"
+   ]
+  },
+  {
+   "id": "W2",
+   "side": "top",
+   "box": [
+    40.9,
+    2.8,
+    64.9,
+    20.8
+   ],
+   "refs": [
+    "D4",
+    "D13",
+    "D14",
+    "Q6",
+    "U8"
+   ]
+  },
+  {
+   "id": "W3",
+   "side": "top",
+   "box": [
+    46.0,
+    0.4,
+    70.0,
+    18.4
+   ],
+   "refs": [
+    "D11",
+    "D12"
+   ]
+  },
+  {
+   "id": "W4",
+   "side": "top",
+   "box": [
+    16.1,
+    11.1,
+    40.1,
+    29.1
+   ],
+   "refs": [
+    "U5"
+   ]
+  },
+  {
+   "id": "W5",
+   "side": "top",
+   "box": [
+    46.0,
+    11.6,
+    70.0,
+    29.6
+   ],
+   "refs": [
+    "D6",
+    "J2"
+   ]
+  },
+  {
+   "id": "W6",
+   "side": "top",
+   "box": [
+    0.4,
+    15.7,
+    24.4,
+    33.7
+   ],
+   "refs": [
+    "D2",
+    "J1"
+   ]
+  },
+  {
+   "id": "W7",
+   "side": "top",
+   "box": [
+    39.6,
+    22.1,
+    63.6,
+    40.1
+   ],
+   "refs": [
+    "D7",
+    "D9",
+    "D10",
+    "Q3",
+    "Q5"
+   ]
+  },
+  {
+   "id": "W8",
+   "side": "top",
+   "box": [
+    12.2,
+    27.0,
+    36.2,
+    45.0
+   ],
+   "refs": [
+    "U2",
+    "U3",
+    "U4"
+   ]
+  },
+  {
+   "id": "W9",
+   "side": "top",
+   "box": [
+    33.3,
+    27.0,
+    57.3,
+    45.0
+   ],
+   "refs": [
+    "D5",
+    "D8",
+    "Q1",
+    "Q2",
+    "Q4",
+    "U6"
+   ]
+  }
+ ],
+ "absent": [
+  "J3"
+ ],
+ "orphans": [],
+ "fit_before_power": {},
+ "fitted_count": {
+  "top": 131,
+  "bottom": 0
+ },
+ "net_notes": [],
+ "problems": [],
+ "cfg": "arrival/inspect_used.json"
+}

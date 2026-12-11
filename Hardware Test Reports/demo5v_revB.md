@@ -2,18 +2,27 @@
 
 | | |
 |---|---|
-| Report date | 2026-12-03 |
-| Board state | ordered (2026-11-28): 5 boards, all assembled by the fab; not built yet |
+| Report date | 2026-12-11 |
+| Board state | built (2026-12-11): 5 boards arrived assembled by the fab (top side, J2 hand-soldered, J3 not fitted); board 1 under bring-up |
 | Board folder | `pipeline/examples/demo5v` |
-| Hardware tests | none yet: no board of this revision has been built |
+| Hardware tests | 1 recorded, the latest on 2026-12-11 |
 
-## Tests
+## Latest result per unit
 
-No hardware test is recorded for this revision.
+| Unit | Tests | Last test | Last result | Faults found (FAIL) |
+|---|---|---|---|---|
+| board 1 | 1 | 2026-12-11 | PASS | 0 |
+
+## Every test
+
+| # | Date | Unit | Test | Result | What it showed | Record |
+|---|---|---|---|---|---|---|
+| T1 | 2026-12-11 | board 1 | Arrival step 1: camera check (top, close-ups, underside) | PASS | all 131 top-side parts present, underside empty, no bridges or tombstones; readable pin 1 marks and diode bands match; small SOT-23s and LEDs left to the meter and first power | [BRINGUP_demo5v_revB.md](../pipeline/examples/demo5v/BRINGUP_demo5v_revB.md) |
 
 ## Test procedures and code
 
-- Arrival pack (docs/10: camera, power-off resistance, first power): [fab/arrival/ARRIVAL_demo5v.md](../pipeline/examples/demo5v/fab/arrival/ARRIVAL_demo5v.md)
+- Arrival pack (docs/10: camera, power-off resistance, first power): [arrival/ARRIVAL_demo5v.md](../pipeline/examples/demo5v/arrival/ARRIVAL_demo5v.md)
+- Bring-up checklist or log: [BRINGUP_demo5v_revB.md](../pipeline/examples/demo5v/BRINGUP_demo5v_revB.md)
 - Per-part tests the test code runs (board.py PART_TESTS): 28 entries: [board.py](../pipeline/examples/demo5v/board.py)
 
 ---

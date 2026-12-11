@@ -2,10 +2,21 @@
  "board": "demo5v",
  "revs": {
   "B": {
-   "state": "ordered",
-   "date": "2026-11-28",
-   "note": "5 boards, all assembled by the fab; not built yet"
+   "state": "built",
+   "date": "2026-12-11",
+   "note": "5 boards arrived assembled by the fab (top side, J2 hand-soldered, J3 not fitted); board 1 under bring-up"
   }
  },
- "tests": []
+ "tests": [
+  {
+   "date": "2026-12-11",
+   "rev": "B",
+   "unit": "board 1",
+   "kind": "arrival",
+   "test": "Arrival step 1: camera check (top, close-ups, underside)",
+   "result": "PASS",
+   "summary": "all 131 top-side parts present, underside empty, no bridges or tombstones; readable pin 1 marks and diode bands match; small SOT-23s and LEDs left to the meter and first power",
+   "record": "BRINGUP_demo5v_revB.md"
+  }
+ ]
 }
