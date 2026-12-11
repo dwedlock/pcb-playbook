@@ -4,7 +4,16 @@
   "B": {
    "state": "built",
    "date": "2026-12-11",
-   "note": "5 boards arrived assembled by the fab (top side, J2 hand-soldered, J3 not fitted); board 1 under bring-up"
+   "note": "5 boards arrived assembled by the fab (top side, J2 hand-soldered, J3 not fitted); board 1 under bring-up",
+   "plan": [
+    "firmware/README.md"
+   ],
+   "open": [
+    "Firmware 0.1.0 self-test on board 1 (flash over USB DFU, then 'selftest')",
+    "Calibration against a multimeter ('cal v', 'cal i')",
+    "Bench tests the self-test cannot do: U9 over-current and over-temperature trips, Q6 reverse voltage, D5 back-feed, Q4/Q5 overshoot after a short",
+    "Boards 2 to 5 (one board at a time, by the owner's choice)"
+   ]
   }
  },
  "tests": [

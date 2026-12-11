@@ -22,10 +22,18 @@
 | T3 | 2026-12-11 | board 1 | Arrival readings scored (2026-12-11_readings_step3_board1.md) | PASS | 6 readings: 6 PASS, 0 CHECK, 0 FAIL | [arrival/scores/2026-12-11_readings_step3_board1.md](../pipeline/examples/demo5v/arrival/scores/2026-12-11_readings_step3_board1.md) |
 | T4 | 2026-12-11 | board 1 | First power: touch test after a few minutes at idle (U2, L1, U3, Q1) | PASS | nothing warm at 20 mA idle; says little until the output is loaded | [BRINGUP_demo5v_revB.md](../pipeline/examples/demo5v/BRINGUP_demo5v_revB.md) |
 
+## Still to test
+
+- Firmware 0.1.0 self-test on board 1 (flash over USB DFU, then 'selftest')
+- Calibration against a multimeter ('cal v', 'cal i')
+- Bench tests the self-test cannot do: U9 over-current and over-temperature trips, Q6 reverse voltage, D5 back-feed, Q4/Q5 overshoot after a short
+- Boards 2 to 5 (one board at a time, by the owner's choice)
+
 ## Test procedures and code
 
 - Arrival pack (docs/10: camera, power-off resistance, first power): [arrival/ARRIVAL_demo5v.md](../pipeline/examples/demo5v/arrival/ARRIVAL_demo5v.md)
 - Bring-up checklist or log: [BRINGUP_demo5v_revB.md](../pipeline/examples/demo5v/BRINGUP_demo5v_revB.md)
+- Test code or procedure: [firmware/README.md](../pipeline/examples/demo5v/firmware/README.md)
 - Per-part tests the test code runs (board.py PART_TESTS): 28 entries: [board.py](../pipeline/examples/demo5v/board.py)
 
 ---

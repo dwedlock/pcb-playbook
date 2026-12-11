@@ -3035,3 +3035,30 @@ the rule check had no errors. Numbers are in `docs/12-compact-boards.md`, "The s
   general hole-to-hole figure where the rules file allows the via-to-via one. A corner radius smaller than the pour's
   inset made the pour outline cross itself, one stray zone per corner. All three are fixed.
 
+
+## 94. Writing the firmware the day the boards came: three promises the papers made that nothing could keep (playbook demo5v rev B, 2026-12-11)
+
+- **What happened.** demo5v's firmware was written once the boards had passed their arrival check, against the
+  approved gate P sheet and scope. Three things on paper could not be built as written:
+  1. Gate P item 59 says a press of the OFF button "also tells the firmware to clear a 'tripped' light". The button
+     pulls CLRn straight to ground, and the microcontroller cannot read CLRn (U8's own test note says so). With the
+     output already off, a press changes nothing the firmware can see.
+  2. The scope caps the USB port's load by output power: "1.5 W (5.0 V at 300 mA, or 500 mA up to 3.0 V)". A linear
+     output draws its current from the rail above it whatever its own voltage, so 500 mA at 3 V draws as much from
+     the port as 500 mA at 5 V, about 0.7 A: more than an old port gives. The firmware caps the current instead.
+  3. Gate P item 60 rests on the watchdog being "switched on in its option bytes", which is a write to the chip that
+     no stage owned. The first flash leaves the option bytes as they left the factory.
+
+  Two traps on the way, for the STM32F0 with TinyUSB: the USB block's clock and the clock recovery (CRS) are the
+  application's job (the driver's header lists them; the first build forgot the clock), and a `NOLOAD` `.bss` placed
+  after a `> RAM AT > FLASH` `.data` gets a load address in flash, on top of a CRC word placed after it.
+- **Rule now.** At gate P, every item that says "the firmware does X" names the signal the firmware reads for it and
+  the pin; the schematic reviewer checks that pin in `design.py`. A cap that protects a source is written as the
+  current drawn from that source, not as output power. A chip setting a gate relies on (option bytes, fuses, a
+  bootloader lock) goes on the revision's "Still to test" list (`HW_TESTS.json` `open`) when the gate is approved, so
+  it is not lost between gate P and bring-up.
+- **How to apply.** Write the firmware before the boards arrive where you can, against `board.py` PART_TESTS, and keep
+  its arithmetic in a file with no register access so it can be tested on a PC (demo5v: `firmware/src/model.c`,
+  108 checks). Say in the bring-up log which choices differ from the papers, for the owner to overrule. Put a
+  check-sum in the image and have the self-test check it, so a part-flashed chip shows as a FAIL on U5, not as odd
+  readings.

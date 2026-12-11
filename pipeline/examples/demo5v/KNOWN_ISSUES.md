@@ -4,8 +4,14 @@ What we already know is imperfect on this revision. Something not on this list i
 (`boards/FINDINGS.md`).
 
 - Rev B arrived on 2026-12-11, five boards assembled by the fab; bring-up of board 1 is under way
-  (`BRINGUP_demo5v_revB.md`). Until it is powered, every value is a design value and the firmware's self-test has
-  not run on copper.
+  (`BRINGUP_demo5v_revB.md`). It passed the arrival check (camera, power-off readings, first power) the same day.
+  The firmware (`firmware/`, 0.1.0) has not run on copper yet.
+- The OFF button (SW2) cannot clear a steady red "tripped" light, as gate P item 59 says it would: the firmware cannot
+  read CLRn (U8's own test note), so a press while the output is already off is invisible to it. `off` or `on` clears
+  the light. With the output on, the firmware tells a press from a hardware trip by the current and TH1 just before,
+  and lights the red light only for a trip. A next revision could give CLRn a path to a spare pin.
+- The watchdog is started by the firmware at reset; gate P item 60 asks for it to be forced on in the option bytes,
+  so no firmware bug can leave it off. That one-time write is still to do (`firmware/README.md`, "Later").
 - Cost: the order came to about A$36 a board assembled at 5 off, before shipping. The scope asked for US$15. The fee
   for 17 Extended part types (A$69.56 an order) and the microcontroller (A$5.15 each) are most of it; fewer Extended
   types is a job for the next revision.

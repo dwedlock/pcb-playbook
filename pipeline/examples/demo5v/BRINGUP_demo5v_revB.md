@@ -91,5 +91,22 @@ now built around it (10 to 40 mA, `inspect.json`).
 Touch test after a few minutes powered (U2, L1, U3, Q1): nothing warm. At 20 mA the board dissipates about 0.1 W, so
 this says little until the output is loaded; Q1's heat is measured with the firmware (KNOWN_ISSUES.md).
 
-**Board 1 passes the arrival check (steps 1 to 3).** Next: the firmware's self-test (not written yet), then the
-output under load.
+**Board 1 passes the arrival check (steps 1 to 3).** Next: the firmware's self-test, then the output under load.
+
+## Firmware 0.1.0 (2026-12-11)
+
+Written the same day, in `firmware/` (`firmware/README.md`: what it does, how to flash it from Windows, the self-test,
+the calibration). Not yet run on board 1. Before copper it was checked two ways: the board arithmetic (set points,
+read-back, limits, the timed trip) by 108 checks on a PC (`make test`), and the image boots in an emulator (Renode
+1.15.3, STM32F072 model with a stand-in clock controller) to its main loop with the 1 ms tick running. USB, the ADC, the
+DACs and the latch are first tried on the board.
+
+Image `firmware/release/demo5v_fw_0.1.0.bin`, sha256 `d3a76db8...a45e99` (`firmware/release/SHA256SUMS`).
+
+Two choices made in it that differ from the papers, for the owner to overrule:
+
+- On a USB port that offers only default power, the output current is capped at 300 mA at any voltage. The scope's
+  "1.5 W (5.0 V at 300 mA, or 500 mA up to 3.0 V)" would let the board draw about 0.7 A from such a port at 3 V: the
+  linear stage takes its current from +6V whatever the output voltage.
+- The watchdog is started by the firmware at reset, not yet by the option byte gate P item 60 names (a separate
+  one-time step).
