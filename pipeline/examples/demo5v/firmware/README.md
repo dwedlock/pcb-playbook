@@ -1,11 +1,12 @@
 # demo5v firmware
 
 The firmware for the demo5v USB bench supply (rev B): a USB serial console that sets the output, reads it back, keeps
-it inside its limits, and a self-test that prints a pass or fail for each part. Version 0.1.3, 2026-12-12, for the
+it inside its limits, and a self-test that prints a pass or fail for each part. Version 0.1.4, 2026-12-12, for the
 bring-up of board 1. 0.1.0 ran its self-test on board 1 that evening (`../BRINGUP_demo5v_revB.md`): USB, the ADC, the
 set points, the latch and the output at no load work; the load steps, the calibration and the bench trips are not yet
 tried on copper. 0.1.1 changed only the self-test's latch-off checks (below); 0.1.2 lets the self-test and `cal i`
-take a resistor from 2 ohm up (it was 5); 0.1.3 takes up to 40 ohm (it was 20) and keeps the resistor under 0.5 W. The arithmetic is tested on a PC
+take a resistor from 2 ohm up (it was 5); 0.1.3 takes up to 40 ohm (it was 20) and keeps the resistor under 0.5 W; 0.1.4 stops a lowered current limit
+tripping the over-current check while the loop takes over (found by the self-test on board 1). The arithmetic is tested on a PC
 (`make test`) and the image boots in an emulator.
 
 This board is a worked example, not a certified instrument. It does not replace a qualified engineer or your local
@@ -28,7 +29,8 @@ electrical rules (`DISCLAIMER.md` at the top of the repository); you build and u
   - **heat in Q1:** at most 1.5 W at the set voltage, falling to 0.5 W between 60 and 80 C on TH1.
 - **Trips** (the output goes off and stays off, the red light steady):
   - held at the limit for longer than the trip time (30 ms; `set t` changes it);
-  - over the limit by more than 5 % + 30 mA for 5 ms (the limit loop failed);
+  - over the limit by more than 5 % + 30 mA for 5 ms (the limit loop failed). A limit lowered while the output is on
+    counts as it comes down over about 10 ms, so the loop has time to take over; a raised one counts at once;
   - TH1 at 82 C or reading open or shorted (the hardware trip U9B is at about 88 C);
   - the output more than 10 % + 0.3 V above its set point for 0.5 s (something feeding J2).
 
@@ -42,7 +44,7 @@ electrical rules (`DISCLAIMER.md` at the top of the repository); you build and u
 The chip's own ROM bootloader takes the firmware over USB. Nothing on the board can be damaged by a failed flash:
 hold BOOT and plug in again, and flash again.
 
-1. Get the image: `demo5v_fw_0.1.3.bin` (in `release/`, or the one attached in the bring-up thread).
+1. Get the image: `demo5v_fw_0.1.4.bin` (in `release/`, or the one attached in the bring-up thread).
 2. Get **dfu-util**: `dfu-util-0.11-binaries.tar.xz` from <https://dfu-util.sourceforge.net/releases/>. In a terminal,
    `tar -xf dfu-util-0.11-binaries.tar.xz` gives `dfu-util-0.11-binaries\win64\dfu-util.exe`.
 3. Unplug the board from everything, J2 included. **Hold BOOT (SW1), plug the USB-C cable in, let go.** The green light
@@ -52,7 +54,7 @@ hold BOOT and plug in again, and flash again.
 5. In the folder with `dfu-util.exe`:
 
    ```
-   dfu-util -a 0 -d 0483:df11 -s 0x08000000:leave -D demo5v_fw_0.1.3.bin
+   dfu-util -a 0 -d 0483:df11 -s 0x08000000:leave -D demo5v_fw_0.1.4.bin
    ```
 
    It erases and writes about 37 KB, then the chip starts the firmware.
@@ -138,7 +140,7 @@ repository.
 | `src/main.c`, `src/console.c` | the commands and the USB serial console |
 | `src/usb_descriptors.c` | the USB device (one serial port) |
 
-## Later (not in 0.1.3)
+## Later (not in 0.1.4)
 
 - The watchdog option byte (gate P item 60): one write of the option bytes over the same bootloader. It needs the
   owner's go, as it changes the chip's configuration for good (it can be written back).

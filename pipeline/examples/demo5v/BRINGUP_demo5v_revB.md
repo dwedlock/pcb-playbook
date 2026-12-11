@@ -165,3 +165,25 @@ really at the limit, the prompt prints the current that really flows, and from 3
 200 mA range. The self-test asks for 0.25 W or more (on for about 2 s); `cal i` asks for 0.5 W (on while the meter is
 read). Image `firmware/release/demo5v_fw_0.1.3.bin`, sha256 `16552b9b...0f424f84`; `make test` 342 checks; boots in the
 emulator. Not yet run on board 1.
+
+### Self-test on 0.1.3 with 33 ohm, and firmware 0.1.4 (2026-12-12)
+
+A short USB cable flashed 0.1.3 at once (the long cable took up to 30 minutes), and with it CC reads right: CC1
+0.42 V, CC2 0 (default USB power), so last night's CC WARN was the long cable. The self-test
+(`test_logs/2026-12-12_selftest_board1_fw0.1.3.txt`) gave 31 PASS, 2 FAIL, 1 WARN. Every no-load step passed, D10 and
+R34 included. At 33 ohm the output held 4.031 V at 0.135 A and +6V stayed at 6.00 V.
+
+- WARN, current read-back: 0.1352 A against 4.031 V / 33 ohm = 0.1222 A. The resistor would be 29.8 ohm, or the sense
+  path reads about 10 % high before calibration; `cal i`, with the meter in series, settles which.
+- FAIL x2, the 0.100 A limit step: the output was off (0 A, 0 V). The step lowers the limit from 0.300 to 0.100 A
+  while 0.135 A flows. The firmware's over-current check (a failed limit loop: over 1.05 x limit + 30 mA for 5 ms)
+  used the new limit at once, so 0.135 A was already at its threshold, and ISET's 1 ms filter plus U7B coming out of
+  saturation took longer than 5 ms to pull the current down. The next step, the same 0.100 A limit from a fresh
+  switch-on, held and tripped on time (42 ms of 50), so U7B and D8 work. The 2 ohm run on 0.1.2 (0.2 A flowing) most
+  likely failed the same way. A user lowering the limit under load would have hit it too.
+
+0.1.4 fixes the cause: the over-current check follows a lowered limit down with a 10 ms time constant (what flowed under
+the old limit was allowed a moment ago); a raised limit counts at once. A dead loop still trips, in about 17 ms from
+0.2 A under a limit lowered to 0.1 A (PC test). The self-test now prints why the output went off when a load step finds
+it off. Image `firmware/release/demo5v_fw_0.1.4.bin`, sha256 `7906c518...9c244c549`; `make test` 346 checks; boots in
+the emulator. Not yet run on board 1.

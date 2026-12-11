@@ -3084,3 +3084,19 @@ the rule check had no errors. Numbers are in `docs/12-compact-boards.md`, "The s
   waits for that node to settle from the step before, and a step that leaves charge behind is followed by a
   bleed-down wait. Test a clamp by the line it clamps (here DRIVE, read through DRIVE_MON), not only by what is
   downstream of it.
+
+## 96. A backup over-current check tripped when the limit was lowered under load (playbook demo5v rev B, 2026-12-12)
+
+- **What happened.** The demo5v firmware has a backup check behind the analog current limit: more than 1.05 x the
+  limit + 30 mA for 5 ms means the limit loop failed, so the output goes off. Board 1's self-test held 0.135 A into a
+  33 ohm resistor under a 0.300 A limit, then lowered the limit to 0.100 A with the output on. The check used the new
+  limit at once (threshold 0.135 A, where the current already was), and the loop took more than 5 ms to pull the
+  current down: ISET's 1 ms filter, then the limit amplifier coming out of saturation, then the ADC's own filter. The
+  output went off and the step read 0 A. The same limit from a fresh switch-on held fine. Every PC test of the check
+  had a fixed limit.
+- **Rule now.** A protection threshold that follows a set point follows it the way the hardware does. When the set
+  point is lowered, the check comes down over a few loop time constants (demo5v: 10 ms), since what flowed under the
+  old limit was allowed a moment ago; when it is raised, the check uses the new value at once. Test both directions,
+  and a dead loop (it must still trip, later), on the PC.
+- **How to apply.** In a self-test, change a set point the way a user would (here: lower the limit while the load
+  draws more) at least once, and print why the output went off whenever a step finds it off.

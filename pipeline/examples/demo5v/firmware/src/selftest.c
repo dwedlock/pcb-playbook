@@ -316,6 +316,7 @@ static void output_load(void)
         tag("FAIL", "U6");
         con_printf("no current read with the resistor on J2 (%s A, %s V): is it connected?\n", fmt_f(a, i, 4),
                    fmt_f(b, v, 3));
+        if (sup_mode() != M_ON) con_printf("the output went off: %s\n", sup_off_text(sup_off_reason()));
         goto done;
     }
     float tol = i_tol(want), err_i = fabsf(i - want);
@@ -326,7 +327,8 @@ static void output_load(void)
     con_printf("holds %s V at %s A (asked %s V)\n", fmt_f(a, v, 3), fmt_f(b, i, 3), fmt_f(c, vt, 3));
     range("U2", "+6V with the load on", meas.v6, 5.8f, 6.2f, "V", 2);
 
-    /* the current limit at 0.100 A, held (the timed trip paused for this step only) */
+    /* the current limit at 0.100 A, held (the timed trip paused for this step only). It is lowered while the load
+     * draws more, as a user would: 0.1.3 and earlier tripped here on the over-current check (board 1, 2026-12-12) */
     sup_hold_limit_trip(true);
     sup_set_i(0.100f);
     sup_set_v(0.25f * r > 5.0f ? 5.0f : 0.25f * r);
@@ -338,6 +340,7 @@ static void output_load(void)
     else tag("FAIL", "U7B, D8");
     con_printf("limit 0.100 A holds at %s A, the output at %s V (within %s A%s)\n", fmt_f(a, i, 4), fmt_f(b, v, 3),
                fmt_f(c, i_tol(0.100f), 4), cal_amps_done() ? "" : "; 'cal i' brings it to 2 % + 5 mA");
+    if (sup_mode() != M_ON) con_printf("the output went off: %s\n", sup_off_text(sup_off_reason()));
     tag(pf(lim), "U5");
     con_printf("the firmware sees the limit (the red light blinks)\n");
     sup_off();

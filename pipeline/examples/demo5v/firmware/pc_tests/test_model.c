@@ -148,6 +148,34 @@ static void test_trip(void)
     for (n = 1; n <= 100 && !k; n++) k = trip_tick(&t, 3.0f, 0.0f, 0.2f, 0.1f, 25.0f, 1000, false, &lim);
     CHECK(k == TRIP_OVER_I && n - 1 == 5, "current well over the limit: off after 5 ms (got %d at %u)", k, n - 1);
 
+    /* the limit lowered while a load draws more (board 1, 2026-12-12): 0.200 A flowing under 0.300 A, then 0.100 A.
+     * The loop: ISET's 1 ms filter, then U7B 3 ms late out of saturation, then the ADC's half-a-step filter. */
+    for (int broken = 0; broken < 2; broken++) {
+        trip_reset(&t);
+        float iset = 0.300f, ia = 0.200f, ifl = 0.200f, hist[4] = {0.3f, 0.3f, 0.3f, 0.3f};
+        k = 0;
+        for (n = 1; n <= 20; n++) k = trip_tick(&t, 2.0f, 2.0f, 0.200f, 0.300f, 25.0f, 30, true, &lim);
+        for (n = 1; n <= 200 && !k; n++) {
+            iset += (0.100f - iset) * 0.632f;
+            for (int j = 3; j > 0; j--) hist[j] = hist[j - 1];
+            hist[0] = iset;
+            ia = broken ? 0.200f : (0.200f < hist[3] ? 0.200f : hist[3]);
+            ifl += (ia - ifl) * 0.5f;
+            k = trip_tick(&t, 2.0f, ia * 10.0f, ifl, 0.100f, 25.0f, 30, true, &lim);
+        }
+        if (!broken)
+            CHECK(k == 0, "limit lowered from 0.3 to 0.1 A under a 0.2 A load, loop 4 ms late: no trip (got %d)", k);
+        else
+            CHECK(k == TRIP_OVER_I && n - 1 <= 25, "the same with a dead loop: over-current trip in %u ms", n - 1);
+    }
+    trip_reset(&t);
+    k = 0;
+    for (n = 1; n <= 20; n++) k = trip_tick(&t, 2.0f, 2.0f, 0.050f, 0.100f, 25.0f, 30, false, &lim);
+    for (n = 1; n <= 100 && !k; n++) k = trip_tick(&t, 2.0f, 2.0f, 0.300f, 0.300f, 25.0f, 30, false, &lim);
+    CHECK(k == 0, "the limit raised to 0.3 A and 0.3 A flows: no trip");
+    for (n = 1; n <= 100 && !k; n++) k = trip_tick(&t, 2.0f, 0.0f, 0.400f, 0.300f, 25.0f, 30, false, &lim);
+    CHECK(k == TRIP_OVER_I && n - 1 == 5, "a raised limit counts at once: 0.4 A over 0.3 A trips in 5 ms (%u)", n - 1);
+
     trip_reset(&t);
     k = 0;
     for (n = 1; n <= 2000 && !k; n++) k = trip_tick(&t, 3.0f, 0.0f, 0.1f, 0.1f, 25.0f, 30, true, &lim);

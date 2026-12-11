@@ -125,6 +125,7 @@ void trip_reset(trip_t *t)
     t->v_exp = 0.0f;
     t->limiting_ms = t->over_i_ms = t->over_v_ms = 0;
     t->last_limit_ms = 1000000u;
+    t->i_ref = NAN;
 }
 
 int trip_tick(trip_t *t, float target, float vout, float iload, float i_limit, float temp_c,
@@ -142,7 +143,14 @@ int trip_tick(trip_t *t, float target, float vout, float iload, float i_limit, f
         t->limiting_ms = 0;
         if (t->last_limit_ms < 1000000u) t->last_limit_ms++;
     }
-    t->over_i_ms = iload > i_limit * 1.05f + 0.030f ? t->over_i_ms + 1 : 0;
+    /* The over-current check (a failed limit loop) follows a lowered limit down over about 10 ms: ISET's 1 ms filter
+     * and U7B coming out of saturation take a few ms to pull the current down, and what flowed under the old limit
+     * was allowed a moment ago. Board 1 (2026-12-12): 0.135 A flowing under a 0.3 A limit, the limit set to 0.100 A
+     * while on: the check, then at once 1.05 x 0.100 + 0.030 = 0.135 A, tripped before the loop took over. A
+     * raised limit counts at once. */
+    if (!(t->i_ref >= i_limit)) t->i_ref = i_limit;
+    else t->i_ref += (i_limit - t->i_ref) * 0.09516f;     /* 1 - exp(-1 ms / 10 ms) */
+    t->over_i_ms = iload > t->i_ref * 1.05f + 0.030f ? t->over_i_ms + 1 : 0;
     float vref = target > t->v_exp ? target : t->v_exp;
     t->over_v_ms = vout > vref * 1.1f + 0.3f ? t->over_v_ms + 1 : 0;
 

@@ -40,7 +40,7 @@ STAGES = [
     ("Fab package and the order", "before the fab stage, and again on order day",
      ["6g", "58", "59", "69", "80", "54", "43", "5", "5b", "86"]),
     ("Arrival and assembly", "when the boards come back",
-     ["8", "54", "60", "61", "89", "94", "95"]),
+     ["8", "54", "60", "61", "89", "94", "95", "96"]),
 ]
 
 HEAD = re.compile(r"^## (\d+[a-z]?)\. (.+?)\s*$")

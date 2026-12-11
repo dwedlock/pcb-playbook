@@ -93,6 +93,7 @@ typedef struct {
     uint32_t over_i_ms;     /* how long the current has been well over the limit (a failed loop) */
     uint32_t over_v_ms;     /* how long the output has been well over its set point */
     uint32_t last_limit_ms; /* ms since the output was last at the limit (for the blinking light) */
+    float i_ref;            /* the limit the over-current check uses: follows a lowered limit down over ~10 ms */
 } trip_t;
 
 enum { TRIP_NONE = 0, TRIP_LIMIT, TRIP_OVER_I, TRIP_OVER_V, TRIP_HOT };
