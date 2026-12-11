@@ -101,7 +101,9 @@ an assembled board will fix it. This is the step that would have split mother_ha
    board comes out at about 40 px/mm, enough for every part's presence and for IC and diode orientation; 0402 polarity and
    fine-pitch bridges need step 1.3. Empty pads show the ordered finish (gold for ENIG, bright silver for HASL). Pads
    in bare copper mean the finish was left off or a mask layer was lost: stop and ask the fab, with the files that were
-   ordered (mother_hat rev A, `docs/02` section 54).
+   ordered (mother_hat rev A, `docs/02` section 54). Look again from another angle first: a flat HASL pad is a mirror
+   and takes the colour of whatever is above the board. On demo5v rev B (2026-12-11) a mounting-hole ring and a
+   fiducial looked like bare copper in the whole-board photo and were silver in a close-up of the same corner.
 2. **Parts the fab's preview showed turned.** First on the list: the fab's library had them turned once, so check that
    the correction held (mother_hat rev B: Q1, Q2, U5, and U9 to be safe).
 3. **Close-ups.** One photo per window (a phone in macro mode at about 10 cm, or a USB microscope), framed like
