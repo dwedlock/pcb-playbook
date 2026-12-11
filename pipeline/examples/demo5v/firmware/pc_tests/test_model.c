@@ -201,8 +201,24 @@ static void test_text(void)
     CHECK(crc32_update(crc32_update(0, "1234", 4), "56789", 5) == 0xCBF43926u, "CRC32 in pieces");
 }
 
+/* the test resistor: 0.2 A into 10 ohm as before; capped at 0.5 W and 4.5 V; 33 and 40 ohm still pass a 0.1 A limit */
+static void test_load(void)
+{
+    CHECK(NEAR(load_volts(0.200f, 10.0f), 2.0f, 1e-4f), "10 ohm: 2.0 V");
+    CHECK(NEAR(load_volts(0.200f, 2.0f), 0.4f, 1e-4f), "2 ohm: 0.4 V");
+    CHECK(NEAR(load_volts(0.050f, 33.0f), 1.65f, 1e-4f), "33 ohm, 50 mA: 1.65 V");
+    for (float r = R_LOAD_MIN; r <= R_LOAD_MAX + 1e-3f; r += 0.5f) {
+        float v = load_volts(0.200f, r);
+        CHECK(v <= 4.5f + 1e-4f && v * v / r <= R_LOAD_W + 1e-4f, "%.1f ohm: %.3f V, %.3f W", r, v, v * v / r);
+        CHECK(5.0f / r > 0.100f * 1.2f, "%.1f ohm: 5 V must push past the 0.100 A limit", r);
+        float lim2 = 0.75f * 5.0f / r > 0.150f ? 0.150f : 0.75f * 5.0f / r;
+        CHECK(5.0f / r > lim2 * 1.3f && lim2 - 0.050f >= 0.04f, "%.1f ohm: cal i's second limit %.3f A", r, lim2);
+    }
+}
+
 int main(void)
 {
+    test_load();
     test_conversions();
     test_set_points();
     test_limits();

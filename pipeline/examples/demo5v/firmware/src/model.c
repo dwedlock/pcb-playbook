@@ -219,3 +219,12 @@ uint32_t crc32_update(uint32_t crc, const void *data, uint32_t len)
     }
     return ~crc;
 }
+
+float load_volts(float i_want, float r_load)
+{
+    float v = i_want * r_load;
+    float v_w = sqrtf(R_LOAD_W * r_load);
+    if (v > v_w) v = v_w;
+    if (v > 4.5f) v = 4.5f;
+    return v;
+}

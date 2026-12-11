@@ -289,19 +289,19 @@ static void output_no_load(void)
 static void output_load(void)
 {
     char a[16], b[16], c[16], d[16];
-    const char *ans = ask("Next a resistor across J2: 2 to 20 ohm, 1 W or more (10 ohm is best). Connect it and "
-                          "type its value in ohms (measured, if you can), or skip: ");
+    const char *ans = ask("Next a resistor across J2: 2 to 40 ohm, 0.25 W or more (on for about 2 s; 10 ohm is "
+                          "best). Connect it and type its value in ohms (measured, if you can), or skip: ");
     if (stopped) return;
     float r;
     /* 2 ohm works too (board 1 had one): the leads and J2's screws then add a few per cent to V / R, inside the
      * pre-calibration tolerance, and Q1 carries about 1 W for under a second */
-    if (!parse_f(ans, &r) || r < 2.0f || r > 20.0f) {
+    if (!parse_f(ans, &r) || r < R_LOAD_MIN || r > R_LOAD_MAX) {
         tag("SKIP", "U6, U7B, D8, U8");
         con_printf("load steps not run\n");
         return;
     }
-    /* about 0.2 A held at a set voltage: the current read-back against V / R */
-    float vt = 0.2f * r > 4.5f ? 4.5f : 0.2f * r;
+    /* about 0.2 A (less with a high resistor) held at a set voltage: the current read-back against V / R */
+    float vt = load_volts(0.200f, r);
     sup_set_i(0.300f);
     sup_set_v(vt);
     const char *err = sup_on();
@@ -324,7 +324,7 @@ static void output_load(void)
                "tolerance)\n", fmt_f(a, i, 4), fmt_f(b, want, 4), fmt_f(c, tol, 4));
     tag(pf(fabsf(v - vt) <= v_tol(vt) + 0.02f), "Q1, U7A");
     con_printf("holds %s V at %s A (asked %s V)\n", fmt_f(a, v, 3), fmt_f(b, i, 3), fmt_f(c, vt, 3));
-    range("U2", "+6V at about 0.2 A", meas.v6, 5.8f, 6.2f, "V", 2);
+    range("U2", "+6V with the load on", meas.v6, 5.8f, 6.2f, "V", 2);
 
     /* the current limit at 0.100 A, held (the timed trip paused for this step only) */
     sup_hold_limit_trip(true);

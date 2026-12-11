@@ -46,6 +46,11 @@ enum {
 #define T_DERATE    60.0f     /* deg C: start lowering the Q1 power */
 #define T_HOT_FULL  80.0f
 #define T_TRIP_FW   82.0f     /* firmware trip; the hardware trip (U9B) is about 88 C */
+
+/* the test resistor on J2 for the self-test's load steps and 'cal i' (10 ohm is best) */
+#define R_LOAD_MIN  2.0f
+#define R_LOAD_MAX  40.0f     /* 5 V must still push past a 0.100 A limit (5 V / 40 ohm = 0.125 A) */
+#define R_LOAD_W    0.5f      /* the most the steps put into it */
 #define TRIP_MS_DEFAULT 30u   /* over the limit this long: off (scope bench test: trip into a short under 50 ms) */
 
 /* ---- conversions ---- */
@@ -101,6 +106,9 @@ int trip_tick(trip_t *t, float target, float vout, float iload, float i_limit, f
 char *fmt_f(char *buf, float v, int dec);
 /* Parses a decimal number ("3.30", "0.1", "-0.5", "100m" = 0.100). Returns false if it is not one. */
 bool parse_f(const char *s, float *out);
+
+/* the output voltage that drives about i_want through r_load, kept to 4.5 V and to R_LOAD_W in the resistor */
+float load_volts(float i_want, float r_load);
 
 uint32_t crc32_update(uint32_t crc, const void *data, uint32_t len);
 

@@ -1,11 +1,11 @@
 # demo5v firmware
 
 The firmware for the demo5v USB bench supply (rev B): a USB serial console that sets the output, reads it back, keeps
-it inside its limits, and a self-test that prints a pass or fail for each part. Version 0.1.2, 2026-12-12, for the
+it inside its limits, and a self-test that prints a pass or fail for each part. Version 0.1.3, 2026-12-12, for the
 bring-up of board 1. 0.1.0 ran its self-test on board 1 that evening (`../BRINGUP_demo5v_revB.md`): USB, the ADC, the
 set points, the latch and the output at no load work; the load steps, the calibration and the bench trips are not yet
 tried on copper. 0.1.1 changed only the self-test's latch-off checks (below); 0.1.2 lets the self-test and `cal i`
-take a resistor from 2 ohm up (it was 5). The arithmetic is tested on a PC
+take a resistor from 2 ohm up (it was 5); 0.1.3 takes up to 40 ohm (it was 20) and keeps the resistor under 0.5 W. The arithmetic is tested on a PC
 (`make test`) and the image boots in an emulator.
 
 This board is a worked example, not a certified instrument. It does not replace a qualified engineer or your local
@@ -42,7 +42,7 @@ electrical rules (`DISCLAIMER.md` at the top of the repository); you build and u
 The chip's own ROM bootloader takes the firmware over USB. Nothing on the board can be damaged by a failed flash:
 hold BOOT and plug in again, and flash again.
 
-1. Get the image: `demo5v_fw_0.1.2.bin` (in `release/`, or the one attached in the bring-up thread).
+1. Get the image: `demo5v_fw_0.1.3.bin` (in `release/`, or the one attached in the bring-up thread).
 2. Get **dfu-util**: `dfu-util-0.11-binaries.tar.xz` from <https://dfu-util.sourceforge.net/releases/>. In a terminal,
    `tar -xf dfu-util-0.11-binaries.tar.xz` gives `dfu-util-0.11-binaries\win64\dfu-util.exe`.
 3. Unplug the board from everything, J2 included. **Hold BOOT (SW1), plug the USB-C cable in, let go.** The green light
@@ -52,7 +52,7 @@ hold BOOT and plug in again, and flash again.
 5. In the folder with `dfu-util.exe`:
 
    ```
-   dfu-util -a 0 -d 0483:df11 -s 0x08000000:leave -D demo5v_fw_0.1.2.bin
+   dfu-util -a 0 -d 0483:df11 -s 0x08000000:leave -D demo5v_fw_0.1.3.bin
    ```
 
    It erases and writes about 37 KB, then the chip starts the firmware.
@@ -72,7 +72,8 @@ read
 selftest
 ```
 
-Have a 10 ohm resistor of 1 W or more to hand for the self-test's last part (anything from 2 to 20 ohm will do), and a multimeter for the calibration.
+Have a 10 ohm resistor of 1 W or more to hand for the self-test's last part (anything from 2 to 40 ohm will do; it is
+on for about 2 s, so 0.25 W is enough there), and a multimeter for the calibration.
 Copy the whole self-test text into the bring-up thread (or save it to a file): it goes into the board's test report.
 
 ## The self-test
@@ -105,8 +106,11 @@ passes (the gate P estimate), and a miss of up to three times that is a WARN tha
 Gate P's accuracy item: the scope's figures are met after a one-time calibration against a multimeter.
 
 - `cal v`: nothing on J2, the meter (DC volts) across J2. The board makes 1.0 V and 4.5 V; you type each reading.
-- `cal i`: the 10 ohm (2 to 20 ohm) resistor in series with the meter (DC amps, its 10 A socket) across J2. Two currents held by the voltage loop
-  (about 50 and 200 mA), then two held by the limit (50 and 150 mA); you type each reading.
+- `cal i`: the 10 ohm (2 to 40 ohm, 0.5 W or more: it stays on while you read) resistor in series with the meter (DC
+  amps, its 10 A socket) across J2. Two currents held by the voltage loop (about 50 and 200 mA; above 12.5 ohm the
+  second is less, to keep the resistor at 0.5 W), then two held by the limit (50 and 150 mA; above 25 ohm the second is
+  0.75 x 5 V / R, so that 5 V can still push past it); you type each reading. From 30 ohm up the current never passes
+  0.17 A, and the board suggests the meter's 200 mA range, which reads ten times finer than the 10 A socket.
 
 Each gives a gain and an offset, shown before it asks to save them. They are kept in the last 2 KB page of flash with
 a CRC, survive a firmware update, and are refused if any gain is outside 0.9 to 1.1. `cal clear` goes back to the
@@ -134,7 +138,7 @@ repository.
 | `src/main.c`, `src/console.c` | the commands and the USB serial console |
 | `src/usb_descriptors.c` | the USB device (one serial port) |
 
-## Later (not in 0.1.2)
+## Later (not in 0.1.3)
 
 - The watchdog option byte (gate P item 60): one write of the option bytes over the same bootloader. It needs the
   owner's go, as it changes the chip's configuration for good (it can be written back).

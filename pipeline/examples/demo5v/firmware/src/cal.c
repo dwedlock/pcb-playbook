@@ -153,16 +153,21 @@ static void cal_volts(void)
 
 static void cal_amps(void)
 {
-    char a[16];
+    char a[16], b[16];
     sup_off();
-    const char *ans = con_ask("Current calibration. Put a resistor (2 to 20 ohm, 1 W or more; 10 ohm is best) in "
-                              "series with your meter (DC amps, its 10 A socket) across J2, and type the resistor's "
-                              "value in ohms: ", 300000u);
+    const char *ans = con_ask("Current calibration. Put a resistor (2 to 40 ohm, 0.5 W or more: it stays on while "
+                              "you read the meter; 10 ohm is best) in series with your meter (DC amps, its 10 A "
+                              "socket) across J2, and type the resistor's value in ohms: ", 300000u);
     float rl;
-    if (!parse_f(ans, &rl) || rl < 2.0f || rl > 20.0f) {
+    if (!parse_f(ans, &rl) || rl < R_LOAD_MIN || rl > R_LOAD_MAX) {
         con_puts("not started\r\n");
         return;
     }
+    /* above 30 ohm nothing here passes 5 V / 30 ohm = 0.17 A: a 200 mA range reads it ten times finer than 10 A */
+    if (rl >= 30.0f)
+        con_printf("With %s ohm the current stays under %s A: if your meter has a 200 mA range (its mA socket), use "
+                   "that now; it reads ten times finer than the 10 A socket.\n", fmt_f(a, rl, 1),
+                   fmt_f(b, 5.0f / rl, 2));
     cal_t old = settings.cal;
     float v0 = settings.v_set, i0 = settings.i_set;
     settings.cal.irb_k = settings.cal.ilim_k = 1.0f;
@@ -173,8 +178,7 @@ static void cal_amps(void)
     static const float amps[2] = {0.050f, 0.200f};
     sup_set_i(0.300f);
     for (int k = 0; k < 2 && ok; k++) {
-        float v = amps[k] * rl;
-        sup_set_v(v > 4.5f ? 4.5f : v);
+        sup_set_v(load_volts(amps[k], rl));
         if (k == 0) {
             const char *err = sup_on();
             if (err) { con_printf("on refused: %s\n", err); ok = false; break; }
@@ -182,13 +186,15 @@ static void cal_amps(void)
         ok = settle(800);
         if (!ok) break;
         r[k] = meas.iload;
-        con_printf("about %s A flowing. ", fmt_f(a, amps[k], 3));
+        con_printf("about %s A flowing. ", fmt_f(a, load_volts(amps[k], rl) / rl, 3));
         m[k] = meter("Type the meter's reading in amps (0.0503, or 50.3m): ", 0.005f, 0.6f);
         ok = !isnan(m[k]) && sup_mode() == M_ON;
     }
     /* two limits, each with the voltage asked at twice what the limit allows, plus 0.25 V so that a low resistor
-     * with the meter's own resistance in series still reaches the limit: the limit itself */
-    static const float lims[2] = {0.050f, 0.150f};
+     * with the meter's own resistance in series still reaches the limit: the limit itself. The second is 0.150 A,
+     * or less with a high resistor, so that 5 V can still push past it (33 ohm: 0.114 A). */
+    float lims[2] = {0.050f, 0.75f * 5.0f / rl};
+    if (lims[1] > 0.150f) lims[1] = 0.150f;
     sup_hold_limit_trip(true);
     for (int k = 0; k < 2 && ok; k++) {
         sup_set_i(lims[k]);
@@ -196,6 +202,12 @@ static void cal_amps(void)
         sup_set_v(v > 5.0f ? 5.0f : v);
         ok = settle(800);
         if (!ok) break;
+        if (!meas.limiting) {
+            con_printf("the output is not at the limit (%s A flowing): a resistor this high cannot reach it\n",
+                       fmt_f(a, meas.iload, 4));
+            ok = false;
+            break;
+        }
         r[2 + k] = lims[k];
         con_printf("limit asked %s A. ", fmt_f(a, lims[k], 3));
         m[2 + k] = meter("Type the meter's reading in amps: ", 0.005f, 0.6f);

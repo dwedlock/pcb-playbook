@@ -150,3 +150,18 @@ calibration, and Q1 carries about 1 W: under a second in the self-test, for as l
 harmed. `cal i`'s two limit points now ask 0.25 V more than twice the limit's voltage, so a low resistor plus the
 meter's own resistance still reaches the limit. Image `firmware/release/demo5v_fw_0.1.2.bin`, sha256 `ef3ab7af...52ce9f15`;
 boots in the emulator. Not yet run on board 1.
+
+### 2 ohm run and firmware 0.1.3 (2026-12-12)
+
+0.1.2's self-test with the 2 ohm resistor gave a FAIL line; the window was closed before the output was copied, so
+which line is not known (recorded as a CHECK). At 2 ohm the leads and J2's screws (0.1 to 0.3 ohm) and a cheap meter's
+own lead resistance, when the resistor is measured, move V / R by 5 to 15 %: most likely the current read-back.
+
+The owner then found a 33 ohm resistor. 0.1.3 takes 2 to 40 ohm (2 to 20 before). The steps' voltage now comes from
+one function (`load_volts`, model.c): about 0.2 A, but never more than 0.5 W in the resistor or 4.5 V, so 33 ohm runs
+at 4.06 V and 0.123 A. The self-test's 0.100 A limit step still works up to 40 ohm (5 V / 40 ohm = 0.125 A). In
+`cal i` the second limit point is 0.75 x 5 V / R above 25 ohm (33 ohm: 0.114 A), the step checks that the output is
+really at the limit, the prompt prints the current that really flows, and from 30 ohm up it suggests the meter's
+200 mA range. The self-test asks for 0.25 W or more (on for about 2 s); `cal i` asks for 0.5 W (on while the meter is
+read). Image `firmware/release/demo5v_fw_0.1.3.bin`, sha256 `16552b9b...0f424f84`; `make test` 342 checks; boots in the
+emulator. Not yet run on board 1.
