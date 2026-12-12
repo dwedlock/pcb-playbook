@@ -58,8 +58,9 @@ RESULTS = ("PASS", "FAIL", "CHECK", "INFO")
 STATES = ("in design", "designed", "ordered", "built", "verified", "superseded")
 KINDS = ("arrival", "power", "code", "function", "field", "rework", "other")
 # folders that are never a board of their own: frozen gate copies, outputs, templates, test fixtures, old one-offs
-SKIP_DIRS = re.compile(r"^(\.git|\.github|node_modules|__pycache__|board_template|regression|evals|legacy|reference|"
-                       r"gate[SPFABR]|fab|route|arrival|logs|renders|research|review|archive.*|test_logs|"
+# (.tmp: a test run's scratch boards; deps: libraries a firmware build fetches)
+SKIP_DIRS = re.compile(r"^(\.git|\.github|\.tmp|deps|node_modules|__pycache__|board_template|regression|evals|legacy|"
+                       r"reference|gate[SPFABR]|fab|route|arrival|logs|renders|research|review|archive.*|test_logs|"
                        + re.escape(FOLDER) + r")$")
 DATE_LINE = re.compile(r"^\| Report date \|.*$", re.M)
 INDEX_DATE = re.compile(r"^Report date: .*$", re.M)

@@ -1,0 +1,65 @@
+* demo5v rev B: the current limit lowered from 0.3 A to 0.05 A while 33 ohm draws 0.12 A (cal i, board 1, 2026-12-12)
+.include models.inc
+.param vset2=1.42 iset2=0.1226 kp=25.6 cgs=3.3n cvs=1u vset=2.0 iset=1.0 cload=1n rgs=1k re=150 rf1=3.3k cf1=1u rf2=100 cf2=100n cout=60u ro1=2.2k vto=-1.9 cgd=0.3n rload=12.5 rin2=4.7k
+Vrail rail0 0 6.0
+Rrail rail0 rail 0.05
+Crail rail 0 44u
+Rs rail s 0.1
+M1 d g s s PFET W=1 L=1
+Cgs g s {cgs}
+Cgd g d {cgd}
+Rgs s g {rgs}
+Q1 g b e Q3904
+Rb1 drive b 10k
+Rb2 b 0 22k
+Re e 0 {re}
+Dser d out DSS
+Cout out co {cout}
+Resr co 0 5m
+Rfa out fb 15k
+Rfb fb 0 10k
+Rbias fb vb 1meg
+Vb vb 0 3.3
+Dsk out cs DSCH
+Qs cs bs es Q3904
+Res es 0 33
+Rsb1 vb bs 2.2k
+Rsb2 bs 0 1k
+* enable clamp (flip-flop Q through a Schottky)
+Ven en 0 PWL(0 0 1m 0 1.01m 3.3)
+Den drive en DSCH
+* CV amp
+Vdac dac 0 PWL(0 0 2m 0 2.01m 1.624 60m 1.624 60.01m {vset2})
+Rvs dac vset 10k
+Cvs vset 0 {cvs}
+XU1 vset fb o1 0 OPA
+Ro1 o1 drive {ro1}
+Qa1 ca1 ba1 o1 Q3906
+Da1 ca1 fb D4148
+Rba1 ba1 drive 10k
+Rf1 drive f1 {rf1}
+Cf1 f1 fb {cf1}
+* CC amp
+Viset isetr 0 PWL(0 0.625 60m 0.625 60.01m {iset2})
+Rsi isetr isetn 10k
+Csi isetn 0 100n
+XI rail s isense INA
+Rin2 isense n2 {rin2}
+XU2 isetn n2 o2 0 OPA
+Do2 drive o2 DSCH
+Qa2 ca2 ba2 o2 Q3906
+Da2 ca2 n2 D4148
+Rba2 ba2 drive 10k
+Rf2 drive f2 {rf2}
+Cf2 f2 n2 {cf2}
+* load
+Cl out 0 {cload}
+Rl out 0 33
+.model SWM SW(RON=1m ROFF=10meg VT=0.5)
+.tran 5u 200m 0 5u
+.control
+set noaskquit
+run
+wrdata limit_lowered.txt v(out) v(drive) v(o2) v(o1) v(isense) v(isetn) v(fb) v(n2) i(Vrail)
+.endc
+.end

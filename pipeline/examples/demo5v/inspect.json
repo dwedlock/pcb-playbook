@@ -21,10 +21,10 @@
    "input": "VBUS",
    "limit_ma": 200,
    "idle_ma": [
-    3,
-    80
+    10,
+    40
    ],
-   "note": "The idle current is an estimate: nobody has measured this board yet, and the first good board sets it for the rest. A blank microcontroller may start its USB bootloader, which is normal. Stop if any part is warm to the touch.",
+   "note": "Board 1 drew 20 mA here on 2026-12-11 with a blank microcontroller (the first measured board; this range is built around it). Loaded firmware changes the idle current. Stop if any part is warm to the touch.",
    "expect": {
     "VBUS": [
      4.75,
@@ -46,5 +46,21 @@
    }
   }
  ],
- "test_code": "the firmware's self-test command (not written yet: KNOWN_ISSUES.md); until then these readings are the whole check"
+ "test_code": "the firmware's self-test command (not written yet: KNOWN_ISSUES.md); until then these readings are the whole check",
+ "measured_ohm": {
+  "+3V3": {
+   "ohm": [
+    220,
+    270
+   ],
+   "note": "boards 1 and 2, 2026-12-11; the rail's chips load it below its resistors (diode test 0.26 V: no short)"
+  },
+  "+3V3A": {
+   "ohm": [
+    240,
+    240
+   ],
+   "note": "board 1, 2026-12-11; joined to +3V3 by R5 2.2 ohm"
+  }
+ }
 }

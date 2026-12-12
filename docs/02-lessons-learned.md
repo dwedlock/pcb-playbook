@@ -3035,3 +3035,68 @@ the rule check had no errors. Numbers are in `docs/12-compact-boards.md`, "The s
   general hole-to-hole figure where the rules file allows the via-to-via one. A corner radius smaller than the pour's
   inset made the pour outline cross itself, one stray zone per corner. All three are fixed.
 
+
+## 94. Writing the firmware the day the boards came: three promises the papers made that nothing could keep (playbook demo5v rev B, 2026-12-11)
+
+- **What happened.** demo5v's firmware was written once the boards had passed their arrival check, against the
+  approved gate P sheet and scope. Three things on paper could not be built as written:
+  1. Gate P item 59 says a press of the OFF button "also tells the firmware to clear a 'tripped' light". The button
+     pulls CLRn straight to ground, and the microcontroller cannot read CLRn (U8's own test note says so). With the
+     output already off, a press changes nothing the firmware can see.
+  2. The scope caps the USB port's load by output power: "1.5 W (5.0 V at 300 mA, or 500 mA up to 3.0 V)". A linear
+     output draws its current from the rail above it whatever its own voltage, so 500 mA at 3 V draws as much from
+     the port as 500 mA at 5 V, about 0.7 A: more than an old port gives. The firmware caps the current instead.
+  3. Gate P item 60 rests on the watchdog being "switched on in its option bytes", which is a write to the chip that
+     no stage owned. The first flash leaves the option bytes as they left the factory.
+
+  Two traps on the way, for the STM32F0 with TinyUSB: the USB block's clock and the clock recovery (CRS) are the
+  application's job (the driver's header lists them; the first build forgot the clock), and a `NOLOAD` `.bss` placed
+  after a `> RAM AT > FLASH` `.data` gets a load address in flash, on top of a CRC word placed after it.
+- **Rule now.** At gate P, every item that says "the firmware does X" names the signal the firmware reads for it and
+  the pin; the schematic reviewer checks that pin in `design.py`. A cap that protects a source is written as the
+  current drawn from that source, not as output power. A chip setting a gate relies on (option bytes, fuses, a
+  bootloader lock) goes on the revision's "Still to test" list (`HW_TESTS.json` `open`) when the gate is approved, so
+  it is not lost between gate P and bring-up.
+- **How to apply.** Write the firmware before the boards arrive where you can, against `board.py` PART_TESTS, and keep
+  its arithmetic in a file with no register access so it can be tested on a PC (demo5v: `firmware/src/model.c`,
+  108 checks). Say in the bring-up log which choices differ from the papers, for the owner to overrule. Put a
+  check-sum in the image and have the self-test check it, so a part-flashed chip shows as a FAIL on U5, not as odd
+  readings.
+
+## 95. "Off" read 0.15 V: an anti-wind-up clamp fed the output through its feedback divider (playbook demo5v rev B, 2026-12-11)
+
+- **What happened.** Board 1's first self-test held the output latch off (D10 then clamps the loop's DRIVE line low)
+  and raised the voltage set point to 1.0 V (2.5 V out) for 300 ms. The output, 0.009 V a moment before with the set
+  point at 0, read 0.153 V. The board was built right; the design let it happen. The voltage amplifier U7A, finding FB
+  below its set point, turned on its anti-wind-up transistor Q4, which feeds FB through D7 so that the amplifier does
+  not run to its rail while something else holds DRIVE. With DRIVE held for good, U7A pushed FB all the way to the set
+  point through Q4 and D7, and FB reaches the output through R32 (15k). The standing load (Q3, D6) stopped it near
+  0.2 V. A simulation of that state (`pipeline/examples/demo5v/research/sim/latch_off.cir`) shows FB at the set point
+  with DRIVE at 0.16 V; with D7 taken out the output stays at 0.017 V. The gate P simulation covered the loop switched
+  on, a load step and a short, never "held off with a set point up". The next check (R34, the latch on with both set
+  points 0) then read 0.130 V: the creep from the step before, still on the output capacitors.
+- **Rule now.** Current fed into a feedback node (an anti-wind-up clamp, a bias, a soft-start) comes out at the output
+  through the divider whenever something overrides the loop. At gate P, simulate each state in which something other
+  than the loop holds the drive (a latch, a supervisor, the other loop) with the set point at its highest, and read
+  the output. Where it is not 0, either the signal that holds the drive also holds the set point at 0, or the papers
+  say that "off" relies on the firmware writing 0.
+- **How to apply.** In a self-test, a check that reads a slow node (an output with tens of microfarads on it) first
+  waits for that node to settle from the step before, and a step that leaves charge behind is followed by a
+  bleed-down wait. Test a clamp by the line it clamps (here DRIVE, read through DRIVE_MON), not only by what is
+  downstream of it.
+
+## 96. A backup over-current check tripped when the limit was lowered under load (playbook demo5v rev B, 2026-12-12)
+
+- **What happened.** The demo5v firmware has a backup check behind the analog current limit: more than 1.05 x the
+  limit + 30 mA for 5 ms means the limit loop failed, so the output goes off. Board 1's self-test held 0.135 A into a
+  33 ohm resistor under a 0.300 A limit, then lowered the limit to 0.100 A with the output on. The check used the new
+  limit at once (threshold 0.135 A, where the current already was), and the loop took more than 5 ms to pull the
+  current down: ISET's 1 ms filter, then the limit amplifier coming out of saturation, then the ADC's own filter. The
+  output went off and the step read 0 A. The same limit from a fresh switch-on held fine. Every PC test of the check
+  had a fixed limit.
+- **Rule now.** A protection threshold that follows a set point follows it the way the hardware does. When the set
+  point is lowered, the check comes down over a few loop time constants (demo5v: 10 ms), since what flowed under the
+  old limit was allowed a moment ago; when it is raised, the check uses the new value at once. Test both directions,
+  and a dead loop (it must still trip, later), on the PC.
+- **How to apply.** In a self-test, change a set point the way a user would (here: lower the limit while the load
+  draws more) at least once, and print why the output went off whenever a step finds it off.

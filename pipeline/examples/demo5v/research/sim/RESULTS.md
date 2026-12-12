@@ -47,3 +47,19 @@ is removed.
 
 The boost stage (the MT3608 datasheet circuit), the USB side, the latch and trips (logic), the reverse-voltage detector
 (Q6), heat. Part tolerances beyond the corners listed.
+
+## After bring-up: the latch held off with a set point up (`latch_off.cir`, 2026-12-11)
+
+Board 1's self-test (firmware 0.1.0) raised the voltage set point to 1.0 V for 300 ms with the latch off and read
+0.153 V on the output, where it expected 0 V. This state was never simulated before the order. `ngspice -b
+latch_off.cir` gives 0.127 V at 300 ms, with FB held at the set point (1.000 V) and DRIVE at 0.16 V: U7A turns on its
+anti-wind-up path (Q4, D7), which lifts FB, and FB reaches the output through R32. With D7 taken out of the netlist
+the output stays at 0.017 V. The standing load (Q3, D6) holds the creep near 0.15 to 0.2 V at any set point (0.154 V
+at 2.0 V). Lesson 95; `KNOWN_ISSUES.md`.
+
+## After bring-up: the limit lowered under load (`limit_lowered.cir`, 2026-12-12)
+
+`cal i` on board 1 lowers the limit from 0.3 A to 0.05 A while 33 ohm draws 0.12 A, and found only 2.8 mA (the
+owner's meter was not conducting reliably then). The netlist is `output_stage.cir` with a 33 ohm load from the start,
+ISET's 1 ms filter (10k, 100 nF) added and the DACs stepped at 60 ms. `ngspice -b limit_lowered.cir`: the current
+starts falling within 1 ms, passes 68 mA at 3 ms and holds 51 mA at 1.69 V from about 8 ms; nothing winds up.

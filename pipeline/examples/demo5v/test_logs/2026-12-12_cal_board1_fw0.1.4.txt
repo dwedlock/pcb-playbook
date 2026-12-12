@@ -1,0 +1,52 @@
+> cal v
+Voltage calibration. Unplug everything from J2 and put your meter (DC volts) across J2. Ready? y/n: y
+output asked 1.000 V. Type the meter's reading in volts: 0.99V
+output asked 4.500 V. Type the meter's reading in volts: 4.46
+calibration: none stored (the design's values)
+  voltage made:    true = 0.99143 x asked + -0.0014 V  (not calibrated)
+  voltage read:    true = 0.99999 x read + -0.0050 V
+  current read:    true = 1.00000 x read + 0.0000 A  (not calibrated)
+  current limit:   true = 1.00000 x asked + 0.0000 A
+Keep these and save them in the chip? y/n: y
+saved
+> cal i
+Current calibration. Put a resistor (2 to 40 ohm, 0.5 W or more: it stays on while you read the meter; 10 ohm is best) in series with your meter (DC amps, its 10 A socket) across J2, and type the resistor's value in ohms: 33
+With 33.0 ohm the current stays under 0.15 A: if your meter has a 200 mA range (its mA socket), use that now; it reads ten times finer than the 10 A socket.
+about 0.050 A flowing. Type the meter's reading in amps (0.0503, or 50.3m): 48.6
+That is not a reading in range: type it again (or stop).
+Type the meter's reading in amps (0.0503, or 50.3m): 48.6m
+about 0.123 A flowing. Type the meter's reading in amps (0.0503, or 50.3m): 120m
+the output is not at the limit (0.0028 A flowing): a resistor this high cannot reach it
+current calibration not finished: nothing changed
+> set v 3.300
+vset=3.300
+> set i 0.100
+iset=0.100
+> on
+on
+> on
+on
+> set i 0.253
+iset=0.253
+> on
+on
+> off
+off
+(owner: "I checked with a meter, the measured current is fairly close now." / "It took me a while to get the meter to
+work, but it eventually measured correctly")
+
+(second try, the meter left in series)
+> cal i
+Current calibration. Put a resistor (2 to 40 ohm, 0.5 W or more: it stays on while you read the meter; 10 ohm is best) in series with your meter (DC amps, its 10 A socket) across J2, and type the resistor's value in ohms: 33
+With 33.0 ohm the current stays under 0.15 A: if your meter has a 200 mA range (its mA socket), use that now; it reads ten times finer than the 10 A socket.
+about 0.050 A flowing. Type the meter's reading in amps (0.0503, or 50.3m): 0.049
+about 0.123 A flowing. Type the meter's reading in amps (0.0503, or 50.3m): 0.121
+limit asked 0.050 A. Type the meter's reading in amps: 0.045
+limit asked 0.114 A. Type the meter's reading in amps: 0.104
+calibration: from flash
+  voltage made:    true = 0.99143 x asked + -0.0014 V
+  voltage read:    true = 0.99999 x read + -0.0050 V
+  current read:    true = 0.95181 x read + -0.0046 A  (not calibrated)
+  current limit:   true = 0.92714 x asked + -0.0014 A
+Keep these and save them in the chip? y/n: y
+saved

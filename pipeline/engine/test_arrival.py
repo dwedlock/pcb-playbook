@@ -128,6 +128,18 @@ def test_score_two_boards():
     assert got[("2", "P9")] == "?" and got[("all", "P1")] == "CHECK" and worst == "FAIL"
 
 
+def test_measured_ohm_overrides_resistor_model():
+    """A rail whose chips load it well below its resistors (demo5v rev B's 3.3 V rails, 2026-12-11: 2.56k from the
+    resistors, 220 and 270 ohm on two good boards) takes its range from the boards once they are measured."""
+    p = dict(id="P3", net="+3V3", r_expect=2556.0, short_below=5.0, measured=dict(ohm=[220.0, 270.0], note="x"))
+    assert A.verdict_r(p, 240)[0] == "PASS"
+    assert A.verdict_r(p, 100)[0] == "CHECK" and A.verdict_r(p, 900)[0] == "CHECK"
+    assert A.verdict_r(p, 2)[0] == "FAIL"
+    assert "measured on good boards" in A.pass_text(p)
+    q = dict(p, measured=None)
+    assert A.verdict_r(q, 240)[0] == "CHECK", "without a measurement the resistor model still asks for a comparison"
+
+
 def test_score_follows_measured_input():
     """mother_hat rev B board 1 (2026-11-13): a 12 V brick at 12.19 V failed V1 to V5 against 12.0 V ranges. A step that
     names its input moves the ranges of the rails that follow the input; regulated rails keep theirs."""

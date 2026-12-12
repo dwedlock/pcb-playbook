@@ -21,16 +21,50 @@ It also shows the parts of the process that are easy to skip:
   thread rather than by hand in KiCad, and they are kept in `hand_routes.json` like any hand routes (section 84).
 
 The recorded paths in `APPROVALS.json` name the folder the gates were built in (`demo5v_revB`); each record's commit
-holds the frozen copy there. **Status: ordered, not verified.** The owner ordered rev B from JLCPCB on 2026-11-28 (UTC): 5 boards, all 5 assembled
+holds the frozen copy there. **Status: built; board 1 passes its arrival check and its full self-test, and the bench tests are still to come (not yet verified).** The owner ordered rev B from JLCPCB on 2026-11-28 (UTC): 5 boards, all 5 assembled
 (Economic PCBA, top side), LeadFree HASL, FR4 TG135, via option 0.3mm/(0.4/0.45mm), from the files in `fab/jlc/` (zip
 sha256 `1b7561c5`, BOM `26119cf1`, CPL `8fd12e8b`; board `988d1459`, gate R `0ac5fcd3`). The quote: boards A$19.66,
 assembly A$160.96 (55 part types A$63.84, the fee for 17 Extended part types A$69.56, hand-soldering J2 A$5.42), A$180.62
 before shipping. Before paying, the settings page, all 55 matched parts and every pin-1 and cathode mark in the fab's
 placement preview were read against this folder; the fab's form had picked FR4 TG155 (A$5.09) and was set back to
-TG135. Nothing has been built or powered yet: every value is a design value (`KNOWN_ISSUES.md`).
+TG135. The boards arrived on 2026-12-11 and board 1 passed the arrival check that day (`BRINGUP_demo5v_revB.md`); its
+firmware is in `firmware/` (0.1.4 now; "Board 1 so far" below), and `gui/` is a page that drives it from Chrome or Edge.
 `DISCLAIMER.md` at the top of the repository applies to this board as to everything here: it is not certified, and
 building it is your own responsibility under your local rules. If you are trying the pipeline out, do that on a copy of
 this folder (`pipeline/new_board.py` for a board of your own), never here.
+
+## Board 1 so far
+
+![Board 1 from above, as it arrived (the photo straightened)](photos/board1_top_straightened.jpg)
+
+| Test | Date | Result |
+| --- | --- | --- |
+| Arrival check: camera, resistance to ground on each rail, first power from USB (20 mA, every rail right) | 2026-12-11 | PASS |
+| Self-test, firmware 0.1.0 | 2026-12-11 | 22 PASS, 2 FAIL, 1 WARN: a design quirk (accepted, `KNOWN_ISSUES.md`) and a test-order mistake (fixed in 0.1.1) |
+| Self-test, firmware 0.1.3, 33 ohm load | 2026-12-12 | 31 PASS, 2 FAIL: the over-current check tripped when a test lowered the limit under load (fixed in 0.1.4) |
+| Calibration, `cal v` and `cal i`, firmware 0.1.4 | 2026-12-12 | saved; before it the current read about 8 % high (the sense tap, `KNOWN_ISSUES.md`) |
+| Self-test, firmware 0.1.4, calibrated, 33 ohm load | 2026-12-12 | 34 PASS, 0 FAIL, 0 WARN |
+| Reset test: the output on, then `reset` (the yellow ON light goes out) | 2026-12-12 | PASS |
+| Bench tests: U9's over-current and over-temperature trips, Q6 reverse voltage, D5 back-feed, overshoot after a short | | still to do |
+
+Every test, with its record, is in [the hardware test report](../../../Hardware%20Test%20Reports/demo5v_revB.md); the
+day-by-day notes are in `BRINGUP_demo5v_revB.md` and the self-test and calibration output in `test_logs/`. More photos
+of board 1 are in `photos/`.
+
+## The control page
+
+`gui/demo5v_gui.html` drives the board from Chrome or Edge over the same USB cable: one file, nothing to install. It
+shows the output's volts, amps and watts live with a chart, has big ON and OFF buttons (Esc switches the output off
+too), sets the voltage, the current limit and the trip time, and runs the self-test and both calibrations from buttons;
+it can log every reading to a .csv file. Board 1's calibration, self-test and reset test on 2026-12-12 ran through it.
+How to use it: `gui/README.md`.
+
+![The control page with the output on at 5 V and 240 mA, its chart and its controls](gui/screenshot_output_on.png)
+
+![The control page's console running the self-test](gui/screenshot_selftest.png)
+
+Both pictures are from the page's demo mode ("Try without a board"), which simulates a board: their numbers are made up
+from the design's values and are not measurements.
 
 ## The folder
 
@@ -45,6 +79,8 @@ source or the engine and rerun).
 | `scripts/design.py` | every part and its nets (by pin name), LCSC numbers |
 | `scripts/placement.py` | outline, fixed parts, groups, anchors, net classes |
 | `scripts/symbols_demo5v.py` | the board's own symbols from the datasheets' pin tables |
+| `firmware/` | the microcontroller's firmware: USB console, limits, trips, self-test, calibration (its own README) |
+| `gui/` | a one-file control page for the board (Web Serial in Chrome or Edge; a simulated board to try it) |
 
 | Stage | Writes | Then |
 | --- | --- | --- |
