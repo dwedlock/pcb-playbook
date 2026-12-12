@@ -2,8 +2,8 @@
 
 The firmware for the demo5v USB bench supply (rev B): a USB serial console that sets the output, reads it back, keeps
 it inside its limits, and a self-test that prints a pass or fail for each part. Version 0.1.4, 2026-12-12, for the
-bring-up of board 1. 0.1.0 ran its self-test on board 1 that evening (`../BRINGUP_demo5v_revB.md`): USB, the ADC, the
-set points, the latch and the output at no load work; the load steps, the calibration and the bench trips are not yet
+bring-up of board 1 (`../BRINGUP_demo5v_revB.md`). On board 1, 0.1.4 is calibrated (`cal v`, `cal i`) and passes its
+whole self-test with a 33 ohm load (34 PASS, 0 FAIL, 2026-12-12); the bench trips the self-test cannot do are not yet
 tried on copper. 0.1.1 changed only the self-test's latch-off checks (below); 0.1.2 lets the self-test and `cal i`
 take a resistor from 2 ohm up (it was 5); 0.1.3 takes up to 40 ohm (it was 20) and keeps the resistor under 0.5 W; 0.1.4 stops a lowered current limit
 tripping the over-current check while the loop takes over (found by the self-test on board 1). The arithmetic is tested on a PC

@@ -1,6 +1,10 @@
 # demo5v control page
 
-![The page with a simulated board](screenshot_demo.png)
+![The page with a simulated board: the output on at 5 V](screenshot_output_on.png)
+
+![The console running the self-test (simulated board)](screenshot_selftest.png)
+
+Both pictures are from the page's demo mode; their numbers are simulated, not measurements.
 
 `demo5v_gui.html` drives the demo5v bench supply from a PC: every command the firmware's console has (`../firmware/`,
 0.1.0 or later), on buttons, with the readings live. It is one file with nothing to install, and it fetches nothing
@@ -48,4 +52,5 @@ replace a qualified engineer or your local electrical rules (`DISCLAIMER.md` at 
 In headless Chromium (Playwright): the simulated board (on, a load that trips the limit, the self-test with its
 questions, the ADC codes), and a stand-in serial port that answers exactly as the firmware does (character echo, the
 `> ` prompt, replies split into odd pieces, a temperature that reads `nan`, an `on` the board refuses, the board going
-away and coming back). Not yet on board 1 itself.
+away and coming back). Then on board 1 itself (2026-12-12): its calibration, its full self-test and the reset test
+ran through the page, and the page reconnected by itself after the board's `reset`.

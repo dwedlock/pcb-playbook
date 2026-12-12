@@ -5,7 +5,9 @@ What we already know is imperfect on this revision. Something not on this list i
 
 - Rev B arrived on 2026-12-11, five boards assembled by the fab; bring-up of board 1 is under way
   (`BRINGUP_demo5v_revB.md`). It passed the arrival check (camera, power-off readings, first power) the same day.
-  Firmware 0.1.0 ran its self-test on board 1 that evening: 22 PASS, 2 FAIL, 1 WARN (below).
+  Firmware 0.1.0 ran its self-test on board 1 that evening: 22 PASS, 2 FAIL, 1 WARN (below). On 2026-12-12, after
+  calibration, firmware 0.1.4 passed the whole self-test with a 33 ohm load (34 PASS, 0 FAIL); the bench tests the
+  self-test cannot do are still to come.
 - With the latch off and a voltage set point above 0, the output is not 0 V: it creeps up to about 0.15 to 0.2 V
   (board 1: 0.153 V after 300 ms at a 2.5 V set point). D10 holds DRIVE low as it should, so Q1 stays off, but the
   voltage amplifier U7A then lifts FB to the set point through its anti-wind-up path (Q4, D7), and FB reaches J2
