@@ -3100,3 +3100,24 @@ the rule check had no errors. Numbers are in `docs/12-compact-boards.md`, "The s
   and a dead loop (it must still trip, later), on the PC.
 - **How to apply.** In a self-test, change a set point the way a user would (here: lower the limit while the load
   draws more) at least once, and print why the output went off whenever a step finds it off.
+
+## 97. A second fab: PCBWay's published rules set beside the house rules, read but not built (playbook, 2026-12-16)
+
+- **What happened.** Someone showed the owner a good flex board made at PCBWay, and the playbook knew only JLCPCB.
+  PCBWay's public pages for rigid, flex and rigid-flex boards, its order forms and its assembly pages were read on
+  2026-12-16 and set beside the house rules in `docs/13-pcbway-rules.md`. No board has been made there, so every
+  finding here is read, not measured.
+- **The house via is not portable.** 0.35 / 0.2 mm leaves a 0.075 mm ring: inside JLC's limit, in PCBWay's review
+  column (its normal is 5 mil, and its capability table asks 0.15 mm). Via to via is 0.28 mm there against the house
+  0.25 mm. A via chosen for one fab's price tier can fail another fab's rules, so the fab is chosen at scope, before
+  the via size.
+- **One fab's pages disagree with each other.** The drill floor, copper to edge, castellated hole size, coverlay bridge,
+  flex tolerances and bend radius all differ between PCBWay pages read the same day. Take the order form first (it is
+  what gets priced and built), then the stricter figure, and keep the page and the date beside every number.
+- **A "standard" stack is not standard across fabs.** PCBWay's regular 6-layer 1.6 mm build has 1 oz inner copper and
+  0.1195 mm of prepreg under L1, where JLC's has 0.5 oz and 0.0994 mm. Line widths sized on one do not hold on the
+  other: redraw the stack, or ask for the other fab's stack, and order impedance control either way.
+- **Flex is not a setting.** Bend areas, stiffeners and coverlay are outside every script, and the rules for them (no
+  vias or parts in a bend, tracks across it at right angles, coverlay webs of 0.25 mm) have no check yet.
+- **How to apply.** At scope, when the owner names a fab other than JLCPCB, read its pages again, list each house rule
+  that falls outside the fab's normal column, and settle the via size and the stack before placement.
