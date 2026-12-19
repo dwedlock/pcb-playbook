@@ -4,6 +4,10 @@ Changes a user of the pipeline would notice. Lessons have their own dated record
 
 ## Unreleased
 
+- `docs/13-pcbway-rules.md`: PCBWay's published limits for rigid, flex and rigid-flex boards and for assembly, read
+  2026-12-16 and set beside the house rules, with the pages they came from. Marked UNTESTED: no board has been made at
+  PCBWay with the pipeline and no check uses these figures. Lesson 97: the house 0.35 / 0.2 mm via is in PCBWay's
+  review column, and its standard stack differs from JLC's.
 - Density profiles (`board.py` `DENSITY`, `pipeline/engine/density.py`, `docs/12-compact-boards.md`). A new board is
   `house`: vias may sit 0.25 mm hole to hole (pad holes keep 0.5 mm), the placer keeps a smaller free ring round an IC
   (by its pin pitch), gives a part with no spot within reach the nearest free one and lists it, and slides small parts

@@ -36,7 +36,8 @@ template.
 5. Every cable: what plugs in, which edge it comes from, the connector family, keying.
 6. Where the board lives: location, enclosure, IP rating.
 7. Fab house, most layers the human will pay for, budget per board at the quantity expected to be made (Basic or
-   Extended parts and the assembly level change with quantity), quantity.
+   Extended parts and the assembly level change with quantity), quantity. The pipeline writes JLCPCB's rules; for
+   PCBWay read `docs/13-pcbway-rules.md` (untested) before the via size and the stack are chosen.
 8. Datasheets and vendor footprint/3D files, including any behind a vendor login.
 9. Each connector's worst-case voltage, including hot-plug (USB-C PD, chargers, laptop bricks, car 12 V: the owner,
    2026-11-03) and inductive kicks from motors and relays. For each hot-plugged input name the clamp (TVS) and its

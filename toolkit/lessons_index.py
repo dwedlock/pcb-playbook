@@ -21,7 +21,7 @@ STAGES = [
     ("Before any board work", "every session",
      ["0", "42", "6", "72"]),
     ("Scope and process", "before gate S; when a gate is re-opened or re-approved",
-     ["42", "21", "36", "75", "86", "87", "88", "90", "91"]),
+     ["42", "21", "36", "75", "86", "87", "88", "90", "91", "97"]),
     ("Parts, datasheets and footprints", "before gate P, and whenever a part or an order code changes",
      ["1", "6b", "6c", "6d", "39", "40", "43", "72", "76", "77", "85"]),
     ("Schematic", "before gate P",
@@ -38,7 +38,7 @@ STAGES = [
     ("Finish gates and verification", "before the finish stage and gate R",
      ["4", "45", "6g", "73"]),
     ("Fab package and the order", "before the fab stage, and again on order day",
-     ["6g", "58", "59", "69", "80", "54", "43", "5", "5b", "86"]),
+     ["6g", "58", "59", "69", "80", "54", "43", "5", "5b", "86", "97"]),
     ("Arrival and assembly", "when the boards come back",
      ["8", "54", "60", "61", "89", "94", "95", "96"]),
 ]
