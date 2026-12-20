@@ -1,0 +1,57 @@
+14:45:07.152  ### opened COM25 (DTR and RTS off); log lapat_20261220_144507.log
+14:45:07.975  ESP-ROM:esp32s3-20210327
+14:45:07.975  Build:Mar 27 2021
+14:45:07.975  rst:0x15 (USB_UART_CHIP_RESET),boot:0x2a (SPI_FAST_FLASH_BOOT)
+14:45:07.975  Saved PC:0x4037adc6
+14:45:07.975  SPIWP:0xee
+14:45:07.975  mode:DIO, clock div:1
+14:45:07.977  load:0x3fce2820,len:0x10cc
+14:45:07.977  load:0x403c8700,len:0xc2c
+14:45:07.977  load:0x403cb700,len:0x30b0
+14:45:07.977  entry 0x403c88b8
+14:45:07.978  >>> sent: !la-pat
+14:45:09.617  APP cs_probe bench mode 0.4.17: live readings and signed controls on the Wi-Fi page. r = run the tests, e = bench supply tests only.
+14:45:09.619  CMD la-pat (usb)
+14:45:09.811  PAT 2500 counts a second for 3 s: IO0 1.25 kHz ... IO7 0.010 kHz
+14:45:12.825  PAT   the RP2350 looked 37161472 times (12.39 MHz)
+14:45:12.826  PAT   LA8: 0 edges seen, 7500 made on IO0
+14:45:12.826  PAT   LA9: 0 edges seen, 3750 made on IO1
+14:45:12.826  PAT   LA10: 0 edges seen, 1875 made on IO2
+14:45:12.827  PAT   LA11: 0 edges seen, 938 made on IO3
+14:45:12.828  PAT   LA12: 0 edges seen, 469 made on IO4
+14:45:12.828  PAT   LA13: 0 edges seen, 234 made on IO5
+14:45:12.829  PAT   LA14: 0 edges seen, 117 made on IO6
+14:45:12.829  PAT   LA15: 0 edges seen, 59 made on IO7
+14:45:13.827  PAT 250000 counts a second for 3 s: IO0 125.00 kHz ... IO7 0.977 kHz
+14:45:16.805  PAT   the RP2350 looked 37161472 times (12.39 MHz)
+14:45:16.805  PAT   LA8: 0 edges seen, 750000 made on IO0
+14:45:16.806  PAT   LA9: 0 edges seen, 375000 made on IO1
+14:45:16.806  PAT   LA10: 0 edges seen, 187500 made on IO2
+14:45:16.807  PAT   LA11: 0 edges seen, 93750 made on IO3
+14:45:16.807  PAT   LA12: 0 edges seen, 46875 made on IO4
+14:45:16.807  PAT   LA13: 0 edges seen, 23438 made on IO5
+14:45:16.808  PAT   LA14: 0 edges seen, 11719 made on IO6
+14:45:16.808  PAT   LA15: 0 edges seen, 5859 made on IO7
+14:45:17.803  PAT 2500000 counts a second for 3 s: IO0 1250.00 kHz ... IO7 9.766 kHz
+14:45:20.825  PAT   the RP2350 looked 37161472 times (12.39 MHz)
+14:45:20.825  PAT   LA8: 0 edges seen, 7500000 made on IO0
+14:45:20.825  PAT   LA9: 0 edges seen, 3750000 made on IO1
+14:45:20.825  PAT   LA10: 0 edges seen, 1875000 made on IO2
+14:45:20.825  PAT   LA11: 0 edges seen, 937500 made on IO3
+14:45:20.826  PAT   LA12: 0 edges seen, 468750 made on IO4
+14:45:20.826  PAT   LA13: 0 edges seen, 234375 made on IO5
+14:45:20.826  PAT   LA14: 0 edges seen, 117188 made on IO6
+14:45:20.826  PAT   LA15: 0 edges seen, 58594 made on IO7
+14:45:21.827  PAT 12500000 counts a second for 3 s: IO0 6250.00 kHz ... IO7 48.828 kHz
+14:45:24.827  PAT   the RP2350 looked 37161472 times (12.39 MHz)
+14:45:24.827  PAT   LA8: 0 edges seen, 37500000 made on IO0
+14:45:24.827  PAT   LA9: 0 edges seen, 18750000 made on IO1
+14:45:24.828  PAT   LA10: 0 edges seen, 9375000 made on IO2
+14:45:24.828  PAT   LA11: 0 edges seen, 4687500 made on IO3
+14:45:24.828  PAT   LA12: 0 edges seen, 2343750 made on IO4
+14:45:24.828  PAT   LA13: 0 edges seen, 1171875 made on IO5
+14:45:24.828  PAT   LA14: 0 edges seen, 585938 made on IO6
+14:45:24.829  PAT   LA15: 0 edges seen, 292969 made on IO7
+14:45:25.840  PAT done, target supply off
+14:45:25.897  APP cs_probe bench mode 0.4.17: live readings and signed controls on the Wi-Fi page. r = run the tests, e = bench supply tests only.
+14:45:28.905  ### finished (stop pattern) after 21 s

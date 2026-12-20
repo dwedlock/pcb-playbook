@@ -2,7 +2,7 @@
 
 Filled by: Claude; answered by the owner on the 14 scope cards, 2026-10-16 08:38-08:40Z · Parts and placement 2026-10-16: Claude's changes since are listed in DESIGN_NOTES_revA.md
 
-The owner's answers (cards, 2026-10-16): Q1 S3 + RP2350; Q2 50 V, 2 A; Q3 slow 1 MSa/s scope; Q4 16 channels; Q5 USB pass-through, everything; **Q6 add 433 MHz (receive-only CC1101)**; Q7 screen and buttons; Q8 logged, with a phone confirm for flashing and above 5 V; Q9 100 x 60 mm, 4 layers; Q10 2000 mA·h LiPo; Q11 under US$90 per assembled board, 5 off; Q12 maybe sold, so design for it; Q14 cs_probe. Items not on the cards are Claude's defaults; change any by asking. Background and prices: [IDEAS_AND_MARKET.md](IDEAS_AND_MARKET.md).
+The owner's answers (cards, 2026-10-16): Q1 S3 + RP2350; Q2 50 V, 2 A; Q3 slow 1 MSa/s scope; Q4 16 channels; Q5 USB pass-through, everything; **Q6 add 433 MHz (receive-only CC1101)**; Q7 screen and buttons; Q8 logged, with a phone confirm for flashing and above 5 V; Q9 100 x 60 mm, 4 layers; Q10 2000 mA·h LiPo; Q11 under US$90 per assembled board, 5 off; Q12 maybe sold, so design for it; Q14 cs_probe. Items not on the cards are Claude's defaults; change any by asking. Background and prices were kept in a market notes file that is not published.
 
 ## Must-haves
 

@@ -1,0 +1,48 @@
+12:11:31.546  ### opened COM25 (DTR and RTS off); log r69new_fine_20261220_121131.log
+12:11:32.361  >>> sent: !bn-fine-bat 4.2
+12:11:32.499  CMD bn-fine-bat 4.2 (usb)
+12:11:36.754  FINE up   4.20 V: code 914, U20 4.290 V (4.286 to 4.295) +193.3 mA, PGOOD 1, input 3.85 V, ripple 59 mV in 10 ms, 59 mV in 50 ms, battery -232 mA, OUT_FAULT_N 1
+12:11:38.190  FINE up   4.25 V: code 924, U20 4.342 V (4.340 to 4.345) +195.6 mA, PGOOD 1, input 3.85 V, ripple 29 mV in 10 ms, 58 mV in 50 ms, battery -226 mA, OUT_FAULT_N 1
+12:11:39.627  FINE up   4.30 V: code 933, U20 4.390 V (4.387 to 4.392) +197.7 mA, PGOOD 1, input 3.85 V, ripple 59 mV in 10 ms, 59 mV in 50 ms, battery -213 mA, OUT_FAULT_N 1
+12:11:41.112  FINE up   4.35 V: code 943, U20 4.441 V (4.439 to 4.444) +200.1 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -206 mA, OUT_FAULT_N 1
+12:11:42.530  FINE up   4.40 V: code 952, U20 4.488 V (4.486 to 4.490) +202.2 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -197 mA, OUT_FAULT_N 1
+12:11:43.981  FINE up   4.45 V: code 962, U20 4.541 V (4.537 to 4.545) +204.6 mA, PGOOD 1, input 3.84 V, ripple 58 mV in 10 ms, 58 mV in 50 ms, battery -198 mA, OUT_FAULT_N 1
+12:11:45.442  FINE up   4.50 V: code 971, U20 4.591 V (4.589 to 4.592) +206.9 mA, PGOOD 1, input 3.84 V, ripple 59 mV in 10 ms, 59 mV in 50 ms, battery -196 mA, OUT_FAULT_N 1
+12:11:46.875  FINE up   4.55 V: code 981, U20 4.645 V (4.642 to 4.646) +209.4 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -195 mA, OUT_FAULT_N 1
+12:11:48.323  FINE up   4.60 V: code 990, U20 4.695 V (4.691 to 4.696) +211.5 mA, PGOOD 1, input 3.84 V, ripple 59 mV in 10 ms, 59 mV in 50 ms, battery -188 mA, OUT_FAULT_N 1
+12:11:49.776  FINE up   4.65 V: code 1000, U20 4.748 V (4.747 to 4.750) +213.9 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -174 mA, OUT_FAULT_N 1
+12:11:51.204  FINE up   4.70 V: code 1009, U20 4.797 V (4.796 to 4.799) +216.0 mA, PGOOD 1, input 3.83 V, ripple 29 mV in 10 ms, 58 mV in 50 ms, battery -165 mA, OUT_FAULT_N 1
+12:11:52.692  FINE up   4.75 V: code 1019, U20 4.851 V (4.850 to 4.854) +218.6 mA, PGOOD 1, input 3.83 V, ripple 58 mV in 10 ms, 59 mV in 50 ms, battery -154 mA, OUT_FAULT_N 1
+12:11:54.124  FINE up   4.80 V: code 1028, U20 4.901 V (4.898 to 4.901) +220.6 mA, PGOOD 1, input 3.83 V, ripple 29 mV in 10 ms, 58 mV in 50 ms, battery -154 mA, OUT_FAULT_N 1
+12:11:55.567  FINE up   4.85 V: code 1038, U20 4.953 V (4.951 to 4.955) +223.1 mA, PGOOD 1, input 3.83 V, ripple 59 mV in 10 ms, 59 mV in 50 ms, battery -155 mA, OUT_FAULT_N 1
+12:11:57.035  FINE up   4.90 V: code 1047, U20 5.000 V (4.997 to 5.001) +225.2 mA, PGOOD 1, input 3.83 V, ripple 29 mV in 10 ms, 58 mV in 50 ms, battery -149 mA, OUT_FAULT_N 1
+12:11:58.437  FINE up   4.95 V: code 1057, U20 5.052 V (5.050 to 5.054) +227.5 mA, PGOOD 1, input 3.82 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -142 mA, OUT_FAULT_N 1
+12:11:59.910  FINE up   5.00 V: code 1066, U20 5.099 V (5.096 to 5.101) +229.8 mA, PGOOD 1, input 3.81 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -126 mA, OUT_FAULT_N 1
+12:12:01.346  FINE down 5.00 V: code 1066, U20 5.099 V (5.097 to 5.101) +229.6 mA, PGOOD 1, input 3.82 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -113 mA, OUT_FAULT_N 1
+12:12:02.822  FINE down 4.95 V: code 1057, U20 5.052 V (5.050 to 5.054) +227.6 mA, PGOOD 1, input 3.82 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -132 mA, OUT_FAULT_N 1
+12:12:04.238  FINE down 4.90 V: code 1047, U20 5.000 V (4.997 to 5.003) +225.2 mA, PGOOD 1, input 3.83 V, ripple 59 mV in 10 ms, 58 mV in 50 ms, battery -138 mA, OUT_FAULT_N 1
+12:12:05.720  FINE down 4.85 V: code 1038, U20 4.952 V (4.951 to 4.954) +223.0 mA, PGOOD 1, input 3.83 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -155 mA, OUT_FAULT_N 1
+12:12:07.155  FINE down 4.80 V: code 1028, U20 4.900 V (4.899 to 4.902) +220.9 mA, PGOOD 1, input 3.83 V, ripple 59 mV in 10 ms, 58 mV in 50 ms, battery -162 mA, OUT_FAULT_N 1
+12:12:08.581  FINE down 4.75 V: code 1019, U20 4.851 V (4.849 to 4.854) +218.5 mA, PGOOD 1, input 3.83 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -169 mA, OUT_FAULT_N 1
+12:12:10.066  FINE down 4.70 V: code 1009, U20 4.797 V (4.794 to 4.799) +216.1 mA, PGOOD 1, input 3.83 V, ripple 59 mV in 10 ms, 58 mV in 50 ms, battery -167 mA, OUT_FAULT_N 1
+12:12:11.507  FINE down 4.65 V: code 1000, U20 4.748 V (4.746 to 4.751) +213.9 mA, PGOOD 1, input 3.83 V, ripple 58 mV in 10 ms, 59 mV in 50 ms, battery -169 mA, OUT_FAULT_N 1
+12:12:12.924  FINE down 4.60 V: code 990, U20 4.694 V (4.690 to 4.696) +211.5 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 58 mV in 50 ms, battery -169 mA, OUT_FAULT_N 1
+12:12:14.371  FINE down 4.55 V: code 981, U20 4.645 V (4.642 to 4.646) +209.2 mA, PGOOD 1, input 3.84 V, ripple 59 mV in 10 ms, 59 mV in 50 ms, battery -186 mA, OUT_FAULT_N 1
+12:12:15.870  FINE down 4.50 V: code 971, U20 4.591 V (4.588 to 4.594) +206.8 mA, PGOOD 1, input 3.84 V, ripple 58 mV in 10 ms, 59 mV in 50 ms, battery -201 mA, OUT_FAULT_N 1
+12:12:17.286  FINE down 4.45 V: code 962, U20 4.542 V (4.540 to 4.543) +204.5 mA, PGOOD 1, input 3.84 V, ripple 59 mV in 10 ms, 59 mV in 50 ms, battery -207 mA, OUT_FAULT_N 1
+12:12:18.758  FINE down 4.40 V: code 952, U20 4.489 V (4.487 to 4.490) +202.2 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -214 mA, OUT_FAULT_N 1
+12:12:20.171  FINE down 4.35 V: code 943, U20 4.442 V (4.440 to 4.443) +200.0 mA, PGOOD 1, input 3.83 V, ripple 59 mV in 10 ms, 59 mV in 50 ms, battery -211 mA, OUT_FAULT_N 1
+12:12:21.647  FINE down 4.30 V: code 933, U20 4.389 V (4.389 to 4.391) +197.7 mA, PGOOD 1, input 3.85 V, ripple 58 mV in 10 ms, 59 mV in 50 ms, battery -217 mA, OUT_FAULT_N 1
+12:12:23.054  FINE down 4.25 V: code 924, U20 4.342 V (4.340 to 4.344) +195.6 mA, PGOOD 1, input 3.85 V, ripple 59 mV in 10 ms, 58 mV in 50 ms, battery -221 mA, OUT_FAULT_N 1
+12:12:24.508  FINE down 4.20 V: code 914, U20 4.290 V (4.287 to 4.293) +193.2 mA, PGOOD 1, input 3.85 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -229 mA, OUT_FAULT_N 1
+12:12:27.974  FINE 4.50 V from 1.0 V: code 971, U20 4.591 V (4.588 to 4.594) +206.8 mA, PGOOD 1, input 3.84 V, ripple 59 mV in 10 ms, 58 mV in 50 ms, battery -187 mA, OUT_FAULT_N 1
+12:12:31.419  FINE 4.50 V from 5.0 V: code 971, U20 4.591 V (4.588 to 4.592) +206.7 mA, PGOOD 1, input 3.82 V, ripple 58 mV in 10 ms, 59 mV in 50 ms, battery -197 mA, OUT_FAULT_N 1
+12:12:37.424  FINE 4.50 V in 10 mV steps: code 971, U20 4.591 V (4.589 to 4.591) +206.8 mA, PGOOD 1, input 3.84 V, ripple 59 mV in 10 ms, 58 mV in 50 ms, battery -191 mA, OUT_FAULT_N 1
+12:12:39.842  FINE 4.50 V stay 4 s: code 971, U20 4.590 V (4.589 to 4.592) +206.8 mA, PGOOD 1, input 3.84 V, ripple 59 mV in 10 ms, 59 mV in 50 ms, battery -188 mA, OUT_FAULT_N 1
+12:12:42.307  FINE 4.50 V stay 8 s: code 971, U20 4.590 V (4.589 to 4.594) +206.8 mA, PGOOD 1, input 3.83 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -197 mA, OUT_FAULT_N 1
+12:12:44.723  FINE 4.50 V stay 12 s: code 971, U20 4.590 V (4.589 to 4.592) +206.8 mA, PGOOD 1, input 3.84 V, ripple 59 mV in 10 ms, 58 mV in 50 ms, battery -202 mA, OUT_FAULT_N 1
+12:12:47.194  FINE 4.50 V stay 16 s: code 971, U20 4.590 V (4.588 to 4.592) +206.7 mA, PGOOD 1, input 3.84 V, ripple 59 mV in 10 ms, 59 mV in 50 ms, battery -201 mA, OUT_FAULT_N 1
+12:12:49.641  FINE 4.50 V stay 20 s: code 971, U20 4.590 V (4.588 to 4.594) +206.8 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 59 mV in 50 ms, battery -202 mA, OUT_FAULT_N 1
+12:12:49.955  FINE done, all off
+12:12:50.017  APP cs_probe bench mode 0.4.13: live readings and signed controls on the Wi-Fi page. r = run the tests, e = bench supply tests only.
+12:12:53.013  ### finished (stop pattern) after 81 s

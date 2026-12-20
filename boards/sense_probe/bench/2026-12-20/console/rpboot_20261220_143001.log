@@ -1,0 +1,13 @@
+14:30:01.897  ### opened COM25
+14:30:02.401  >>> sent: b   (RP2350 USB boot)
+14:30:02.537
+14:30:02.537  RP2350 USB boot: press and hold BOOTSEL (SW3) now.
+14:30:02.538    5
+14:30:03.533    4
+14:30:04.504    3
+14:30:05.504    2
+14:30:06.517    1
+14:30:07.575  Released RUN: let go of BOOTSEL. Connect a PC to USB-C OUT (J4); a drive RP2350 appears. Copy
+14:30:07.575  cs_probe_rp.uf2 onto it; the RP2350 restarts by itself. Then 'r' reruns the tests (and switches J4
+14:30:07.575  back to pass-through).
+14:30:11.458  ### closed

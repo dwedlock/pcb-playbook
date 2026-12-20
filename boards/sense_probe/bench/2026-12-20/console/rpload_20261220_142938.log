@@ -1,0 +1,18 @@
+14:29:38.837  ### opened COM25
+14:29:39.168  >>> sent: b   (RP2350 USB boot, SW3 held by the owner)
+14:29:39.437
+14:29:39.439  RP2350 USB boot: press and hold BOOTSEL (SW3) now.
+14:29:39.440    5
+14:29:40.235    4
+14:29:41.273    3
+14:29:42.303    2
+14:29:43.340    1
+14:29:44.381  Released RUN: let go of BOOTSEL. Connect a PC to USB-C OUT (J4); a drive RP2350 appears. Copy
+14:29:44.382  cs_probe_rp.uf2 onto it; the RP2350 restarts by itself. Then 'r' reruns the tests (and switches J4
+14:29:44.382  back to pass-through).
+14:29:45.013  ### RP2350 drive at E:\
+14:29:45.021      UF2 Bootloader v1.1
+14:29:45.021      Model: Raspberry Pi RP2350
+14:29:45.021      Board-ID: RP2350
+14:29:46.095  ### copied cs_probe_rp.uf2 (142336 bytes)
+14:29:46.821  ### drive gone: the RP2350 restarted into the new image

@@ -4,9 +4,11 @@
 
 **AI-assisted PCB design, from idea to fab files.**
 
-> **Draft, under construction (December 2026).** This is a work in progress, published early so people can read it and
-> say what is wrong. Files, commands and rules will change without notice, and no board made with the pipeline has been
-> powered yet. Corrections are welcome: see "Taking part" in `README.md`.
+> **Early release (December 2026).** This is new and still changing, published so people can use it and say what is
+> wrong. Files, commands and rules may change without notice. The first two boards made with the pipeline arrived on
+> 2026-12-11: the demo board is built and tested, and the probe board has most of its functions tested. Read "Status"
+> in `README.md` before you rely on anything here. Corrections are
+> welcome: see "Taking part" in `README.md`.
 
 How an AI assistant and a human owner design real PCBs together: a **scripted KiCad 10 pipeline** that takes a board from
 its scope to a JLCPCB fab package, the **lessons** every board so far has taught, a small **knowledge base** of verified
@@ -30,12 +32,17 @@ New here? Read `START_HERE.md`: it takes you from an empty folder to the worked 
 
 ## Status: read this first
 
-- **No board made with `pipeline/` has been built and tested yet** (2026-12-05). Nine boards have passed the owner's
-  placement and power gates, and two are ordered and not yet powered: `sense_probe` rev A (ordered 2026-11-20) and the
-  worked example, demo5v rev B (ordered 2026-11-28, due about 2026-12-19). `boards/README.md` and
-  `Hardware Test Reports/` keep each board's state. Treat every rule here as *reviewed*, not *proven on hardware*, unless a lesson says it was
-  measured. `skills/pcb-design/READINESS.md` keeps the evidence and the gaps.
-- The steps after the order (arrival inspection, assembly, bring-up) are first drafts, to be rewritten from the first builds.
+- **The first two boards made with `pipeline/` are built** (both arrived 2026-12-11; status as of 2026-12-20):
+  - the worked example, **demo5v rev B**, is built and tested on board 1: its whole self-test passes (34 of 34) after
+    calibration. Four bench fault tests are still to come (over-current and over-temperature trips, reverse voltage,
+    back-feed, overshoot after a short), and boards 2 to 5 wait;
+  - **`sense_probe` rev A** is built, with most of its functions tested on one board and the rest in progress.
+  `boards/README.md` gives each board's state, and `Hardware Test Reports/` lists every test run on it. A board is
+  called *verified* only once it has passed its whole bring-up checklist. Nine boards have passed the owner's placement
+  and power gates.
+- Treat every rule here as *reviewed*, not *proven on hardware*, unless a lesson says it was measured.
+  `skills/pcb-design/READINESS.md` keeps the evidence and the gaps.
+- The steps after the order (arrival inspection, assembly, bring-up) are being rewritten from these first builds.
 - Developed on KiCad 10.0.6 to 10.0.8 with Freerouting 2.5.0 and Java 25, on Windows 11 and Ubuntu 24.04. The automatic
   checks (CI) run on Ubuntu 24.04 only.
 - Licences: MIT for the software, CERN-OHL-P v2 for the hardware designs, CC BY 4.0 for the writing (`LICENSE.md`).
@@ -95,7 +102,7 @@ only. `pipeline/README.md` has every stage; `docs/08-staged-layout.md` has the r
 |---|---|
 | `pipeline/` | the board-neutral engine (`engine/`), the entry point (`pcb.py`), `new_board.py`, `setup_check.py`, the board template and the worked example `examples/demo5v/` |
 | `boards/` | real boards made with the playbook, each marked designed, ordered, built or verified (`boards/README.md`) |
-| `docs/` | workflow (`01`), lessons learned (`02`, indexed by stage in `02-index.md`), footprints from datasheets (`03`), research and stock (`04`), scope intake (`06`), parts library (`07`), staged layout and gates (`08`), several boards at once (`09`), arrival inspection (`10`), the IPC rules the gates check (`11`) |
+| `docs/` | workflow (`01`), lessons learned (`02`, indexed by stage in `02-index.md`), footprints from datasheets (`03`), research and stock (`04`), scope intake (`06`), parts library (`07`), staged layout and gates (`08`), several boards at once (`09`), arrival inspection (`10`), the IPC rules the gates check (`11`), compact boards (`12`), PCBWay's limits, untested (`13`) |
 | `skills/pcb-design/` | the Claude skill (version 1.2) that drives this playbook from scope to fab package, and how ready it is (`READINESS.md`) |
 | `kb/parts/*.json` | verified parts: pinout, footprint, circuit values, registers, gotchas, sources, date verified |
 | `kb/footprints/*.kicad_mod` | footprints KiCad does not ship |
@@ -126,7 +133,7 @@ Parts data in `kb/` is dated per part; the oldest entries are from 2026-09-28.
 
 ## Taking part
 
-The explainer videos are on the project's
+Videos of boards being designed and brought up with the playbook go on the project's
 [YouTube channel](https://www.youtube.com/@PCBPlaybook).
 
 Questions, a board you made with this, a lesson of your own, a fix: see `CONTRIBUTING.md`. Security or privacy problem:

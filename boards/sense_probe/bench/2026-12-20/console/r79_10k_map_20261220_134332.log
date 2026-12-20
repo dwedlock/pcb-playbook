@@ -1,0 +1,33 @@
+13:43:32.695  ### opened COM25 (DTR and RTS off); log r79_10k_map_20261220_134332.log
+13:43:33.522  ESP-ROM:esp32s3-20210327
+13:43:33.522  Build:Mar 27 2021
+13:43:33.522  rst:0x15 (USB_UART_CHIP_RESET),boot:0x2a (SPI_FAST_FLASH_BOOT)
+13:43:33.522  Saved PC:0x4037adc6
+13:43:33.522  SPIWP:0xee
+13:43:33.529  mode:DIO, clock div:1
+13:43:33.529  load:0x3fce2820,len:0x10cc
+13:43:33.529  load:0x403c8700,len:0xc2c
+13:43:33.529  load:0x403cb700,len:0x30b0
+13:43:33.529  entry 0x403c88b8
+13:43:33.531  >>> sent: !bn-map
+13:43:35.189  APP cs_probe bench mode 0.4.17: live readings and signed controls on the Wi-Fi page. r = run the tests, e = bench supply tests only.
+13:43:35.189  CMD bn-map (usb)
+13:43:38.595  MAP set 1.00 V: U20 1.091 V (1.089 to 1.091) +49.3 mA, PGOOD 1, input 5.38 V, meter 1.080 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+13:43:40.617  MAP set 2.00 V: U20 2.104 V (2.102 to 2.105) +95.3 mA, PGOOD 1, input 5.38 V, meter 2.082 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+13:43:42.677  MAP set 2.50 V: U20 2.602 V (2.601 to 2.604) +118.1 mA, PGOOD 1, input 5.38 V, meter 2.574 V, ripple 29 mV in 10 ms, 59 mV in 50 ms
+13:43:44.723  MAP set 2.80 V: U20 2.903 V (2.901 to 2.904) +131.6 mA, PGOOD 1, input 5.38 V, meter 2.871 V, ripple 29 mV in 10 ms, 58 mV in 50 ms
+13:43:46.751  MAP set 3.00 V: U20 3.102 V (3.100 to 3.102) +140.7 mA, PGOOD 1, input 5.38 V, meter 3.067 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+13:43:48.829  MAP set 3.10 V: U20 3.202 V (3.200 to 3.202) +145.2 mA, PGOOD 1, input 5.38 V, meter 3.166 V, ripple 29 mV in 10 ms, 59 mV in 50 ms
+13:43:50.861  MAP set 3.20 V: U20 3.295 V (3.293 to 3.297) +149.4 mA, PGOOD 1, input 5.36 V, meter 3.259 V, ripple 29 mV in 10 ms, 58 mV in 50 ms
+13:43:52.902  MAP set 3.30 V: U20 3.396 V (3.395 to 3.398) +153.9 mA, PGOOD 1, input 5.38 V, meter 3.359 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+13:43:54.964  MAP set 3.40 V: U20 3.495 V (3.492 to 3.496) +158.6 mA, PGOOD 1, input 5.38 V, meter 3.456 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+13:43:56.999  MAP set 3.50 V: U20 3.595 V (3.594 to 3.596) +163.1 mA, PGOOD 1, input 5.38 V, meter 3.556 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+13:43:59.090  MAP set 3.75 V: U20 3.846 V (3.834 to 3.854) +174.5 mA, PGOOD 1, input 5.36 V, meter 3.804 V, ripple 206 mV in 10 ms, 176 mV in 50 ms
+13:44:01.105  MAP set 4.00 V: U20 4.092 V (4.089 to 4.096) +185.6 mA, PGOOD 1, input 5.36 V, meter 4.046 V, ripple 147 mV in 10 ms, 177 mV in 50 ms
+13:44:03.188  MAP set 4.25 V: U20 4.342 V (4.340 to 4.344) +196.9 mA, PGOOD 1, input 5.36 V, meter 4.294 V, ripple 58 mV in 10 ms, 58 mV in 50 ms
+13:44:05.200  MAP set 4.50 V: U20 4.590 V (4.589 to 4.591) +208.2 mA, PGOOD 1, input 5.36 V, meter 4.539 V, ripple 59 mV in 10 ms, 29 mV in 50 ms
+13:44:07.237  MAP set 4.75 V: U20 4.852 V (4.850 to 4.854) +220.2 mA, PGOOD 1, input 5.36 V, meter 4.798 V, ripple 59 mV in 10 ms, 58 mV in 50 ms
+13:44:09.349  MAP set 5.00 V: U20 5.098 V (5.095 to 5.101) +231.3 mA, PGOOD 1, input 5.36 V, meter 5.042 V, ripple 88 mV in 10 ms, 88 mV in 50 ms
+13:44:09.645  MAP done, all off
+13:44:09.705  APP cs_probe bench mode 0.4.17: live readings and signed controls on the Wi-Fi page. r = run the tests, e = bench supply tests only.
+13:44:12.670  ### finished (stop pattern) after 39 s
