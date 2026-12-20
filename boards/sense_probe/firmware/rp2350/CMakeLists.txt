@@ -1,0 +1,16 @@
+# cs_probe RP2350 bring-up image (README.md). Build: cmake -S . -B build -DPICO_SDK_PATH=<pico-sdk 2.1.1> && cmake --build build
+cmake_minimum_required(VERSION 3.13)
+set(PICO_BOARD cs_probe)
+set(PICO_BOARD_HEADER_DIRS ${CMAKE_CURRENT_LIST_DIR}/boards)
+include(pico_sdk_import.cmake)
+project(cs_probe_rp C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+pico_sdk_init()
+
+add_executable(cs_probe_rp main.c)
+pico_generate_pio_header(cs_probe_rp ${CMAKE_CURRENT_LIST_DIR}/lepspi.pio)
+target_compile_options(cs_probe_rp PRIVATE -Wall -Wextra -Wno-unused-parameter)
+target_link_libraries(cs_probe_rp pico_stdlib hardware_adc hardware_pwm hardware_flash hardware_clocks hardware_spi hardware_pio)
+pico_enable_stdio_uart(cs_probe_rp 1)
+pico_enable_stdio_usb(cs_probe_rp 0)
+pico_add_extra_outputs(cs_probe_rp)
