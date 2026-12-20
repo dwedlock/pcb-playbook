@@ -29,4 +29,5 @@ The review left each item to the designer's call, with a note of which were done
 
 | Item | What was done | When |
 |---|---|---|
-| Take the ohms relay out of the low-ohms reading | A second TLP176GA (U61) puts the ADC's sense line on the socket itself, through the 22 kohm sense resistor; the first relay's 17 to 35 ohm is a 0.17 to 0.35 % scale term now (DESIGN_NOTES "After the review thread's check"). The owner chose "Add it now" on its card (2026-11-13 19:54Z) | 2026-11-13 |
+| Take the ohms relay out of the low-ohms reading | A second TLP176GA (U61) puts the ADC's sense line on the socket itself, through the 22 kohm sense resistor; the first relay's 17 to 35 ohm is a 0.17 to 0.35 % scale term now (DESIGN_NOTES "After the review thread's check"). the owner chose "Add it now" on its card (2026-11-13 19:54Z) | 2026-11-13 |
+| Print the button names on the silkscreen: OK at SW5, BACK at SW2, UP at SW4, DOWN at SW6 (and RESET at SW1, BOOT at SW3) | Rev A prints only the SW numbers, so every test prompt has to name the switch number | the owner, bring-up 2026-12-13 |

@@ -1,0 +1,26 @@
+10:06:14.908  ### opened COM25 (DTR and RTS off); log bnmap_20261220_100614.log
+10:06:15.722  ESP-ROM:esp32s3-20210327
+10:06:15.722  Build:Mar 27 2021
+10:06:15.722  rst:0x15 (USB_UART_CHIP_RESET),boot:0x2a (SPI_FAST_FLASH_BOOT)
+10:06:15.722  Saved PC:0x4037adc6
+10:06:15.722  SPIWP:0xee
+10:06:15.723  mode:DIO, clock div:1
+10:06:15.723  load:0x3fce2820,len:0x10cc
+10:06:15.723  load:0x403c8700,len:0xc2c
+10:06:15.723  load:0x403cb700,len:0x30b0
+10:06:15.723  entry 0x403c88b8
+10:06:15.724  >>> sent: !bn-map
+10:06:16.620  E BOD: Brownout detector was triggered
+10:06:16.622
+10:06:16.622
+10:06:16.622  ESP-ROM:esp32s3-20210327
+10:06:16.622  Build:Mar 27 2021
+10:06:16.622  rst:0x3 (RTC_SW_SYS_RST),boot:0x2a (SPI_FAST_FLASH_BOOT)
+10:06:16.622  Saved PC:0x40376fc9
+10:06:16.622  SPIWP:0xee
+10:06:16.622  mode:DIO, clock div:1
+10:06:16.622  load:0x3fce2820,len:0x10cc
+10:06:16.622  load:0x403c8700,len:0xc2c
+10:06:16.622  load:0x403cb700,len:0x30b0
+10:06:16.622  entry 0x403c88b8
+10:07:25.774  ### finished (time) after 70 s

@@ -1,0 +1,59 @@
+10:58:12.708  ### opened COM25 (DTR and RTS off); log r65mv_20261220_105812.log
+10:58:13.532  ESP-ROM:esp32s3-20210327
+10:58:13.532  Build:Mar 27 2021
+10:58:13.532  rst:0x15 (USB_UART_CHIP_RESET),boot:0x2a (SPI_FAST_FLASH_BOOT)
+10:58:13.532  Saved PC:0x4037adc6
+10:58:13.532  SPIWP:0xee
+10:58:13.532  mode:DIO, clock div:1
+10:58:13.534  load:0x3fce2820,len:0x10cc
+10:58:13.535  load:0x403c8700,len:0xc2c
+10:58:13.535  load:0x403cb700,len:0x30b0
+10:58:13.535  entry 0x403c88b8
+10:58:13.537  >>> sent: !bn-fine-bat 2.1
+10:58:15.183  APP cs_probe bench mode 0.4.12: live readings and signed controls on the Wi-Fi page. r = run the tests, e = bench supply tests only.
+10:58:15.183  CMD bn-fine-bat 2.1 (usb)
+10:58:19.423  FINE up   2.10 V: code 516, U20 2.207 V (2.205 to 2.207) +100.0 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 58 mV in 50 ms
+10:58:20.808  FINE up   2.15 V: code 525, U20 2.254 V (2.251 to 2.256) +102.2 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:58:22.172  FINE up   2.20 V: code 535, U20 2.306 V (2.304 to 2.307) +104.3 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:58:23.558  FINE up   2.25 V: code 544, U20 2.352 V (2.350 to 2.354) +106.5 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 59 mV in 50 ms
+10:58:24.968  FINE up   2.30 V: code 554, U20 2.404 V (2.402 to 2.406) +108.9 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:58:26.342  FINE up   2.35 V: code 563, U20 2.451 V (2.447 to 2.452) +111.1 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:58:27.751  FINE up   2.40 V: code 573, U20 2.502 V (2.501 to 2.504) +113.5 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 59 mV in 50 ms
+10:58:29.119  FINE up   2.45 V: code 582, U20 2.550 V (2.547 to 2.553) +115.6 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:58:30.528  FINE up   2.50 V: code 592, U20 2.602 V (2.601 to 2.604) +118.0 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:58:31.938  FINE up   2.55 V: code 601, U20 2.651 V (2.649 to 2.682) +120.2 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 354 mV in 50 ms
+10:58:33.308  FINE up   2.60 V: code 611, U20 2.697 V (2.622 to 2.765) +123.1 mA, PGOOD 1, input 3.82 V, ripple 383 mV in 10 ms, 442 mV in 50 ms
+10:58:34.697  FINE up   2.65 V: code 620, U20 2.748 V (2.699 to 2.791) +124.8 mA, PGOOD 1, input 3.84 V, ripple 383 mV in 10 ms, 442 mV in 50 ms
+10:58:36.097  FINE up   2.70 V: code 630, U20 2.800 V (2.774 to 2.864) +127.4 mA, PGOOD 1, input 3.84 V, ripple 413 mV in 10 ms, 412 mV in 50 ms
+10:58:37.496  FINE up   2.75 V: code 639, U20 2.846 V (2.789 to 2.911) +129.5 mA, PGOOD 1, input 3.84 V, ripple 383 mV in 10 ms, 383 mV in 50 ms
+10:58:38.858  FINE up   2.80 V: code 649, U20 2.903 V (2.896 to 2.909) +131.6 mA, PGOOD 1, input 3.84 V, ripple 88 mV in 10 ms, 58 mV in 50 ms
+10:58:40.252  FINE up   2.85 V: code 658, U20 2.958 V (2.924 to 2.976) +133.3 mA, PGOOD 1, input 3.84 V, ripple 147 mV in 10 ms, 147 mV in 50 ms
+10:58:41.635  FINE up   2.90 V: code 668, U20 3.002 V (3.001 to 3.004) +136.3 mA, PGOOD 1, input 3.83 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:58:43.039  FINE down 2.90 V: code 668, U20 3.002 V (2.999 to 3.005) +136.2 mA, PGOOD 1, input 3.82 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:58:44.432  FINE down 2.85 V: code 658, U20 2.951 V (2.936 to 2.975) +133.8 mA, PGOOD 1, input 3.84 V, ripple 147 mV in 10 ms, 147 mV in 50 ms
+10:58:45.823  FINE down 2.80 V: code 649, U20 2.902 V (2.899 to 2.906) +131.6 mA, PGOOD 1, input 3.84 V, ripple 88 mV in 10 ms, 88 mV in 50 ms
+10:58:47.206  FINE down 2.75 V: code 639, U20 2.847 V (2.783 to 2.910) +129.4 mA, PGOOD 1, input 3.84 V, ripple 383 mV in 10 ms, 383 mV in 50 ms
+10:58:48.584  FINE down 2.70 V: code 630, U20 2.809 V (2.775 to 2.825) +126.8 mA, PGOOD 1, input 3.84 V, ripple 413 mV in 10 ms, 413 mV in 50 ms
+10:58:49.979  FINE down 2.65 V: code 620, U20 2.750 V (2.735 to 2.819) +124.3 mA, PGOOD 1, input 3.84 V, ripple 383 mV in 10 ms, 442 mV in 50 ms
+10:58:51.369  FINE down 2.60 V: code 611, U20 2.738 V (2.661 to 2.763) +121.7 mA, PGOOD 1, input 3.84 V, ripple 383 mV in 10 ms, 413 mV in 50 ms
+10:58:52.752  FINE down 2.55 V: code 601, U20 2.649 V (2.646 to 2.652) +120.2 mA, PGOOD 1, input 3.83 V, ripple 29 mV in 10 ms, 88 mV in 50 ms
+10:58:54.172  FINE down 2.50 V: code 592, U20 2.602 V (2.601 to 2.604) +117.9 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 58 mV in 50 ms
+10:58:55.533  FINE down 2.45 V: code 582, U20 2.550 V (2.549 to 2.553) +115.5 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:58:56.949  FINE down 2.40 V: code 573, U20 2.502 V (2.499 to 2.504) +113.4 mA, PGOOD 1, input 3.84 V, ripple 59 mV in 10 ms, 58 mV in 50 ms
+10:58:58.311  FINE down 2.35 V: code 563, U20 2.451 V (2.449 to 2.451) +111.0 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:58:59.716  FINE down 2.30 V: code 554, U20 2.404 V (2.404 to 2.406) +108.9 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:59:01.118  FINE down 2.25 V: code 544, U20 2.352 V (2.350 to 2.354) +106.5 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 59 mV in 50 ms
+10:59:02.473  FINE down 2.20 V: code 535, U20 2.305 V (2.304 to 2.306) +104.2 mA, PGOOD 1, input 3.83 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:59:03.901  FINE down 2.15 V: code 525, U20 2.254 V (2.253 to 2.256) +102.1 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:59:05.278  FINE down 2.10 V: code 516, U20 2.207 V (2.206 to 2.209) +100.0 mA, PGOOD 1, input 3.84 V, ripple 29 mV in 10 ms, 59 mV in 50 ms
+10:59:08.689  FINE 2.40 V from 1.0 V: code 573, U20 2.502 V (2.500 to 2.504) +113.2 mA, PGOOD 1, input 3.83 V, ripple 59 mV in 10 ms, 59 mV in 50 ms
+10:59:12.082  FINE 2.40 V from 5.0 V: code 573, U20 0.000 V (0.000 to 0.000) -0.2 mA, PGOOD 0, input 3.85 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:59:17.978  FINE 2.40 V in 10 mV steps: code 573, U20 0.000 V (0.000 to 0.000) -0.2 mA, PGOOD 0, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:59:20.380  FINE 2.40 V stay 4 s: code 573, U20 0.000 V (0.000 to 0.000) -0.2 mA, PGOOD 0, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:59:22.744  FINE 2.40 V stay 8 s: code 573, U20 0.000 V (0.000 to 0.000) -0.3 mA, PGOOD 0, input 3.85 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:59:25.131  FINE 2.40 V stay 12 s: code 573, U20 0.000 V (0.000 to 0.000) -0.1 mA, PGOOD 0, input 3.84 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:59:27.515  FINE 2.40 V stay 16 s: code 573, U20 0.000 V (0.000 to 0.000) -0.1 mA, PGOOD 0, input 3.85 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:59:29.946  FINE 2.40 V stay 20 s: code 573, U20 0.000 V (0.000 to 0.000) -0.2 mA, PGOOD 0, input 3.85 V, ripple 29 mV in 10 ms, 29 mV in 50 ms
+10:59:30.259  FINE done, all off
+10:59:30.316  APP cs_probe bench mode 0.4.12: live readings and signed controls on the Wi-Fi page. r = run the tests, e = bench supply tests only.
+10:59:33.311  ### finished (stop pattern) after 80 s
