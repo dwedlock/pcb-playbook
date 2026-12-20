@@ -1,6 +1,6 @@
 # Sense bench probe (`cs_probe`) rev A
 
-**Status: built, bring-up under way** (ordered 2026-11-20, arrived 2026-12-11). The files in `fab/jlc/` are the ones
+**Status: built, most functions tested, rest in progress** (ordered 2026-11-20, arrived 2026-12-11). The files in `fab/jlc/` are the ones
 sent to the fab. Do not build from this until its status says verified, unless you are ready to find its faults yourself.
 
 A pocket bench tool that an AI assistant drives from a phone over Bluetooth, for checking other boards:

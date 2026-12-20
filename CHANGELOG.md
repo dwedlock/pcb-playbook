@@ -5,7 +5,7 @@ Changes a user of the pipeline would notice. Lessons have their own dated record
 ## Unreleased
 
 - Launch text: the README, `START_HERE.md`, `boards/README.md` and the probe's README say the first two boards are
-  built and in bring-up; the citation date is the launch date; two links to unpublished files are gone.
+  built (demo5v tested, the probe mostly tested); the citation date is the launch date; two links to unpublished files are gone.
 - `docs/13-pcbway-rules.md`: PCBWay's published limits for rigid, flex and rigid-flex boards and for assembly, read
   2026-12-16 and set beside the house rules, with the pages they came from. Marked UNTESTED: no board has been made at
   PCBWay with the pipeline and no check uses these figures. Lesson 97: the house 0.35 / 0.2 mm via is in PCBWay's
