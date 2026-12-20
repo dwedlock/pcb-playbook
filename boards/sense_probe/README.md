@@ -30,6 +30,9 @@ wiring error; its corrections were made before the order (`DESIGN_NOTES_revA.md`
 | `cs_probe.kicad_*`, `cs_probe.net`, `cs_probe.pretty/` | the KiCad 10 project generated from the sources (open `cs_probe.kicad_pcb`) |
 | `fab/jlc/` | the Gerber and drill zip, BOM and pick-and-place prepared for the order |
 | `fab/` | the fab package's own README (order-day settings, gate results), schematic PDF, renders, shopping lists, the arrival check sheet |
+| `HW_TESTS.json`, `KNOWN_ISSUES.md` | every hardware test on board 0003 and every known fault (K1 to K20); the report is in `Hardware Test Reports/` |
+| `arrival/`, `bench/` | the arrival scores and photos, and the bench days with their console logs |
+| `firmware/` | the bring-up firmware: a self-test of every part for the ESP32-S3 and the RP2350, a bench mode with a Wi-Fi page, prebuilt images and the Web Serial test page (`firmware/README.md`) |
 
 ## Read before you rely on it
 

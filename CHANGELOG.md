@@ -6,7 +6,8 @@ Changes a user of the pipeline would notice. Lessons have their own dated record
 
 - The probe's bring-up record (`boards/sense_probe`): board 0003's 28 hardware tests to 2026-12-20, the arrival scores
   and photos, the bench day of 2026-12-20 with its console logs, `KNOWN_ISSUES.md` K1 to K20 and the rev B wishlist;
-  its Hardware Test Report regenerated.
+  its Hardware Test Report regenerated. Its bring-up firmware (`boards/sense_probe/firmware/`): the ESP32-S3 and RP2350
+  self-test and bench mode, prebuilt images and the Web Serial test page, its tables regenerated from this repository's board files.
 - Launch text: the README, `START_HERE.md`, `boards/README.md` and the probe's README say the first two boards are
   built (demo5v tested, the probe mostly tested); the citation date is the launch date; two links to unpublished files are gone.
 - `docs/13-pcbway-rules.md`: PCBWay's published limits for rigid, flex and rigid-flex boards and for assembly, read

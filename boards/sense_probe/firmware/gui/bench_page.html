@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cs_probe bench</title>
+<!--
+  cs_probe bench page (v0.4). The probe serves this page itself over Wi-Fi (firmware/cs_probe_bringup,
+  s3/src/app.cpp): GET /api/state is the readings as JSON, GET /api/lepton the FLIR Lepton's last picture.
+  It reads; its only commands switch the meter between volts and ohms, and each is signed with this browser's
+  pairing key (HMAC-SHA256 over the probe's one-time nonce) and logged by the probe. The key arrives once in the
+  address's #k=... part from the USB test page, is kept in this browser's storage and never sent over the network.
+  One file, nothing fetched from the internet. Opened as a file, or with ?demo on the address, it shows made-up
+  readings so the page can be tried without a board.
+  gen_gui.py turns this file into s3/src/app_page.h: edit this file, never the header.
+-->
+<style>
+:root {
+  --bg: #f3f4f6; --panel: #ffffff; --ink: #1c2230; --muted: #667085; --line: #d8dce3; --soft: #eef1f5;
+  --accent: #2463eb; --good: #15803d; --goodbg: #dcfce7; --bad: #b91c1c; --badbg: #fee2e2; --warn: #b45309; --warnbg: #fef3c7;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1216; --panel: #181c22; --ink: #e5e8ee; --muted: #98a2b3; --line: #2a313b; --soft: #20262e;
+    --accent: #6ea0ff; --good: #4ade80; --goodbg: #12301d; --bad: #f87171; --badbg: #3b1414; --warn: #fbbf24; --warnbg: #3a2c0b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+h1 { font-size: 17px; margin: 0 8px 0 0; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.dot.ok { background: var(--good); } .dot.bad { background: var(--bad); } .dot.busy { background: var(--warn); }
+.spacer { flex: 1; }
+.hint { font-size: 12px; color: var(--muted); }
+button, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px; cursor: pointer; }
+button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+main { padding: 14px 16px 30px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); max-width: 1500px; margin: 0 auto; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.tile h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 6px; display: flex; gap: 8px; align-items: center; }
+.tile h2 .tag { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--soft); }
+.tag.good { background: var(--goodbg); color: var(--good); } .tag.bad { background: var(--badbg); color: var(--bad); } .tag.warn { background: var(--warnbg); color: var(--warn); }
+.big { font: 600 34px/1.1 var(--mono); white-space: nowrap; }
+.big small { font-size: 16px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; font-family: var(--mono); }
+.row span b { font-weight: 600; } .row span i { font-style: normal; color: var(--muted); font-size: 12px; margin-right: 4px; font-family: system-ui, sans-serif; }
+canvas.spark { width: 100%; height: 54px; display: block; margin-top: 8px; }
+.wide { grid-column: 1 / -1; }
+#flirWrap { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+#flir { width: min(100%, 640px); aspect-ratio: 4 / 3; background: #000; border-radius: 8px; image-rendering: pixelated; display: block; cursor: crosshair; }
+#flir.smooth { image-rendering: auto; }
+#flirSide { min-width: 200px; flex: 1; }
+#scale { width: 100%; height: 14px; border-radius: 4px; margin: 8px 0 2px; display: block; }
+.rad { display: grid; grid-template-columns: 7.2em 1fr; gap: 2px 8px; align-items: center; margin: 7px 0; }
+.rad i { color: var(--muted); font-style: normal; }
+.rad b { grid-column: 1 / -1; font: 13px var(--mono); font-weight: 400; }
+.meterbar { height: 9px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.meterbar span { display: block; height: 100%; width: 0; background: var(--good); transition: width .25s; }
+.sets label { color: var(--muted); }
+.sets select { font: 15px var(--mono); padding: 4px 6px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: inherit; }
+.sets input { width: 5.2em; font: 15px var(--mono); padding: 4px 6px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: inherit; }
+#bOff { font-weight: 700; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 4px 12px; }
+.seg button:disabled { color: var(--muted); cursor: not-allowed; }
+#toast { position: fixed; right: 16px; bottom: 16px; max-width: 420px; padding: 10px 14px; border-radius: 8px; background: var(--panel); border: 1px solid var(--bad); color: var(--bad); display: none; z-index: 9; }
+#toast.show { display: block; }
+.pins { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.pin { width: 42px; text-align: center; font: 12px var(--mono); padding: 5px 0; border-radius: 7px; border: 1px solid var(--line); color: var(--muted); }
+.pin.hi { background: var(--goodbg); color: var(--good); border-color: var(--good); font-weight: 700; }
+.banner { grid-column: 1 / -1; padding: 8px 12px; border-radius: 8px; background: var(--warnbg); color: var(--warn); display: none; }
+.banner.show { display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>cs_probe bench</h1>
+  <span class="dot" id="dot"></span><span id="link">starting</span>
+  <span class="hint" id="info"></span>
+  <span class="spacer"></span>
+  <span class="hint" id="ctlHint">readings only</span>
+  <button id="btnHold">Hold</button>
+  <button id="btnCsv">Save readings (CSV)</button>
+</header>
+<main>
+  <div class="banner" id="banner"></div>
+
+  <section class="tile">
+    <h2>Meter <span class="tag" id="mTag">-</span></h2>
+    <div class="big" id="mV">-<small>V</small></div>
+    <div class="row"><span class="seg"><button id="mdV" disabled>Volts</button><button id="mdO" disabled>Ohms</button></span></div>
+    <div class="row"><span><i>current socket</i><b id="mA">-</b> mA</span><span><i>min</i><b id="mMin">-</b></span><span><i>max</i><b id="mMax">-</b></span></div>
+    <canvas class="spark" id="spM"></canvas>
+    <div class="row"><button id="btnMinMax">Reset min / max</button><button id="btnZero" title="With nothing in the current socket: takes the present mA reading as zero (kept in this browser)">Zero mA</button></div>
+    <p class="hint" id="ohmHint" style="display:none">Ohms: up to 10 kilohms, on a part with no power on it. The red socket carries the test source (3 V through 10 kilohms) while this mode is on.</p>
+    <p class="hint">Open leads read about 1.5 V: the input rests at its 1.5 V bias through 9.6 megohms. Leads shorted, or on a real source, read true.</p>
+  </section>
+
+  <section class="tile">
+    <h2>Bench supply <span class="tag" id="bTag">-</span></h2>
+    <div class="big" id="bV">-<small>V</small></div>
+    <div class="row"><span><i>current</i><b id="bA">-</b></span><span><i>power</i><b id="bW">-</b></span><span><i>fine range</i><b id="bU">-</b> uA</span></div>
+    <canvas class="spark" id="spB"></canvas>
+    <div class="row sets"><label>set <input id="bSetV" type="number" min="0.8" max="20" step="0.05" value="3.30" inputmode="decimal"> V</label>
+      <label>limit <input id="bSetA" type="number" min="10" max="3000" step="10" value="100" inputmode="numeric"> mA</label></div>
+    <div class="row"><button id="bOn" disabled>Turn on</button><button id="bOff" disabled>Off</button><span class="hint" id="bSrc"></span></div>
+    <p class="hint" id="bMsg"></p>
+  </section>
+
+  <section class="tile">
+    <h2>Target supply (VIO) <span class="tag" id="vTag">-</span></h2>
+    <div class="big" id="vV">-<small>V</small></div>
+    <div class="row"><span><i>current</i><b id="vA">-</b> mA</span></div>
+    <canvas class="spark" id="spV"></canvas>
+  </section>
+
+  <section class="tile">
+    <h2>USB pass-through <span class="tag" id="pTag">-</span></h2>
+    <div class="big" id="pV">-<small>V</small></div>
+    <div class="row"><span><i>current</i><b id="pA">-</b></span><span><i>power</i><b id="pW">-</b></span><span><i>USB-C IN</i><b id="pJ3">-</b> V</span></div>
+    <div class="row sets"><label>ask the charger on USB-C IN for <select id="pdV"><option>5</option><option>9</option><option>12</option><option>15</option><option>20</option></select> V</label></div>
+    <div class="row"><button id="pdOn" disabled>Ask</button><button id="pdOff" disabled>Let go</button></div>
+    <p class="hint" id="pdMsg"></p>
+    <canvas class="spark" id="spP"></canvas>
+  </section>
+
+  <section class="tile">
+    <h2>Battery and system <span class="tag" id="cTag">-</span></h2>
+    <div class="big" id="sV">-<small>V system</small></div>
+    <div class="row"><span><i>cell</i><b id="cV">-</b> V</span><span><i>gauge</i><b id="cS">-</b> %</span><span><i>battery current</i><b id="cA">-</b> mA</span></div>
+    <canvas class="spark" id="spS"></canvas>
+  </section>
+
+  <section class="tile">
+    <h2>Probe header levels <span class="tag" id="lTag">-</span></h2>
+    <div class="pins" id="pins"></div>
+    <p class="hint">Green = high. Read about twice a second: for slow signals and "is it stuck" checks, not a logic analyser.</p>
+  </section>
+
+  <section class="tile">
+    <h2>Radios <span class="tag" id="rTag">listening only</span></h2>
+    <div class="rad"><i>915 MHz (J13)</i><span class="meterbar"><span id="rLb"></span></span><b id="rL">-</b></div>
+    <div class="rad"><i>433 MHz (J12)</i><span class="meterbar"><span id="rCb"></span></span><b id="rC">-</b></div>
+    <div class="rad"><i>wideband (J14)</i><span class="meterbar"><span id="rDb"></span></span><b id="rD">-</b></div>
+    <p class="hint" id="rHint">Strongest signal in each band, with the peak of the last 10 seconds. Nothing transmits. Key a 433 MHz remote, or hold a phone by the wideband antenna, and the bar should jump.</p>
+  </section>
+
+  <section class="tile wide">
+    <h2>FLIR Lepton <span class="tag" id="fTag">-</span></h2>
+    <div id="flirWrap">
+      <canvas id="flir" width="160" height="120"></canvas>
+      <div id="flirSide">
+        <div class="row"><span><i>coldest</i><b id="fMin">-</b></span><span><i>hottest</i><b id="fMax">-</b></span><span><i>centre</i><b id="fMid">-</b></span></div>
+        <div class="row"><span><i>under the pointer</i><b id="fAt">-</b></span></div>
+        <canvas id="scale" width="256" height="1"></canvas>
+        <div class="row" style="justify-content:space-between"><span id="sLo">-</span><span id="sHi">-</span></div>
+        <div class="row">
+          <select id="pal"><option value="iron">Iron colours</option><option value="grey">Grey</option><option value="rain">Rainbow</option></select>
+          <button id="btnSmooth">Smooth</button>
+          <button id="btnLock">Lock range</button>
+          <button id="btnPng">Save picture</button>
+        </div>
+        <p class="hint" id="fHint">Plug the Lepton (on its breakout) into its socket: the picture appears by itself within a few seconds. The socket's 3.3 V is on in bench mode.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const DEMO = location.protocol === "file:" || /[?&]demo\b/.test(location.search);
+const N = 300;                                   /* points kept per trace: about two minutes */
+const H = { t: [], m: [], ma: [], b: [], ba: [], v: [], va: [], p: [], pa: [], s: [], ca: [] };
+let maZero = 0, maRaw = null;
+try { maZero = parseFloat(localStorage.getItem("csprobe.maZero")) || 0; } catch (e) {}
+let hold = false, lastOk = 0, mMin = null, mMax = null, lepSeq = -1, lepBusy = false, lep = null, lock = null;
+
+/* ---------- signing: SHA-256 and HMAC in plain script (a page served over http has no crypto.subtle) ---------- */
+const K256 = (() => { const k = [], isP = (n) => { for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+  for (let n = 2; k.length < 64; n++) if (isP(n)) k.push(Math.floor((Math.cbrt(n) % 1) * 4294967296)); return k; })();
+const H256 = (() => { const h = [], isP = (n) => { for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+  for (let n = 2; h.length < 8; n++) if (isP(n)) h.push(Math.floor((Math.sqrt(n) % 1) * 4294967296)); return h; })();
+function sha256(bytes) {
+  const l = bytes.length, n = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(n), w = new Uint32Array(64), h = H256.slice();
+  m.set(bytes); m[l] = 0x80; new DataView(m.buffer).setUint32(n - 4, l * 8); new DataView(m.buffer).setUint32(n - 8, Math.floor(l / 536870912));
+  const rr = (x, r) => (x >>> r) | (x << (32 - r));
+  for (let o = 0; o < n; o += 64) {
+    for (let i = 0; i < 16; i++) w[i] = new DataView(m.buffer).getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) { const a = w[i - 15], b = w[i - 2]; w[i] = (w[i - 16] + (rr(a, 7) ^ rr(a, 18) ^ (a >>> 3)) + w[i - 7] + (rr(b, 17) ^ rr(b, 19) ^ (b >>> 10))) >>> 0; }
+    let [a, b, c, d, e, f, g, hh] = h;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (hh + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & f) ^ (~e & g)) + K256[i] + w[i]) >>> 0;
+      const t2 = ((rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    [a, b, c, d, e, f, g, hh].forEach((v, i) => { h[i] = (h[i] + v) >>> 0; });
+  }
+  const out = new Uint8Array(32); h.forEach((v, i) => new DataView(out.buffer).setUint32(i * 4, v)); return out;
+}
+function hmacHex(keyHex, text) {
+  const key = new Uint8Array(64); for (let i = 0; i < keyHex.length / 2 && i < 64; i++) key[i] = parseInt(keyHex.substr(i * 2, 2), 16);
+  const msg = new TextEncoder().encode(text), cat = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
+  const mac = sha256(cat(key.map((b) => b ^ 0x5c), sha256(cat(key.map((b) => b ^ 0x36), msg))));
+  return Array.from(mac, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+const peaks = {};
+let KEY = "", nonce = "", demoMode = "volts", toastT, demoBn = { on: 0, v: 3.3, a: 0.1 }, bnOn = false, bnSeen = false, demoPd = 0;
+try {
+  const m = location.hash.match(/k=([0-9a-f]{64})/);
+  if (m) { localStorage.setItem("csprobe.key", m[1]); history.replaceState(null, "", location.pathname + location.search); }
+  KEY = localStorage.getItem("csprobe.key") || "";
+} catch (e) {}
+function toast(t) { const e = $("toast"); e.textContent = t; e.className = "show"; clearTimeout(toastT); toastT = setTimeout(() => e.className = "", 8000); }
+async function command(cmd) {
+  if (DEMO) { const w = cmd.split(" "); if (w[0] === "meter") demoMode = w[1]; else if (w[0] === "pd") demoPd = +w[1] || 0; else demoBn = w[1] === "off" ? { ...demoBn, on: 0 } : { on: 1, v: +w[2], a: +w[3] }; return; }
+  try {
+    const r = await fetch("/api/cmd", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "cmd=" + encodeURIComponent(cmd) + "&sig=" + hmacHex(KEY, nonce + "|" + cmd) });
+    if (r.status === 403) toast("The probe refused the command: this browser's pairing does not match. Pair again from the test page over USB.");
+    else if (!r.ok) { let why = ""; try { why = (await r.json()).why || ""; } catch (e) {} toast("The probe did not take the command" + (why === "busy" ? ": a test run is in progress." : why ? ": " + why + "." : ".")); }
+  } catch (e) { toast("No answer from the probe."); }
+}
+
+/* ---------- numbers ---------- */
+const fx = (x, d) => (x == null || !isFinite(x) ? "-" : x.toFixed(d));
+function amps(a) { if (a == null || !isFinite(a)) return "-"; const m = Math.abs(a); return m >= 1 ? a.toFixed(3) + " A" : (a * 1000).toFixed(m >= 0.1 ? 1 : 2) + " mA"; }
+function watts(w) { if (w == null || !isFinite(w)) return "-"; return Math.abs(w) >= 1 ? w.toFixed(2) + " W" : (w * 1000).toFixed(0) + " mW"; }
+function volts(el, v, unit) { el.innerHTML = fx(v, Math.abs(v) >= 10 ? 3 : 4) + "<small>" + (unit || "V") + "</small>"; }
+function tag(id, text, cls) { const e = $(id); e.textContent = text; e.className = "tag" + (cls ? " " + cls : ""); }
+function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+/* ---------- small charts ---------- */
+function spark(id, ys, color) {
+  const c = $(id), w = c.clientWidth, h = c.clientHeight, r = devicePixelRatio || 1;
+  if (!w) return;
+  if (c.width !== Math.round(w * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
+  const g = c.getContext("2d");
+  g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  const pts = ys.filter((y) => y != null && isFinite(y));
+  if (pts.length < 2) return;
+  let lo = Math.min(...pts), hi = Math.max(...pts);
+  const pad = Math.max((hi - lo) * 0.1, Math.abs(hi) * 0.002, 1e-4); lo -= pad; hi += pad;
+  g.strokeStyle = cssv("--line"); g.lineWidth = 1; g.beginPath(); g.moveTo(0, h - 0.5); g.lineTo(w, h - 0.5); g.stroke();
+  g.strokeStyle = color || cssv("--accent"); g.lineWidth = 1.6; g.lineJoin = "round"; g.beginPath();
+  let pen = false;
+  ys.forEach((y, i) => {
+    if (y == null || !isFinite(y)) { pen = false; return; }
+    const X = (i + N - ys.length) / (N - 1) * w, Y = h - 3 - (y - lo) / (hi - lo) * (h - 16);
+    if (pen) g.lineTo(X, Y); else g.moveTo(X, Y); pen = true;
+  });
+  g.stroke();
+  g.fillStyle = cssv("--muted"); g.font = "10px system-ui, sans-serif";
+  g.fillText(hi.toPrecision(4), 2, 10); g.textAlign = "right"; g.fillText("last 2 min, low " + lo.toPrecision(4), w - 2, 10); g.textAlign = "left";
+}
+
+/* ---------- readings ---------- */
+const CHG = ["not charging", "pre-charge", "charging", "charge done"];
+function show(s) {
+  lastOk = Date.now();
+  $("dot").className = "dot " + (s.busy ? "busy" : "ok");
+  $("link").textContent = s.busy ? "test run in progress: readings paused" : DEMO ? "demo (made-up readings)" : "live";
+  $("info").textContent = `firmware ${s.fw}, up ${Math.floor(s.up / 60)} min, Wi-Fi ${s.rssi} dBm` + (s.rp.ok ? `, RP2350 ${s.rp.ver}` : "");
+  const ban = $("banner");
+  const old = s.rp.ok && !s.meter.ok;
+  ban.className = "banner" + (!s.rp.ok || old ? " show" : "");
+  ban.textContent = !s.rp.ok ? "The RP2350 is not answering on the link: the meter, the probe header and the FLIR picture need it. Is its image loaded?"
+    : old ? "The RP2350 answers but not the meter command: load its newer image (revA-4 or later) to get the meter and the FLIR picture." : "";
+  if (hold) return;
+  if (s.meter.ok) { maRaw = s.meter.ma; s.meter.ma -= maZero; }
+  nonce = s.ctl ? s.ctl.nonce : "";
+  const can = DEMO || (!!KEY && s.ctl && s.ctl.paired && !s.busy), ohmsMode = s.meter.mode === "ohms";
+  $("mdV").disabled = $("mdO").disabled = !can; $("mdV").classList.toggle("on", !ohmsMode); $("mdO").classList.toggle("on", ohmsMode);
+  $("ctlHint").textContent = can ? "this browser is paired: its commands are signed and logged" : s.ctl && s.ctl.paired ? "readings only on this browser (pair it from the test page over USB for the controls)" : "readings only (no browser paired yet: use the test page over USB)";
+  $("ohmHint").style.display = ohmsMode ? "" : "none";
+  const m = s.meter.ok && !ohmsMode ? s.meter.v : null;
+  if (ohmsMode) { const r = s.meter.ohms; $("mV").innerHTML = !s.meter.ok ? "-" : r == null ? "open<small>or over 10 k</small>" : r >= 1000 ? (r / 1000).toFixed(3) + "<small>kilohm</small>" : r.toFixed(r < 100 ? 2 : 1) + "<small>ohm</small>"; }
+  else volts($("mV"), m); $("mA").textContent = s.meter.ok ? fx(s.meter.ma, 1) : "-";
+  if (m != null) { mMin = mMin == null ? m : Math.min(mMin, m); mMax = mMax == null ? m : Math.max(mMax, m); }
+  $("mMin").textContent = fx(mMin, 4); $("mMax").textContent = fx(mMax, 4);
+  tag("mTag", !s.meter.ok ? "no reading" : ohmsMode ? "ohms: test source on" : "volts", !s.meter.ok ? "bad" : ohmsMode ? "warn" : "");
+  volts($("bV"), s.bench.ok ? s.bench.v : null); $("bA").textContent = amps(s.bench.ok ? s.bench.a : null);
+  $("bW").textContent = watts(s.bench.ok ? s.bench.v * s.bench.a : null); $("bU").textContent = s.bench.ok ? fx(s.bench.ua, 1) : "-";
+  const b = s.bench, cc = b.on && b.ok && b.v < b.set_v * 0.97 - 0.03 && b.a > b.set_a * 0.8;
+  bnOn = !!b.on;
+  tag("bTag", !b.ok ? "no answer" : b.on ? (cc ? "on: at its current limit" : "on") : b.v > 0.7 ? "off (socket holds a voltage)" : "off", !b.ok ? "bad" : cc ? "warn" : b.on ? "good" : "");
+  $("bOn").disabled = !(can && b.ready); $("bOff").disabled = !(can && (b.on || b.v > 0.7));
+  $("bOn").textContent = b.on ? "Apply" : "Turn on";
+  $("bSetA").min = b.floor_ma || 10;
+  if (b.on && !bnSeen && document.activeElement !== $("bSetV") && document.activeElement !== $("bSetA")) { $("bSetV").value = b.set_v.toFixed(2); $("bSetA").value = Math.round(b.set_a * 1000); }
+  bnSeen = !!b.on;
+  $("bSrc").textContent = b.on ? `set ${b.set_v.toFixed(2)} V, limit ${amps(b.set_a)}, from ${b.src === 1 ? "USB-C IN" : "the battery feed (2.5 W at most)"}` : "";
+  $("bMsg").textContent = b.ready === 0 ? "Controls unlock once the bench supply test has passed on this board (test page: it needs a 5 V source on USB-C IN and the 10 ohm load). Until then this tile only reads."
+    : !can ? "" : b.msg ? "Last: " + b.msg : "Off until you turn it on. It runs from USB-C IN when a source is there, otherwise from the battery feed.";
+  volts($("vV"), s.vio.ok ? s.vio.v : null); $("vA").textContent = s.vio.ok ? fx(s.vio.ma, 2) : "-";
+  tag("vTag", !s.vio.ok ? "no answer" : s.vio.v > 1.15 ? "on" : "off", !s.vio.ok ? "bad" : s.vio.v > 1.15 ? "good" : "");
+  volts($("pV"), s.pt.ok ? s.pt.v : null); $("pA").textContent = amps(s.pt.ok ? s.pt.a : null);
+  $("pW").textContent = watts(s.pt.ok ? s.pt.v * s.pt.a : null); $("pJ3").textContent = s.pt.j3 >= 0 ? fx(s.pt.j3, 1) : "-";
+  if (s.pd) { const d = s.pd;
+    $("pdOn").disabled = !can; $("pdOff").disabled = !(can && d.on);
+    $("pdMsg").textContent = !d.on ? "USB-C IN is not asking for anything: a USB-C to USB-C charger gives no power until you ask. Only with USB-C OUT empty."
+      : (d.contract ? `Charger contract: ${d.v} V, up to ${d.a} A. ` : d.att ? "Charger connected at 5 V. " : "") + (d.caps ? `It offers ${d.caps}. ` : "") + (d.msg && !d.contract ? d.msg + "." : ""); }
+  tag("pTag", !s.pt.ok ? "no answer" : s.pt.v > 1 ? "live" : "nothing plugged in", !s.pt.ok ? "bad" : s.pt.v > 1 ? "good" : "");
+  volts($("sV"), s.bat.ok ? s.bat.vsys : null, "V system"); $("cV").textContent = fx(s.bat.cell, 3); $("cS").textContent = fx(s.bat.soc, 0);
+  $("cA").textContent = s.bat.ok ? (s.bat.ma > 0 ? "+" : "") + fx(s.bat.ma, 0) : "-";
+  tag("cTag", s.bat.chg < 0 ? "charger not answering" : (s.bat.pg ? "USB power, " : "on battery, ") + CHG[s.bat.chg], s.bat.chg < 0 ? "bad" : s.bat.chg === 1 || s.bat.chg === 2 ? "warn" : "good");
+  if (s.radio) {
+    const now = Date.now(), pk = (k, v) => { const a = peaks[k] = (peaks[k] || []).filter(e => now - e[0] < 10000); a.push([now, v]); return Math.max(...a.map(e => e[1])); };
+    const band = (k, r, lo, hi) => {
+      if (!r.ok) { $(k).textContent = r.why ? "not listening: " + r.why : "no answer from the chip"; $(k + "b").style.width = "0"; return; }
+      const p = pk(k, r.max);
+      $(k).textContent = `${r.max.toFixed(1)} dBm at ${r.at.toFixed(2)} MHz, quietest ${r.min.toFixed(0)}, peak ${p.toFixed(0)}`;
+      $(k + "b").style.width = Math.max(0, Math.min(100, (r.max - lo) / (hi - lo) * 100)) + "%";
+    };
+    band("rL", s.radio.lora, -115, -30); band("rC", s.radio.cc, -105, -30);
+    const mv = s.radio.det.mv;
+    if (mv < 0) { $("rD").textContent = "no reading"; $("rDb").style.width = "0"; }
+    else { const dbm = 15 - mv / 22, p = pk("rD", dbm);
+      $("rD").textContent = `${mv} mV, about ${dbm.toFixed(0)} dBm, peak ${p.toFixed(0)}` + (mv > 1450 ? " (no signal)" : "");
+      $("rDb").style.width = Math.max(0, Math.min(100, (1550 - mv) / 1100 * 100)) + "%"; }
+  }
+  const pins = $("pins");
+  if (!pins.children.length) for (let i = 0; i < 9; i++) { const d = document.createElement("div"); d.className = "pin"; d.textContent = i < 8 ? "IO" + i : "LA8"; pins.appendChild(d); }
+  for (let i = 0; i < 9; i++) pins.children[i].classList.toggle("hi", s.logic.io >= 0 && (i < 8 ? (s.logic.io >> i & 1) : (s.logic.la & 1)) === 1);
+  tag("lTag", s.logic.io < 0 ? "no reading" : "inputs", s.logic.io < 0 ? "bad" : "");
+  const push = (k, y) => { H[k].push(y); if (H[k].length > N) H[k].shift(); };
+  push("t", Date.now()); push("m", m); push("ma", s.meter.ok ? s.meter.ma : null); push("b", s.bench.ok ? s.bench.v : null); push("ba", s.bench.ok ? s.bench.a : null);
+  push("v", s.vio.ok ? s.vio.v : null); push("va", s.vio.ok ? s.vio.ma : null); push("p", s.pt.ok ? s.pt.v : null); push("pa", s.pt.ok ? s.pt.a : null);
+  push("s", s.bat.ok ? s.bat.vsys : null); push("ca", s.bat.ok ? s.bat.ma : null);
+  spark("spM", H.m); spark("spB", H.ba, cssv("--warn")); spark("spV", H.v); spark("spP", H.pa, cssv("--warn")); spark("spS", H.s);
+  tag("fTag", s.lep.on ? `${s.lep.w} x ${s.lep.h}, ${fx(s.lep.fps, 1)} pictures a second` : "not plugged in", s.lep.on ? "good" : "");
+  $("fHint").style.display = s.lep.on ? "none" : "";
+  if (s.lep.on && s.lep.seq !== lepSeq && !lepBusy) { lepSeq = s.lep.seq; fetchLepton(); }
+}
+
+/* ---------- FLIR ---------- */
+const PAL = {
+  iron: [[0, 0, 0, 10], [0.2, 60, 0, 130], [0.45, 190, 20, 110], [0.7, 250, 120, 10], [0.9, 255, 220, 60], [1, 255, 255, 245]],
+  grey: [[0, 0, 0, 0], [1, 255, 255, 255]],
+  rain: [[0, 0, 0, 120], [0.25, 0, 160, 230], [0.5, 30, 200, 60], [0.75, 250, 220, 30], [1, 230, 30, 20]],
+};
+let lut = null;
+function buildLut() {
+  const st = PAL[$("pal").value]; lut = new Uint8Array(256 * 3);
+  for (let i = 0; i < 256; i++) {
+    const x = i / 255; let k = 0; while (k < st.length - 2 && x > st[k + 1][0]) k++;
+    const a = st[k], b = st[k + 1], f = Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0])));
+    for (let c = 0; c < 3; c++) lut[i * 3 + c] = Math.round(a[c + 1] + (b[c + 1] - a[c + 1]) * f);
+  }
+  const g = $("scale").getContext("2d"), im = g.createImageData(256, 1);
+  for (let i = 0; i < 256; i++) { im.data.set([lut[i * 3], lut[i * 3 + 1], lut[i * 3 + 2], 255], i * 4); }
+  g.putImageData(im, 0, 0);
+}
+/* A radiometric Lepton (2.5, 3.5) sends hundredths of a kelvin; others send raw counts. */
+function temp(v) { return lep && lep.kelvin ? (v / 100 - 273.15).toFixed(1) + " C" : String(v); }
+function drawLepton() {
+  if (!lep) return;
+  const { w, h, px } = lep, c = $("flir");
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  let lo = 65535, hi = 0;
+  for (let i = 0; i < px.length; i++) { const v = px[i]; if (v < lo) lo = v; if (v > hi) hi = v; }
+  lep.lo = lo; lep.hi = hi; lep.kelvin = lo > 20000 && hi < 45000;
+  const a = lock ? lock[0] : lo, b = lock ? lock[1] : Math.max(hi, lo + 1);
+  const g = c.getContext("2d"), im = g.createImageData(w, h);
+  for (let i = 0; i < px.length; i++) {
+    const k = Math.min(255, Math.max(0, Math.round((px[i] - a) / (b - a) * 255)));
+    im.data[i * 4] = lut[k * 3]; im.data[i * 4 + 1] = lut[k * 3 + 1]; im.data[i * 4 + 2] = lut[k * 3 + 2]; im.data[i * 4 + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  $("fMin").textContent = temp(lo); $("fMax").textContent = temp(hi); $("fMid").textContent = temp(px[(h >> 1) * w + (w >> 1)]);
+  $("sLo").textContent = temp(a); $("sHi").textContent = temp(b);
+}
+function takeLepton(buf) {
+  const d = new DataView(buf);
+  if (buf.byteLength < 8 || d.getUint8(0) !== 76 || d.getUint8(1) !== 80) return;
+  const w = d.getUint16(2, true), h = d.getUint16(4, true);
+  if (buf.byteLength < 8 + w * h * 2) return;
+  const px = new Uint16Array(w * h);
+  for (let i = 0; i < w * h; i++) px[i] = d.getUint16(8 + i * 2, false);
+  lep = { w, h, px };
+  if (!hold) drawLepton();
+}
+async function fetchLepton() {
+  lepBusy = true;
+  try { takeLepton(DEMO ? demoLepton() : await (await fetch("/api/lepton", { cache: "no-store" })).arrayBuffer()); } catch (e) {}
+  lepBusy = false;
+}
+$("flir").addEventListener("mousemove", (e) => {
+  if (!lep) return;
+  const r = e.target.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * lep.w), y = Math.floor((e.clientY - r.top) / r.height * lep.h);
+  if (x >= 0 && y >= 0 && x < lep.w && y < lep.h) $("fAt").textContent = temp(lep.px[y * lep.w + x]) + ` (column ${x}, row ${y})`;
+});
+
+/* ---------- demo: made-up readings ---------- */
+const t0 = Date.now();
+function demoBench(t, n) {                     // a 22 ohm load, with a second 22 ohm switched in now and then
+  const d = demoBn, r = Math.sin(t / 3) > 0.6 ? 11 : 22, a = d.on ? Math.min(d.v / r, d.a) : 0;
+  return { ok: 1, v: d.on ? a * r + n() * 0.002 : 0.33, a: a + n() * 0.0005, ua: 0, ready: 1, on: d.on, src: 1, pg: d.on, set_v: d.v, set_a: d.a, floor_ma: 10,
+    msg: d.on ? `on ${d.v.toFixed(2)} V, limit ${d.a.toFixed(3)} A, from USB-C IN` : "off" };
+}
+function demoState() {
+  const t = (Date.now() - t0) / 1000, n = () => (Math.random() - 0.5);
+  return { fw: "0.4.0 demo", up: Math.floor(t), busy: 0, rounds: Math.floor(t * 3), rssi: -52, rp: { ok: 1, ver: "revA-5" }, ctl: { paired: 1, nonce: "demo" },
+    meter: { ok: 1, mode: demoMode, ohms: 4698.2 + n() * 0.4, v: 3.3 + 0.02 * Math.sin(t / 4) + n() * 0.0004, ma: 0.0 + n() * 0.2, vbias: 1.5 },
+    bench: demoBench(t, n),
+    vio: { ok: 1, v: 3.3 + n() * 0.001, ma: 12 + n() * 0.3 }, pt: { ok: 1, v: 0.0, a: 0, j3: demoPd ? demoPd : 0 }, pd: { on: demoPd ? 1 : 0, att: demoPd ? 1 : 0, contract: demoPd ? 1 : 0, want: demoPd, v: demoPd, a: 3, caps: demoPd ? "5V 3A, 9V 3A, 12V 3A, 15V 3A, 20V 3.25A" : "", msg: "" },
+    bat: { ok: 1, vsys: 4.05 + n() * 0.002, ma: -180 + n() * 4, cell: 3.98, soc: 76, chg: 2, pg: 1 },
+    radio: { lora: { ok: 1, max: -104 + 2 * n() + (Math.sin(t / 5) > 0.9 ? 40 : 0), min: -108, at: 917.25, why: "" }, cc: { ok: 1, max: -92 + 2 * n() + (Math.sin(t / 7) > 0.8 ? 45 : 0), min: -96, at: 433.9 }, det: { mv: Math.round(1540 + 6 * n() - (Math.sin(t / 4) > 0.85 ? 500 : 0)) } },
+    logic: { io: (Math.floor(t) & 0x0F) | 0x80, la: Math.floor(t / 2) & 1 }, lep: { on: 1, w: 160, h: 120, seq: Math.floor(t * 2), fps: 2.0 } };
+}
+function demoLepton() {
+  const w = 160, h = 120, b = new ArrayBuffer(8 + w * h * 2), d = new DataView(b), t = (Date.now() - t0) / 1000;
+  d.setUint8(0, 76); d.setUint8(1, 80); d.setUint16(2, w, true); d.setUint16(4, h, true);
+  const cx = 80 + 30 * Math.cos(t / 3), cy = 60 + 20 * Math.sin(t / 3);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const r2 = (x - cx) ** 2 + (y - cy) ** 2, k = 29515 + 2500 * Math.exp(-r2 / 300) + 300 * (x > 20 && x < 50 && y > 80 && y < 100) + Math.random() * 12;
+    d.setUint16(8 + (y * w + x) * 2, k, false);
+  }
+  return b;
+}
+
+/* ---------- the round ---------- */
+async function round() {
+  try { show(DEMO ? demoState() : await (await fetch("/api/state", { cache: "no-store" })).json()); }
+  catch (e) {
+    if (Date.now() - lastOk > 3000) { $("dot").className = "dot bad"; $("link").textContent = "no answer from the probe (off, out of range, or restarting)"; }
+  }
+  setTimeout(round, 400);
+}
+$("btnHold").onclick = () => { hold = !hold; $("btnHold").classList.toggle("on", hold); $("btnHold").textContent = hold ? "Holding: press to run" : "Hold"; if (!hold) drawLepton(); };
+function benchSend() {
+  const v = parseFloat($("bSetV").value), ma = parseFloat($("bSetA").value);
+  if (!(v >= 0.8 && v <= 20)) return toast("Set volts between 0.8 and 20.");
+  if (!(ma >= 10 && ma <= 3000)) return toast("Set the current limit between 10 and 3000 mA.");
+  command(`bench ${bnOn ? "set" : "on"} ${v.toFixed(2)} ${(ma / 1000).toFixed(3)}`);
+}
+$("pdOn").onclick = () => command("pd " + $("pdV").value); $("pdOff").onclick = () => command("pd off");
+$("bOn").onclick = benchSend; $("bOff").onclick = () => command("bench off");
+$("bSetV").onkeydown = $("bSetA").onkeydown = e => { if (e.key === "Enter" && bnOn) benchSend(); };
+$("mdV").onclick = () => command("meter volts"); $("mdO").onclick = () => command("meter ohms");
+$("btnMinMax").onclick = () => { mMin = mMax = null; };
+$("btnZero").onclick = () => { if (maRaw == null) return; maZero = Math.abs(maRaw) < 20 ? maRaw : 0; try { localStorage.setItem("csprobe.maZero", maZero); } catch (e) {} };
+$("pal").onchange = () => { buildLut(); drawLepton(); };
+$("btnSmooth").onclick = () => { const on = $("flir").classList.toggle("smooth"); $("btnSmooth").classList.toggle("on", on); };
+$("btnLock").onclick = () => { lock = lock || !lep ? null : [lep.lo, Math.max(lep.hi, lep.lo + 1)]; $("btnLock").classList.toggle("on", !!lock); drawLepton(); };
+function save(name, href) { const a = document.createElement("a"); a.download = name; a.href = href; a.click(); }
+function stamp() { const d = new Date(), p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; }
+$("btnPng").onclick = () => { if (lep) save(`cs_probe_flir_${stamp()}.png`, $("flir").toDataURL("image/png")); };
+$("btnCsv").onclick = () => {
+  const rows = ["time,meter_V,meter_mA,bench_V,bench_A,vio_V,vio_mA,passthrough_V,passthrough_A,system_V,battery_mA"];
+  H.t.forEach((t, i) => rows.push([new Date(t).toISOString(), H.m[i], H.ma[i], H.b[i], H.ba[i], H.v[i], H.va[i], H.p[i], H.pa[i], H.s[i], H.ca[i]].map((x) => x == null ? "" : x).join(",")));
+  save(`cs_probe_readings_${stamp()}.csv`, URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" })));
+};
+buildLut(); round();
+</script>
+</body>
+</html>
