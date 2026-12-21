@@ -39,12 +39,12 @@ electrical rules (`DISCLAIMER.md` at the top of the repository); you build and u
   the chip, and the reset clears the latch through D11. Gate P item 60 says the watchdog is switched on in the option
   bytes, so a bug cannot leave it off. That is a separate, one-time step, not done yet ("Later" below).
 
-## Flash it (Windows)
+## Flash it
 
 The chip's own ROM bootloader takes the firmware over USB. Nothing on the board can be damaged by a failed flash:
 hold BOOT and plug in again, and flash again.
 
-1. Get the image: `demo5v_fw_0.1.4.bin` (in `release/`, or the one attached in the bring-up thread).
+1. Get the image: `demo5v_fw_0.1.4.bin` in `release/` (`release/SHA256SUMS` holds its checksum).
 2. Get **dfu-util**: `dfu-util-0.11-binaries.tar.xz` from <https://dfu-util.sourceforge.net/releases/>. In a terminal,
    `tar -xf dfu-util-0.11-binaries.tar.xz` gives `dfu-util-0.11-binaries\win64\dfu-util.exe`.
 3. Unplug the board from everything, J2 included. **Hold BOOT (SW1), plug the USB-C cable in, let go.** The green light
@@ -64,6 +64,14 @@ hold BOOT and plug in again, and flash again.
 If you already have STM32CubeProgrammer, it does the same over USB (port "USB", then download the `.bin` at
 0x08000000).
 
+On macOS or Linux the same `dfu-util` command works without Zadig (on Linux run it as root or add a udev rule for
+0483:df11).
+
+**Flashing a new version keeps the calibration.** The calibration sits in the chip's last 2 KB flash page (0x0801F800),
+and the image (under 40 KB) never reaches it, so `dfu-util` leaves it alone. A **full chip erase** (STM32CubeProgrammer's
+"Full chip erase" button, or `dfu-util` with `:mass-erase`) wipes it: run `cal v` and `cal i` again after one
+("Calibration" below).
+
 ## First run
 
 Open the serial port with a terminal that raises DTR (PuTTY: Connection type Serial, the COM port, any speed; the
@@ -76,7 +84,8 @@ selftest
 
 Have a 10 ohm resistor of 1 W or more to hand for the self-test's last part (anything from 2 to 40 ohm will do; it is
 on for about 2 s, so 0.25 W is enough there), and a multimeter for the calibration.
-Copy the whole self-test text into the bring-up thread (or save it to a file): it goes into the board's test report.
+Save the whole self-test text to a file (the control page's **Save last test output** does it): it goes into the board's
+test report.
 
 ## The self-test
 

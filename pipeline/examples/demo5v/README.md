@@ -6,6 +6,8 @@ about 6 V, a linear stage holds the voltage and the current limit, and a hardwar
 keeps it off when the load stays over the limit too long or the board gets too hot. `SCOPE_demo5v.md` has the
 must-haves and the block sketch.
 
+**Have one of these boards and want to use it?** Go to [Got a built board?](#got-a-built-board) below. You need no KiCad.
+
 It went through every gate a board begun today holds: scope (S), parts and schematic (P), floorplan (F), placement
 (A), power copper (B, with a trial route) and final copper (R), then the route, finish and fab stages. **The approvals
 in `APPROVALS.json` are the owner's own typed words** (2026-11-20 to 11-22), so this is a real record, not a demo one.
@@ -32,6 +34,45 @@ firmware is in `firmware/` (0.1.4 now; "Board 1 so far" below), and `gui/` is a 
 `DISCLAIMER.md` at the top of the repository applies to this board as to everything here: it is not certified, and
 building it is your own responsibility under your local rules. If you are trying the pipeline out, do that on a copy of
 this folder (`pipeline/new_board.py` for a board of your own), never here.
+
+## Got a built board?
+
+You need no KiCad and no design tools to use one, only:
+
+- a **USB-C cable, short, plugged straight into the computer** (on board 1, a long cable made flashing take up to 30
+  minutes and upset the reading of what the USB port offers);
+- **Chrome or Edge** for the control page (it uses Web Serial), or any serial terminal that raises DTR (any baud rate);
+- for the self-test's load steps and the calibration, a **resistor of 2 to 40 ohm, 0.5 W or more** (10 ohm is best),
+  and for calibration a **multimeter**.
+
+1. **Read `KNOWN_ISSUES.md`, and "Still to test" in [the test report](../../../Hardware%20Test%20Reports/demo5v_revB.md).**
+   The hardware over-current and over-temperature trips (U9), the reverse-voltage protection (Q6), the back-feed
+   diode (D5) and the overshoot after a short have not been tested on a board yet. Do not rely on them, and do not
+   connect anything that can push power back into the output, such as a battery or another supply.
+2. **Plug it in with nothing on J2.** The green light comes on and the computer lists a serial port, "demo5v USB bench
+   supply (rev B)" (Windows may call it "USB Serial Device"). Windows 10 and 11, macOS and Linux need no driver for it;
+   on Linux your user may need to be in the `dialout` group. No port means the chip has no firmware yet: flash it
+   (`firmware/README.md`, "Flash it").
+3. **Open the control page:** `gui/demo5v_gui.html` in Chrome or Edge (double-click the file; nothing to install, it
+   fetches nothing), press **Connect** and pick the board (`gui/README.md`). In a terminal, type `help`, then `read`.
+   The first line the board prints names its firmware version.
+4. **Check its calibration:** **Show calibration** on the page, or `cal show`. "from flash" means the board was
+   calibrated; "none stored" means it uses the design's values, and its current then reads up to about 8 % high
+   (`KNOWN_ISSUES.md`): calibrate it with the multimeter (`firmware/README.md`, "Calibration").
+5. **Run the self-test** with the resistor to hand (**Self-test** on the page, or `selftest`). It prints PASS or FAIL
+   for each part and asks a few questions on the way. Keep its output (**Save last test output** on the page).
+6. **Use it:** set the voltage (0 to 5.00 V) and the current limit (5 to 500 mA), then ON. The output is off at
+   power-up, after a reset and after a trip, and only ON (`on`) switches it on. The board's own OFF button (SW2)
+   switches the output off in hardware, even if the firmware has stopped. On a USB port that offers only default USB
+   power the current is capped at 300 mA.
+
+**Which board is it?** Nothing on a board says its number. Board 1 (below) runs firmware 0.1.4 and is the only one
+calibrated so far; its `cal show` gives "current read: true = 0.95181 x read + -0.0046 A" and "voltage made: true =
+0.99143 x asked + -0.0014 V" (`test_logs/2026-12-12_cal_board1_fw0.1.4.txt`). Boards 2 to 5 have not been powered
+here.
+
+This board is a worked example, not a certified instrument (`DISCLAIMER.md`): you use it at your own risk. Findings and
+corrections are welcome ("Taking part" in the top `README.md`).
 
 ## Board 1 so far
 

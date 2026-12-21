@@ -5,6 +5,10 @@ written for any coding assistant, whatever model runs it. `CLAUDE.md` only point
 
 ## Start of every session
 
+**Using a built board, not designing one?** Skip the steps below and start at the board folder's README (the demo5v
+bench supply: `pipeline/examples/demo5v/README.md`, "Got a built board?"; the others: `boards/README.md`). Using a
+board needs no KiCad. The design steps:
+
 1. Run `python pipeline/pcb.py <board dir> next`. It prints the one next action for that board (a command to run, or
    STOP with the line the owner types) and the lesson sections to read before it. No board yet:
    `python pipeline/setup_check.py`, then `pipeline/README.md`, "Start a board".
